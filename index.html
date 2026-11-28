@@ -5624,5 +5624,69 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
   #app #sv2d#sv2d #sx .sx-a{grid-template-rows:none}
 }
 </style>
+ <style>
+/* Solde cumulé budgétaire : courbe sous les cartes, dans la même zone de défilement */
+#app .cyw{width:max-content;min-width:100%}
+#app .cyh{position:relative;height:56px;margin-top:4px}
+#app .cyh svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#app .cym{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:var(--fs-sm);color:var(--mute)}
+#app .cym b{font-weight:700}
+#app .cym b.pos{color:var(--pos)}
+#app .cym b.neg{color:var(--neg)}
+</style>
+<script>
+/* Solde cumulé budgétaire : courbe + repères (plus bas, plus haut, premier solde négatif, nombre d'années négatives) */
+(()=>{
+"use strict";
+if(typeof drawDash!=="function")return;
+const H=56;   /* hauteur de la courbe en px : à réduire (ex. 44) si le tableau de bord devient trop haut */
+let RO=null;
+const num=s=>parseFloat(String(s).replace(/[\s\u00a0\u202f€]/g,"").replace(/\u2212/g,"-").replace(",","."))||0;
+const fe=v=>f(Math.round(v))+"\u202f€";
+
+function paint(w,m){
+  const t=w.querySelector(".cbt"),h=w.querySelector(".cyh");if(!t||!h)return;
+  const ths=[...t.querySelectorAll("thead th")].slice(1),tds=[...t.querySelectorAll("tbody td")],n=Math.min(ths.length,tds.length);
+  if(n<2){h.innerHTML="";m.innerHTML="";return}
+  const r0=h.getBoundingClientRect(),W=Math.max(1,Math.round(r0.width)),val=[],xs=[],yr=[];
+  for(let i=0;i<n;i++){
+    val.push(num(tds[i].textContent));yr.push(ths[i].textContent.trim());
+    const r=ths[i].getBoundingClientRect();xs.push(Math.round((r.left+r.width/2-r0.left)*10)/10);
+  }
+  const hi=Math.max(0,...val),lo=Math.min(0,...val),sp=(hi-lo)||1,y=v=>Math.round((6+(hi-v)/sp*(H-12))*10)/10;
+  const imin=val.indexOf(Math.min(...val)),imax=val.indexOf(Math.max(...val)),neg=val.map((v,i)=>v<0?i:-1).filter(i=>i>=0);
+  const pts=val.map((v,i)=>xs[i]+","+y(v)).join(" ");
+  const dots=val.map((v,i)=>`<circle cx="${xs[i]}" cy="${y(v)}" r="${i===imin||i===imax?4:3}" style="fill:var(${v<0?"--neg":"--pos"})"><title>${esc(yr[i])} : ${fe(v)}</title></circle>`).join("");
+  h.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${esc(yr[0])} à ${esc(yr[n-1])}"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--mute);stroke-opacity:.6" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" style="stroke:var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>${dots}</svg>`;
+  m.innerHTML=`<span>Plus bas : <b class="${val[imin]<0?"neg":"pos"}">${esc(yr[imin])} · ${fe(val[imin])}</b></span><span>Plus haut : <b class="${val[imax]<0?"neg":"pos"}">${esc(yr[imax])} · ${fe(val[imax])}</b></span><span>Premier solde négatif : ${neg.length?`<b class="neg">${esc(yr[neg[0]])}</b>`:"<b>aucun</b>"}</span><span>Années négatives : <b>${neg.length} sur ${n}</b></span>`;
+}
+
+function build(){
+  const t=document.querySelector("#app .cbt"),box=t&&t.closest(".tw2");if(!box)return;
+  let w=t.parentElement;
+  if(!w.classList.contains("cyw")){
+    w=document.createElement("div");w.className="cyw";t.before(w);w.appendChild(t);
+    w.insertAdjacentHTML("beforeend",'<div class="cyh"></div>');
+  }
+  let m=box.nextElementSibling;
+  if(!m||!m.classList.contains("cym")){m=document.createElement("div");m.className="cym";box.after(m)}
+  paint(w,m);
+  if(RO)RO.disconnect();
+  if(window.ResizeObserver){RO=new ResizeObserver(()=>paint(w,m));RO.observe(w);RO.observe(box)}
+}
+
+const od=drawDash;
+drawDash=function(){
+  od.apply(this,arguments);
+  try{
+    build();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const w=document.querySelector("#app .cyw"),m=document.querySelector("#app .cym");if(w&&m)paint(w,m);
+    }));
+  }catch(e){console.error("solde_cumule_courbe :",e)}
+};
+if(typeof T!=="undefined"&&T==="dash")draw();
+})();
+</script>
 </body>
 </html>
