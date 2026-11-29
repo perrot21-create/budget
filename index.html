@@ -5662,16 +5662,7 @@ if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 const H=150;                                   /* hauteur de la courbe en px : à réduire encore si besoin */
 const fe=a=>eur(Math.round(a)).replace("-","−");
 
-/* Top 7 : état de chaque barre */
-function bars(){
-  document.querySelectorAll("#sx .sx-l").forEach(l=>{
-    const bar=l.querySelector(".pb2"),i=bar&&bar.querySelector("i");if(!i)return;
-    const p=parseFloat(i.style.width)||0,ov=bar.dataset.st==="ov"||bar.classList.contains("ov");
-    const st=ov?"ov":p>=95?"full":p>=85?"warn":"ok";
-    bar.dataset.st=st;
-    const b=l.querySelector(".sub.gap b");if(b)b.className={ok:"g",warn:"w",full:"o",ov:"r"}[st];
-  });
-}
+
 
 /* Solde cumulé : courbe SVG sur toutes les années */
 function draw2(box,W){
@@ -5749,7 +5740,7 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 "use strict";
 if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 
-const H=130;                                   /* hauteur de la courbe en px */
+                                   /* hauteur de la courbe en px */
 const fe=a=>eur(Math.round(a)).replace("-","−");
 
 function bars(){
@@ -5863,16 +5854,7 @@ const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLow
 const isTr=t=>{const c=S.cats.find(x=>x.id===t.cat),s=c&&t.sub&&c.subs.find(x=>x.id===t.sub);return !!s&&/transfert inter/.test(nrm(s.name))};
 const win=()=>S.cyw===0?0:YEARS;
 
-/* Top 7 : bleu < 90 %, orange 90 à 98 %, vert « sur la cible » 98 à 100 %, rouge au-dessus */
-function bars(){
-  document.querySelectorAll("#sx .sx-l").forEach(l=>{
-    const bar=l.querySelector(".pb2"),i=bar&&bar.querySelector("i");if(!i)return;
-    const p=parseFloat(i.style.width)||0,ov=bar.dataset.st==="ov"||bar.classList.contains("ov");
-    const st=ov?"ov":p>=98?"tgt":p>=90?"warn":"ok";
-    bar.dataset.st=st;
-    const b=l.querySelector(".sub.gap b");if(b)b.className={ok:"g",warn:"w",tgt:"t",ov:"r"}[st];
-  });
-}
+
 
 /* Statistiques : explique un revenu daté du début du mois prochain (ex. salaire du 1er) */
 function note(){
