@@ -2390,16 +2390,23 @@ html.accfix,html.accfix body{overflow:hidden!important;height:100%}
 document.head.appendChild(st);
 
 /* ---- Tableau de bord : répartition en 2 colonnes ---- */
-function dashUnwrap(a){
- if(!a)return;
- const cols=a.querySelectorAll(":scope > .dcol");
- /* on ne remet les anciens blocs en place que si les colonnes existent encore ;
-    sinon la page a été redessinée et ces blocs sont périmés */
- if(a._ord&&cols.length)a._ord.forEach(n=>a.appendChild(n));
- a._ord=null;
- cols.forEach(c=>c.remove());
- a.classList.remove("dfit");a.style.height="";
+function dashWrap(a){
+ const kids=[...a.children].filter(k=>!k.classList.contains("vh")),
+  hero=kids.find(k=>k.classList.contains("hero")),
+  sec=kids.filter(k=>k.tagName==="SECTION"),
+  comptes=sec.find(k=>k.querySelector(".dgrid")),
+  ops=sec.find(k=>k.querySelector(".lhead")),
+  cumul=sec.find(k=>k.querySelector(".cum")),
+  abo=kids.find(k=>k.id==="abo");
+ const left=[hero,comptes,cumul,ops].filter(Boolean),right=[abo].filter(Boolean);
+ kids.forEach(k=>{if(!left.includes(k)&&!right.includes(k))right.push(k)});
+ [ops,abo].forEach(k=>k&&k.classList.add("dflex"));
+ const L=document.createElement("div"),R=document.createElement("div");L.className=R.className="dcol";
+ a._ord=kids.slice();
+ left.forEach(n=>L.appendChild(n));right.forEach(n=>R.appendChild(n));
+ a.appendChild(L);a.appendChild(R);a.classList.add("dfit");
 }
+ 
 
 function dashWrap(a){
  const kids=[...a.children].filter(k=>!k.classList.contains("vh")),
