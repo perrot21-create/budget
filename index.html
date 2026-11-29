@@ -2128,8 +2128,8 @@ addEventListener("resize",pqFit);
 (()=>{
 const NM={dash:"Tableau de bord",acc:"Comptes",bud:"Budget annuel",lst:"Tiers et catégories",act:"Actions",pre:"Prêts entre proches",sav:"Sauvegarde"};
 const BEH={
-c:[["s_cpt","Mes comptes",true],["s_lst","Dernières opérations",true],["s_cum","Solde cumulé budgétaire",true],["s_abo","Suivi des abonnements",true]]
- acc:{c:[["fp","Afficher les opérations pointées par défaut",false],["fn","Afficher les non pointées par défaut",true]]},
+ dash:{c:[["s_cpt","Mes comptes",true],["s_lst","Dernières opérations",true],["s_cum","Solde cumulé budgétaire",true],["s_abo","Suivi des abonnements",true]],n:[["n","Nombre de dernières opérations (3 à 8)",3,8,8,""]]},
+ acc:{c:[…
  bud:{c:[["ca","Ouvrir Réel et Écart du cumul annuel par défaut",false],["fold","Graphiques repliés par défaut",false]]},
  act:{n:[["max","Nombre maximal d’opérations conservées",10,100,30,""],["h1","Hausse proposée n°1",1,100,2," %"],["h2","Hausse proposée n°2 (par défaut)",1,100,5," %"],["h3","Hausse proposée n°3",1,100,10," %"]]},
  pre:{n:[["due","Alerte « échéance proche » (jours)",1,60,7," j"]],c:[["hd","Masquer les comptes soldés par défaut",true]]}};
@@ -5408,19 +5408,31 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
 
 
  <style>
-/* ---- Top 7 : barres à 4 états ---- */
+/* Top 7 : 4 états */
 #app #sx .sx-l .pb2 i{background:var(--bl)!important}
 #app #sx .sx-l .pb2[data-st="warn"] i{background:#e9a23b!important}
-#app #sx .sx-l .pb2[data-st="full"] i{background:#e0763f!important}
+#app #sx .sx-l .pb2[data-st="tgt"] i{background:var(--pos)!important}
 #app #sx .sx-l .pb2[data-st="ov"] i{background:var(--neg)!important}
 #app #sx .sx-l .sub.gap b.g{color:var(--bl)}
 #app #sx .sx-l .sub.gap b.w{color:#e9a23b}
-#app #sx .sx-l .sub.gap b.o{color:#e0763f}
+#app #sx .sx-l .sub.gap b.t{color:var(--pos)}
 #app #sx .sx-l .sub.gap b.r{color:var(--neg)}
+#app #sv2d .sv-c small.note{display:block;margin-top:2px;color:var(--mute)}
 
-
+/* Solde cumulé */
+.cyt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 6px}
+@media(max-width:900px){.cyt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cyt>div{padding:6px 10px;border-radius:var(--rc2,12px);background:color-mix(in srgb,var(--mute) 10%,var(--surface));min-width:0}
+.cyt .sub{display:block;font-size:var(--fs-sm)}
+.cyt b{display:block;font-size:1.2rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cyt b.pos{color:var(--pos)}.cyt b.neg{color:var(--neg)}
+.cyb{display:flex;justify-content:flex-end;margin:0 0 2px}
+.cyb button{padding:2px 12px;min-height:0;height:26px;font-size:var(--fs-sm);border-radius:0}
+.cyb button:first-child{border-radius:999px 0 0 999px}.cyb button:last-child{border-radius:0 999px 999px 0}
+.cyb button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
+.cyc svg{display:block;width:100%;height:auto}
+.cyc text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 </style>
-
 
 
 
