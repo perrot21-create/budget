@@ -2406,27 +2406,6 @@ function dashWrap(a){
  left.forEach(n=>L.appendChild(n));right.forEach(n=>R.appendChild(n));
  a.appendChild(L);a.appendChild(R);a.classList.add("dfit");
 }
- 
-
-function dashWrap(a){
- const kids=[...a.children].filter(k=>!k.classList.contains("vh")),
-  has=(k,s)=>k.matches(s)||!!k.querySelector(s),
-  hero=kids.find(k=>k.classList.contains("hero")),
- 
- const left=[hero,comptes,cumul,ops].filter(Boolean),right=[abo].filter(Boolean);
-  sec=kids.filter(k=>k.tagName==="SECTION"&&!k.classList.contains("dalert")),
-  comptes=sec.find(k=>k.querySelector(".dgrid")),
-  ops=sec.find(k=>k.querySelector(".lhead")),
-  cumul=sec.find(k=>k.querySelector(".cum")),
-  abo=kids.find(k=>k.id==="abo");
- const left=[hero,alr,comptes,cumul,ops].filter(Boolean),right=[rings,abo].filter(Boolean);
- kids.forEach(k=>{if(!left.includes(k)&&!right.includes(k))right.push(k)});
- [ops,abo].forEach(k=>k&&k.classList.add("dflex"));
- const L=document.createElement("div"),R=document.createElement("div");L.className=R.className="dcol";
- a._ord=kids.slice();
- left.forEach(n=>L.appendChild(n));right.forEach(n=>R.appendChild(n));
- a.appendChild(L);a.appendChild(R);a.classList.add("dfit");
-}
 
 let busy=0;
 function fit(){
@@ -4663,7 +4642,7 @@ document.addEventListener("click",e=>{if(swallow){swallow=false;e.preventDefault
 draw();
 })();
 </script>
- <style>
+ 
 <style>
 /* Mes comptes : cartes plus lisibles (même taille, même structure) */
 #app .dgrid .dcard[data-gacc]{
