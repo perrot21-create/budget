@@ -2131,7 +2131,7 @@ addEventListener("resize",pqFit);
 (()=>{
 const NM={dash:"Tableau de bord",acc:"Comptes",bud:"Budget annuel",lst:"Tiers et catégories",act:"Actions",pre:"Prêts entre proches",sav:"Sauvegarde"};
 const BEH={
- dash:{c:[["s_alr","Alertes de dépassement",true],["s_cpt","Mes comptes",true],["s_rng","Anneaux de dépenses",true],["s_lst","Dernières opérations",true],["s_cum","Solde cumulé budgétaire",true],["s_abo","Suivi des abonnements",true]],n:[["n","Nombre de dernières opérations (3 à 8)",3,8,8,""]]},
+c:[["s_cpt","Mes comptes",true],["s_lst","Dernières opérations",true],["s_cum","Solde cumulé budgétaire",true],["s_abo","Suivi des abonnements",true]]
  acc:{c:[["fp","Afficher les opérations pointées par défaut",false],["fn","Afficher les non pointées par défaut",true]]},
  bud:{c:[["ca","Ouvrir Réel et Écart du cumul annuel par défaut",false],["fold","Graphiques repliés par défaut",false]]},
  act:{n:[["max","Nombre maximal d’opérations conservées",10,100,30,""],["h1","Hausse proposée n°1",1,100,2," %"],["h2","Hausse proposée n°2 (par défaut)",1,100,5," %"],["h3","Hausse proposée n°3",1,100,10," %"]]},
@@ -2238,7 +2238,7 @@ drawSet=function(){
 /* Application à l'affichage */
 const odr=draw;
 window.draw=draw=function(){if(T!==PT&&T==="bud")CA=!!tset("bud","ca",false);const ent=T!==PT;PT=T;odr();
- if(T==="dash"){const m={alr:".dalert",cpt:"section:has(.dgrid)",rng:".dgrid2",lst:"section:has(.dlast)",cum:"section:has(.cum)",abo:"#abo"};
+ if(T==="dash"){const m={cpt:"section:has(.dgrid)",lst:"section:has(.dlast)",cum:"section:has(.cum)",abo:"#abo"};
   Object.keys(m).forEach(k=>{if(tset("dash","s_"+k,true)===false)document.querySelectorAll("#app "+m[k]).forEach(e=>e.style.display="none")});
   const n=tset("dash","n",8);document.querySelectorAll(".dlast tbody tr").forEach((r,i)=>{if(i>=n)r.style.display="none"})}
  if(T==="bud"&&ent){const d=document.querySelector("#bch details");if(d)d.open=!tset("bud","fold",false)}
@@ -5176,68 +5176,9 @@ draw();
   #app .dlast tbody tr td:first-child{box-shadow:none;padding-left:0}
 }
 </style>
- <style>
-/* Tableau de bord > Solde cumulé budgétaire : cases par année, fond selon le signe, mini-barre */
+ 
 
-/* Cases séparées par un petit espace (à la place des traits verticaux) */
-html #app#app:has(.hero) .cbt{border-collapse:separate!important;border-spacing:6px 0!important}
-html #app#app:has(.hero) .cbt th,
-html #app#app:has(.hero) .cbt td{border:0!important}
 
-/* Année (haut de la case) */
-html #app#app:has(.hero) .cbt th{
-  padding:6px 6px 0!important;
-  border-radius:8px 8px 0 0;
-  font-weight:600;
-  background:color-mix(in srgb,var(--mute) 8%,var(--surface))!important;
-}
-/* Montant (bas de la case), mini-barre en dessous */
-html #app#app:has(.hero) .cbt td{
-  position:relative;
-  padding:0 6px 13px!important;
-  border-radius:0 0 8px 8px;
-  background:color-mix(in srgb,var(--mute) 8%,var(--surface))!important;
-}
-
-/* Fond selon le signe */
-html #app#app:has(.hero) .cbt th.sp,
-html #app#app:has(.hero) .cbt td.sp{background:color-mix(in srgb,var(--pos) 10%,var(--surface))!important}
-html #app#app:has(.hero) .cbt th.sn,
-html #app#app:has(.hero) .cbt td.sn{background:color-mix(in srgb,var(--neg) 11%,var(--surface))!important}
-
-/* Mini-barre : fond gris, remplissage proportionnel (variable --w posée par le script) */
-html #app#app:has(.hero) .cbt td::before{
-  content:"";position:absolute;left:12px;right:12px;bottom:5px;height:3px;border-radius:2px;
-  background:color-mix(in srgb,var(--mute) 25%,transparent);
-}
-html #app#app:has(.hero) .cbt td::after{
-  content:"";position:absolute;left:12px;bottom:5px;height:3px;border-radius:2px;
-  width:calc((100% - 24px) * var(--w,0));
-  background:var(--pos);
-}
-html #app#app:has(.hero) .cbt td.sn::after{background:var(--neg)}
-
-/* Année en cours : liseré en haut et année à la couleur du thème */
-html #app#app:has(.hero) .cbt th.scur{
-  color:var(--accent);
-  box-shadow:inset 0 3px 0 var(--accent);
-}
-</style>
-
- <style>
-/* Correctif : retour aux hauteurs d'origine pour que le tableau de bord tienne sans défiler */
-
-/* Solde cumulé budgétaire : même hauteur qu'avant, la mini-barre se loge dans la marge du bas */
-html #app#app:has(.hero) .cbt th{padding:5px 6px 0!important}
-html #app#app:has(.hero) .cbt td{padding:0 6px 7px!important}
-html #app#app:has(.hero) .cbt td::before,
-html #app#app:has(.hero) .cbt td::after{bottom:2px;height:2px}
-
-/* Dernières opérations : les pastilles ne dépassent plus la hauteur d'une ligne */
-#app .dlast td.op-p .pl,
-#app .dlast td.op-n .pl,
-#app .dlast td.op-z .pl{padding:0 9px;line-height:1.2}
-</style>
  <style>
 /* Correctif 2 : Dernières opérations, aucun changement de largeur ni de hauteur */
 #app .dlast tbody tr td:first-child{padding-left:6px}
@@ -5368,16 +5309,7 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
   #app #sv2d#sv2d #sx .sx-a{grid-template-rows:none}
 }
 </style>
- <style>
-/* Solde cumulé budgétaire : courbe sous les cartes, dans la même zone de défilement */
-#app .cyw{width:max-content;min-width:100%}
-#app .cyh{position:relative;height:56px;margin-top:4px}
-#app .cyh svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-#app .cym{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:var(--fs-sm);color:var(--mute)}
-#app .cym b{font-weight:700}
-#app .cym b.pos{color:var(--pos)}
-#app .cym b.neg{color:var(--neg)}
-</style>
+
 
  <style>
 /* 4. Suivi des abonnements : formulaire replié derrière « + Ajouter » */
@@ -5475,25 +5407,7 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
 </style>
 
 
- <style>
-/* ---- Top 7 : barres à 4 états, bien distincts ---- */
-#app #sx .sx-l .pb2 i{background:var(--bl)!important}
-#app #sx .sx-l .pb2[data-st="warn"] i{background:#e9a23b!important}
-#app #sx .sx-l .pb2[data-st="full"] i{background:#e0763f!important}
-#app #sx .sx-l .pb2[data-st="ov"] i{background:var(--neg)!important}
-#app #sx .sx-l .sub.gap b.g{color:var(--bl)}
-#app #sx .sx-l .sub.gap b.w{color:#e9a23b}
-#app #sx .sx-l .sub.gap b.o{color:#e0763f}
-#app #sx .sx-l .sub.gap b.r{color:var(--neg)}
 
-/* ---- Solde cumulé : courbe sur toutes les années ---- */
-#app section.cyz .tw2,#app section.cyz .cym,#app section.cyz .cnav{display:none!important}
-#app section.cyz .cyx{margin-top:4px}
-.cys{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 4px;font-size:var(--fs-sm);color:var(--mute)}
-.cys b{font-weight:700}
-.cys b.pos{color:var(--pos)}.cys b.neg{color:var(--neg)}
-.cyc svg{display:block;width:100%;height:auto}
-</style>
 
 
  <style>
@@ -5507,54 +5421,11 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
 #app #sx .sx-l .sub.gap b.o{color:#e0763f}
 #app #sx .sx-l .sub.gap b.r{color:var(--neg)}
 
-/* ---- Solde cumulé : 4 indicateurs + courbe ---- */
-#app section.cyz .tw2,#app section.cyz .cym,#app section.cyz .cnav{display:none!important}
-.cyt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 6px}
-@media(max-width:900px){.cyt{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cyt>div{padding:6px 10px;border-radius:var(--rc2,12px);background:color-mix(in srgb,var(--mute) 10%,var(--surface));min-width:0}
-.cyt .sub{display:block;font-size:var(--fs-sm)}
-.cyt b{display:block;font-size:1.2rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cyt b.pos{color:var(--pos)}.cyt b.neg{color:var(--neg)}
-.cyc svg{display:block;width:100%;height:auto}
+
 </style>
 
 
- <style>
-/* ---- Top 7 : 4 états ---- */
-#app #sx .sx-l .pb2 i{background:var(--bl)!important}
-#app #sx .sx-l .pb2[data-st="warn"] i{background:#e9a23b!important}
-#app #sx .sx-l .pb2[data-st="tgt"] i{background:var(--pos)!important}
-#app #sx .sx-l .pb2[data-st="ov"] i{background:var(--neg)!important}
-#app #sx .sx-l .sub.gap b.g{color:var(--bl)}
-#app #sx .sx-l .sub.gap b.w{color:#e9a23b}
-#app #sx .sx-l .sub.gap b.t{color:var(--pos)}
-#app #sx .sx-l .sub.gap b.r{color:var(--neg)}
 
-/* ---- Statistiques : plus d'espace, même disposition ---- */
-#app #sv2d#sv2d#sv2d#sv2d .sv-c{padding:11px 14px}
-#app #sv2d#sv2d#sv2d#sv2d #sx{gap:24px;margin-top:18px}
-#app #sv2d#sv2d#sv2d#sv2d #sx h3{margin-bottom:8px}
-#app #sv2d#sv2d#sv2d#sv2d #sx .sx-l{padding:11px 0}
-#app #sv2d#sv2d#sv2d#sv2d #sx .sx-l .pb2{margin:8px 0 6px}
-#app #sv2d#sv2d#sv2d#sv2d #sx .sx-a{gap:12px}
-#app #sv2d#sv2d#sv2d#sv2d #sx .sx-c{padding:12px 14px}
-#app #sv2d .sv-c small.note{display:block;margin-top:2px;color:var(--mute)}
-
-/* ---- Solde cumulé ---- */
-#app section.cyz .tw2,#app section.cyz .cym,#app section.cyz .cnav{display:none!important}
-.cyt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 6px}
-@media(max-width:900px){.cyt{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cyt>div{padding:6px 10px;border-radius:var(--rc2,12px);background:color-mix(in srgb,var(--mute) 10%,var(--surface));min-width:0}
-.cyt .sub{display:block;font-size:var(--fs-sm)}
-.cyt b{display:block;font-size:1.2rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cyt b.pos{color:var(--pos)}.cyt b.neg{color:var(--neg)}
-.cyb{display:flex;justify-content:flex-end;gap:0;margin:0 0 2px}
-.cyb button{padding:2px 12px;min-height:0;height:26px;font-size:var(--fs-sm);border-radius:0}
-.cyb button:first-child{border-radius:999px 0 0 999px}.cyb button:last-child{border-radius:0 999px 999px 0}
-.cyb button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
-.cyc svg{display:block;width:100%;height:auto}
-.cyc text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
-</style>
 
 
  <style>
