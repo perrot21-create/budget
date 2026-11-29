@@ -2325,7 +2325,7 @@ drawSet=function(){
 /* Application à l'affichage */
 const odr=draw;
 window.draw=draw=function(){if(T!==PT&&T==="bud")CA=!!tset("bud","ca",false);const ent=T!==PT;PT=T;odr();
- if(T==="dash"){const m={alr:".dalert",cpt:"section:has(.dgrid)",rng:".dgrid2",lst:"section:has(.dlast)",cum:"section:has(.cbt)",abo:"#abo"};
+ if(T==="dash"){const m={alr:".dalert",cpt:"section:has(.dgrid)",rng:".dgrid2",lst:"section:has(.dlast)",cum:"section:has(.cum)",abo:"#abo"};
   Object.keys(m).forEach(k=>{if(tset("dash","s_"+k,true)===false)document.querySelectorAll("#app "+m[k]).forEach(e=>e.style.display="none")});
   const n=tset("dash","n",8);document.querySelectorAll(".dlast tbody tr").forEach((r,i)=>{if(i>=n)r.style.display="none"})}
  if(T==="bud"&&ent){const d=document.querySelector("#bch details");if(d)d.open=!tset("bud","fold",false)}
@@ -2500,7 +2500,7 @@ function dashWrap(a){
   sec=kids.filter(k=>k.tagName==="SECTION"&&!k.classList.contains("dalert")),
   comptes=sec.find(k=>k.querySelector(".dgrid")),
   ops=sec.find(k=>k.querySelector(".lhead")),
-  cumul=sec.find(k=>k.querySelector(".cbt")),
+  cumul=sec.find(k=>k.querySelector(".cum")),
   abo=kids.find(k=>k.id==="abo");
  const left=[hero,alr,comptes,cumul,ops].filter(Boolean),right=[rings,abo].filter(Boolean);
  kids.forEach(k=>{if(!left.includes(k)&&!right.includes(k))right.push(k)});
@@ -3955,7 +3955,7 @@ function dz(){
     sta:pick(n=>n.id==="sv2d"),
     ops:pick(n=>n.id!=="sv2d"&&n.id!=="pqd"&&!!n.querySelector(".lhead")),
     cmp:pick(n=>n.tagName==="SECTION"&&n.id!=="sv2d"&&!n.classList.contains("dalert")&&!!n.querySelector(".dgrid")),
-    cum:pick(n=>!!n.querySelector(".cbt")),
+    cum:pick(n=>!!n.querySelector(".cum")),
     pre:pick(n=>n.id==="pqd")
   };
   Object.keys(B).forEach(id=>{if(B[id])B[id].dataset.dz=id;else delete B[id]});
@@ -6379,6 +6379,191 @@ document.addEventListener("click",e=>{
   draw();
   scrollTo(0,0);
 });
+})();
+</script>
+ <script>
+/* dashboard.js : Tableau de bord consolidé (remplace drawDash et toutes ses couches) */
+(()=>{
+"use strict";
+if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
+
+const YEARS=10,H=150,DIST=22,SEL="#app .cyc svg",EXCL=/transfert inter/;
+const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const r2=n=>Math.round(n*100)/100,cc=n=>n>0?"pos":n<0?"neg":"",sg=n=>n>0?"+":n<0?"−":"";
+const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur2(Math.abs(r2(v))),fe=a=>eur(Math.round(a)).replace("-","−");
+
+/* ---------- Règles communes ---------- */
+const subEx=(cid,sid)=>{if(!sid)return false;const c=S.cats.find(x=>x.id===cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
+const isEx=t=>subEx(t.cat,t.sub);
+const keyEx=k=>{const p=k.split(":");return subEx(p[0],p[1])};
+const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
+const sel=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&!isEx(t));
+const agg=L=>{let r=0,d=0;L.forEach(t=>{if(kd(t)==="rev")r+=t.v;else d-=t.v});return{r:r2(r),d:r2(d)}};
+const delta=(c,p,k)=>{const d=r2(c-p);if(!d)return"<small>= vs mois dernier</small>";const good=k==="dep"?d<0:d>0,pc=p?Math.round(d/Math.abs(p)*100):null;
+  return `<small class="${good?"pos":"neg"}">${d>0?"▲":"▼"} ${pc===null?"nouveau":sg(pc)+Math.abs(pc)+" %"} · ${sg(d)}${eur2(Math.abs(d))} vs mois dernier</small>`};
+function budgetDep(y,m,valid){const b={};
+  for(const key in S.budget){const[yy,k]=key.split("|");if(+yy!==y||!valid.has(k)||keyEx(k))continue;const cid=k.split(":")[0];if(kindOf(cid)!=="dep")continue;b[cid]=(b[cid]||0)+((S.budget[key]||[])[m]||0)}
+  return b}
+
+/* ---------- Cartes des comptes ---------- */
+const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
+const ini=s=>(String(s||"").trim().charAt(0)||"?").toUpperCase();
+const bankRow=a=>`<div class="ac-bk">${okLogo(a.logo)?`<img class="ac-lg" src="${esc(a.logo)}" alt="">`:`<span class="ac-ini" aria-hidden="true">${esc(ini(a.bank||a.name))}</span>`}<span class="ac-bn${a.bank?"":" e"}">${a.bank?esc(a.bank):"Banque non renseignée"}</span></div>`;
+
+/* ---------- Construction ---------- */
+function build(){
+  const n0=new Date(),td=today(),yr=n0.getFullYear(),mo=n0.getMonth(),
+    first=iso(new Date(yr,mo,1)),lim=iso(new Date(yr,mo+1,0)),pa=iso(new Date(yr,mo-1,1)),pe=iso(new Date(yr,mo,0)),
+    mn=cap(new Date(yr,mo,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})),
+    valid=new Set();
+  S.cats.forEach(c=>{c.subs.forEach(s=>valid.add(c.id+":"+s.id));valid.add(c.id+":")});
+
+  /* Comptes */
+  const rows=S.acc.map((a,i)=>{const o=S.tx.filter(t=>t.acc===a.id);return{a,i,j:sum(o.filter(t=>t.date<=td)),p:sum(o.filter(t=>t.date<=lim)),np:o.filter(t=>!t.p).length}});
+  const J=sum(rows.map(r=>({v:r.j}))),P=sum(rows.map(r=>({v:r.p}))),NP=rows.reduce((s,r)=>s+r.np,0);
+
+  /* Bloc du haut */
+  const bud=budgetDep(yr,mo,valid),TB=Object.values(bud).reduce((a,b)=>a+b,0);
+  const dep=t=>t.cat&&kindOf(t.cat)==="dep"&&!isEx(t),spend=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&dep(t)).reduce((s,t)=>s-t.v,0);
+  const TR=spend(first,lim),PR=spend(pa,pe),dif=r2(TR-PR),left=TB-TR,pct=TB>0?Math.round(TR/TB*100):0;
+  const cmp=PR>0?`<p class="hcmp ${dif>0?"neg":dif<0?"pos":""}"><span aria-hidden="true">${dif>0?"▲":dif<0?"▼":"="}</span> ${dif===0?"Autant de dépenses":eur2(Math.abs(dif))+(dif>0?" de plus":" de moins")} que le mois dernier</p>`:"";
+  const heroA=`<section class="hcard hmain"><h2>Solde total du jour</h2><div class="hbig ${cc(J)}">${eur2(J)}</div><p class="sub">Prévu en fin de mois (${dfr(lim)}) : <b class="${cc(P)}">${eur2(P)}</b></p><p class="sub">${NP} opération(s) non pointée(s)</p></section>`;
+  const heroB=TB>0
+    ?`<section class="hcard"><h2>${left<0?"Budget dépassé en ":"Reste à dépenser en "}${esc(mn)}</h2><div class="hbig ${left<0?"neg":""}">${eur2(Math.abs(left))}</div><div class="pb2${TR>TB?" ov":""}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="sub">${eur2(TR)} dépensés sur ${eur2(TB)} budgétés (${pct} %) · hors transferts</p>${cmp}</section>`
+    :`<section class="hcard"><h2>Dépenses de ${esc(mn)}</h2><div class="hbig">${eur2(TR)}</div><p class="sub">Aucun budget défini pour ce mois. <button class="primary" data-tab="bud">Définir un budget</button></p>${cmp}</section>`;
+
+  /* Mes comptes */
+  const comptes=`<section><h2>Mes comptes</h2><div class="dgrid">${rows.map(r=>`<button class="dcard t${r.i}" data-gacc="${r.a.id}" title="Clic droit pour modifier ce compte">${bankRow(r.a)}<span class="sub ac-nm">${esc(r.a.name)}</span><span class="dv ${cc(r.j)}">${eur2(r.j)}</span><span class="sub">Fin de mois : <b class="${cc(r.p)}">${eur2(r.p)}</b></span><span class="sub">${r.np} non pointée(s)</span></button>`).join("")}</div></section>`;
+
+  /* Statistiques du mois */
+  const cur=sel(first,lim),prev=sel(pa,pe),c=agg(cur),p=agg(prev),net=r2(c.r-c.d),pn=r2(p.r-p.d);
+  const n1=iso(new Date(yr,mo+1,1)),n5=iso(new Date(yr,mo+1,5)),
+    nx=S.tx.filter(t=>t.date>=n1&&t.date<=n5&&t.cat&&kindOf(t.cat)==="rev"&&!isEx(t));
+  const note=nx.length?`<small class="note">+${eur2(sum(nx))} attendus le ${dfr(nx.map(t=>t.date).sort()[0])}, comptés en ${esc(new Date(yr,mo+1,1).toLocaleDateString("fr-FR",{month:"long"}))}</small>`:"";
+  const card=(lb,v,k,dl,pv,ex)=>`<div class="sv-c"><span class="sub">${lb}</span><b class="v ${k}">${eur2(v)}</b>${pv!==0?dl:""}${ex||""}</div>`;
+  const kpi=`<div class="sv-k">${card("Dépenses",c.d,"neg",delta(c.d,p.d,"dep"),p.d)}${card("Revenus",c.r,"pos",delta(c.r,p.r,"rev"),p.r,note)}${card("Solde du mois",net,cc(net),delta(net,pn,"net"),pn)}</div>`;
+  const rea={},acc={};
+  cur.forEach(t=>{if(kd(t)!=="dep")return;if(t.cat)rea[t.cat]=(rea[t.cat]||0)-t.v;acc[t.acc]=(acc[t.acc]||0)-t.v});
+  const top=Object.keys(rea).map(id=>({id,r:rea[id],b:bud[id]||0})).filter(x=>x.r>0).sort((u,v)=>v.r-u.r).slice(0,7);
+  const topRow=x=>{
+    const k=S.cats.find(z=>z.id===x.id),ov=x.b>0&&x.r>x.b,pc=x.b>0?x.r/x.b*100:0,d=r2(x.b-x.r),
+      st=ov?"ov":pc>=98?"tgt":pc>=90?"warn":"ok",cl={ok:"g",warn:"w",tgt:"t",ov:"r"}[st];
+    return `<div class="sx-l"><span>${dot(x.id)}${esc(k?k.name:"")}</span><b class="${ov?"neg":""}">${eur2(x.r)}</b>`+(x.b>0
+      ?`<div class="pb2${ov?" ov":""}" data-st="${st}" role="img" aria-label="${Math.round(pc)} % du budget"><i style="width:${Math.min(100,pc).toFixed(1)}%"></i></div><span class="sub gap"><span>${d>=0?`<b class="${cl}">${eu(d)}</b> restants sur ${eu(x.b)}`:`<b class="r">${eu(d)}</b> au-dessus de ${eu(x.b)}`}</span><span>· ${Math.round(pc)} %</span></span>`
+      :`<span class="sub">aucun budget défini</span>`)+`</div>`};
+  const tops=top.length?top.map(topRow).join(""):`<p class="empty">Aucune dépense ce mois-ci.</p>`;
+  const tot=Object.values(acc).reduce((s,v)=>s+Math.max(0,v),0)||1;
+  const accs=S.acc.map((x,i)=>{const v=Math.max(0,acc[x.id]||0);
+    return `<div class="sx-c t${i}"><div class="sx-r"><span class="sub">${esc(x.name)}${x.bank?" · "+esc(x.bank):""}</span><b>${eur2(v)}</b></div><div class="pb2"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><span class="sub">${Math.round(v/tot*100)} % des dépenses</span></div>`}).join("");
+  const stats=`<section id="sv2d" aria-label="Statistiques du mois"><div class="sv-h2"><h2>Statistiques du mois <span class="sub" style="font-weight:400;font-size:var(--fs-sm)">· hors transfert inter-compte · ${cur.length} opération(s)</span></h2><button type="button" data-tab="stats">Détail ›</button></div>${kpi}<div id="sx"><div><h3>Top 7 des catégories de dépenses</h3><div class="sx-t">${tops}</div></div><div><h3>Dépenses par compte</h3><div class="sx-a">${accs}</div></div></div></section>`;
+
+  /* Dernières opérations */
+  const nOps=typeof tset==="function"?tset("dash","n",8):8;let py=yr;
+  const last=[...S.tx].reverse().sort((a,b)=>b.date.localeCompare(a.date)).filter(t=>!isEx(t)).slice(0,nOps).map(t=>{
+    const k=S.cats.find(x=>x.id===t.cat),s2=k&&k.subs.find(x=>x.id===t.sub),ti=S.tiers.find(x=>x.id===t.tier),ac=S.acc.find(x=>x.id===t.acc),ai=S.acc.findIndex(x=>x.id===t.acc),dd=dco(t.date,py);py=+t.date.slice(0,4);
+    return `<tr class="${ai>=0?"ta t"+ai:""}"><td data-c="d" title="${dfr(t.date)}">${dd}</td><td data-c="ac">${ac?esc(ac.name):""}</td><td data-c="t">${ti?esc(ti.name):""}</td><td data-c="c">${k?dot(k.id)+esc(k.name):"Sans catégorie"}${s2?" · "+esc(s2.name):""}</td><td data-c="a" class="r ${t.v>0?"op-p":"op-n"}"><span class="pl">${t.v>0?"+":"−"}${eur2(Math.abs(t.v))}</span></td><td data-c="k" class="c" title="${t.p?"Pointée":"Non pointée"}"><span aria-hidden="true">${t.p?"✓":"○"}</span><span class="vh">${t.p?"Pointée":"Non pointée"}</span></td></tr>`}).join("");
+  const ops=`<section><div class="lhead"><h2>Dernières opérations <span class="sub exn" style="font-weight:400;font-size:var(--fs-sm)">· hors transfert inter-compte</span></h2><button data-tab="acc">Tout voir ›</button></div>${last?`<div class="tw2"><table class="lt dlast" aria-label="Dernières opérations"><thead><tr><th>Date</th><th>Compte</th><th>Tiers</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th></tr></thead><tbody>${last}</tbody></table></div>`:`<p class="empty">Aucune opération pour l’instant. <button class="primary" data-tab="acc">Ajouter une opération</button></p>`}</section>`;
+
+  /* Solde cumulé budgétaire (la courbe est dessinée ensuite, quand la largeur est connue) */
+  const cum=`<section><h2>Solde cumulé budgétaire</h2><div class="cyx cum"><div class="cyt"></div><div class="cyb" role="group" aria-label="Années affichées"><button type="button" data-cyw="10"></button><button type="button" data-cyw="0"></button></div><div class="cyc"></div></div></section>`;
+
+  /* Prêts entre proches */
+  const G=typeof prGroups==="function"?prGroups():[],dueG=G.filter(g=>g.bal>0),oweG=G.filter(g=>g.bal<0),
+    due=dueG.reduce((a,g)=>a+g.bal,0),owe=oweG.reduce((a,g)=>a-g.bal,0),pnet=due-owe,
+    openG=G.filter(g=>g.bal).sort((a,b)=>Math.abs(b.bal)-Math.abs(a.bal)).slice(0,4);
+  const plist=openG.length?openG.map(g=>`<div class="pd-l"><span><b>${esc(g.name)}</b> <span class="sub">${g.bal>0?"me doit":"je dois"}</span></span><span>${g.due&&typeof pqDue==="function"?pqDue(g.due)+" ":""}<b class="${g.bal>0?"pos":"neg"}">${eur2(Math.abs(g.bal))}</b></span></div>`).join(""):`<p class="empty">${G.length?"Tous les comptes sont soldés.":"Aucun prêt enregistré."}</p>`;
+  const pret=`<section id="pqd" aria-label="Prêts entre proches"><div class="lhead"><h2>Prêts entre proches</h2><button type="button" data-tab="pre">Détail ›</button></div><div class="pd-k"><div class="pd-c${due?" p":""}"><span class="sub">On me doit</span><b class="${due?"pos":""}">${eur2(due)}</b></div><div class="pd-c${owe?" n":""}"><span class="sub">Je dois</span><b class="${owe?"neg":""}">${eur2(owe)}</b></div><div class="pd-c"><span class="sub">Solde net</span><b class="${cc(pnet)}">${sg(pnet)+eur2(Math.abs(pnet))}</b></div></div>${plist}</section>`;
+
+  return `<h2 class="vh">Vue d’ensemble</h2><div class="hero">${heroA}${heroB}</div>${comptes}${stats}${ops}${cum}${aboHtml()}${pret}`;
+}
+
+/* ---------- Courbe du solde cumulé ---------- */
+const win=()=>S.cyw===0?0:YEARS;
+function paintCum(box,W){
+  let D=cumulBudgetAnnees();const total=D.length;
+  if(win()&&total>win())D=D.slice(0,win());
+  const n=D.length;
+  if(n<2){box.querySelector(".cyc").innerHTML="";return}
+  const v=D.map(d=>d.v),L=44,R=W-14,T0=22,B=H-30;
+  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
+  const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
+  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=4)||100000;
+  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
+  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)
+    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':""}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?"0":(t/1000).toString().replace(".",",")+" k"}</text>`;
+  s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
+  s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
+  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
+  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
+  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
+  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
+  const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?"start":x>R-80?"end":"middle"),dx=an==="start"?8:an==="end"?-8:0;
+    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--surface)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
+  lab(0,D[0].y+" · en cours",-12,"var(--accent)","start");
+  if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+" : 1er négatif",-12,"#e9a23b");
+  if(v[imin]<0)lab(imin,D[imin].y+" · "+fe(v[imin]),16,"var(--neg)");
+  if(imax>0)lab(imax,D[imax].y+" · "+fe(v[imax]),-12,"var(--pos)");
+  box.querySelector(".cyc").innerHTML=s+"</svg>";
+  const neg=v.filter(a=>a<0).length,sc=a=>a<0?"neg":"pos";
+  box.querySelector(".cyt").innerHTML=
+   `<div><span class="sub">Fin ${D[0].y}</span><b class="${sc(v[0])}">${fe(v[0])}</b></div>`+
+   `<div><span class="sub">Plus bas · ${D[imin].y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b></div>`+
+   `<div><span class="sub">Plus haut · ${D[imax].y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b></div>`+
+   `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg} sur ${n}</b></div>`;
+  const bs=box.querySelectorAll(".cyb button");
+  if(bs.length){bs[0].textContent=YEARS+" ans";bs[0].setAttribute("aria-pressed",String(win()>0));bs[1].textContent="Toutes ("+total+")";bs[1].setAttribute("aria-pressed",String(win()===0))}
+}
+let RO=null,REDRAW=null;
+function fillCum(){
+  if(RO){RO.disconnect();RO=null}
+  const box=document.querySelector("#app .cyx");if(!box)return;
+  let last=0;const go=f=>{const w=Math.round(box.clientWidth);if(w>200&&(f||w!==last)){last=w;paintCum(box,w)}};
+  REDRAW=()=>go(true);go();requestAnimationFrame(()=>requestAnimationFrame(()=>go()));
+  if(window.ResizeObserver){RO=new ResizeObserver(()=>go());RO.observe(box)}
+}
+
+/* ---------- Suivi des abonnements : formulaire replié derrière « + Ajouter » ---------- */
+{const oa=aboHtml;
+ aboHtml=function(){let h=oa.apply(this,arguments);
+   if(!h.includes("data-abotg")&&h.includes('<form id="abof" class="abf"'))
+     h=h.replace('<form id="abof" class="abf"','<form id="abof" class="abf" hidden').replace("<h2>Suivi des abonnements</h2>",'<div class="lhead"><h2>Suivi des abonnements</h2><button type="button" data-abotg="1">+ Ajouter</button></div>');
+   return h}}
+
+/* ---------- Événements ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-abotg]");if(!b)return;
+  e.stopImmediatePropagation();
+  const f=document.getElementById("abof");if(!f)return;
+  f.hidden=!f.hidden;b.textContent=f.hidden?"+ Ajouter":"Fermer";
+  if(!f.hidden){const s=f.querySelector("select");if(s)s.focus()}
+  dispatchEvent(new Event("resize"));
+},true);
+document.addEventListener("click",e=>{                       /* 10 ans / Toutes */
+  const b=e.target.closest&&e.target.closest("[data-cyw]");if(!b)return;
+  S.cyw=b.dataset.cyw==="0"?0:YEARS;save();if(REDRAW)REDRAW();
+});
+function nearYear(e){                                         /* point de la courbe le plus proche du pointeur */
+  const svg=e.target.closest&&e.target.closest(SEL);if(!svg)return null;
+  let best=null,bd=1e9;
+  svg.querySelectorAll("circle").forEach(c=>{
+    const t=c.querySelector("title"),m=t&&t.textContent.match(/^(\d{4})\s:/);if(!m)return;
+    const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+    if(d<bd){bd=d;best=+m[1]}
+  });
+  return bd<=DIST?best:null;
+}
+document.addEventListener("mousemove",e=>{const svg=e.target.closest&&e.target.closest(SEL);if(svg)svg.style.cursor=nearYear(e)!==null?"pointer":""});
+document.addEventListener("click",e=>{                       /* clic sur un point → Budget annuel de cette année */
+  if(T!=="dash")return;const y=nearYear(e);if(y===null)return;
+  const n=new Date();Y=Math.max(2026,Math.min(2045,y));T="bud";
+  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
+  draw();scrollTo(0,0);
+});
+
+/* ---------- Remplacement de drawDash ---------- */
+drawDash=function(){$("#app").innerHTML=build();fillCum()};
+if(typeof T!=="undefined"&&T==="dash")draw();
 })();
 </script>
 </body>
