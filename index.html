@@ -3500,18 +3500,7 @@ st.textContent=`
 
 
 
-/* --- Solde cumulé budgétaire : seulement les ${YEARS} premières années --- */
-#app:has(.hero) .cbt tr>*:nth-child(n+${YEARS+2}){display:none}
 
-
-
-/* --- Solde cumulé : toutes les années, avec défilement --- */
-#app:has(.hero) .cbt tr>*:nth-child(n){display:table-cell!important}
-#app:has(.hero) .cbt,#app:has(.hero) .cbt thead,#app:has(.hero) .cbt tbody,#app:has(.hero) .cbt tr{display:revert!important}
-#app:has(.hero) .cbt{display:table!important;table-layout:auto!important;width:max-content!important;max-width:none!important;margin:0 auto!important}
-#app:has(.hero) .cbt tr>:first-child{display:none!important}
-#app:has(.hero) .cbt th,#app:has(.hero) .cbt td{min-width:100px}
-#app:has(.hero) section:has(.cbt) .tw2{overflow-x:auto!important}
 /* --- Compaction --- */
 #app.dfit{gap:10px}
 #app.dfit .dcol{gap:10px}
@@ -3522,7 +3511,7 @@ st.textContent=`
 #app.dfit .hbig{font-size:2rem;margin:0 0 4px}
 #app.dfit .hcard p{margin:2px 0;font-size:var(--fs-sm)}
 #app.dfit .hcard .pb2{margin:6px 0 4px;height:8px}
-#app.dfit .lt th,#app.dfit .lt td{padding:4px 6px}
+
 #app.dfit .lhead{margin-bottom:6px}
 #app.dfit .abf{margin-bottom:6px}
 #app.dfit .abt select,#app.dfit .abt input{min-width:110px;height:32px}
