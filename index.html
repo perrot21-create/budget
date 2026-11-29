@@ -4557,22 +4557,7 @@ if(typeof drawSet==="function"){
   };
 }
 
-/* ---------- Cartes du tableau de bord ---------- */
-function bankRow(a){
-  const logo=okLogo(a.logo)?`<img class="ac-lg" src="${esc(a.logo)}" alt="">`:`<span class="ac-ini" aria-hidden="true">${esc(ini(a.bank||a.name))}</span>`;
-  return `<div class="ac-bk">${logo}<span class="ac-bn${a.bank?"":" e"}">${a.bank?esc(a.bank):"Banque non renseignée"}</span></div>`;
-}
-function decor(){
-  document.querySelectorAll("#app .dcard[data-gacc]").forEach(b=>{
-    if(b.querySelector(".ac-bk"))return;
-    const a=S.acc.find(x=>x.id===b.dataset.gacc);if(!a)return;
-    const nm=b.querySelector(".sub");if(nm)nm.classList.add("ac-nm");
-    b.insertAdjacentHTML("afterbegin",bankRow(a));
-    b.title="Clic droit pour modifier ce compte";
-  });
-}
-const od=drawDash;
-drawDash=function(){od.apply(this,arguments);try{decor()}catch(e){console.error("cartes_comptes :",e)}};
+
 
 /* ---------- Fenêtre de modification ---------- */
 function edit(id){
