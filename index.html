@@ -6149,5 +6149,141 @@ drawDash=function(){
 };
 if(typeof T!=="undefined"&&T==="dash")draw();
 })();
+</script>
+ <style>
+/* ---- Top 7 : 4 états ---- */
+#app #sx .sx-l .pb2 i{background:var(--bl)!important}
+#app #sx .sx-l .pb2[data-st="warn"] i{background:#e9a23b!important}
+#app #sx .sx-l .pb2[data-st="tgt"] i{background:var(--pos)!important}
+#app #sx .sx-l .pb2[data-st="ov"] i{background:var(--neg)!important}
+#app #sx .sx-l .sub.gap b.g{color:var(--bl)}
+#app #sx .sx-l .sub.gap b.w{color:#e9a23b}
+#app #sx .sx-l .sub.gap b.t{color:var(--pos)}
+#app #sx .sx-l .sub.gap b.r{color:var(--neg)}
+
+/* ---- Statistiques : plus d'espace, même disposition ---- */
+#app #sv2d#sv2d#sv2d#sv2d .sv-c{padding:11px 14px}
+#app #sv2d#sv2d#sv2d#sv2d #sx{gap:24px;margin-top:18px}
+#app #sv2d#sv2d#sv2d#sv2d #sx h3{margin-bottom:8px}
+#app #sv2d#sv2d#sv2d#sv2d #sx .sx-l{padding:11px 0}
+#app #sv2d#sv2d#sv2d#sv2d #sx .sx-l .pb2{margin:8px 0 6px}
+#app #sv2d#sv2d#sv2d#sv2d #sx .sx-a{gap:12px}
+#app #sv2d#sv2d#sv2d#sv2d #sx .sx-c{padding:12px 14px}
+#app #sv2d .sv-c small.note{display:block;margin-top:2px;color:var(--mute)}
+
+/* ---- Solde cumulé ---- */
+#app section.cyz .tw2,#app section.cyz .cym,#app section.cyz .cnav{display:none!important}
+.cyt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 6px}
+@media(max-width:900px){.cyt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cyt>div{padding:6px 10px;border-radius:var(--rc2,12px);background:color-mix(in srgb,var(--mute) 10%,var(--surface));min-width:0}
+.cyt .sub{display:block;font-size:var(--fs-sm)}
+.cyt b{display:block;font-size:1.2rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cyt b.pos{color:var(--pos)}.cyt b.neg{color:var(--neg)}
+.cyb{display:flex;justify-content:flex-end;gap:0;margin:0 0 2px}
+.cyb button{padding:2px 12px;min-height:0;height:26px;font-size:var(--fs-sm);border-radius:0}
+.cyb button:first-child{border-radius:999px 0 0 999px}.cyb button:last-child{border-radius:0 999px 999px 0}
+.cyb button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
+.cyc svg{display:block;width:100%;height:auto}
+.cyc text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
+
+const H=150;                                  /* hauteur de la courbe en px */
+const YEARS=10;                               /* nombre d'années affichées par défaut */
+const fe=a=>eur(Math.round(a)).replace("-","−");
+const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const isTr=t=>{const c=S.cats.find(x=>x.id===t.cat),s=c&&t.sub&&c.subs.find(x=>x.id===t.sub);return !!s&&/transfert inter/.test(nrm(s.name))};
+const win=()=>S.cyw===0?0:YEARS;
+
+/* Top 7 : bleu < 90 %, orange 90 à 98 %, vert « sur la cible » 98 à 100 %, rouge au-dessus */
+function bars(){
+  document.querySelectorAll("#sx .sx-l").forEach(l=>{
+    const bar=l.querySelector(".pb2"),i=bar&&bar.querySelector("i");if(!i)return;
+    const p=parseFloat(i.style.width)||0,ov=bar.dataset.st==="ov"||bar.classList.contains("ov");
+    const st=ov?"ov":p>=98?"tgt":p>=90?"warn":"ok";
+    bar.dataset.st=st;
+    const b=l.querySelector(".sub.gap b");if(b)b.className={ok:"g",warn:"w",tgt:"t",ov:"r"}[st];
+  });
+}
+
+/* Statistiques : explique un revenu daté du début du mois prochain (ex. salaire du 1er) */
+function note(){
+  const box=document.getElementById("sv2d");if(!box)return;
+  const card=[...box.querySelectorAll(".sv-c")].find(c=>/^Revenus/.test((c.querySelector(".sub")||{}).textContent||""));
+  if(!card||card.querySelector(".note"))return;
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),a=iso(new Date(y,m+1,1)),b=iso(new Date(y,m+1,5));
+  const L=S.tx.filter(t=>t.date>=a&&t.date<=b&&t.cat&&kindOf(t.cat)==="rev"&&!isTr(t));
+  if(!L.length)return;
+  const sum=L.reduce((s,t)=>s+t.v,0),d=L.map(t=>t.date).sort()[0],mn=new Date(y,m+1,1).toLocaleDateString("fr-FR",{month:"long"});
+  card.insertAdjacentHTML("beforeend",`<small class="note">+${eur2(sum)} attendus le ${dfr(d)}, comptés en ${esc(mn)}</small>`);
+}
+
+/* Solde cumulé */
+function draw2(box,W){
+  let D=cumulBudgetAnnees();const total=D.length;
+  if(win()&&total>win())D=D.slice(0,win());
+  const n=D.length;
+  if(n<2){box.querySelector(".cyc").innerHTML="";return}
+  const v=D.map(d=>d.v),L=44,R=W-14,T=22,B=H-30;
+  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
+  const X=i=>L+i*(R-L)/(n-1),Y=a=>T+(hi-a)/(hi-lo)*(B-T),z=Y(0);
+  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=4)||100000;
+  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),
+        area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}"><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
+  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){
+    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':""}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?"0":(t/1000).toString().replace(".",",")+" k"}</text>`;
+  }
+  s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
+  s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
+  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
+  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
+  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
+  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
+  const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?"start":x>R-80?"end":"middle"),dx=an==="start"?8:an==="end"?-8:0;
+    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--surface)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
+  lab(0,D[0].y+" · en cours",-12,"var(--accent)","start");
+  if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+" : 1er négatif",-12,"#e9a23b");
+  if(v[imin]<0)lab(imin,D[imin].y+" · "+fe(v[imin]),16,"var(--neg)");
+  if(imax>0)lab(imax,D[imax].y+" · "+fe(v[imax]),-12,"var(--pos)");
+  box.querySelector(".cyc").innerHTML=s+"</svg>";
+  const neg=v.filter(a=>a<0).length,sg=a=>a<0?"neg":"pos";
+  box.querySelector(".cyt").innerHTML=
+   `<div><span class="sub">Fin ${D[0].y}</span><b class="${sg(v[0])}">${fe(v[0])}</b></div>`+
+   `<div><span class="sub">Plus bas · ${D[imin].y}</span><b class="${sg(v[imin])}">${fe(v[imin])}</b></div>`+
+   `<div><span class="sub">Plus haut · ${D[imax].y}</span><b class="${sg(v[imax])}">${fe(v[imax])}</b></div>`+
+   `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg} sur ${n}</b></div>`;
+  const bs=box.querySelectorAll(".cyb button");
+  if(bs.length){bs[0].textContent=YEARS+" ans";bs[0].setAttribute("aria-pressed",String(win()>0));bs[1].textContent="Toutes ("+total+")";bs[1].setAttribute("aria-pressed",String(win()===0))}
+}
+let REDRAW=null;
+function cumul2(){
+  const sec=[...document.querySelectorAll("#app section")].find(x=>x.querySelector(".cbt"));if(!sec)return;
+  sec.classList.add("cyz");
+  let box=sec.querySelector(".cyx");
+  if(box&&!box.querySelector(".cyb"))box.remove(),box=null;
+  if(!box){box=document.createElement("div");box.className="cyx";box.innerHTML='<div class="cyt"></div><div class="cyb" role="group" aria-label="Années affichées"><button type="button" data-cyw="10"></button><button type="button" data-cyw="0"></button></div><div class="cyc"></div>';sec.querySelector("h2").after(box)}
+  let last=0;
+  const go=(f)=>{const w=Math.round(box.clientWidth);if(w>200&&(f||w!==last)){last=w;draw2(box,w)}};
+  REDRAW=()=>go(true);
+  go();requestAnimationFrame(()=>requestAnimationFrame(go));
+  if(window.ResizeObserver)new ResizeObserver(()=>go()).observe(box);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-cyw]");if(!b)return;
+  S.cyw=b.dataset.cyw==="0"?0:YEARS;save();if(REDRAW)REDRAW();
+});
+
+const od=drawDash;
+drawDash=function(){
+  od.apply(this,arguments);
+  [bars,note,cumul2].forEach(fn=>{try{fn()}catch(e){console.error("correctifs v4 :",e)}});
+};
+if(typeof T!=="undefined"&&T==="dash")draw();
+})();
 </script></body>
 </html>
