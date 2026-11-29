@@ -2129,7 +2129,7 @@ addEventListener("resize",pqFit);
 const NM={dash:"Tableau de bord",acc:"Comptes",bud:"Budget annuel",lst:"Tiers et catégories",act:"Actions",pre:"Prêts entre proches",sav:"Sauvegarde"};
 const BEH={
  dash:{c:[["s_cpt","Mes comptes",true],["s_lst","Dernières opérations",true],["s_cum","Solde cumulé budgétaire",true],["s_abo","Suivi des abonnements",true]],n:[["n","Nombre de dernières opérations (3 à 8)",3,8,8,""]]},
- acc:{c:[…
+  acc:{c:[["fp","Afficher les opérations pointées par défaut",false],["fn","Afficher les non pointées par défaut",true]]},
  bud:{c:[["ca","Ouvrir Réel et Écart du cumul annuel par défaut",false],["fold","Graphiques repliés par défaut",false]]},
  act:{n:[["max","Nombre maximal d’opérations conservées",10,100,30,""],["h1","Hausse proposée n°1",1,100,2," %"],["h2","Hausse proposée n°2 (par défaut)",1,100,5," %"],["h3","Hausse proposée n°3",1,100,10," %"]]},
  pre:{n:[["due","Alerte « échéance proche » (jours)",1,60,7," j"]],c:[["hd","Masquer les comptes soldés par défaut",true]]}};
@@ -3497,21 +3497,14 @@ const DEF_COLS=[["hero","cmp","cum","sta"],["ops","abo","pre"]];
 const DEF_FLEX={hero:"0 0 auto",cmp:"1 1 auto",cum:"0 0 auto",sta:"0 0 auto",ops:"1 1 0",abo:"0 0 auto",pre:"0 0 auto"};
 const st=document.createElement("style");
 st.textContent=`
-/* --- Blocs retirés du tableau de bord --- */
+
 
 
 /* --- Solde cumulé budgétaire : seulement les ${YEARS} premières années --- */
 #app:has(.hero) .cbt tr>*:nth-child(n+${YEARS+2}){display:none}
 
-#app:has(.hero) .cbt{display:grid;grid-template-columns:repeat(${YEARS},100px);gap:0;width:max-content;min-width:0!important;max-width:100%;margin:0 auto;justify-content:center}
-#app:has(.hero) .cbt thead,#app:has(.hero) .cbt tbody,#app:has(.hero) .cbt tr{display:contents}
-#app:has(.hero) .cbt tr>:first-child{display:none}
-#app:has(.hero) .cbt th,#app:has(.hero) .cbt td{text-align:center!important;border:0!important;border-left:1px solid color-mix(in srgb,var(--mute) 30%,transparent)!important;background:transparent!important}
-#app:has(.hero) .cbt tr>:nth-child(2){border-left:0!important}
-#app:has(.hero) .cbt th{padding:5px 6px 0!important;font-size:var(--fs-sm);color:var(--mute)}
-#app:has(.hero) .cbt td{padding:0 6px 7px!important;font-size:1.05rem}
-#app:has(.hero) section:has(.cbt) .tw2{overflow:visible}
-#app:has(.hero) section:has(.cbt)>p.sub{display:none}
+
+
 /* --- Solde cumulé : toutes les années, avec défilement --- */
 #app:has(.hero) .cbt tr>*:nth-child(n){display:table-cell!important}
 #app:has(.hero) .cbt,#app:has(.hero) .cbt thead,#app:has(.hero) .cbt tbody,#app:has(.hero) .cbt tr{display:revert!important}
