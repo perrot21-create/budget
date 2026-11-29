@@ -5715,7 +5715,7 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 if(typeof drawDash!=="function")return;
 
 /* Sous-catégories exclues (insensible aux accents, aux majuscules et au pluriel) */
-const EXCL=/transfert inter|avance enfant|remboursement enfant/;
+const EXCL=/transfert inter/;
 const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const subEx=(cid,sid)=>{if(!sid)return false;const c=S.cats.find(x=>x.id===cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
 const isEx=t=>subEx(t.cat,t.sub);
