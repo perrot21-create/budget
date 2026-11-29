@@ -646,94 +646,7 @@ function cumulBudgetAnnees(){
   return out;
 }
 
-/* ---------- Opérations d'une catégorie (clic sur le tableau de bord) ---------- */
-function showCatOps(cid,per){
-  const c=S.cats.find(x=>x.id===cid);if(!c)return;
-  const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth(),ym=today().slice(0,7),lim=iso(new Date(yr,mo+1,0));
-  const ops=S.tx.filter(t=>t.cat===cid&&(per==="m"?t.date.slice(0,7)===ym:(t.date.slice(0,4)===String(yr)&&t.date<=lim))).sort((a,b)=>b.date.localeCompare(a.date));
-  const tot=ops.reduce((s,t)=>s-t.v,0);
-  const pl=per==="m"?cap(new Date(yr,mo,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})):"Cumul "+yr;
-  let py=yr;
-  const rows=ops.map(t=>{const s2=c.subs.find(x=>x.id===t.sub),ti=S.tiers.find(x=>x.id===t.tier),ac=S.acc.find(x=>x.id===t.acc),ai=S.acc.findIndex(x=>x.id===t.acc),dd=dco(t.date,py);py=+t.date.slice(0,4);
-    return `<tr class="${ai>=0?"ta t"+ai:""}"><td title="${dfr(t.date)}">${dd}</td><td>${ac?esc(ac.name):""}</td><td>${ti?esc(ti.name):""}</td><td>${s2?esc(s2.name):""}</td><td class="r">${t.v>0?"+":"−"}${eur2(Math.abs(t.v))}</td><td class="c" title="${t.p?"Pointée":"Non pointée"}"><span aria-hidden="true">${t.p?"✓":"○"}</span><span class="vh">${t.p?"Pointée":"Non pointée"}</span></td></tr>`}).join("");
-  const prev=document.activeElement,o=document.createElement("div");o.className="mdl";
-  o.innerHTML=`<div class="mb wide" role="dialog" aria-modal="true" aria-label="Opérations ${esc(c.name)}"><div class="mh"><h2>${dot(cid)}${esc(c.name)} · ${esc(pl)}</h2><button data-r="0" aria-label="Fermer">✕</button></div><p class="sub">${ops.length} opération(s), tous comptes · Total : <b>${eur2(tot)}</b></p>${ops.length?`<div class="tw2"><table class="lt mcat" aria-label="Opérations de la catégorie ${esc(c.name)}"><thead><tr><th>Date</th><th>Compte</th><th>Tiers</th><th>Sous-catégorie</th><th class="r">Montant</th><th class="c">Pointée</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="empty">Aucune opération sur cette période.</p>`}<div><button class="primary" data-r="0">Fermer</button></div></div>`;
-  const end=()=>{o.remove();if(prev&&prev.focus&&document.contains(prev))prev.focus()};
-  o.onclick=e=>{if(e.target===o||e.target.closest("[data-r]"))end()};
-  o.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();end()}else if(e.key==="Tab"){const bs=[...o.querySelectorAll("button")],f=bs[0],l=bs[bs.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}};
-  document.body.appendChild(o);o.querySelector("button").focus();
-}
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("li[data-dcat]")){e.preventDefault();showCatOps(e.target.dataset.dcat,e.target.dataset.dper)}});
-
-/* ---------- Tableau de bord ---------- */
-/* ---------- Tableau de bord (corrigé : le budget ignore les lignes orphelines) ---------- */
-/* Remplacez toute l'ancienne fonction drawDash() par celle-ci. */
-function drawDash(){
-  const td=today(),n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth(),ym=td.slice(0,7),cc=n=>n>0?"pos":n<0?"neg":"";
-  const lim=iso(new Date(yr,mo+1,0));
-
-  /* CORRECTION : seules les lignes existant encore dans le Budget annuel sont comptées
-     (sous-catégories actuelles + « Sans sous-catégorie »). Les montants d'anciennes
-     sous-catégories supprimées restent en mémoire mais ne doivent plus être additionnés. */
-  const valid=new Set();
-  S.cats.forEach(c=>{c.subs.forEach(s=>valid.add(c.id+":"+s.id));valid.add(c.id+":")});
-
-  const rows=S.acc.map((a,i)=>{const o=S.tx.filter(t=>t.acc===a.id);return{a,i,j:o.filter(t=>t.date<=td).reduce((s,t)=>s+t.v,0),p:o.filter(t=>t.date<=lim).reduce((s,t)=>s+t.v,0),np:o.filter(t=>!t.p).length}});
-  const J=rows.reduce((s,r)=>s+r.j,0),NP=rows.reduce((s,r)=>s+r.np,0),P=rows.reduce((s,r)=>s+r.p,0);
-
-  const bc={};
-  for(const key in S.budget){
-    const[y,k]=key.split("|");
-    if(+y!==yr||!valid.has(k))continue;
-    const cid=k.split(":")[0];
-    if(kindOf(cid)!=="dep")continue;
-    bc[cid]=(bc[cid]||0)+((S.budget[key]||[])[mo]||0);
-  }
-  const rc={};S.tx.forEach(t=>{if(t.date.slice(0,7)===ym&&t.cat&&kindOf(t.cat)==="dep")rc[t.cat]=(rc[t.cat]||0)-t.v});
-  const dc=S.cats.filter(c=>c.kind==="dep").map(c=>({c,b:bc[c.id]||0,r:rc[c.id]||0}));
-  const TB=dc.reduce((s,x)=>s+x.b,0),TR=dc.reduce((s,x)=>s+x.r,0),ov=dc.filter(x=>x.r>x.b&&x.r>0).sort((a,b)=>(b.r-b.b)-(a.r-a.b));
-  const mn=cap(new Date(yr,mo,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}));
-  const ovl=ov.map(x=>`<li><div class="dovl"><b>${dot(x.c.id)}${esc(x.c.name)}</b><span class="neg">+${eur2(x.r-x.b)}</span></div><div class="pb2 ov"><i style="width:100%"></i></div><div class="sub">Réel ${eur2(x.r)} pour ${x.b>0?eur2(x.b)+" budgétés":"aucun budget"}</div></li>`).join("");
-  const alerts=ov.length&&TB>0?`<section class="dalert" aria-label="Dépassements de budget"><h2><span aria-hidden="true">⚠</span> Dépassements de budget en ${esc(mn)}</h2><ul class="dov">${ovl}</ul></section>`:"";
-  const dnow=n0.getDate(),pym=iso(new Date(yr,mo-1,1)).slice(0,7),pto=pym+"-"+String(Math.min(dnow,new Date(yr,mo,0).getDate())).padStart(2,"0");
-  const depTx=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&t.cat&&kindOf(t.cat)==="dep").reduce((s,t)=>s-t.v,0);
-  const spent=depTx(ym+"-01",td),prevSp=depTx(pym+"-01",pto),dif=Math.round((spent-prevSp)*100)/100;
-  const cmp=S.tx.some(t=>t.date.slice(0,7)===pym)?`<p class="hcmp ${dif>0?"neg":dif<0?"pos":""}"><span aria-hidden="true">${dif>0?"▲":dif<0?"▼":"="}</span> ${dif===0?"Autant de dépenses":eur2(Math.abs(dif))+(dif>0?" de plus":" de moins")} que le mois dernier à la même date</p>`:"";
-  const left=TB-TR,pct=TB>0?Math.round(TR/TB*100):0;
-  const heroA=`<section class="hcard hmain"><h2>Solde total du jour</h2><div class="hbig ${cc(J)}">${eur2(J)}</div><p class="sub">Prévu en fin de mois (${dfr(lim)}) : <b class="${cc(P)}">${eur2(P)}</b></p><p class="sub">${NP} opération(s) non pointée(s)</p></section>`;
-  const heroB=TB>0?`<section class="hcard"><h2>${left<0?"Budget dépassé en ":"Reste à dépenser en "}${esc(mn)}</h2><div class="hbig ${left<0?"neg":""}">${eur2(Math.abs(left))}</div><div class="pb2${TR>TB?" ov":""}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="sub">${eur2(TR)} dépensés sur ${eur2(TB)} budgétés (${pct} %)</p>${cmp}</section>`
-    :`<section class="hcard"><h2>Dépenses de ${esc(mn)}</h2><div class="hbig">${eur2(TR)}</div><p class="sub">Aucun budget défini pour ce mois. <button class="primary" data-tab="bud">Définir un budget</button></p>${cmp}</section>`;
-  const mkRing=(dd,per)=>{const pos=dd.filter(x=>x.r>0).sort((a,b)=>b.r-a.r),TP=pos.reduce((s,x)=>s+x.r,0),top=pos.map(x=>({id:x.c.id,n:x.c.name,r:x.r,b:x.b||0,col:cco(x.c.id)}));
-    const CIR=2*Math.PI*44;let off=0;
-    const ring=TP>0?`<svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Répartition des dépenses">${top.map(x=>{const L=x.r/TP*CIR,el=`<circle cx="60" cy="60" r="44" fill="none" data-dcat="${x.id}" data-dper="${per}" stroke="${x.col}" stroke-width="18" stroke-dasharray="${L.toFixed(2)} ${(CIR-L).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(x.n)} : ${eur2(x.r)}</title></circle>`;off+=L;return el}).join("")}<text x="60" y="59" text-anchor="middle" style="font-size:12px;font-weight:800;fill:var(--ink)">${f(TP)} €</text><text x="60" y="73" text-anchor="middle" style="font-size:8px;fill:var(--mute)">dépensés</text></svg>`:"";
-    const leg=TP>0?`<ul class="dleg">${top.map(x=>`<li data-dcat="${x.id}" data-dper="${per}" tabindex="0" title="Voir les opérations de cette catégorie"><i class="cd" style="background:${x.col}"></i><span>${esc(x.n)}</span><b>${Math.round(x.r/TP*100)} %</b><span class="sub lamt">${eur2(x.r)}</span>${x.b>0?`<div class="pb2${x.r>x.b?" ov":""}" role="img" title="${eur2(x.r)} sur ${eur2(x.b)} budgétés (${Math.round(x.r/x.b*100)} %)" aria-label="${Math.round(x.r/x.b*100)} % du budget utilisé"><i style="width:${Math.min(100,x.r/x.b*100).toFixed(1)}%${x.r>x.b?"":";background:"+x.col}"></i></div>`:`<div class="pb2 nb" role="img" title="Aucun budget défini" aria-label="Aucun budget défini"></div>`}</li>`).join("")}</ul>`:`<p class="empty">Aucune dépense enregistrée sur cette période.</p>`;
-    return{ring,leg}};
-  const rM=mkRing(dc,"m"),{ring,leg}=rM;
-
-  /* CORRECTION : même filtre pour le budget cumulé de l'année */
-  const by={};
-  for(const key in S.budget){
-    const[y,k]=key.split("|");
-    if(+y!==yr||!valid.has(k))continue;
-    const cid=k.split(":")[0];
-    if(kindOf(cid)!=="dep")continue;
-    by[cid]=(by[cid]||0)+(S.budget[key]||[]).slice(0,mo+1).reduce((a,v)=>a+(v||0),0);
-  }
-  const ry={};S.tx.forEach(t=>{if(t.date.slice(0,4)===String(yr)&&t.date<=lim&&t.cat&&kindOf(t.cat)==="dep")ry[t.cat]=(ry[t.cat]||0)-t.v});
-  const rY=mkRing(S.cats.filter(c=>c.kind==="dep").map(c=>({c,b:by[c.id]||0,r:ry[c.id]||0})),"y");
-  const cb=cumulBudgetAnnees();
-  const mj=cap(new Date(yr,mo,1).toLocaleDateString("fr-FR",{month:"long"}));
-  let py=yr;
-  const last=[...S.tx].reverse().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(t=>{
-    const c=S.cats.find(x=>x.id===t.cat),s2=c&&c.subs.find(x=>x.id===t.sub),ti=S.tiers.find(x=>x.id===t.tier),ac=S.acc.find(x=>x.id===t.acc),dd=dco(t.date,py);py=+t.date.slice(0,4);
-    const ai=S.acc.findIndex(x=>x.id===t.acc);
-    return `<tr class="${ai>=0?"ta t"+ai:""}"><td data-c="d" title="${dfr(t.date)}">${dd}</td><td data-c="ac">${ac?esc(ac.name):""}</td><td data-c="t">${ti?esc(ti.name):""}</td><td data-c="c">${c?dot(c.id)+esc(c.name):"Sans catégorie"}${s2?" → "+esc(s2.name):""}</td><td data-c="a" class="r">${t.v>0?"+":"−"}${eur2(Math.abs(t.v))}</td><td data-c="k" class="c" title="${t.p?"Pointée":"Non pointée"}"><span aria-hidden="true">${t.p?"✓":"○"}</span><span class="vh">${t.p?"Pointée":"Non pointée"}</span></td></tr>`}).join("");
-  const cumul=`<section><h2>Solde cumulé budgétaire</h2><p class="sub">Solde de fin d’année (colonne Budget du cumul annuel) · années en grisé : budget pas encore renseigné</p><div class="tw2"><table class="lt cbt"><thead><tr><th></th>${cb.map(x=>`<th class="c${x.b?"":" nb"}">${x.y}</th>`).join("")}</tr></thead><tbody><tr><th>Solde cumulé</th>${cb.map(x=>`<td class="c ${cc(x.v)}${x.b?"":" nb"}" style="font-weight:600">${f(Math.round(x.v))}\u202f€</td>`).join("")}</tr></tbody></table></div></section>`;
-  $("#app").innerHTML=`<h2 class="vh">Vue d’ensemble</h2><div class="hero">${heroA}${heroB}</div>${alerts}
-  <section><h2>Mes comptes</h2><div class="dgrid">${rows.map(r=>`<button class="dcard t${r.i}" data-gacc="${r.a.id}"><span class="sub">${esc(r.a.name)}</span><span class="dv ${cc(r.j)}">${eur2(r.j)}</span><span class="sub">Fin de mois : <b class="${cc(r.p)}">${eur2(r.p)}</b></span><span class="sub">${r.np} non pointée(s)</span></button>`).join("")}</div></section>
-  
-  <section><div class="lhead"><h2>Dernières opérations</h2><button data-tab="acc">Tout voir ›</button></div>${last?`<div class="tw2"><table class="lt dlast" aria-label="Dernières opérations"><thead><tr><th>Date</th><th>Compte</th><th>Tiers</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th></tr></thead><tbody>${last}</tbody></table></div>`:`<p class="empty">Aucune opération pour l’instant. <button class="primary" data-tab="acc">Ajouter une opération</button></p>`}</section>${cumul}${aboHtml()}`;
-}
+function drawDash(){} /* remplacée par dashboard.js */
 
 /* ---------- Comptes ---------- */
 let FL={q:"",m:"",t:"",c:"",s:"",y:""};
@@ -1117,7 +1030,7 @@ document.addEventListener("click",async e=>{
   if(x=g("#thm")){S.theme=THM[(THM.indexOf(S.theme||"")+1)%3];save();applyInk()}
   else if(x=g("[data-tab]")){T=x.dataset.tab;if(T==="bud"){const n=new Date();if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={}}draw()}
   else if(x=g("[data-gacc]")){T="acc";AI=x.dataset.gacc;FL={q:"",m:"",t:"",c:"",s:"",y:""};draw()}
-  else if(x=g("[data-dcat]")){showCatOps(x.dataset.dcat,x.dataset.dper)}
+  
   else if(x=g("[data-pall]")){const v=x.dataset.pall==="1";document.querySelectorAll("#ops input[data-pt]").forEach(i=>{const o=S.tx.find(o=>o.id===i.dataset.pt);if(o)o.p=v});save();drawOps()}
   else if(x=g("input[data-pt]")){const ids=[...document.querySelectorAll("#ops input[data-pt]")].map(i=>i.dataset.pt),id=x.dataset.pt;
     if(e.shiftKey&&LASTPT&&ids.includes(LASTPT)){const a=ids.indexOf(LASTPT),b=ids.indexOf(id),i=Math.min(a,b),j=Math.max(a,b);ids.slice(i,j+1).forEach(k=>{const o=S.tx.find(o=>o.id===k);if(o)o.p=x.checked});save();drawOps()}
@@ -3402,55 +3315,6 @@ window.draw=draw=function(){
   setTimeout(()=>{const sr=document.getElementById("sr");if(sr&&T==="stats")sr.textContent="Onglet Statistiques"},120);
 };
 
-function dashHtml(){
-  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),a=iso(new Date(y,m,1)),e=today(),pa=iso(new Date(y,m-1,1)),pe=iso(new Date(y,m-1,Math.min(n.getDate(),new Date(y,m,0).getDate())));
-  const c=agg(S.tx.filter(t=>t.date>=a&&t.date<=e)),p=agg(S.tx.filter(t=>t.date>=pa&&t.date<=pe)),net=r2(c.r-c.d),pn=r2(p.r-p.d),L="vs mois dernier";
-  const card=(lb,v,cl,dl)=>`<div class="sv-c"><span class="sub">${lb}</span><b class="v ${cl}">${eur2(v)}</b>${dl}</div>`;
-  return `<div class="sv-h2"><h2>Statistiques du mois</h2><button type="button" data-tab="stats">Détail ›</button></div><div class="sv-k">${card("Dépenses",c.d,"neg",delta(c.d,p.d,"dep",L))}${card("Revenus",c.r,"pos",delta(c.r,p.r,"rev",L))}${card("Solde du mois",net,cls(net,"net"),delta(net,pn,"net",L))}</div>`;
-}
-const odd=drawDash;
-drawDash=function(){
-  odd.apply(this,arguments);
-  const old=document.getElementById("stp");if(old)old.remove();
-  try{
-    if(typeof tset==="function"&&tset("dash","s_sta",true)===false)return;
-    const app=document.getElementById("app");if(!app||!app.querySelector(".hero"))return;
-    const ref=app.querySelector(".dlast,.lhead"),after=ref&&ref.closest("section"),sec=document.createElement("section");
-    sec.id="sv2d";sec.setAttribute("aria-label","Statistiques du mois");sec.innerHTML=dashHtml();
-    if(after&&after.parentNode)after.parentNode.insertBefore(sec,after);else app.appendChild(sec);
-  }catch(err){console.error("statistiques_v2 :",err)}
-};
-if(T==="stats"||T==="dash")draw();
-})();
-</script>
- <script>
-/* comparaison_annees.js : bloc « Comparaison d'années » intégré à l'onglet Statistiques
-   À charger en dernier, après statistiques_v2.js.
-   Catégories / Tiers / Comptes / « Regrouper par » : ceux du bloc Statistiques (S.stats2).
-   Données propres : S.cya (années A et B, « Même période »), incluses dans la sauvegarde. */
-(()=>{
-"use strict";
-if(typeof draw!=="function"||!document.getElementById("app"))return;
-
-const st=document.createElement("style");
-st.textContent=`
-#cy .cy-h2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}#cy .cy-h2 h2{margin:0}
-#cy .cy-btn{height:40px;padding:0 14px}
-#cy .cy-swap{height:40px;width:100%;font-size:var(--fs-xl);font-weight:700}
-#cy .cy-sw{display:flex;align-items:flex-end}
-#cy .cy-r,#cy .cy-s{cursor:pointer}
-#cy .cy-r:hover td,#cy .cy-s:hover td{background:color-mix(in srgb,var(--accent) 16%,var(--surface))!important}
-#cy .cy-s td{color:var(--mute)}#cy .cy-s td:first-child{padding-left:40px}
-#cy .cy-h td{font-weight:800;background:color-mix(in srgb,var(--mute) 14%,var(--surface))!important}
-#cy tr.cy-t td{font-weight:800;border-top:2px solid var(--accent);background:var(--surface)!important}
-#cy .gd{color:var(--pos);font-weight:600}#cy .bd{color:var(--neg);font-weight:600}
-#cy .cy-n{display:inline-block;width:1.2em}
-`;
-document.head.appendChild(st);
-
-const r2=n=>Math.round(n*100)/100,sgn=n=>n>0?"+":n<0?"−":"";
-const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
-let OPEN=null;const EXP=new Set();
 
 function C(){
   let y=S.cya;if(!y||typeof y!=="object")y=S.cya={};
@@ -5596,44 +5460,7 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
 .cnav button:disabled{opacity:.35}
 </style>
 
-<script>
-(()=>{
-"use strict";
-if(typeof drawDash!=="function")return;
 
-const num=s=>parseFloat(String(s).replace(/[^\d,.\-−]/g,"").replace("−","-").replace(/\s/g,"").replace(",","."))||0;
-const eu=v=>nf2.format(Math.abs(Math.round(v*100)/100)).replace(/\u00a0/g," ")+"\u00a0€";
-
-
-
-/* 6. Solde cumulé : dégradé + flèches */
-function cumul(){
-  const sec=[...document.querySelectorAll("#app section")].find(x=>x.querySelector(".cbt")),
-        box=sec&&sec.querySelector(".tw2");if(!box)return;
-  if(!sec.querySelector(".cnav")){
-    sec.insertAdjacentHTML("beforeend",'<div class="cnav"><button type="button" data-cs="-1" aria-label="Années précédentes">‹</button><button type="button" data-cs="1" aria-label="Années suivantes">›</button></div>');
-    sec.querySelector(".cnav").onclick=e=>{const b=e.target.closest("[data-cs]");if(b)box.scrollBy({left:+b.dataset.cs*320,behavior:"smooth"})};
-  }
-  const nav=sec.querySelector(".cnav"),
-  upd=()=>{
-    const sc=box.scrollWidth>box.clientWidth+4,st=box.scrollLeft<=2,en=box.scrollLeft+box.clientWidth>=box.scrollWidth-2;
-    box.classList.toggle("cfade",sc);box.classList.toggle("cstart",!st);box.classList.toggle("cend",!sc||en);
-    nav.style.display=sc?"":"none";
-    nav.children[0].disabled=st;nav.children[1].disabled=en;
-  };
-  box.addEventListener("scroll",upd,{passive:true});upd();
-  requestAnimationFrame(()=>requestAnimationFrame(upd));
-  if(window.ResizeObserver)new ResizeObserver(upd).observe(box);
-}
-
-const od=drawDash;
-drawDash=function(){
-  od.apply(this,arguments);
-  [top7,statHint,cumul].forEach(fn=>{try{fn()}catch(e){console.error("correctifs tableau de bord :",e)}});
-};
-if(typeof T!=="undefined"&&T==="dash")draw();
-})();
-</script>
  <style>
 /* ---- Top 7 : barres à 4 états, bien distincts ---- */
 #app #sx .sx-l .pb2 i{background:var(--bl)!important}
@@ -5654,65 +5481,7 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 .cyc svg{display:block;width:100%;height:auto}
 </style>
 
-<script>
-(()=>{
-"use strict";
-if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 
-const H=150;                                   /* hauteur de la courbe en px : à réduire encore si besoin */
-const fe=a=>eur(Math.round(a)).replace("-","−");
-
-
-
-/* Solde cumulé : courbe SVG sur toutes les années */
-function draw2(box,W){
-  const D=cumulBudgetAnnees(),n=D.length;
-  if(n<2){box.innerHTML="";return}
-  const v=D.map(d=>d.v),L=44,R=W-14,T=24,B=H-34;
-  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
-  const X=i=>L+i*(R-L)/(n-1),Y=a=>T+(hi-a)/(hi-lo)*(B-T),z=Y(0);
-  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=5)||100000;
-  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),
-        area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}"><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
-  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){
-    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':""}/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?"0":(t/1000).toString().replace(".",",")+" k"}</text>`;
-  }
-  s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
-  s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
-  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
-  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
-  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
-  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
-  const lab=(i,txt,dy,col)=>{const x=X(i),an=x<L+70?"start":x>R-80?"end":"middle";
-    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--surface)" stroke-width="2"/><text x="${x}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
-  lab(0,D[0].y+" · aujourd’hui",-10,"var(--accent)");
-  if(ineg>0&&ineg!==imin)lab(ineg,D[ineg].y+" : 1er négatif",-10,"#e9a23b");
-  if(v[imin]<0)lab(imin,D[imin].y+" · "+fe(v[imin]),16,"var(--neg)");
-  if(imax>0)lab(imax,D[imax].y+" · "+fe(v[imax]),-10,"var(--pos)");
-  box.querySelector(".cyc").innerHTML=s+"</svg>";
-  const neg=v.filter(a=>a<0).length;
-  box.querySelector(".cys").innerHTML=`<span>Plus bas : <b class="${v[imin]<0?"neg":"pos"}">${D[imin].y} · ${fe(v[imin])}</b></span><span>Plus haut : <b class="pos">${D[imax].y} · ${fe(v[imax])}</b></span><span>Années négatives : <b>${neg} sur ${n}</b></span>`;
-}
-function cumul2(){
-  const sec=[...document.querySelectorAll("#app section")].find(x=>x.querySelector(".cbt"));if(!sec)return;
-  sec.classList.add("cyz");
-  let box=sec.querySelector(".cyx");
-  if(!box){box=document.createElement("div");box.className="cyx";box.innerHTML='<div class="cys"></div><div class="cyc"></div>';sec.querySelector("h2").after(box)}
-  let last=0;
-  const go=()=>{const w=Math.round(box.clientWidth);if(w>200&&w!==last){last=w;draw2(box,w)}};
-  go();requestAnimationFrame(()=>requestAnimationFrame(go));
-  if(window.ResizeObserver)new ResizeObserver(go).observe(box);
-}
-
-const od=drawDash;
-drawDash=function(){
-  od.apply(this,arguments);
-  [bars,cumul2].forEach(fn=>{try{fn()}catch(e){console.error("correctifs v2 :",e)}});
-};
-if(typeof T!=="undefined"&&T==="dash")draw();
-})();
-</script>
  <style>
 /* ---- Top 7 : barres à 4 états ---- */
 #app #sx .sx-l .pb2 i{background:var(--bl)!important}
@@ -5735,76 +5504,7 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 .cyc svg{display:block;width:100%;height:auto}
 </style>
 
-<script>
-(()=>{
-"use strict";
-if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 
-                                   /* hauteur de la courbe en px */
-const fe=a=>eur(Math.round(a)).replace("-","−");
-
-function bars(){
-  document.querySelectorAll("#sx .sx-l").forEach(l=>{
-    const bar=l.querySelector(".pb2"),i=bar&&bar.querySelector("i");if(!i)return;
-    const p=parseFloat(i.style.width)||0,ov=bar.dataset.st==="ov"||bar.classList.contains("ov");
-    const st=ov?"ov":p>=95?"full":p>=85?"warn":"ok";
-    bar.dataset.st=st;
-    const b=l.querySelector(".sub.gap b");if(b)b.className={ok:"g",warn:"w",full:"o",ov:"r"}[st];
-  });
-}
-
-function draw2(box,W){
-  const D=cumulBudgetAnnees(),n=D.length;
-  if(n<2){box.innerHTML="";return}
-  const v=D.map(d=>d.v),L=44,R=W-14,T=22,B=H-30;
-  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
-  const X=i=>L+i*(R-L)/(n-1),Y=a=>T+(hi-a)/(hi-lo)*(B-T),z=Y(0);
-  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=4)||100000;
-  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),
-        area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}"><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
-  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){
-    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':""}/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?"0":(t/1000).toString().replace(".",",")+" k"}</text>`;
-  }
-  s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
-  s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
-  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
-  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
-  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
-  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
-  const lab=(i,txt,dy,col)=>{const x=X(i),an=x<L+70?"start":x>R-80?"end":"middle";
-    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--surface)" stroke-width="2"/><text x="${x}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
-  lab(0,D[0].y+" · en cours",-10,"var(--accent)");
-  if(ineg>0&&ineg!==imin)lab(ineg,D[ineg].y+" : 1er négatif",-10,"#e9a23b");
-  if(v[imin]<0)lab(imin,D[imin].y+" · "+fe(v[imin]),15,"var(--neg)");
-  if(imax>0)lab(imax,D[imax].y+" · "+fe(v[imax]),-10,"var(--pos)");
-  box.querySelector(".cyc").innerHTML=s+"</svg>";
-  const neg=v.filter(a=>a<0).length,sg=a=>a<0?"neg":"pos";
-  box.querySelector(".cyt").innerHTML=
-   `<div><span class="sub">Fin ${D[0].y}</span><b class="${sg(v[0])}">${fe(v[0])}</b></div>`+
-   `<div><span class="sub">Plus bas · ${D[imin].y}</span><b class="${sg(v[imin])}">${fe(v[imin])}</b></div>`+
-   `<div><span class="sub">Plus haut · ${D[imax].y}</span><b class="${sg(v[imax])}">${fe(v[imax])}</b></div>`+
-   `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg} sur ${n}</b></div>`;
-}
-function cumul2(){
-  const sec=[...document.querySelectorAll("#app section")].find(x=>x.querySelector(".cbt"));if(!sec)return;
-  sec.classList.add("cyz");
-  let box=sec.querySelector(".cyx");
-  if(!box){box=document.createElement("div");box.className="cyx";box.innerHTML='<div class="cyt"></div><div class="cyc"></div>';sec.querySelector("h2").after(box)}
-  let last=0;
-  const go=()=>{const w=Math.round(box.clientWidth);if(w>200&&w!==last){last=w;draw2(box,w)}};
-  go();requestAnimationFrame(()=>requestAnimationFrame(go));
-  if(window.ResizeObserver)new ResizeObserver(go).observe(box);
-}
-
-const od=drawDash;
-drawDash=function(){
-  od.apply(this,arguments);
-  [bars,cumul2].forEach(fn=>{try{fn()}catch(e){console.error("correctifs v3 :",e)}});
-};
-if(typeof T!=="undefined"&&T==="dash")draw();
-})();
-</script>
  <style>
 /* ---- Top 7 : 4 états ---- */
 #app #sx .sx-l .pb2 i{background:var(--bl)!important}
@@ -5842,96 +5542,7 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 .cyc text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 </style>
 
-<script>
-(()=>{
-"use strict";
-if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 
-const H=150;                                  /* hauteur de la courbe en px */
-const YEARS=10;                               /* nombre d'années affichées par défaut */
-const fe=a=>eur(Math.round(a)).replace("-","−");
-const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const isTr=t=>{const c=S.cats.find(x=>x.id===t.cat),s=c&&t.sub&&c.subs.find(x=>x.id===t.sub);return !!s&&/transfert inter/.test(nrm(s.name))};
-const win=()=>S.cyw===0?0:YEARS;
-
-
-
-/* Statistiques : explique un revenu daté du début du mois prochain (ex. salaire du 1er) */
-function note(){
-  const box=document.getElementById("sv2d");if(!box)return;
-  const card=[...box.querySelectorAll(".sv-c")].find(c=>/^Revenus/.test((c.querySelector(".sub")||{}).textContent||""));
-  if(!card||card.querySelector(".note"))return;
-  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),a=iso(new Date(y,m+1,1)),b=iso(new Date(y,m+1,5));
-  const L=S.tx.filter(t=>t.date>=a&&t.date<=b&&t.cat&&kindOf(t.cat)==="rev"&&!isTr(t));
-  if(!L.length)return;
-  const sum=L.reduce((s,t)=>s+t.v,0),d=L.map(t=>t.date).sort()[0],mn=new Date(y,m+1,1).toLocaleDateString("fr-FR",{month:"long"});
-  card.insertAdjacentHTML("beforeend",`<small class="note">+${eur2(sum)} attendus le ${dfr(d)}, comptés en ${esc(mn)}</small>`);
-}
-
-/* Solde cumulé */
-function draw2(box,W){
-  let D=cumulBudgetAnnees();const total=D.length;
-  if(win()&&total>win())D=D.slice(0,win());
-  const n=D.length;
-  if(n<2){box.querySelector(".cyc").innerHTML="";return}
-  const v=D.map(d=>d.v),L=44,R=W-14,T=22,B=H-30;
-  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
-  const X=i=>L+i*(R-L)/(n-1),Y=a=>T+(hi-a)/(hi-lo)*(B-T),z=Y(0);
-  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=4)||100000;
-  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),
-        area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}"><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
-  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){
-    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':""}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?"0":(t/1000).toString().replace(".",",")+" k"}</text>`;
-  }
-  s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
-  s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
-  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
-  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
-  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
-  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
-  const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?"start":x>R-80?"end":"middle"),dx=an==="start"?8:an==="end"?-8:0;
-    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--surface)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
-  lab(0,D[0].y+" · en cours",-12,"var(--accent)","start");
-  if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+" : 1er négatif",-12,"#e9a23b");
-  if(v[imin]<0)lab(imin,D[imin].y+" · "+fe(v[imin]),16,"var(--neg)");
-  if(imax>0)lab(imax,D[imax].y+" · "+fe(v[imax]),-12,"var(--pos)");
-  box.querySelector(".cyc").innerHTML=s+"</svg>";
-  const neg=v.filter(a=>a<0).length,sg=a=>a<0?"neg":"pos";
-  box.querySelector(".cyt").innerHTML=
-   `<div><span class="sub">Fin ${D[0].y}</span><b class="${sg(v[0])}">${fe(v[0])}</b></div>`+
-   `<div><span class="sub">Plus bas · ${D[imin].y}</span><b class="${sg(v[imin])}">${fe(v[imin])}</b></div>`+
-   `<div><span class="sub">Plus haut · ${D[imax].y}</span><b class="${sg(v[imax])}">${fe(v[imax])}</b></div>`+
-   `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg} sur ${n}</b></div>`;
-  const bs=box.querySelectorAll(".cyb button");
-  if(bs.length){bs[0].textContent=YEARS+" ans";bs[0].setAttribute("aria-pressed",String(win()>0));bs[1].textContent="Toutes ("+total+")";bs[1].setAttribute("aria-pressed",String(win()===0))}
-}
-let REDRAW=null;
-function cumul2(){
-  const sec=[...document.querySelectorAll("#app section")].find(x=>x.querySelector(".cbt"));if(!sec)return;
-  sec.classList.add("cyz");
-  let box=sec.querySelector(".cyx");
-  if(box&&!box.querySelector(".cyb"))box.remove(),box=null;
-  if(!box){box=document.createElement("div");box.className="cyx";box.innerHTML='<div class="cyt"></div><div class="cyb" role="group" aria-label="Années affichées"><button type="button" data-cyw="10"></button><button type="button" data-cyw="0"></button></div><div class="cyc"></div>';sec.querySelector("h2").after(box)}
-  let last=0;
-  const go=(f)=>{const w=Math.round(box.clientWidth);if(w>200&&(f||w!==last)){last=w;draw2(box,w)}};
-  REDRAW=()=>go(true);
-  go();requestAnimationFrame(()=>requestAnimationFrame(go));
-  if(window.ResizeObserver)new ResizeObserver(()=>go()).observe(box);
-}
-document.addEventListener("click",e=>{
-  const b=e.target.closest&&e.target.closest("[data-cyw]");if(!b)return;
-  S.cyw=b.dataset.cyw==="0"?0:YEARS;save();if(REDRAW)REDRAW();
-});
-
-const od=drawDash;
-drawDash=function(){
-  od.apply(this,arguments);
-  [bars,note,cumul2].forEach(fn=>{try{fn()}catch(e){console.error("correctifs v4 :",e)}});
-};
-if(typeof T!=="undefined"&&T==="dash")draw();
-})();
-</script>
  <style>
 /* Espacement des statistiques : 6 niveaux pilotés par le script (le plus serré par défaut) */
 #sv2d{--sx-rp:3px;--sx-bar:2px 0 1px;--sx-gap:8px;--sx-cp:5px;--sx-cg:4px;--sx-kp:4px}
@@ -5987,46 +5598,7 @@ if(window.ResizeObserver){
 sched();
 })();
 </script>
- <script>
-/* Solde cumulé budgétaire : un clic sur un point de la courbe ouvre le Budget annuel sur cette année */
-(()=>{
-"use strict";
-if(typeof draw!=="function")return;
 
-const SEL="#app .cyc svg",DIST=22;   /* DIST = distance maximale (px) entre le clic et un point */
-
-/* Année du point le plus proche du pointeur (null si aucun point à proximité) */
-function nearYear(e){
-  const svg=e.target.closest&&e.target.closest(SEL);if(!svg)return null;
-  let best=null,bd=1e9;
-  svg.querySelectorAll("circle").forEach(c=>{
-    const t=c.querySelector("title"),m=t&&t.textContent.match(/^(\d{4})\s:/);
-    if(!m)return;
-    const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
-    if(d<bd){bd=d;best=+m[1]}
-  });
-  return bd<=DIST?best:null;
-}
-
-/* Curseur « main » quand on survole un point */
-document.addEventListener("mousemove",e=>{
-  const svg=e.target.closest&&e.target.closest(SEL);if(!svg)return;
-  svg.style.cursor=nearYear(e)!==null?"pointer":"";
-});
-
-/* Clic : ouverture du Budget annuel sur l'année du point */
-document.addEventListener("click",e=>{
-  if(T!=="dash")return;
-  const y=nearYear(e);if(y===null)return;
-  const n=new Date();
-  Y=Math.max(2026,Math.min(2045,y));          /* bornes du sélecteur d'année */
-  T="bud";
-  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
-  draw();
-  scrollTo(0,0);
-});
-})();
-</script>
  <script>
 /* dashboard.js : Tableau de bord consolidé (remplace drawDash et toutes ses couches) */
 (()=>{
