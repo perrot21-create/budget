@@ -6341,5 +6341,45 @@ if(window.ResizeObserver){
 sched();
 })();
 </script>
+ <script>
+/* Solde cumulé budgétaire : un clic sur un point de la courbe ouvre le Budget annuel sur cette année */
+(()=>{
+"use strict";
+if(typeof draw!=="function")return;
+
+const SEL="#app .cyc svg",DIST=22;   /* DIST = distance maximale (px) entre le clic et un point */
+
+/* Année du point le plus proche du pointeur (null si aucun point à proximité) */
+function nearYear(e){
+  const svg=e.target.closest&&e.target.closest(SEL);if(!svg)return null;
+  let best=null,bd=1e9;
+  svg.querySelectorAll("circle").forEach(c=>{
+    const t=c.querySelector("title"),m=t&&t.textContent.match(/^(\d{4})\s:/);
+    if(!m)return;
+    const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+    if(d<bd){bd=d;best=+m[1]}
+  });
+  return bd<=DIST?best:null;
+}
+
+/* Curseur « main » quand on survole un point */
+document.addEventListener("mousemove",e=>{
+  const svg=e.target.closest&&e.target.closest(SEL);if(!svg)return;
+  svg.style.cursor=nearYear(e)!==null?"pointer":"";
+});
+
+/* Clic : ouverture du Budget annuel sur l'année du point */
+document.addEventListener("click",e=>{
+  if(T!=="dash")return;
+  const y=nearYear(e);if(y===null)return;
+  const n=new Date();
+  Y=Math.max(2026,Math.min(2045,y));          /* bornes du sélecteur d'année */
+  T="bud";
+  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
+  draw();
+  scrollTo(0,0);
+});
+})();
+</script>
 </body>
 </html>
