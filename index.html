@@ -5604,34 +5604,7 @@ if(typeof drawDash!=="function")return;
 const num=s=>parseFloat(String(s).replace(/[^\d,.\-−]/g,"").replace("−","-").replace(/\s/g,"").replace(",","."))||0;
 const eu=v=>nf2.format(Math.abs(Math.round(v*100)/100)).replace(/\u00a0/g," ")+"\u00a0€";
 
-/* 3. Top 7 */
-function top7(){
-  document.querySelectorAll("#sx .sx-l").forEach(l=>{
-    const amt=l.querySelector(":scope > b"),sub=l.querySelector(":scope > .sub"),bar=l.querySelector(".pb2");
-    if(!amt||!sub||!bar)return;
-    const m=sub.textContent.match(/sur\s+([\d\s\u00a0\u202f,.]+)€/);if(!m)return;
-    const r=num(amt.textContent),b=num(m[1]);if(!(b>0))return;
-    const d=Math.round((b-r)*100)/100,p=r/b*100;
-    const st=r>b?"ov":p>=95?"full":p>=85?"warn":"ok";
-    bar.dataset.st=st;
-    const txt=d>=0?`<b class="${p>=85?"w":"g"}">${eu(d)}</b> restants sur ${eu(b)}`:`<b class="r">${eu(d)}</b> au-dessus de ${eu(b)}`;
-    sub.className="sub gap";sub.innerHTML=`<span>${txt}</span><span>· ${Math.round(p)} %</span>`;
-  });
-}
 
-/* 4. Statistiques : indice de défilement */
-function statHint(){
-  const s=document.getElementById("sv2d");if(!s)return;
-  if(!s.querySelector(".more"))s.insertAdjacentHTML("beforeend",'<span class="more">↓ la suite</span>');
-  const upd=()=>{
-    const sc=s.scrollHeight>s.clientHeight+4;
-    s.classList.toggle("scr",sc);
-    s.classList.toggle("end",!sc||s.scrollTop+s.clientHeight>=s.scrollHeight-4);
-  };
-  s.addEventListener("scroll",upd,{passive:true});upd();
-  requestAnimationFrame(()=>requestAnimationFrame(upd));
-  if(window.ResizeObserver)new ResizeObserver(upd).observe(s);
-}
 
 /* 6. Solde cumulé : dégradé + flèches */
 function cumul(){
