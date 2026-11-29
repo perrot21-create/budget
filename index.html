@@ -6285,5 +6285,61 @@ drawDash=function(){
 };
 if(typeof T!=="undefined"&&T==="dash")draw();
 })();
-</script></body>
+</script>
+ <style>
+/* Espacement des statistiques : 6 niveaux pilotés par le script (le plus serré par défaut) */
+#sv2d{--sx-rp:3px;--sx-bar:2px 0 1px;--sx-gap:8px;--sx-cp:5px;--sx-cg:4px;--sx-kp:4px}
+#sv2d[data-sxl="0"]{--sx-rp:11px;--sx-bar:8px 0 6px;--sx-gap:24px;--sx-cp:12px;--sx-cg:12px;--sx-kp:11px}
+#sv2d[data-sxl="1"]{--sx-rp:9px;--sx-bar:6px 0 4px;--sx-gap:20px;--sx-cp:10px;--sx-cg:10px;--sx-kp:9px}
+#sv2d[data-sxl="2"]{--sx-rp:7px;--sx-bar:5px 0 3px;--sx-gap:16px;--sx-cp:8px;--sx-cg:8px;--sx-kp:8px}
+#sv2d[data-sxl="3"]{--sx-rp:5px;--sx-bar:4px 0 2px;--sx-gap:12px;--sx-cp:7px;--sx-cg:6px;--sx-kp:6px}
+#sv2d[data-sxl="4"]{--sx-rp:4px;--sx-bar:3px 0 1px;--sx-gap:10px;--sx-cp:6px;--sx-cg:6px;--sx-kp:5px}
+
+#app #sv2d#sv2d#sv2d#sv2d#sv2d#sv2d .sv-c{padding:var(--sx-kp) 14px}
+#app #sv2d#sv2d#sv2d#sv2d#sv2d#sv2d #sx{gap:var(--sx-gap);margin-top:var(--sx-gap)}
+#app #sv2d#sv2d#sv2d#sv2d#sv2d#sv2d #sx .sx-l{padding:var(--sx-rp) 0}
+#app #sv2d#sv2d#sv2d#sv2d#sv2d#sv2d #sx .sx-l .pb2{margin:var(--sx-bar)}
+#app #sv2d#sv2d#sv2d#sv2d#sv2d#sv2d #sx .sx-a{gap:var(--sx-cg)}
+#app #sv2d#sv2d#sv2d#sv2d#sv2d#sv2d #sx .sx-c{padding:var(--sx-cp) 14px}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(typeof draw!=="function")return;
+let busy=0;
+
+function fit(){
+  if(busy)return;busy=1;
+  try{
+    const s=document.getElementById("sv2d");if(!s)return;
+    const col=s.closest(".dcol");
+    const over=()=>s.scrollHeight>s.clientHeight+1||(col&&col.scrollHeight>col.clientHeight+1);
+    s.removeAttribute("data-sxl");
+    for(let l=0;l<=4;l++){
+      s.dataset.sxl=String(l);
+      if(!over())return;
+    }
+    s.removeAttribute("data-sxl");      /* même le niveau le plus serré déborde : on garde le plus serré */
+  }finally{busy=0}
+}
+let tm=0;
+const sched=()=>{
+  clearTimeout(tm);
+  requestAnimationFrame(()=>requestAnimationFrame(fit));
+  tm=setTimeout(fit,250);
+};
+
+const odr=draw;
+window.draw=draw=function(){odr.apply(this,arguments);sched()};
+
+addEventListener("resize",sched);
+if(window.ResizeObserver){
+  const app=document.getElementById("app");
+  if(app)new ResizeObserver(sched).observe(app);
+}
+sched();
+})();
+</script>
+</body>
 </html>
