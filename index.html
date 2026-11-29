@@ -5674,6 +5674,61 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 #pqd .pd-c b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 #pqd .pd-l{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 #pqd .pd-l:first-of-type{border-top:0}
-</style></body>
+</style>
+ <style id="theme-sobre">
+#bt{--tn-rev:var(--pos);--tn-dep:#c9722a;--tn-sep:color-mix(in srgb,var(--mute) 12%,transparent)}
+:root[data-theme="dark"] #bt{--tn-dep:#f0a35c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bt{--tn-dep:#f0a35c}}
+
+html #bt#bt#bt#bt#bt#bt#bt [data-mm]{--mcol:color-mix(in srgb,var(--mute) 40%,transparent)}
+html #bt#bt#bt#bt#bt#bt#bt .qb{background:var(--mute)}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr:not(.sec):not(.gsp) td.mq:not(:hover):not(.hc){background-image:none!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr:not(.sec):not(.gsp) td.m-cur.mq:not(:hover):not(.hc){
+  background-image:linear-gradient(color-mix(in srgb,var(--accent) 8%,transparent),color-mix(in srgb,var(--accent) 8%,transparent))!important}
+
+html #bt#bt#bt#bt#bt#bt#bt thead th:not(.grp):not(.ga):not(.nm):not(.m-cur){background-color:var(--surface)!important;background-image:none!important}
+html #bt#bt#bt#bt#bt#bt#bt thead th[data-mo]:not(.m-cur){border-radius:0;box-shadow:0 1px 0 var(--line)!important}
+html #bt#bt#bt#bt#bt#bt#bt thead th .mst{background:var(--surface)}
+html #bt#bt#bt#bt#bt#bt#bt thead th.m-cur:not(.ga):not(.grp){background-color:color-mix(in srgb,var(--accent) 8%,var(--surface))!important;background-image:none!important}
+html #bt#bt#bt#bt#bt#bt#bt thead th.m-cur .mst{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+html #bt#bt#bt#bt#bt#bt#bt thead th.ga.sh{background-color:color-mix(in srgb,var(--mute) 8%,var(--surface))!important;background-image:none!important}
+
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.k-rev:not(.sec):not(.gsp) td:not(.grp):not(.grp0):not(:has(input.alr)),
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.k-dep:not(.sec):not(.gsp) td:not(.grp):not(.grp0):not(.over):not(.v.neg):not(:has(input.alr)){
+  background-color:var(--surface)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.hdr.k-rev:not(.sec):not(.gsp) td:not(.grp):not(.grp0):not(:has(input.alr)),
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.hdr.k-dep:not(.sec):not(.gsp) td:not(.grp):not(.grp0):not(.over):not(.v.neg):not(:has(input.alr)){
+  background-color:color-mix(in srgb,var(--mute) 7%,var(--surface))!important}
+
+html #bt#bt#bt#bt#bt#bt#bt#bt tbody tr:not(.sec):not(.gsp):not(.tsol):not(.tcum) td.ga:not(.over),
+html #bt#bt#bt#bt#bt#bt#bt#bt tbody tr:not(.sec):not(.gsp):not(.tsol):not(.tcum) td.ga~td:not(.over){
+  background-color:color-mix(in srgb,var(--mute) 8%,var(--surface))!important;background-image:none!important}
+
+html #bt#bt#bt#bt#bt#bt#bt tbody td.grp.gk-r{background-color:color-mix(in srgb,var(--tn-rev) 20%,var(--surface))!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--tn-rev)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody td.grp.gk-d{background-color:color-mix(in srgb,var(--tn-dep) 20%,var(--surface))!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--tn-dep)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody td.grp.gk-s{background-color:color-mix(in srgb,var(--mute) 18%,var(--surface))!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--mute)!important}
+
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.k-rev.cb td.nm{box-shadow:inset 3px 0 0 var(--tn-rev),3px 0 0 rgba(128,128,128,.4)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.k-dep.cb td.nm{box-shadow:inset 3px 0 0 var(--tn-dep),3px 0 0 rgba(128,128,128,.4)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.hdr.k-rev.cb td.nm{box-shadow:inset 4px 0 0 var(--tn-rev),3px 0 0 rgba(128,128,128,.4)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.hdr.k-dep.cb td.nm{box-shadow:inset 4px 0 0 var(--tn-dep),3px 0 0 rgba(128,128,128,.4)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.trev td.nm{box-shadow:inset 3px 0 0 var(--tn-rev),3px 0 0 var(--syn-sep)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody tr.tdep td.nm{box-shadow:inset 3px 0 0 var(--tn-dep),3px 0 0 var(--syn-sep)!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody td.nm .cd{display:none}
+
+html #bt#bt#bt#bt#bt#bt#bt td.v,
+html #bt#bt#bt#bt#bt#bt#bt th.v{border-left:1px solid var(--tn-sep)!important}
+html #bt#bt#bt#bt#bt#bt#bt td.g:not(.ga):not(.qs),
+html #bt#bt#bt#bt#bt#bt#bt th.g:not(.ga):not(.qs){border-left:1px solid color-mix(in srgb,var(--mute) 35%,transparent)!important}
+html #bt#bt#bt#bt#bt#bt#bt td.g.qs,
+html #bt#bt#bt#bt#bt#bt#bt th.g[data-mm="3"]:not(.ga),
+html #bt#bt#bt#bt#bt#bt#bt th.g[data-mm="6"]:not(.ga),
+html #bt#bt#bt#bt#bt#bt#bt th.g[data-mm="9"]:not(.ga){border-left:2px solid color-mix(in srgb,var(--mute) 70%,transparent)!important}
+html #bt#bt#bt#bt#bt#bt#bt td.qs:not(.m-cur){box-shadow:none!important}
+
+html #bt#bt#bt#bt#bt#bt#bt tbody td.m-fut.v:not(.ri){font-size:0!important}
+html #bt#bt#bt#bt#bt#bt#bt tbody td.m-fut.v:not(.ri)::after{content:"–";font-size:var(--fs-md);font-weight:400;color:var(--mute)}
+</style>
+</body>
 </html>
 Affichage de index (3).html
