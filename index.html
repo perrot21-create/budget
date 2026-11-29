@@ -5646,7 +5646,7 @@ const fe=v=>f(Math.round(v))+"\u202f€";
 
 function paint(w,m){
   const t=w.querySelector(".cbt"),h=w.querySelector(".cyh");if(!t||!h)return;
-  const ths=[...t.querySelectorAll("thead th")].slice(1),tds=[...t.querySelectorAll("tbody td")],n=Math.min(ths.length,tds.length);
+  const ths=[...t.querySelectorAll("thead th")].slice(1),tds=[...t.querySelectorAll("tbody td")],n=Math.min(ths.length,tds.length,10);
   if(n<2){h.innerHTML="";m.innerHTML="";return}
   const r0=h.getBoundingClientRect(),W=Math.max(1,Math.round(r0.width)),val=[],xs=[],yr=[];
   for(let i=0;i<n;i++){
