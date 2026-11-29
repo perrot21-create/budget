@@ -5708,12 +5708,126 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 #app #sv2d#sv2d#sv2d #sx .sx-c .pb2{margin:3px 0 1px}
 </style>
 <script>
-/* Corrections du tableau de bord :
-   1. Statistiques du mois hors virements entre comptes   2. Pas de comparaison quand le mois dernier est vide
-   3. Nom de la banque sur les cartes « Dépenses par compte »   4. Abonnements repliés   5. Cartes de comptes compactes */
+/* Corrections du tableau de bord (v2) : statistiques et « Reste à dépenser » hors virements/avances,
+   comptes avec banque, dernières opérations filtrées, abonnements repliés, prêts à 0 en neutre */
 (()=>{
 "use strict";
 if(typeof drawDash!=="function")return;
+
+/* Sous-catégories exclues (insensible aux accents, aux majuscules et au pluriel) */
+const EXCL=/transfert inter|avance enfant|remboursement enfant/;
+const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const subEx=(cid,sid)=>{if(!sid)return false;const c=S.cats.find(x=>x.id===cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
+const isEx=t=>subEx(t.cat,t.sub);
+const keyEx=k=>{const p=k.split(":");return subEx(p[0],p[1])};
+
+const r2=n=>Math.round(n*100)/100,sg=n=>n>0?"+":n<0?"−":"";
+const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
+const sel=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&!isEx(t));
+const agg=L=>{let r=0,d=0;L.forEach(t=>{if(kd(t)==="rev")r+=t.v;else d-=t.v});return{r:r2(r),d:r2(d)}};
+const cl=v=>v>0?"pos":v<0?"neg":"";
+const delta=(c,p,k)=>{
+  const d=r2(c-p);if(!d)return"<small>= vs mois dernier</small>";
+  const good=k==="dep"?d<0:d>0,pc=p?Math.round(d/Math.abs(p)*100):null;
+  return `<small class="${good?"pos":"neg"}">${d>0?"▲":"▼"} ${pc===null?"nouveau":sg(pc)+Math.abs(pc)+" %"} · ${sg(d)}${eur2(Math.abs(d))} vs mois dernier</small>`;
+};
+
+/* Statistiques du mois */
+function rStats(){
+  const box=document.getElementById("sv2d");if(!box)return;
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),
+    a=iso(new Date(y,m,1)),e=today(),
+    pa=iso(new Date(y,m-1,1)),pe=iso(new Date(y,m-1,Math.min(n.getDate(),new Date(y,m,0).getDate())));
+  const cur=sel(a,e),prev=sel(pa,pe),hasPrev=prev.length>0;
+  const c=agg(cur),p=agg(prev),net=r2(c.r-c.d),pn=r2(p.r-p.d);
+  const card=(lb,v,k,cmp)=>`<div class="sv-c"><span class="sub">${lb}</span><b class="v ${k}">${eur2(v)}</b>${hasPrev?cmp:""}</div>`;
+  const kpi=`<div class="sv-k">${card("Dépenses",c.d,"neg",delta(c.d,p.d,"dep"))}${card("Revenus",c.r,"pos",delta(c.r,p.r,"rev"))}${card("Solde du mois",net,cl(net),delta(net,pn,"net"))}</div>`;
+
+  const valid=new Set();S.cats.forEach(k=>{k.subs.forEach(s=>valid.add(k.id+":"+s.id));valid.add(k.id+":")});
+  const bud={};
+  for(const key in S.budget){const[yy,k]=key.split("|");if(+yy!==y||!valid.has(k)||keyEx(k))continue;const cid=k.split(":")[0];if(kindOf(cid)!=="dep")continue;bud[cid]=(bud[cid]||0)+((S.budget[key]||[])[m]||0)}
+  const rea={},acc={};
+  cur.forEach(t=>{if(kd(t)!=="dep")return;if(t.cat)rea[t.cat]=(rea[t.cat]||0)-t.v;acc[t.acc]=(acc[t.acc]||0)-t.v});
+  const top=Object.keys(rea).map(id=>({id,r:rea[id],b:bud[id]||0})).filter(x=>x.r>0).sort((u,v)=>v.r-u.r).slice(0,7);
+  const cats=top.length?top.map(x=>{
+    const k=S.cats.find(z=>z.id===x.id),pct=x.b>0?Math.min(100,x.r/x.b*100):0,ov=x.b>0&&x.r>x.b;
+    return `<div class="sx-l"><span>${dot(x.id)}${esc(k?k.name:"")}</span><b class="${ov?"neg":""}">${eur2(x.r)}</b>${x.b>0?`<div class="pb2${ov?" ov":""}" role="img" aria-label="${Math.round(x.r/x.b*100)} % du budget"><i style="width:${pct.toFixed(1)}%${ov?"":";background:"+cco(x.id)}"></i></div><span class="sub">sur ${eur2(x.b)} budgétés (${Math.round(x.r/x.b*100)} %)</span>`:`<span class="sub">aucun budget défini</span>`}</div>`}).join("")
+    :`<p class="empty">Aucune dépense ce mois-ci.</p>`;
+  const tot=Object.values(acc).reduce((s,v)=>s+Math.max(0,v),0)||1;
+  const accs=S.acc.map((x,i)=>{const v=Math.max(0,acc[x.id]||0);
+    return `<div class="sx-c t${i}"><div class="sx-r"><span class="sub">${esc(x.name)}${x.bank?" · "+esc(x.bank):""}</span><b>${eur2(v)}</b></div><div class="pb2"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><span class="sub">${Math.round(v/tot*100)} % des dépenses</span></div>`}).join("");
+  box.innerHTML=`<div class="sv-h2"><h2>Statistiques du mois <span class="sub" style="font-weight:400;font-size:var(--fs-sm)">· hors virements et avances · ${cur.length} opération(s)</span></h2><button type="button" data-tab="stats">Détail ›</button></div>${kpi}<div id="sx"><div><h3>Top 7 des catégories de dépenses</h3><div class="sx-t">${cats}</div></div><div><h3>Dépenses par compte</h3><div class="sx-a">${accs}</div></div></div>`;
+}
+
+/* Reste à dépenser : même règle d'exclusion, pour le budget comme pour le réel */
+function rReste(){
+  const hero=document.querySelector("#app .hero"),c=hero&&hero.querySelectorAll(".hcard")[1];if(!c)return;
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),ym=today().slice(0,7),td=today(),
+    pym=iso(new Date(y,m-1,1)).slice(0,7),pto=pym+"-"+String(Math.min(n.getDate(),new Date(y,m,0).getDate())).padStart(2,"0"),
+    mn=cap(new Date(y,m,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}));
+  const valid=new Set();S.cats.forEach(k=>{k.subs.forEach(s=>valid.add(k.id+":"+s.id));valid.add(k.id+":")});
+  let TB=0;
+  for(const key in S.budget){const[yy,k]=key.split("|");if(+yy!==y||!valid.has(k)||keyEx(k)||kindOf(k.split(":")[0])!=="dep")continue;TB+=(S.budget[key]||[])[m]||0}
+  const dep=t=>t.cat&&kindOf(t.cat)==="dep"&&!isEx(t);
+  let TR=0;S.tx.forEach(t=>{if(t.date.slice(0,7)===ym&&dep(t))TR-=t.v});
+  const sp=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&dep(t)).reduce((s,t)=>s-t.v,0);
+  const dif=r2(sp(ym+"-01",td)-sp(pym+"-01",pto)),hasPrev=S.tx.some(t=>t.date.slice(0,7)===pym&&!isEx(t));
+  const cmp=hasPrev?`<p class="hcmp ${dif>0?"neg":dif<0?"pos":""}"><span aria-hidden="true">${dif>0?"▲":dif<0?"▼":"="}</span> ${dif===0?"Autant de dépenses":eur2(Math.abs(dif))+(dif>0?" de plus":" de moins")} que le mois dernier à la même date</p>`:"";
+  const left=TB-TR,pct=TB>0?Math.round(TR/TB*100):0;
+  c.innerHTML=TB>0
+    ?`<h2>${left<0?"Budget dépassé en ":"Reste à dépenser en "}${esc(mn)}</h2><div class="hbig ${left<0?"neg":""}">${eur2(Math.abs(left))}</div><div class="pb2${TR>TB?" ov":""}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="sub">${eur2(TR)} dépensés sur ${eur2(TB)} budgétés (${pct} %) · hors virements et avances</p>${cmp}`
+    :`<h2>Dépenses de ${esc(mn)}</h2><div class="hbig">${eur2(TR)}</div><p class="sub">Aucun budget défini pour ce mois. <button class="primary" data-tab="bud">Définir un budget</button></p>${cmp}`;
+}
+
+/* Dernières opérations : sans virements ni avances, toujours le nombre de lignes voulu */
+function rOps(){
+  const tb=document.querySelector("#app .dlast tbody");if(!tb)return;
+  const n=typeof tset==="function"?tset("dash","n",8):8;let py=new Date().getFullYear();
+  const L=[...S.tx].reverse().sort((a,b)=>b.date.localeCompare(a.date)).filter(t=>!isEx(t)).slice(0,n);
+  tb.innerHTML=L.map(t=>{
+    const c=S.cats.find(x=>x.id===t.cat),s2=c&&c.subs.find(x=>x.id===t.sub),ti=S.tiers.find(x=>x.id===t.tier),ac=S.acc.find(x=>x.id===t.acc),ai=S.acc.findIndex(x=>x.id===t.acc),dd=dco(t.date,py);py=+t.date.slice(0,4);
+    return `<tr class="${ai>=0?"ta t"+ai:""}"><td data-c="d" title="${dfr(t.date)}">${dd}</td><td data-c="ac">${ac?esc(ac.name):""}</td><td data-c="t">${ti?esc(ti.name):""}</td><td data-c="c">${c?dot(c.id)+esc(c.name):"Sans catégorie"}${s2?" · "+esc(s2.name):""}</td><td data-c="a" class="r ${t.v>0?"op-p":"op-n"}"><span class="pl">${t.v>0?"+":"−"}${eur2(Math.abs(t.v))}</span></td><td data-c="k" class="c" title="${t.p?"Pointée":"Non pointée"}"><span aria-hidden="true">${t.p?"✓":"○"}</span><span class="vh">${t.p?"Pointée":"Non pointée"}</span></td></tr>`}).join("");
+  const h2=tb.closest("section").querySelector("h2");
+  if(h2&&!h2.querySelector(".exn"))h2.insertAdjacentHTML("beforeend",' <span class="sub exn" style="font-weight:400;font-size:var(--fs-sm)">· hors virements et avances</span>');
+}
+
+/* Prêts : un montant à 0 devient neutre (ni vert ni rouge) */
+function rPret(){
+  document.querySelectorAll("#pqd .pd-c").forEach(c=>{
+    const b=c.querySelector("b");if(!b)return;
+    const v=parseFloat(b.textContent.replace(/[^\d,.\-+−]/g,"").replace("−","-").replace(",","."));
+    if(v===0){c.classList.remove("p","n");b.classList.remove("pos","neg")}
+  });
+}
+
+/* Abonnements : formulaire d'ajout replié derrière « + Ajouter » */
+if(typeof aboHtml==="function"){
+  const oa=aboHtml;
+  aboHtml=function(){
+    let h=oa.apply(this,arguments);
+    if(h.includes('<form id="abof" class="abf"')){
+      h=h.replace('<form id="abof" class="abf"','<form id="abof" class="abf" hidden')
+         .replace("<h2>Suivi des abonnements</h2>",'<div class="lhead"><h2>Suivi des abonnements</h2><button type="button" data-abotg="1">+ Ajouter</button></div>');
+    }
+    return h;
+  };
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest&&ev.target.closest("[data-abotg]");if(!b)return;
+  const f=document.getElementById("abof");if(!f)return;
+  f.hidden=!f.hidden;b.textContent=f.hidden?"+ Ajouter":"Fermer";
+  if(!f.hidden){const s=f.querySelector("select");if(s)s.focus()}
+  dispatchEvent(new Event("resize"));
+});
+
+const od=drawDash;
+drawDash=function(){
+  od.apply(this,arguments);
+  [rStats,rReste,rOps,rPret].forEach(fn=>{try{fn()}catch(err){console.error("corrections_tableau_de_bord :",err)}});
+};
+if(typeof T!=="undefined"&&T==="dash")draw();
+})();
+</script>
 
 /* Un virement interne = sous-catégorie (ou catégorie) dont le nom contient « transfert ».
    Si vos virements s'appellent autrement, changez cette expression, par exemple /transfert|virement interne/i */
@@ -5797,5 +5911,15 @@ if(typeof T!=="undefined"&&T==="dash")draw();
   }
 }
 </style>
+<style>
+/* Mes comptes : le nom, le montant et « Fin de mois » restent groupés, centrés sous la banque */
+#app#app .dcard[data-gacc] .sub.ac-nm{margin-top:auto}
+#app#app .dcard[data-gacc] .dv{font-size:2.1rem}
+#app#app .dcard[data-gacc] .dv + .sub{margin-top:2px}
+#app#app .dcard[data-gacc] .dv + .sub + .sub{margin-top:8px;margin-bottom:auto}
+
+/* Solde cumulé : la barre de défilement ne mord plus sur la courbe */
+#app .cyw{padding-bottom:10px}
+</style>       
 </body>
 </html>
