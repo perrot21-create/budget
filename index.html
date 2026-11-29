@@ -2379,13 +2379,13 @@ html.accfix,html.accfix body{overflow:hidden!important;height:100%}
 .dfit .dcol{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
 .dfit .dcol>*{margin:0!important;flex:0 0 auto}
 .dfit .dcol>.dflex{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
-.dfit .dcol>.dgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px!important}
-.dfit .dgrid2>section{overflow:visible}
+
+
 .dfit #abo{min-height:110px}
 .dfit .hero{gap:12px!important}
 .dfit .hbig{font-size:1.9rem}
 .dfit section{padding:14px}
-.dfit .dalert{max-height:110px;overflow:auto}
+
 `;
 document.head.appendChild(st);
 
@@ -2405,8 +2405,8 @@ function dashWrap(a){
  const kids=[...a.children].filter(k=>!k.classList.contains("vh")),
   has=(k,s)=>k.matches(s)||!!k.querySelector(s),
   hero=kids.find(k=>k.classList.contains("hero")),
-  alr=kids.find(k=>k.classList.contains("dalert")),
-  rings=kids.find(k=>k.classList.contains("dgrid2")),
+ 
+ const left=[hero,comptes,cumul,ops].filter(Boolean),right=[abo].filter(Boolean);
   sec=kids.filter(k=>k.tagName==="SECTION"&&!k.classList.contains("dalert")),
   comptes=sec.find(k=>k.querySelector(".dgrid")),
   ops=sec.find(k=>k.querySelector(".lhead")),
