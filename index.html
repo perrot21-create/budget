@@ -2406,7 +2406,12 @@ function dashWrap(a){
  left.forEach(n=>L.appendChild(n));right.forEach(n=>R.appendChild(n));
  a.appendChild(L);a.appendChild(R);a.classList.add("dfit");
 }
-
+function dashUnwrap(a){
+ const cols=a.querySelectorAll(":scope > .dcol");
+ if(a._ord&&cols.length)a._ord.forEach(n=>a.appendChild(n));
+ cols.forEach(c=>c.remove());
+ a._ord=null;a.classList.remove("dfit");a.style.height="";
+}
 let busy=0;
 function fit(){
  const r=document.documentElement,a=document.getElementById("app"),w=document.querySelector(".tw3"),bt=document.getElementById("bt");
