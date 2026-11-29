@@ -5756,7 +5756,7 @@ function rStats(){
   const tot=Object.values(acc).reduce((s,v)=>s+Math.max(0,v),0)||1;
   const accs=S.acc.map((x,i)=>{const v=Math.max(0,acc[x.id]||0);
     return `<div class="sx-c t${i}"><div class="sx-r"><span class="sub">${esc(x.name)}${x.bank?" · "+esc(x.bank):""}</span><b>${eur2(v)}</b></div><div class="pb2"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><span class="sub">${Math.round(v/tot*100)} % des dépenses</span></div>`}).join("");
-  box.innerHTML=`<div class="sv-h2"><h2>Statistiques du mois <span class="sub" style="font-weight:400;font-size:var(--fs-sm)">· hors virements et avances · ${cur.length} opération(s)</span></h2><button type="button" data-tab="stats">Détail ›</button></div>${kpi}<div id="sx"><div><h3>Top 7 des catégories de dépenses</h3><div class="sx-t">${cats}</div></div><div><h3>Dépenses par compte</h3><div class="sx-a">${accs}</div></div></div>`;
+  box.innerHTML=`<div class="sv-h2"><h2>Statistiques du mois <span class="sub" style="font-weight:400;font-size:var(--fs-sm)">· hors virements · ${cur.length} opération(s)</span></h2><button type="button" data-tab="stats">Détail ›</button></div>${kpi}<div id="sx"><div><h3>Top 7 des catégories de dépenses</h3><div class="sx-t">${cats}</div></div><div><h3>Dépenses par compte</h3><div class="sx-a">${accs}</div></div></div>`;
 }
 
 /* Reste à dépenser : même règle d'exclusion, pour le budget comme pour le réel */
@@ -5775,7 +5775,7 @@ function rReste(){
   const cmp=hasPrev?`<p class="hcmp ${dif>0?"neg":dif<0?"pos":""}"><span aria-hidden="true">${dif>0?"▲":dif<0?"▼":"="}</span> ${dif===0?"Autant de dépenses":eur2(Math.abs(dif))+(dif>0?" de plus":" de moins")} que le mois dernier à la même date</p>`:"";
   const left=TB-TR,pct=TB>0?Math.round(TR/TB*100):0;
   c.innerHTML=TB>0
-    ?`<h2>${left<0?"Budget dépassé en ":"Reste à dépenser en "}${esc(mn)}</h2><div class="hbig ${left<0?"neg":""}">${eur2(Math.abs(left))}</div><div class="pb2${TR>TB?" ov":""}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="sub">${eur2(TR)} dépensés sur ${eur2(TB)} budgétés (${pct} %) · hors virements et avances</p>${cmp}`
+    ?`<h2>${left<0?"Budget dépassé en ":"Reste à dépenser en "}${esc(mn)}</h2><div class="hbig ${left<0?"neg":""}">${eur2(Math.abs(left))}</div><div class="pb2${TR>TB?" ov":""}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="sub">${eur2(TR)} dépensés sur ${eur2(TB)} budgétés (${pct} %) · hors virements</p>${cmp}`
     :`<h2>Dépenses de ${esc(mn)}</h2><div class="hbig">${eur2(TR)}</div><p class="sub">Aucun budget défini pour ce mois. <button class="primary" data-tab="bud">Définir un budget</button></p>${cmp}`;
 }
 
@@ -5788,7 +5788,7 @@ function rOps(){
     const c=S.cats.find(x=>x.id===t.cat),s2=c&&c.subs.find(x=>x.id===t.sub),ti=S.tiers.find(x=>x.id===t.tier),ac=S.acc.find(x=>x.id===t.acc),ai=S.acc.findIndex(x=>x.id===t.acc),dd=dco(t.date,py);py=+t.date.slice(0,4);
     return `<tr class="${ai>=0?"ta t"+ai:""}"><td data-c="d" title="${dfr(t.date)}">${dd}</td><td data-c="ac">${ac?esc(ac.name):""}</td><td data-c="t">${ti?esc(ti.name):""}</td><td data-c="c">${c?dot(c.id)+esc(c.name):"Sans catégorie"}${s2?" · "+esc(s2.name):""}</td><td data-c="a" class="r ${t.v>0?"op-p":"op-n"}"><span class="pl">${t.v>0?"+":"−"}${eur2(Math.abs(t.v))}</span></td><td data-c="k" class="c" title="${t.p?"Pointée":"Non pointée"}"><span aria-hidden="true">${t.p?"✓":"○"}</span><span class="vh">${t.p?"Pointée":"Non pointée"}</span></td></tr>`}).join("");
   const h2=tb.closest("section").querySelector("h2");
-  if(h2&&!h2.querySelector(".exn"))h2.insertAdjacentHTML("beforeend",' <span class="sub exn" style="font-weight:400;font-size:var(--fs-sm)">· hors virements et avances</span>');
+  if(h2&&!h2.querySelector(".exn"))h2.insertAdjacentHTML("beforeend",' <span class="sub exn" style="font-weight:400;font-size:var(--fs-sm)">· hors virements</span>');
 }
 
 /* Prêts : un montant à 0 devient neutre (ni vert ni rouge) */
