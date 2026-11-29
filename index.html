@@ -3314,7 +3314,36 @@ window.draw=draw=function(){
   document.querySelector("main").classList.add("narrow");
   setTimeout(()=>{const sr=document.getElementById("sr");if(sr&&T==="stats")sr.textContent="Onglet Statistiques"},120);
 };
+if(T==="stats")draw();
+})();
+</script>
+ <script>
+/* comparaison_annees.js : bloc « Comparaison d'années » intégré à l'onglet Statistiques
+   Catégories / Tiers / Comptes / « Regrouper par » : ceux du bloc Statistiques (S.stats2).
+   Données propres : S.cya (années A et B, « Même période »), incluses dans la sauvegarde. */
+(()=>{
+"use strict";
+if(typeof draw!=="function"||!document.getElementById("app"))return;
 
+const st=document.createElement("style");
+st.textContent=`
+#cy .cy-h2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}#cy .cy-h2 h2{margin:0}
+#cy .cy-btn{height:40px;padding:0 14px}
+#cy .cy-swap{height:40px;width:100%;font-size:var(--fs-xl);font-weight:700}
+#cy .cy-sw{display:flex;align-items:flex-end}
+#cy .cy-r,#cy .cy-s{cursor:pointer}
+#cy .cy-r:hover td,#cy .cy-s:hover td{background:color-mix(in srgb,var(--accent) 16%,var(--surface))!important}
+#cy .cy-s td{color:var(--mute)}#cy .cy-s td:first-child{padding-left:40px}
+#cy .cy-h td{font-weight:800;background:color-mix(in srgb,var(--mute) 14%,var(--surface))!important}
+#cy tr.cy-t td{font-weight:800;border-top:2px solid var(--accent);background:var(--surface)!important}
+#cy .gd{color:var(--pos);font-weight:600}#cy .bd{color:var(--neg);font-weight:600}
+#cy .cy-n{display:inline-block;width:1.2em}
+`;
+document.head.appendChild(st);
+
+const r2=n=>Math.round(n*100)/100,sgn=n=>n>0?"+":n<0?"−":"";
+const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
+let OPEN=null;const EXP=new Set();
 
 function C(){
   let y=S.cya;if(!y||typeof y!=="object")y=S.cya={};
