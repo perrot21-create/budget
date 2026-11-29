@@ -5861,5 +5861,114 @@ if(typeof T!=="undefined"&&T==="dash")draw();
 /* Top 7 : lignes un peu plus aérées */
 #app #sv2d#sv2d#sv2d #sx .sx-l{padding:7px 0}
 </style>
+ <style>
+/* ---- 7. Lisibilité ---- */
+#app .sub,#app .sx-l .sub,#app #sv2d .sx-c small,#app .sv-c small,#app .hcard p.sub{
+  color:color-mix(in srgb,var(--mute) 68%,var(--ink));
+}
+#app #sv2d#sv2d#sv2d #sx .sx-l .sub,
+#app #sv2d#sv2d .sv-c small,
+#app #sv2d#sv2d #sx .sx-c .sub:not(:first-child){font-size:.8rem}
+
+/* ---- 3. Top 7 : barres par état + texte d'écart ---- */
+#app #sx .sx-l .pb2 i{background:var(--pos)!important}
+#app #sx .sx-l .pb2[data-st="warn"] i{background:#e9a23b!important}
+#app #sx .sx-l .pb2[data-st="full"] i{background:var(--accent)!important}
+#app #sx .sx-l .pb2[data-st="ov"] i{background:var(--neg)!important}
+#app #sx .sx-l .sub.gap{display:flex;gap:6px;flex-wrap:wrap}
+#app #sx .sx-l .sub.gap b{font-weight:700}
+#app #sx .sx-l .sub.gap b.g{color:var(--pos)}
+#app #sx .sx-l .sub.gap b.w{color:#e9a23b}
+#app #sx .sx-l .sub.gap b.r{color:var(--neg)}
+
+/* ---- 4. Statistiques : indice de défilement ---- */
+#sv2d{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+#sv2d.scr::after{content:"";position:sticky;bottom:-1px;display:block;height:34px;margin-top:-34px;
+  background:linear-gradient(transparent,var(--surface));pointer-events:none}
+#sv2d.scr.end::after{display:none}
+#sv2d .more{position:sticky;bottom:6px;float:right;z-index:2;margin-top:-26px;padding:1px 10px;border-radius:999px;
+  font-size:.75rem;font-weight:700;background:var(--accent);color:var(--onacc);pointer-events:none}
+#sv2d.end .more,#sv2d:not(.scr) .more{display:none}
+
+/* ---- 6. Solde cumulé : dégradé + flèches ---- */
+#app section:has(.cbt){position:relative}
+#app section:has(.cbt) .tw2.cfade{
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);
+          mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+#app section:has(.cbt) .tw2.cfade.cstart{
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+          mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+#app section:has(.cbt) .tw2.cfade.cend{-webkit-mask-image:none;mask-image:none}
+#app section:has(.cbt) .tw2.cfade.cstart.cend{-webkit-mask-image:none;mask-image:none}
+.cnav{position:absolute;top:10px;right:14px;display:flex;gap:6px}
+.cnav button{width:30px;height:28px;padding:0;min-height:0;border-radius:999px;font-size:1rem;line-height:1}
+.cnav button:disabled{opacity:.35}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(typeof drawDash!=="function")return;
+
+const num=s=>parseFloat(String(s).replace(/[^\d,.\-−]/g,"").replace("−","-").replace(/\s/g,"").replace(",","."))||0;
+const eu=v=>nf2.format(Math.abs(Math.round(v*100)/100)).replace(/\u00a0/g," ")+"\u00a0€";
+
+/* 3. Top 7 */
+function top7(){
+  document.querySelectorAll("#sx .sx-l").forEach(l=>{
+    const amt=l.querySelector(":scope > b"),sub=l.querySelector(":scope > .sub"),bar=l.querySelector(".pb2");
+    if(!amt||!sub||!bar)return;
+    const m=sub.textContent.match(/sur\s+([\d\s\u00a0\u202f,.]+)€/);if(!m)return;
+    const r=num(amt.textContent),b=num(m[1]);if(!(b>0))return;
+    const d=Math.round((b-r)*100)/100,p=r/b*100;
+    const st=r>b?"ov":p>=95?"full":p>=85?"warn":"ok";
+    bar.dataset.st=st;
+    const txt=d>=0?`<b class="${p>=85?"w":"g"}">${eu(d)}</b> restants sur ${eu(b)}`:`<b class="r">${eu(d)}</b> au-dessus de ${eu(b)}`;
+    sub.className="sub gap";sub.innerHTML=`<span>${txt}</span><span>· ${Math.round(p)} %</span>`;
+  });
+}
+
+/* 4. Statistiques : indice de défilement */
+function statHint(){
+  const s=document.getElementById("sv2d");if(!s)return;
+  if(!s.querySelector(".more"))s.insertAdjacentHTML("beforeend",'<span class="more">↓ la suite</span>');
+  const upd=()=>{
+    const sc=s.scrollHeight>s.clientHeight+4;
+    s.classList.toggle("scr",sc);
+    s.classList.toggle("end",!sc||s.scrollTop+s.clientHeight>=s.scrollHeight-4);
+  };
+  s.addEventListener("scroll",upd,{passive:true});upd();
+  requestAnimationFrame(()=>requestAnimationFrame(upd));
+  if(window.ResizeObserver)new ResizeObserver(upd).observe(s);
+}
+
+/* 6. Solde cumulé : dégradé + flèches */
+function cumul(){
+  const sec=[...document.querySelectorAll("#app section")].find(x=>x.querySelector(".cbt")),
+        box=sec&&sec.querySelector(".tw2");if(!box)return;
+  if(!sec.querySelector(".cnav")){
+    sec.insertAdjacentHTML("beforeend",'<div class="cnav"><button type="button" data-cs="-1" aria-label="Années précédentes">‹</button><button type="button" data-cs="1" aria-label="Années suivantes">›</button></div>');
+    sec.querySelector(".cnav").onclick=e=>{const b=e.target.closest("[data-cs]");if(b)box.scrollBy({left:+b.dataset.cs*320,behavior:"smooth"})};
+  }
+  const nav=sec.querySelector(".cnav"),
+  upd=()=>{
+    const sc=box.scrollWidth>box.clientWidth+4,st=box.scrollLeft<=2,en=box.scrollLeft+box.clientWidth>=box.scrollWidth-2;
+    box.classList.toggle("cfade",sc);box.classList.toggle("cstart",!st);box.classList.toggle("cend",!sc||en);
+    nav.style.display=sc?"":"none";
+    nav.children[0].disabled=st;nav.children[1].disabled=en;
+  };
+  box.addEventListener("scroll",upd,{passive:true});upd();
+  requestAnimationFrame(()=>requestAnimationFrame(upd));
+  if(window.ResizeObserver)new ResizeObserver(upd).observe(box);
+}
+
+const od=drawDash;
+drawDash=function(){
+  od.apply(this,arguments);
+  [top7,statHint,cumul].forEach(fn=>{try{fn()}catch(e){console.error("correctifs tableau de bord :",e)}});
+};
+if(typeof T!=="undefined"&&T==="dash")draw();
+})();
+</script>
 </body>
 </html>
