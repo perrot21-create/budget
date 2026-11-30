@@ -6176,6 +6176,33 @@ deco();
 </script>
 
 </style>
+ <script>
+/* Taille du texte figée : garde celle de l'ouverture (la plus petite) partout */
+(()=>{
+"use strict";
+if(typeof applyUI!=="function")return;
+const root=document.documentElement;
+let LOCK=null;
+
+/* après chaque calcul des réglages, on remet la taille mémorisée */
+const pa=applyUI;
+applyUI=function(){
+  pa.apply(this,arguments);
+  if(LOCK!==null&&!root.style.getPropertyValue("--k")){
+    root.style.setProperty("--k",LOCK);
+  }
+};
+
+/* on mémorise la taille obtenue à l'ouverture, une fois la mise en page du tableau de bord terminée */
+const grab=()=>{
+  if(LOCK!==null)return;
+  LOCK=root.style.getPropertyValue("--k")||"";
+  if(LOCK==="")LOCK=null;           /* aucune réduction à l'ouverture : rien à figer */
+};
+const start=()=>setTimeout(grab,800);
+document.readyState==="complete"?start():addEventListener("load",start);
+})();
+</script>
 </body>
 </html>
 
