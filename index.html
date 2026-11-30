@@ -5729,7 +5729,7 @@ html #bt#bt#bt#bt#bt#bt#bt td.qs:not(.m-cur){box-shadow:none!important}
 html #bt#bt#bt#bt#bt#bt#bt tbody td.m-fut.v:not(.ri){font-size:0!important}
 html #bt#bt#bt#bt#bt#bt#bt tbody td.m-fut.v:not(.ri)::after{content:"–";font-size:var(--fs-md);font-weight:400;color:var(--mute)}
 </style>
- <script>
+<script>
 /* ===== MODULE « TEST » — étape 1 : tableau de bord + comptes =====
    À coller dans votre fichier, juste avant </body>, après tous les autres scripts.
    Données isolées : clé de stockage propre « comptes-budget-TEST-v1 ». Rien n'est partagé avec votre fichier. */
@@ -5854,8 +5854,40 @@ function acc(){
   <label>Paiement<select name="p"><option value="">Non précisé</option>${PAY.map(p=>`<option>${p}</option>`).join("")}</select></label><label>Note<input name="n" maxlength="80" placeholder="Facultatif"></label>
   <label style="flex-direction:row;align-items:center;gap:8px;height:42px"><input type="checkbox" name="k">Pointée</label><button class="pr">Ajouter</button></form>
   <p class="mu" style="margin:10px 0 0;font-size:13px">Saisissez le montant en positif : la catégorie détermine s’il s’agit d’un revenu ou d’une dépense.</p></div>
-  <div class="card"><h2>Opérations <span class="mu" style="font-weight:400">(${l.length})</span></h2>${l.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th><th>
-<script src="test-etape1.js"></script>
+  <div class="card"><h2>Opérations <span class="mu" style="font-weight:400">(${l.length})</span></h2>${l.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th><th></th></tr></thead><tbody>${rows(l,true)}</tbody></table></div>`:`<p class="mu">Aucune opération sur ce compte.</p>`}</div>`;
+}
+
+function R(){
+  Q("#tzm").innerHTML=tab==="acc"?acc():dash();
+  root.querySelectorAll("nav button[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+}
+
+/* ---------- Événements ---------- */
+root.addEventListener("click",e=>{
+  const g=s=>e.target.closest(s);let x;
+  if(g("[data-back]"))openT(false);
+  else if(x=g("[data-t]")){tab=x.dataset.t;R()}
+  else if(x=g("[data-acc]")){AI=x.dataset.acc;tab="acc";R()}
+  else if(g("[data-new]")){tab="acc";R();const f=Q("#tf input[name=a]",root);if(f)f.focus()}
+  else if(x=g("[data-del]")){if(confirm("Supprimer cette opération ?")){D.tx=D.tx.filter(t=>t.id!==x.dataset.del);save();R()}}
+});
+root.addEventListener("change",e=>{
+  const t=e.target,d=t.dataset;
+  if(d.pt){D.tx.find(o=>o.id===d.pt).p=t.checked;save();R()}
+  else if(d.nm){const v=t.value.trim();if(v){D.acc.find(a=>a.id===d.nm).name=v;save()}R()}
+  else if(d.bk){D.acc.find(a=>a.id===d.bk).bank=t.value.trim();save();R()}
+  else if(t.name==="c"&&t.form&&t.form.id==="tf")t.form.s.innerHTML=subOpts(t.value,"");
+});
+root.addEventListener("submit",e=>{
+  if(e.target.id!=="tf")return;e.preventDefault();
+  const f=e.target,amt=parseFloat(f.a.value.replace(/\s/g,"").replace(",","."));
+  if(!(amt>0)||!f.c.value){alert("Indiquez un montant supérieur à 0 et une catégorie.");return}
+  D.tx.push({id:uid(),acc:AI,date:f.d.value,cat:f.c.value,sub:f.s.value,pay:f.p.value,note:f.n.value.trim(),v:kindOf(f.c.value)==="rev"?amt:-amt,p:f.k.checked});
+  save();R();const a=Q("#tf input[name=a]",root);if(a)a.focus();
+});
+root.addEventListener("keydown",e=>{if(e.key==="Escape")openT(false)});
+})();
+</script>
 </body>
 </html>
 Affichage de index (3).html
