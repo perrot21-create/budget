@@ -5887,6 +5887,132 @@ root.addEventListener("submit",e=>{
 root.addEventListener("keydown",e=>{if(e.key==="Escape")openT(false)});
 })();
 </script>
+ <!-- ============================================================
+  PALETTE FERMÉE — étape 1
+  À coller dans votre fichier, tout à la fin, juste avant </body>,
+  après le dernier <script> / <style> (le module Test compris).
+  Pour revenir en arrière : supprimer ce bloc.
+
+  Règle : 1 marque (--accent, réglable dans Réglages) · neutres (--bg, --surface,
+  --ink, --mute, --line, réglables) · 3 sémantiques FIXES (--pos, --neg, --warn).
+  Tout le reste en dérive. La couleur ne sert plus qu'à dire quelque chose :
+  bien / mal / attention / élément actif.
+  ============================================================ -->
+<style id="palette-fermee">
+
+/* ---------- 1. Les 3 couleurs sémantiques (verrouillées) ---------- */
+:root{
+  --pos:#22745a !important;
+  --neg:#b44f3b !important;
+  --warn:#a65f00 !important;
+  --onneg:#fff !important;
+}
+:root[data-theme="dark"]{
+  --pos:#5ec8a0 !important;
+  --neg:#f09a85 !important;
+  --warn:#f0b44c !important;
+  --onneg:#10161d !important;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --pos:#5ec8a0 !important;
+    --neg:#f09a85 !important;
+    --warn:#f0b44c !important;
+    --onneg:#10161d !important;
+  }
+}
+
+/* ---------- 2. Couleurs « de sens » qui n'en sont plus ---------- */
+:root{
+  /* prévu et réel : distingués par le style (réel = italique, déjà en place), plus par la couleur */
+  --bl:var(--ink) !important;
+  --reel:var(--ink) !important;
+
+  /* structure du budget : neutre */
+  --sec-rev:color-mix(in srgb,var(--mute) 14%,var(--surface)) !important;
+  --sec-dep:color-mix(in srgb,var(--mute) 14%,var(--surface)) !important;
+  --sec-syn:color-mix(in srgb,var(--accent) 14%,var(--surface)) !important;
+  --sec-tier:color-mix(in srgb,var(--mute) 20%,var(--surface)) !important;
+  --sec-rev-t:var(--ink) !important;--sec-dep-t:var(--ink) !important;
+  --sec-syn-t:var(--ink) !important;--sec-tier-t:var(--ink) !important;
+
+  --rev-pa:color-mix(in srgb,var(--mute) 14%,var(--surface)) !important;
+  --dep-pa:color-mix(in srgb,var(--mute) 14%,var(--surface)) !important;
+  --syn-pa:color-mix(in srgb,var(--accent) 14%,var(--surface)) !important;
+  --rev-bg:color-mix(in srgb,var(--mute) 4%,var(--surface)) !important;
+  --dep-bg:color-mix(in srgb,var(--mute) 4%,var(--surface)) !important;
+  --rev-bg2:color-mix(in srgb,var(--mute) 8%,var(--surface)) !important;
+  --dep-bg2:color-mix(in srgb,var(--mute) 8%,var(--surface)) !important;
+  --rev-sep:var(--line) !important;--dep-sep:var(--line) !important;--syn-sep:var(--line) !important;
+
+  /* repères du tableau : neutre, sauf le trait Décembre / Cumul annuel (marque) */
+  --ptc:var(--mute) !important;
+  --vsep:var(--accent) !important;
+  --tn-rev:var(--mute) !important;
+  --tn-dep:var(--mute) !important;
+  --fc-rc:var(--ink) !important;--fc-rs:var(--mute) !important;
+  --fc-dc:var(--ink) !important;--fc-ds:var(--mute) !important;
+}
+
+/* ---------- 3. Budget annuel : plus de violet / or / arc-en-ciel ---------- */
+html #bt#bt{--vp:var(--accent) !important;--vg:var(--mute) !important;--vgd:var(--mute) !important}
+html #bt#bt [data-mm]{--mcol:var(--mute) !important}
+html #bt#bt .q0,html #bt#bt .q1,html #bt#bt .q2,html #bt#bt .q3{--qc:var(--mute) !important}
+html #bt#bt td.gk-r,html #bt#bt td.gk-d{--gc:var(--mute) !important}
+html #bt#bt td.gk-s{--gc:var(--accent) !important}
+html #bt#bt .qb{background:var(--mute)}
+
+/* ---------- 4. Comptes : une seule teinte (marque) ---------- */
+/* chaque compte reste identifiable par sa banque, son logo / initiale et son nom */
+html .t0.t0.t0,html .t1.t1.t1,html .t2.t2.t2,html .t3.t3.t3,html .t4.t4.t4{
+  --ac:var(--accent) !important;
+  --ac1:color-mix(in srgb,var(--accent) 16%,var(--surface)) !important;
+  --ac2:color-mix(in srgb,var(--accent) 7%,var(--surface)) !important;
+  --acf:var(--onacc) !important;
+}
+
+/* ---------- 5. Catégories : pastille neutre ---------- */
+html .cd{background:var(--mute) !important}
+html .ccol{display:none}                 /* sélecteur de couleur de catégorie */
+
+/* ---------- 6. Prêts entre proches : fin des 4 couleurs de cartes ---------- */
+html .pq-cs .pq-c:not(.pq-c0){background:color-mix(in srgb,var(--accent) 7%,var(--surface)) !important}
+
+/* ---------- 7. Graphiques du budget : budget = gris, réel = marque ---------- */
+html .c-b,html .c-db{fill:var(--mute)}
+html .c-r,html .c-dr{fill:var(--accent)}
+html .c-lb{stroke:var(--mute)}
+html .c-lr{stroke:var(--accent)}
+html .lg::before{background:var(--mute)}
+html .lg.r::before{background:var(--accent)}
+
+/* ---------- 8. Tableau de bord : barres « Top 7 » en 3 états ---------- */
+/* normal = marque · à surveiller = alerte · dépassé = négatif */
+html #app #sx .sx-l .pb2 i,
+html #app #sx .sx-l .pb2[data-st="ok"] i,
+html #app #sx .sx-l .pb2[data-st="tgt"] i{background:var(--accent) !important}
+html #app #sx .sx-l .pb2[data-st="warn"] i{background:var(--warn) !important}
+html #app #sx .sx-l .pb2[data-st="ov"] i{background:var(--neg) !important}
+html #app #sx .sx-l .sub.gap b.g,
+html #app #sx .sx-l .sub.gap b.t{color:var(--accent)}
+html #app #sx .sx-l .sub.gap b.w{color:var(--warn)}
+html #app #sx .sx-l .sub.gap b.r{color:var(--neg)}
+html #app #sv2d#sv2d .sv-c small.note{color:var(--mute)}
+
+/* ---------- 9. Alerte : une seule teinte d'avertissement ---------- */
+html .abw,html .pq-bd.soon{color:var(--warn)}
+html .pq-bd.soon{border-color:var(--warn)}
+html #abo#abo .abt td:nth-child(3) b.abw{background:color-mix(in srgb,var(--warn) 16%,var(--surface))}
+html #tz .al{background:color-mix(in srgb,var(--warn) 14%,var(--surface));border-color:var(--warn);color:var(--ink)}
+
+/* ---------- 10. Montants : sens uniquement ---------- */
+/* positif = --pos, négatif = --neg, le reste = encre. Plus de bleu ni de violet. */
+html #bt#bt td[data-sp="bl"]{color:var(--ink) !important}
+html #bt#bt td[data-sp="re"]{color:var(--ink) !important}
+html #bt#bt td[data-sp="neg"]{color:var(--neg) !important}
+html #bt#bt tbody tr.tsol td.g.pos:not(.nm){color:var(--pos)}
+</style>
+
 </body>
 </html>
 
