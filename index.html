@@ -6203,6 +6203,96 @@ const start=()=>setTimeout(grab,800);
 document.readyState==="complete"?start():addEventListener("load",start);
 })();
 </script>
+ <style id="polices-harmonisees">
+/* ===== Échelle unique : 5 niveaux (modifiez ici pour tout changer d'un coup) ===== */
+html:root{--t-s:.8rem;--t-b:.9rem;--t-h:1.1rem;--t-n:1.4rem;--t-x:2.2rem;
+  --fs-sm:var(--t-s);--fs-md:var(--t-b);--fs-lg:var(--t-b);--fs-xl:var(--t-h)}
+
+/* Seul le réglage général « Taille du texte » agit (--kg) : plus de réduction du tableau de bord, plus de réglage par onglet */
+html{font-size:calc(100% * var(--kg,1))!important}
+html body{font-size:var(--t-b)}
+html body header h1{font-size:var(--t-h)}
+html body #app h2{font-size:var(--t-h)!important}
+
+/* Chiffre principal */
+html body .hbig,
+html body #app .hero .hcard.hmain .hbig,
+html body #app.dfit .hbig,
+html body #app .dcard[data-gacc] .dv,
+html body .bals>div:first-child .big{font-size:var(--t-x)!important}
+
+/* Chiffre secondaire */
+html body .big,
+html body .dv,
+html body .sv-c .v,
+html body .pq-kc b,
+html body .pq-cv,
+html body .cyt b,
+html body #sx .sx-c b,
+html body #pqd .pd-c b,
+html body #acw .axb strong{font-size:var(--t-n)!important}
+html body .bals>div:first-child .big{font-size:var(--t-x)!important}
+
+/* Petit */
+html body .qb,html body .nw,
+html body .pq-ac button,
+html body #sx .sx-l .sub,
+html body .sv-c small,
+html body #sv2d .sx-c .sub{font-size:var(--t-s)!important}
+@media(max-width:899px){html nav#tabs button{font-size:var(--t-s)}}
+
+/* Budget annuel : mêmes tailles sur toutes les lignes */
+html body #bt#bt tbody tr.sub td:not(.nm),
+html body #bt#bt tr.tcum td,
+html body #bt#bt tr.tsol td{font-size:1em!important}
+html body #bt#bt tbody tr.tcum td.ga{font-size:var(--t-h)!important}
+
+/* Tableau de bord (2 colonnes) : au lieu de réduire le texte, les blocs rétrécissent et défilent à l'intérieur */
+html body #app.dz .dcol>[data-dz][style*="0 0 auto"]{flex:0 1 auto!important;min-height:0!important;overflow:auto!important}
+
+/* Module « Test » */
+#tz{font-size:var(--t-b)}
+#tz h1,#tz h2,#tz .lg{font-size:var(--t-h)}
+#tz .big{font-size:var(--t-x)!important}
+#tz .big[style*="font-size"],#tz .ac b{font-size:var(--t-n)!important}
+#tz small,#tz label,#tz aside small{font-size:var(--t-s)}
+</style>
+
+<script>
+/* Polices harmonisées : un seul réglage de taille (le général), plus de réglage par onglet */
+(()=>{
+"use strict";
+if(typeof applyUI!=="function")return;
+const root=document.documentElement;
+
+/* supprime d'éventuelles tailles propres à un onglet déjà enregistrées */
+const clean=()=>{
+  const t=S.tabset;if(!t)return;let ch=false;
+  Object.keys(t).forEach(n=>{if(t[n]&&t[n].k!==undefined){delete t[n].k;ch=true}});
+  if(ch)save();
+};
+
+/* --kg = réglage général « Taille du texte » (100 % par défaut) */
+const pa=applyUI;
+applyUI=function(){
+  clean();
+  pa.apply(this,arguments);
+  let k=1;try{k=(uiClean(S.ui).k||100)/100}catch(e){}
+  root.style.setProperty("--kg",String(k));
+};
+
+/* retire le curseur « Taille du texte » de la page de réglages d'un onglet */
+if(typeof drawSet==="function"){
+  const ds=drawSet;
+  drawSet=function(){
+    ds.apply(this,arguments);
+    document.querySelectorAll('#app input[data-rt$=":k"]').forEach(i=>{const r=i.closest(".frow");if(r)r.remove()});
+  };
+}
+
+applyInk();
+})();
+</script>
 </body>
 </html>
 
