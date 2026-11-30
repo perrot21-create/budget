@@ -6174,7 +6174,14 @@ window.draw=draw=function(){od.apply(this,arguments);close();deco()};
 deco();
 })();
 </script>
+fait: 4. Détails qui font la différence: 
 
+États vides soignés avec une illustration, une phrase et un bouton (aujourd'hui, du texte gris).
+États de chargement, d'erreur et de succès cohérents. Les notifications existent, mais leur style devrait être unifié.
+Micro-interactions : transitions douces à l'ouverture des blocs et des fenêtres, retour visuel au clic. Elles sont aujourd'hui quasi absentes ou incohérentes.
+Graphiques : les courbes et barres sont en SVG basique. Je passerais à des graphiques plus propres (infobulles, légendes, animation d'entrée), avec des couleurs issues de la palette.
+Mode sombre vérifié écran par écran : il y a plusieurs correctifs de contraste dans le code, signe que certains endroits restent fragiles. Accessibilité : contrastes (rapport 4,5:1 minimum), tailles de zones tactiles, ordre du clavier. C'est un argument commercial et parfois une obligation.
+Les alertes (bandeaux, ⚠) avec un style unique, au lieu de teintes différentes selon l'endroit.
 </body>
 </html>
 
