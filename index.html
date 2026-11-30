@@ -6513,7 +6513,275 @@ html .crow input.hex,html .mb.acd .hex{font-family:ui-monospace,Menlo,Consolas,m
 /* ---------- 9. Graphiques SVG : même famille ---------- */
 html svg text{font-family:var(--font)}
 </style>
+<!-- ============================================================
+  COMPOSANTS UNIQUES — étape 4
+  À coller tout à la fin du fichier, juste avant </body>,
+  APRÈS « palette-fermee », « echelles-fixes » et « typographie-unique ».
+  Pour revenir en arrière : supprimer ce bloc.
 
+  Un seul style pour chaque composant :
+   Bouton    principal · secondaire · discret · danger · petit
+   Champ     input / select / textarea (un état normal, focus, erreur, lecture seule)
+   Bloc      section (contour fin, ombre de repos)      Tuile  indicateur (barre à gauche)
+   Pastille  neutre · positif · négatif · alerte
+   Tableau   en-tête discret, traits fins, pas de zébrage coloré, survol léger
+   En-tête de bloc  titre à gauche, action discrète à droite, trait fin dessous
+  ============================================================ -->
+<style id="composants-uniques">
+
+/* ======================================================
+   0. Variables des composants (modifiables ici, en un seul endroit)
+   ====================================================== */
+:root{
+  --bloc-bord:1px solid var(--line) !important;   /* pour retrouver le contour couleur du thème :
+                                                     1px solid color-mix(in srgb,var(--accent) 40%,transparent) */
+  --tint:10%;                                      /* force des fonds teintés (sens positif / négatif) */
+  --ring:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+
+/* ======================================================
+   1. BOUTONS
+   ====================================================== */
+/* 1a. Secondaire (le bouton par défaut) */
+html :is(.ctl>button,.fbar button,.pvbar button,.stool button,.bpc button,.axbar button,.pq-bt button,
+         .sv-act button,.sv-bar button,.addform .f-a button,.abf button,.cy-btn,.cy-swap,.mb button,
+         #acw .axoph button,.inl button,#prf .bt button,.pq-fh>button,.lhead>button.primary){
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:var(--r-sm);
+  padding:0 var(--s4);
+  font-size:var(--fs-md);
+  font-weight:var(--fw-medium,600);
+}
+/* état actif d'un bouton à bascule (Dépassements, Écarts, Filtres…) */
+html :is(.bpc,.ctl,.fbar,.pvbar) button:is(.on,[aria-pressed="true"]),
+html .ddb[aria-expanded="true"]{
+  background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:var(--fw-strong,700);
+}
+
+/* 1b. Principal */
+html button.primary,html .pr,
+html .ath button.primary,html .ctl>button.primary,html .addform .f-a button.primary,
+html #tz button.pr{
+  background:var(--accent) !important;
+  border:1px solid var(--accent) !important;
+  color:var(--onacc,#fff) !important;
+  font-weight:var(--fw-strong,700) !important;
+  font-size:var(--fs-md) !important;
+  padding:0 var(--s4);
+  border-radius:var(--r-sm);
+}
+html button.primary:hover:not(:disabled){filter:brightness(1.08)}
+
+/* 1c. Danger */
+html button.danger{
+  background:var(--neg) !important;border:1px solid var(--neg) !important;
+  color:var(--onneg,#fff) !important;font-weight:var(--fw-strong,700) !important;
+  padding:0 var(--s4);border-radius:var(--r-sm);
+}
+
+/* 1d. Discret (actions dans une ligne, « Détail › », ✎ ⧉ ✕, ↺) */
+html :is(.lhead>button:not(.primary),.sv-h2>button,.op button,.ed button,.ot td.act button,.pq-x button,
+         .axh td.act button,.abt td.x button,.crow button,.tg,.cnav button,.pq-mm button,.cmenu button,
+         .thb button.ghost){
+  background:transparent;border:1px solid transparent;color:var(--mute);
+  box-shadow:none;
+}
+html :is(.lhead>button:not(.primary),.sv-h2>button,.op button,.ed button,.ot td.act button,.pq-x button,
+         .axh td.act button,.abt td.x button,.crow button,.tg,.cnav button,.pq-mm button,.cmenu button):hover:not(:disabled){
+  background:color-mix(in srgb,var(--mute) 12%,transparent);color:var(--ink);filter:none;box-shadow:none;
+}
+/* suppression : même réaction partout */
+html :is([data-del],[data-ax-del],[data-pq-del],[data-abodel],[data-ecdel],[data-racd]):hover:not(:disabled){
+  background:color-mix(in srgb,var(--neg) var(--tint),transparent) !important;
+  color:var(--neg) !important;border-color:transparent !important;
+}
+html .lhead>button:not(.primary),html .sv-h2>button{font-size:var(--fs-md);font-weight:var(--fw-medium,600);padding:0 var(--s2);height:var(--h-sm)}
+
+/* 1e. Petit (dans une carte) */
+html :is(.pq-ac button,.thb button,.prc .ac button,.gear,.pq-mn>summary){
+  height:var(--h-sm);padding:0 var(--s3);font-size:var(--fs-xs);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);
+  font-weight:var(--fw-medium,600);
+}
+
+/* 1f. Désactivé */
+html button:disabled{opacity:.5;cursor:not-allowed;filter:none}
+
+/* 1g. Contrôle segmenté (Actions, Statistiques, Prêts) */
+html :is(.sv-seg,.pq-seg,.axs){
+  border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface);
+}
+html :is(.sv-seg,.pq-seg,.axs) button{
+  border:0;border-radius:0;background:var(--surface);color:var(--mute);
+  font-weight:var(--fw-medium,600);padding:0 var(--s3);
+}
+html :is(.sv-seg,.pq-seg,.axs) button+button{border-left:1px solid var(--line)}
+html :is(.sv-seg,.axs) button[aria-pressed="true"],html .pq-seg button[aria-pressed="true"]:not(.in):not(.out){
+  background:var(--accent);color:var(--onacc);font-weight:var(--fw-strong,700);
+}
+html .pq-seg button.out[aria-pressed="true"]{background:var(--neg);color:var(--onneg)}
+html .pq-seg button.in[aria-pressed="true"]{background:var(--pos);color:var(--onneg)}
+
+/* ======================================================
+   2. CHAMPS
+   ====================================================== */
+html :is(.addform,.fbar,.fadv,.abf,.sv-fl,.pq-g,#prf,.ctl,.bpc,.setr,.frow,.cgp,.inl,.mb,#acw,#ecw,.lsel,.sv-act,.cy-h2)
+:is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=file]):not([type=hidden]),select){
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:var(--r-sm);
+  padding:0 var(--s3);
+  font-size:var(--fs-lg);
+  font-weight:var(--fw-regular,400);
+  height:var(--h-md);
+}
+html :is(textarea,#ecw textarea,.setr textarea,.mb textarea){
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:var(--r-sm);padding:var(--s2) var(--s3);font-size:var(--fs-md);
+}
+html ::placeholder{color:var(--mute);opacity:1;font-weight:var(--fw-regular,400)}
+/* focus : un seul style */
+html :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus,
+html :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):focus-visible{
+  outline:none;border-color:var(--accent);box-shadow:var(--ring);
+}
+/* erreur */
+html :is(input,select).alr{border-color:var(--neg) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--neg) 20%,transparent) !important}
+/* lecture seule / calculé */
+html :is(input[readonly],#acw .axin.lk){background:color-mix(in srgb,var(--mute) 8%,var(--surface));cursor:default}
+html input:disabled,html select:disabled,html textarea:disabled{opacity:.5;cursor:not-allowed}
+/* cases à cocher et boutons radio : même couleur */
+html input[type=checkbox],html input[type=radio],html input[type=range]{accent-color:var(--accent)}
+/* champs « à saisir » de l'onglet Actions : même champ, simplement cerclé de la couleur de marque (plus de jaune) */
+html #acw#acw{--ain:var(--surface);--ainb:var(--accent)}
+html #acw .axin{border:1px solid var(--accent);font-weight:var(--fw-strong,700)}
+/* champs en ligne dans un tableau (abonnements, frais, budget) : sans cadre jusqu'au survol, mais même focus */
+html #bt td input[data-k]:focus,html #bt td input[data-ak]:focus{box-shadow:var(--ring);border-color:var(--accent)}
+
+/* ======================================================
+   3. BLOCS (cartes) et TUILES (indicateurs)
+   ====================================================== */
+/* 3a. Bloc : contour fin, ombre de repos, arrondi 16 */
+html #app section:not(.dalert),html .chc,html .setp,html #bt{
+  background:var(--surface);
+  border:var(--bloc-bord);
+  border-radius:var(--r-lg);
+  box-shadow:var(--sh-1);
+}
+html #app section.axops,html #app section.pq-pn{box-shadow:var(--sh-1)}
+html #app .dcol>section{box-shadow:var(--sh-1)}
+
+/* 3b. Tuile : fond neutre, barre de 4 px à gauche, arrondi 10, sans ombre */
+html :is(.sv-c,.pq-kc,.pd-c,.axb,.cyt>div,.pq-c,.prc,.sx-c,.dcard){
+  border-radius:var(--r-md);
+  border:0;
+  border-left:4px solid var(--mute);
+  box-shadow:none;
+  background:color-mix(in srgb,var(--mute) 8%,var(--surface));
+}
+html .dcard,html .sx-c,html .pq-c.z{border-left-color:var(--accent)}
+/* variantes de sens : mêmes teintes partout */
+html :is(.pq-kc.p,.pd-c.p,.axb.pos,.pq-c.p,.sv-c:has(.v.pos)){
+  border-left-color:var(--pos) !important;
+  background:color-mix(in srgb,var(--pos) var(--tint),var(--surface)) !important;
+}
+html :is(.pq-kc.n,.pd-c.n,.axb.neg,.pq-c.n,.sv-c:has(.v.neg)){
+  border-left-color:var(--neg) !important;
+  background:color-mix(in srgb,var(--neg) var(--tint),var(--surface)) !important;
+}
+html .dcard:hover{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+/* les cartes « Par proche » gardent leur teinte de marque unique de l'étape 1 */
+html .pq-cs .pq-c:not(.pq-c0):not(.p):not(.n){background:color-mix(in srgb,var(--accent) 7%,var(--surface)) !important}
+
+/* ======================================================
+   4. PASTILLES (badges)
+   ====================================================== */
+html :is(.pq-bd,.nw,.qb){
+  display:inline-flex;align-items:center;
+  height:22px;padding:0 var(--s2);
+  border-radius:999px;border:0;
+  font-size:var(--fs-xs);font-weight:var(--fw-medium,600);line-height:1;white-space:nowrap;
+  background:color-mix(in srgb,var(--mute) 14%,var(--surface));color:var(--mute);
+}
+html .nw{background:var(--accent);color:var(--onacc)}
+html .qb{background:var(--mute);color:var(--surface);border-radius:var(--r-sm)}
+html .pq-bd.late,html .pq-bd.o{background:color-mix(in srgb,var(--neg) 14%,var(--surface));color:var(--neg);border:0}
+html .pq-bd.i{background:color-mix(in srgb,var(--pos) 14%,var(--surface));color:var(--pos);border:0}
+html .pq-bd.soon{background:color-mix(in srgb,var(--warn) 16%,var(--surface));color:var(--warn);border:0}
+/* échéances des abonnements : mêmes teintes */
+html #app #abo#abo .abt td:nth-child(3) :is(b,.sub){
+  display:inline-flex;align-items:center;height:22px;padding:0 var(--s2);border-radius:999px;
+  font-size:var(--fs-xs);font-weight:var(--fw-medium,600);
+}
+html #app #abo#abo .abt td:nth-child(3) b.abw{background:color-mix(in srgb,var(--warn) 16%,var(--surface));color:var(--warn)}
+html #app #abo#abo .abt td:nth-child(3) b.neg{background:color-mix(in srgb,var(--neg) 14%,var(--surface));color:var(--neg)}
+/* pastille à cocher (filtres) */
+html .chip,html .pq-chip{
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  font-size:var(--fs-md);color:var(--ink);
+}
+html .fbar .chip{background:var(--surface)}
+
+/* ======================================================
+   5. TABLEAUX
+   ====================================================== */
+/* en-tête discret */
+html :is(.ot,.lt,.dt,.cbt,.axh,.abt,.axt,.pvt) thead th{
+  color:var(--mute);font-size:var(--fs-sm);font-weight:var(--fw-medium,600);
+  border-bottom:1px solid var(--line);background:var(--surface);
+}
+html .dt th{color:var(--mute)}
+/* lignes : trait fin, fond neutre, plus de zébrage coloré */
+html :is(.ot,.lt,.dt,.cbt,.axh,.abt,.axt) tbody tr:nth-child(n) td{
+  background-color:var(--surface);border-top:1px solid var(--line);
+}
+html :is(.ot,.lt,.dt,.cbt,.axh,.abt,.axt) tbody tr:first-child td{border-top:0}
+html #ops tr:nth-child(n){background:transparent}
+html #ops tr:nth-child(n) td{background-color:var(--surface)}
+/* survol : une seule teinte */
+html :is(.ot,.lt,.dt,.cbt,.axh) tbody tr:hover td,
+html #ops tr:nth-child(n):hover td,
+html .dlast tbody tr:hover td{
+  background-color:color-mix(in srgb,var(--accent) 7%,var(--surface));
+}
+/* ligne de total */
+html .dt tbody tr.tl td,html #cy tr.cy-t td{
+  background-color:var(--surface);border-top:2px solid var(--accent);font-weight:var(--fw-strong,700);
+}
+/* barre de progression : une seule forme */
+html .pb2{height:6px;border-radius:999px;background:color-mix(in srgb,var(--mute) 22%,transparent)}
+html .pb2 i{border-radius:999px;background:var(--accent)}
+html .pb2.ov i{background:var(--neg)}
+/* montants en pastille (Dernières opérations) : même teinte que les pastilles */
+html #app .dlast td.op-p .pl{--pb:color-mix(in srgb,var(--pos) 14%,var(--surface))}
+html #app .dlast td.op-n .pl{--pb:color-mix(in srgb,var(--neg) 14%,var(--surface))}
+
+/* ======================================================
+   6. EN-TÊTE DE BLOC : titre à gauche, action à droite, trait fin dessous
+   ====================================================== */
+html #app :is(.lhead,.sv-h2,.cy-h2,.pq-fh,.axoph){
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:var(--s2) var(--s3);
+  padding-bottom:var(--s2) !important;
+  margin-bottom:var(--s3) !important;
+  border-bottom:1px solid var(--line) !important;
+}
+html #app :is(.lhead,.sv-h2,.cy-h2,.pq-fh,.axoph)>h2{margin:0 !important;padding:0 !important;border:0 !important}
+html #app .pq-fs:not(.open) .pq-fh{margin-bottom:0 !important;padding-bottom:0 !important;border-bottom:0 !important}
+
+/* ======================================================
+   7. FENÊTRES, MENUS ET NOTIFICATIONS
+   ====================================================== */
+html .mb,html .ddm,html .sv-m,html .cmenu,html .pq-mm{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-2);
+}
+html .toast{border-radius:var(--r-md);box-shadow:var(--sh-2)}
+html .bkb{border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+</style>
 </body>
 </html>
 
