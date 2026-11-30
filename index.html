@@ -6513,6 +6513,125 @@ html .bkb{border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--acc
   ============================================================ -->
 
 </script>
+ <!-- ============================================================
+  BARRE D'OUTILS DU BUDGET ANNUEL : 4 ÉLÉMENTS VISIBLES
+  À coller tout à la fin du fichier, juste avant </body>, après TOUS les autres blocs
+  (y compris « budget-sobre » et « tableau-de-bord-3-niveaux »).
+  Pour revenir en arrière : supprimer ce bloc (style + script).
+
+  Visibles : Année · Aller à aujourd'hui · Dépassements · Affichage ▾
+  Dans « Affichage » :
+    Période affichée   (année entière, trimestres, mois en cours)
+    Lignes affichées   (Dépenses seules, Écarts seulement)
+    Mois               (ouvrir / fermer tous les mois)
+    Catégories         (ouvrir / fermer toutes les catégories)
+    Autres             (copier le budget de l'année précédente, largeurs par défaut)
+    Aide               (repliée)
+  Retirés de la barre : Épingler le mois, Lecture rapide, Colonne, Fonds, couleur de saisie
+  (la couleur de saisie reste réglable dans Réglages).
+  Un compteur « Affichage (2) » indique qu'un filtre ou une période est actif.
+  ============================================================ -->
+<style id="barre-outils-budget">
+/* le menu Affichage était masqué par le bouton ⚙ des réglages : on le rétablit */
+html #app .ctl .dd.ddv{display:block !important}
+html .bpc{display:none !important}
+html .ddv .ddm{
+  width:min(360px,calc(100vw - 32px));
+  max-height:calc(100vh - 180px);overflow:auto;gap:var(--s4);
+}
+html .ddv .ddm select{width:100%}
+html .ddv .ddm details{margin:0}
+html .ddv .ddm summary{cursor:pointer;color:var(--mute);font-weight:600;font-size:var(--fs-sm)}
+html .ddv .ddm details .hlp-in{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s2);font-size:var(--fs-md)}
+html .ddv .ddm details .hlp-in p{margin:0}
+</style>
+<script>
+/* Budget annuel : regroupe les commandes dans un seul menu « Affichage » */
+(()=>{
+"use strict";
+if(typeof window.drawBudTab!=="function")return;
+
+const bp=()=>S.bp||(S.bp={});
+const PER={all:"Année entière",q0:"1er trimestre",q1:"2e trimestre",q2:"3e trimestre",q3:"4e trimestre",m:"Mois en cours"};
+
+function section(title,nodes){
+  const d=document.createElement("div");
+  d.innerHTML='<div class="mt"></div><div class="mr"></div>';
+  d.firstChild.textContent=title;
+  d.lastChild.append(...nodes.filter(Boolean));
+  return d;
+}
+function badge(){
+  const b=document.querySelector("#app>.ctl .ddv>.ddb");if(!b)return;
+  const p=bp(),n=(p.dep?1:0)+(p.gap?1:0)+(p.view&&p.view!=="all"?1:0);
+  b.textContent="Affichage"+(n?" ("+n+")":"")+" ▾";
+}
+function tidy(){
+  const ctl=document.querySelector("#app>.ctl");
+  if(!ctl||ctl.querySelector(".ddv"))return;                       /* déjà fait */
+  const dds=[...ctl.querySelectorAll(".dd")];
+  const main=dds.find(d=>d.querySelector('[data-tm="all-open"]')),help=dds.find(d=>d!==main);
+  if(!main)return;
+  const q=s=>ctl.querySelector(s);
+  const vue=q("#bpv"),dep=q('[data-bp="dep"]'),gap=q('[data-bp="gap"]'),over=q('[data-bp="over"]'),
+        cp=q("[data-cp]"),go=q("[data-go]"),rw=q("[data-rw]"),
+        mOpen=q('[data-tm="all-open"]'),mClose=q('[data-tm="all-close"]'),
+        cOpen=q('[data-tg="all-open"]'),cClose=q('[data-tg="all-close"]');
+
+  /* libellés clairs */
+  if(vue){[...vue.options].forEach(o=>{if(PER[o.value])o.textContent=PER[o.value]});vue.setAttribute("aria-label","Période affichée")}
+  if(dep)dep.textContent="Dépenses seules";
+  if(gap)gap.textContent="Écarts seulement";
+  if(mOpen)mOpen.textContent="Ouvrir tous les mois";
+  if(mClose)mClose.textContent="Fermer tous les mois";
+  if(cOpen)cOpen.textContent="Ouvrir toutes les catégories";
+  if(cClose)cClose.textContent="Fermer toutes les catégories";
+  if(cp)cp.textContent="Copier le budget de l’année précédente";
+  if(rw)rw.textContent="Largeurs de colonnes par défaut";
+
+  /* aide repliée dans le menu */
+  let aide=null;
+  if(help){
+    const ps=[...help.querySelectorAll(".hlp p")];
+    if(ps.length){
+      aide=document.createElement("details");
+      aide.innerHTML='<summary>Aide</summary><div class="hlp-in"></div>';
+      aide.lastChild.append(...ps);
+    }
+    help.remove();
+  }
+
+  /* nouveau contenu du menu (l'ancien, avec la couleur de saisie, est abandonné) */
+  const menu=main.querySelector(".ddm");
+  menu.replaceChildren(
+    section("Période affichée",[vue]),
+    section("Lignes affichées",[dep,gap]),
+    section("Mois",[mOpen,mClose]),
+    section("Catégories",[cOpen,cClose]),
+    section("Autres",[cp,rw])
+  );
+  if(aide)menu.appendChild(aide);
+
+  /* barre : Année · Aller à aujourd'hui · Dépassements · [message] · Affichage */
+  main.classList.add("ddv");
+  if(go&&over)go.after(over);
+  const bpc=ctl.querySelector(".bpc");if(bpc)bpc.remove();
+}
+
+const o=window.drawBudTab;
+window.drawBudTab=function(){
+  const r=o.apply(this,arguments);
+  try{tidy();badge()}catch(e){console.error("barre d’outils budget :",e)}
+  return r;
+};
+/* le compteur suit les changements de filtre ou de période */
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-bp]"))setTimeout(badge,0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="bpv")setTimeout(badge,0)});
+
+if(typeof T!=="undefined"&&T==="bud")draw();
+})();
+</script>
+
 </body>
 </html>
 
