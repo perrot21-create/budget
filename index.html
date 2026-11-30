@@ -6012,6 +6012,144 @@ html #bt#bt td[data-sp="re"]{color:var(--ink) !important}
 html #bt#bt td[data-sp="neg"]{color:var(--neg) !important}
 html #bt#bt tbody tr.tsol td.g.pos:not(.nm){color:var(--pos)}
 </style>
+<!-- ============================================================
+  ÉCHELLES FIXES — étape 2
+  À coller tout à la fin du fichier, juste avant </body>,
+  APRÈS le bloc « palette-fermee ».
+  Pour revenir en arrière : supprimer ce bloc.
+
+  Échelles :
+   espacement  4 · 8 · 12 · 16 · 24 · 32
+   arrondis    6 (champs, boutons) · 10 (cartes secondaires, menus) · 16 (blocs) · pastille
+   ombres      2 niveaux : repos (--sh-1) et flottant (--sh-2)
+   texte       .75 · .8 · .9 · 1 · 1.125 rem  + 3 tailles de chiffres 1.25 · 1.75 · 2.25 rem
+   contrôles   32 (dans un tableau) · 40 (standard) · 44 (tactile, déjà en place)
+  ============================================================ -->
+<style id="echelles-fixes">
+
+/* ---------- 1. Les échelles ---------- */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+
+  --r-sm:6px;--r-md:10px;--r-lg:16px;
+
+  --sh-1:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.06);
+  --sh-2:0 8px 24px rgba(16,24,40,.16);
+
+  --h-sm:32px;--h-md:40px;--h-lg:44px;
+
+  --fs-xs:.75rem;--fs-sm:.8rem;--fs-md:.9rem;--fs-lg:1rem;--fs-xl:1.125rem;
+  --fs-num-sm:1.25rem;--fs-num:1.75rem;--fs-num-xl:2.25rem;
+}
+:root[data-theme="dark"]{
+  --sh-1:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.28);
+  --sh-2:0 8px 24px rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --sh-1:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.28);
+    --sh-2:0 8px 24px rgba(0,0,0,.5);
+  }
+}
+
+/* ---------- 2. Les réglages existants pointent désormais vers l'échelle (verrouillés) ---------- */
+:root{
+  --rc:var(--r-lg) !important;
+  --rc2:var(--r-md) !important;
+  --rb:var(--r-sm) !important;
+  --sh:var(--sh-1) !important;
+  --sp:var(--s4) !important;     /* marge intérieure des blocs */
+  --sm:var(--s4) !important;     /* espace entre blocs */
+  --tp:var(--s2) !important;     /* lignes des tableaux d'opérations */
+  --tp2:var(--s2) !important;    /* lignes des autres tableaux */
+}
+
+/* ---------- 3. Arrondis : 3 valeurs ---------- */
+html .toast,html .bkb,html .fadv,html .thc,html .prc,html .axb,html .sx-c,html .pd-c,html .sv-c,
+html .cyt>div,html .chc,html .pq-c,html .pq-kc,html .dcard,html .mb,html .ddm,html .sv-m,html .setp{
+  border-radius:var(--r-md);
+}
+html .pq-kc,html .setp{border-radius:var(--r-lg)}
+html .cmenu,html .sbox,html .pq-mm,html .pq-mn>summary{border-radius:var(--r-sm)}
+
+/* ---------- 4. Ombres : 2 niveaux ---------- */
+html .ddm,html .cmenu,html .toast,html .pq-mm,html .sv-m,html .mb{box-shadow:var(--sh-2)}
+html .dzl .dzg{box-shadow:var(--sh-1)}
+html button:hover:not(.on):not(:disabled){box-shadow:none;filter:brightness(.96)}
+html .tabs button:hover:not(.on){filter:none}
+
+/* ---------- 5. Espacements : 12 entre éléments, 16 / 24 entre blocs ---------- */
+/* entre blocs */
+html .grid2,html .lstg,html .sv-2,html #sv2,html .setw,html .setr,
+html .pq-cols,html .pq-lc,html .axmain,html .axleft{gap:var(--s5)}
+html div.hero{gap:var(--s5) !important;margin-top:var(--s5);margin-bottom:var(--s5)}
+html .hero~section,html .hero~.dgrid2,html .hero~.dalert{margin-bottom:var(--s5)}
+html .grid2,html .lstg{gap:var(--s4)}
+/* à l'intérieur d'un bloc */
+html .dgrid,html .sv-k,html .sv-fl,html .addform,html .pq-g,html .pq-k,html .pq-sg,
+html .chg,html .cgrid,html .prk,html .prp,html .cyt,html .abf,html .axg,html .pq-cs,html .cc2{gap:var(--s3)}
+html .fbar,html .pvbar,html .modes,html .axbar,html .pq-bt,html .stool,html .ctl,html .bpc,html .sv-bar,html .sv-act{gap:var(--s2)}
+html .setw{gap:var(--s5)}
+/* Tableau de bord (mode une page) : on garde une marge réduite mais sur l'échelle */
+html #app.dfit,html #app.dfit .dcol{gap:var(--s3)}
+html #app.dfit.dz{gap:var(--s3)}
+html #app.dfit section{padding:var(--s2) var(--s3)}
+html #app.dfit .hero{gap:var(--s3) !important}
+html #app.dfit div.hero{margin:0}
+html #app #pqd#pqd#pqd{gap:var(--s2)}
+html #app.dfit .abf{margin-bottom:var(--s2)}
+
+/* ---------- 6. Texte : titres ---------- */
+html h1{font-size:var(--fs-xl)}
+html section>h2,html .lhead h2,html .sv-h2 h2,html .cy-h2 h2,html .pq-fh h2,html .axoph h2,
+html #app:has(.hero) section:not(.hcard)>h2,html #app:has(.hero) .hcard>h2,
+html #app.dfit .hcard>h2,html #app.dfit section:not(.hcard)>h2{
+  font-size:var(--fs-xl) !important;font-weight:700 !important;
+}
+/* libellés */
+html .addform .f>span,html .sv-fl label,html .pq-g label,html .abf label,html .fbar label{font-size:var(--fs-sm)}
+/* petits textes : jamais sous .75rem */
+html .qb,html .nw,html .pq-ac button,html .sv-c small,html .cyb button,html #bt .sh,html .ar2{font-size:var(--fs-xs) !important}
+html #sx .sx-l .sub,html #app #sv2d .sv-c small{font-size:var(--fs-sm) !important}
+
+/* ---------- 7. Texte : chiffres clés en 3 tailles ---------- */
+/* 2.25rem : le chiffre principal d'un écran */
+html .hbig,html .big,html .bals>div:first-child .big,
+html #app .hero .hcard.hmain .hbig,html #app.dfit .hbig{font-size:var(--fs-num-xl) !important}
+/* 1.75rem : chiffres des cartes */
+html .dcard .dv,html #app#app .dcard[data-gacc] .dv,html .pq-cv,html .pq-cs .pq-cv,html .pq-kc b,
+html .bals>div:not(:first-child) .big,html .prk .big,html .cyt b{font-size:var(--fs-num) !important}
+/* 1.25rem : chiffres des indicateurs secondaires */
+html .dv,html .sv-c .v,html .pd-c b,html .sx-c b,html #app #sv2d#sv2d .sv-c .v,
+html #app #sv2d#sv2d#sv2d #sx .sx-c .sx-r b,html #app #sv2d#sv2d #sx .sx-c b,
+html #acw .axb strong,html .prc .v,html #app #pqd#pqd .pd-c b{font-size:var(--fs-num-sm) !important}
+html .dcard .dv,html #app#app .dcard[data-gacc] .dv,html .cyt b,html .pq-kc b,html .pq-cv{font-size:var(--fs-num) !important}
+html #app #pqd#pqd#pqd .pd-c b{font-size:var(--fs-num-sm) !important}
+
+/* Budget annuel : plus de tailles en « em » dispersées */
+html #bt#bt tbody tr.sub td:not(.nm),
+html #bt#bt tr.tcum td,html #bt#bt tr.tsol td,html .ok0{font-size:inherit !important}
+html #bt#bt tbody tr.tcum td.ga{font-size:var(--fs-lg) !important}
+
+/* ---------- 8. Hauteurs de contrôles : 32 / 40 / 44 ---------- */
+html .ctl>button,html .ctl select,html .ddb,html .tools button,
+html .fbar input[type=search],html .fbar .chip,html .fbar button,html .fbar select,
+html .addform input,html .addform select,html .addform .f-pt button,html .addform .f-a button,
+html .fadv select,html .abf select,html .abf input,html .abf button,
+html .sv-fl select,html .sv-fl input[type=date],html .sv-seg,html .sv-act .chip,html .sv-act button,html .sv-bar .chip,
+html .cy-btn,html .cy-swap,html .bpc select,html .bpc button,
+html .pq-seg button,html .pq-g input,html .pq-g select,
+html #acw .axin,html #acw .axs button,html #acw .axoph select,html .stool button,html .pvbar button{
+  height:var(--h-md);
+}
+html .tabs button{min-height:var(--h-md)}
+html .ib{width:var(--h-md);height:var(--h-md)}
+html .ddb.ib2{width:var(--h-md)}
+html .ot td.act button,html .pq-x button,html #acw .axh td.act button{
+  width:var(--h-sm);height:var(--h-sm);min-width:var(--h-sm);min-height:var(--h-sm);
+}
+html #bt td input,html #bt#bt td input[data-k],html .ot td input,html .ot td select{height:var(--h-sm)}
+</style>
 
 </body>
 </html>
