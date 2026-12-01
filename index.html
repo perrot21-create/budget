@@ -3110,7 +3110,7 @@ function period(s){
 }
 function filt(s,a,b){
   const A=new Set(s.accs),C=new Set(s.cats),T2=new Set(s.tiers);
-  return S.tx.filter(t=>(!A.size||A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||"_")))
+  return S.tx.filter(t=>t.pay!==VIC&&(!A.size||A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||"_")))
     .sort((x,y)=>y.date.localeCompare(x.date));
 }
 function groups(ops,by){
@@ -3350,7 +3350,7 @@ const cutoff=s=>{const cy=new Date().getFullYear();return s.same&&(s.a===cy||s.b
 const cutLbl=c=>c.slice(3)+"/"+c.slice(0,2);
 function ops(s,y,cut){
   const A=new Set(s.accs),Cs=new Set(s.cats),Ts=new Set(s.tiers);
-  return S.tx.filter(t=>+t.date.slice(0,4)===y&&(!cut||t.date.slice(5)<=cut)&&(!A.size||A.has(t.acc))&&(!Cs.size||Cs.has(t.cat))&&(!Ts.size||Ts.has(t.tier||"_")));
+  return S.tx.filter(t=>t.pay!==VIC&&+t.date.slice(0,4)===y&&(!cut||t.date.slice(5)<=cut)&&(!A.size||A.has(t.acc))&&(!Cs.size||Cs.has(t.cat))&&(!Ts.size||Ts.has(t.tier||"_")));
 }
 const gid=(by,t)=>by==="cat"?(t.cat||"_"):(t.tier||"_");
 const sid=(by,t)=>by==="cat"?(t.sub||""):(t.cat||"_");
@@ -5480,7 +5480,7 @@ const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur2(Math.abs(r2(v))),fe=a=>eur(Math
 
 /* ---------- Règles communes ---------- */
 const subEx=(cid,sid)=>{if(!sid)return false;const c=S.cats.find(x=>x.id===cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
-const isEx=t=>subEx(t.cat,t.sub);
+const isEx=t=>t.pay===VIC||subEx(t.cat,t.sub);
 const keyEx=k=>{const p=k.split(":");return subEx(p[0],p[1])};
 const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
 const sel=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&!isEx(t));
@@ -6593,7 +6593,7 @@ function budData(){
     M.forEach(m=>{const v=+a[m]||0;(kd==="rev"?o.rb:o.db)[m]+=v;if(kd==="dep")o.catb[cid]=(o.catb[cid]||0)+v});
   });
   S.tx.forEach(t=>{
-    if(!t.cat||+t.date.slice(0,4)!==Y||!valid.has(t.cat+":"+(t.sub||"")))return;
+    if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==Y||!valid.has(t.cat+":"+(t.sub||"")))return;
     const m=+t.date.slice(5,7)-1;
     if(kindOf(t.cat)==="rev")o.ra[m]+=t.v;else{o.da[m]-=t.v;o.cat[t.cat]=(o.cat[t.cat]||0)-t.v}
   });
