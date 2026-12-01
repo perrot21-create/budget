@@ -7686,38 +7686,81 @@ relocate();
   html body #sbf{margin:8px 10px 0;padding-top:10px}
 }
 </style>
- <style id="comptes-cartes-css">
-/* ===== Onglet Comptes : 4 cartes à la largeur du bloc du dessous ===== */
-html body #app .ath>section:has(.bals){display:none}
-
-html body #app .ath .tabs2.acg{
-  display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));
-  gap:14px;justify-content:stretch;margin-bottom:var(--ecart,22px);width:100%;
-}
-html body #app .ath .tabs2.acg>button.acd{
+ <style id="comptes-cartes-css2">
+html body #app .ath>section:has(.bals){display:none!important}
+html body #app .ath .tabs2.ccg{display:grid;gap:14px;width:100%;justify-content:stretch;margin-bottom:var(--ecart,22px)}
+html body #app .ath .tabs2.ccg>button.ccd{
   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;
   min-width:0;padding:12px 14px;text-align:left;font-weight:400;color:var(--ink);
   background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ac);
   border-radius:var(--rc2,12px);box-shadow:var(--sh);
 }
-html body #app .ath .tabs2.acg>button.acd:hover:not(.on){background:color-mix(in srgb,var(--ac) 7%,var(--surface))}
-html body #app .ath .tabs2.acg>button.acd.on{
+html body #app .ath .tabs2.ccg>button.ccd:hover:not(.on){background:color-mix(in srgb,var(--ac) 7%,var(--surface))}
+html body #app .ath .tabs2.ccg>button.ccd.on{
   background:color-mix(in srgb,var(--ac) 12%,var(--surface));color:var(--ink);font-weight:400;
   box-shadow:inset 0 0 0 2px var(--ac);
 }
-.acd .cdb{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
-.acd .cdl{flex:none;width:30px;height:30px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
-.acd .cdi{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acf);font-weight:800}
-.acd .cdbn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-md);font-weight:700}
-.acd .cdbn.e{font-weight:400;font-style:italic;color:var(--mute)}
-.acd .cdn{font-size:var(--fs-md);font-weight:600;color:color-mix(in srgb,var(--mute) 68%,var(--ink));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acd .cdk{font-size:var(--fs-sm);color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
-.acd .cdv{font-size:var(--t-n,1.3rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:4px}
-.acd .cdr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:var(--fs-sm);color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
-.acd .cdr b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.acd .cdr b.pos,.acd .cdv.pos{color:var(--pos)}
-.acd .cdr b.neg,.acd .cdv.neg{color:var(--neg)}
-@media(max-width:760px){html body #app .ath .tabs2.acg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ccd .cdb{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+.ccd .cdl{flex:none;width:30px;height:30px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
+.ccd .cdi{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acf);font-weight:800}
+.ccd .cdbn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-md);font-weight:700}
+.ccd .cdbn.e{font-weight:400;font-style:italic;color:var(--mute)}
+.ccd .cdn{font-size:var(--fs-md);font-weight:600;color:color-mix(in srgb,var(--mute) 68%,var(--ink));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccd .cdk{font-size:var(--fs-sm);color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
+.ccd .cdv{font-size:var(--t-n,1.3rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:4px}
+.ccd .cdr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:var(--fs-sm);color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
+.ccd .cdr b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ccd .cdr b.pos,.ccd .cdv.pos{color:var(--pos)}
+.ccd .cdr b.neg,.ccd .cdv.neg{color:var(--neg)}
+</style>
+
+<script>
+/* Onglet Comptes : 4 cartes avec tous les soldes (surveillance directe de la page) */
+(()=>{
+"use strict";
+if(window.__accCards2)return;
+window.__accCards2=1;
+const app=document.getElementById("app");
+if(!app)return;
+const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
+const ini=s=>(String(s||"").trim().charAt(0)||"?").toUpperCase();
+const sum=l=>l.reduce((s,t)=>s+t.v,0),cl=n=>n>0?"pos":n<0?"neg":"";
+const mo=n=>eur2(n).replace("-","−");
+
+function build(){
+  if(T!=="acc")return;
+  const ath=app.querySelector(".ath"),row=ath&&ath.querySelector(".tabs2");
+  if(!row)return;
+  const bals=ath.querySelector(".bals"),sec=bals&&bals.closest("section");
+  if(sec)sec.style.display="none";
+  const td=today(),n0=new Date(),lim=iso(new Date(n0.getFullYear(),n0.getMonth()+1,0));
+  const h=S.acc.map((a,i)=>{
+    const o=S.tx.filter(t=>t.acc===a.id),
+      j=sum(o.filter(t=>t.date<=td)),p=sum(o.filter(t=>t.date<=lim)),
+      pt=sum(o.filter(t=>t.p)),np=sum(o.filter(t=>!t.p)),on=a.id===AI;
+    const lg=okLogo(a.logo)?`<img class="cdl" src="${esc(a.logo)}" alt="">`:`<span class="cdi" aria-hidden="true">${esc(ini(a.bank||a.name))}</span>`;
+    return `<button type="button" class="t${i} ccd${on?" on":""}" data-acc="${a.id}"${on?' aria-current="true"':""}>`
+      +`<span class="cdb">${lg}<span class="cdbn${a.bank?"":" e"}">${a.bank?esc(a.bank):"Banque non renseignée"}</span></span>`
+      +`<span class="cdn">${esc(a.name)}</span>`
+      +`<span class="cdk">Solde du jour</span><span class="cdv ${cl(j)}">${mo(j)}</span>`
+      +`<span class="cdr"><span>Fin de mois</span><b class="${cl(p)}">${mo(p)}</b></span>`
+      +`<span class="cdr"><span>Solde pointé</span><b class="${cl(pt)}">${mo(pt)}</b></span>`
+      +`<span class="cdr"><span>Solde non pointé</span><b class="${cl(np)}">${mo(np)}</b></span>`
+      +`</button>`;
+  }).join("");
+  const key=AI+"|"+S.acc.length+"|"+h;
+  if(row.dataset.k===key&&row.classList.contains("ccg"))return;
+  row.dataset.k=key;
+  row.className="tabs2 ccg";
+  row.style.gridTemplateColumns=matchMedia("(max-width:760px)").matches?"repeat(2,minmax(0,1fr))":"repeat("+S.acc.length+",minmax(0,1fr))";
+  row.innerHTML=h;
+}
+
+new MutationObserver(build).observe(app,{childList:true,subtree:true});
+addEventListener("resize",()=>{const r=app.querySelector(".tabs2.ccg");if(r)r.dataset.k="";build()});
+build();
+})();
+</script>
 
 /* ===== Barre latérale : tout tient à l'écran, sans défilement ===== */
 @media(min-width:900px){
