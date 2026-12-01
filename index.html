@@ -7346,66 +7346,7 @@ html body #pqhl{flex:none!important;max-height:72vh;overflow:auto!important;padd
   html body .pq-r{grid-template-columns:100px minmax(0,1fr) 130px auto;grid-template-areas:"d m a x";gap:4px 16px;align-items:center}
 }
 </style>
-<style id="sb-rechercher-bas">
-/* Ordre : marque → Suivre → Planifier → Organiser → Rechercher + champ → pied de barre */
-html body nav#tabs .sbg[data-g="0"]{order:40}
-html body nav#tabs .gs{order:41;margin:4px 0 6px}
 
-/* Trait de séparation identique à celui entre Statistiques et Planifier */
-@media(min-width:1280px){
-  html body nav#tabs .sbg[data-g="0"]{margin-top:14px;padding:18px 12px 6px;border-top:1px solid var(--line)}
-}
-/* Rail d'icônes : même trait fin que les autres groupes */
-@media(min-width:900px) and (max-width:1279px){
-  html body nav#tabs .sbg[data-g="0"]{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
-}
-
-/* Trait entre « Point bas du budget » et « À faire » */
-html body .sbd{border-top:1px solid var(--line);padding-top:16px}
-</style>
-
-<script>
-/* Déplace « Rechercher » après « Organiser » (ordre du DOM = ordre du clavier) */
-(()=>{
-"use strict";
-const nav=document.getElementById("tabs"),mq=matchMedia("(max-width:899px)");
-const gs=document.querySelector(".gs"),t=nav&&nav.querySelector('.sbg[data-g="0"]'),f=document.getElementById("sbf");
-if(!nav||!gs||!t||!f||window.__rechBas)return;
-window.__rechBas=1;
-const inp=gs.querySelector("#gsq");
-
-function relocate(){
-  if(mq.matches)return;                 /* mobile : le champ reste dans l'en-tête */
-  nav.insertBefore(t,f);nav.insertBefore(gs,f);
-  pos();
-}
-/* La liste de résultats s'ouvre à droite de la barre, sans dépasser le bas de l'écran */
-function pos(){
-  if(mq.matches)return;
-  const n=nav.getBoundingClientRect(),g=gs.getBoundingClientRect();
-  gs.style.setProperty("--gdl",Math.round(n.right+8)+"px");
-  gs.style.setProperty("--gdt",Math.max(16,Math.min(Math.round(g.top),innerHeight-420))+"px");
-}
-mq.addEventListener?mq.addEventListener("change",relocate):mq.addListener(relocate);
-["focus","input"].forEach(ev=>inp.addEventListener(ev,pos));
-addEventListener("resize",pos);nav.addEventListener("scroll",pos);
-relocate();
-})();
-</script>
-
- <style id="sb-trait-loupe-solde">
-/* Trait entre le champ de recherche (loupe) et le bloc « Solde du jour » */
-@media(min-width:900px){
-  html body #sbf{
-    border-top:1px solid var(--line);
-    margin-top:auto;
-    padding-top:18px;
-  }
-}
-/* Écran bas ou rail d'icônes : même trait, un peu plus serré */
-@media(min-width:900px) and (max-width:1279px){
-  html body #sbf{margin:8px 10px 0;padding-top:10px}
-}
 </style>
 </body>
 </html>
