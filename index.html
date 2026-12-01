@@ -6840,7 +6840,138 @@ html nav#tabs .sbf button:hover{transform:none}
 </style>
 
 <script>
-/* Barre latérale : pied de barre (solde du jour, à faire, outils), pastilles */
+<!-- ============================================================
+  VERSION 2 : REMPLACE entièrement le bloc « barre_laterale_plus » précédent
+  (supprimez l'ancien <style id="sbp-css"> et son <script>, puis collez ceci).
+  À coller TOUT À LA FIN de votre fichier, juste avant </body>,
+  après le dernier <script> (celui des « Finitions »).
+
+  Nouveautés :
+  - items et groupes aérés ; pied de barre aéré
+  - « Solde du jour » réduit de moitié (sans mini-courbe)
+  - nouveau bloc « Point bas du budget » : solde cumulé budgétaire le plus bas, toutes années
+  Couleurs des 3 groupes : variables --g1 / --g2 / --g3 ci-dessous.
+============================================================ -->
+<style id="sbp-css">
+/* ---------- Couleurs des groupes (clair / sombre) ---------- */
+:root{--g1:#0f766e;--g2:#b45309;--g3:#6d4fb5;--g-on:#fff}
+:root[data-theme="dark"]{--g1:#5fd0c4;--g2:#f0b35c;--g3:#b9a3f0;--g-on:#10161d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#5fd0c4;--g2:#f0b35c;--g3:#b9a3f0;--g-on:#10161d}}
+
+html nav#tabs button[data-tab="dash"],html nav#tabs button[data-tab="acc"],html nav#tabs button[data-tab="stats"]{--gc:var(--g1)}
+html nav#tabs button[data-tab="bud"],html nav#tabs button[data-tab="ech"],html nav#tabs button[data-tab="act"],html nav#tabs button[data-tab="pre"]{--gc:var(--g2)}
+html nav#tabs button[data-tab="lst"],html nav#tabs button[data-tab="sav"]{--gc:var(--g3)}
+nav#tabs .sbg[data-g="1"]{--gg:var(--g1)}nav#tabs .sbg[data-g="2"]{--gg:var(--g2)}nav#tabs .sbg[data-g="3"]{--gg:var(--g3)}
+
+/* ---------- Fond de barre, marque ---------- */
+html nav#tabs{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 55%);gap:3px}
+nav#tabs .sbb{padding-bottom:16px}
+nav#tabs .sbb svg{width:32px;height:32px;padding:4px;border-radius:9px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+
+/* ---------- Titres de groupes (aérés) ---------- */
+html nav#tabs .sbg{margin-top:14px;padding:18px 12px 6px;border-top:1px solid var(--line);font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+html nav#tabs .sbg[data-g="1"]{margin-top:2px;border-top:0;padding-top:8px}
+nav#tabs .sbg::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--gg);vertical-align:1px}
+
+/* ---------- Items : icône en pastille colorée (aérés) ---------- */
+html nav#tabs button[data-tab]{
+  min-height:50px;padding:8px 10px 8px 8px;gap:12px;border-radius:12px;
+  color:color-mix(in srgb,var(--ink) 78%,var(--surface));font-weight:600;
+}
+html nav#tabs button[data-tab]::after{
+  content:"";position:absolute;left:8px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:10px;
+  background:color-mix(in srgb,var(--gc) 14%,var(--surface));z-index:0;transition:background-color .15s;
+}
+html nav#tabs button[data-tab]::before{
+  position:relative;z-index:1;width:32px;height:32px;background:var(--gc);
+  -webkit-mask:var(--ic) center/18px 18px no-repeat;mask:var(--ic) center/18px 18px no-repeat;
+}
+html nav#tabs button[data-tab]:hover:not(.on){background:color-mix(in srgb,var(--gc) 9%,var(--surface));color:var(--ink);transform:translateX(2px)}
+html nav#tabs button[data-tab]:hover:not(.on)::after{background:color-mix(in srgb,var(--gc) 24%,var(--surface))}
+html nav#tabs button[data-tab].on{background:var(--gc);color:var(--g-on);font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--gc) 35%,transparent)}
+html nav#tabs button[data-tab].on::after{background:color-mix(in srgb,var(--g-on) 22%,transparent)}
+html nav#tabs button[data-tab].on::before{background:var(--g-on)}
+
+/* Pastilles : sauvegarde à faire, opérations non pointées */
+html nav#tabs button[data-tab] .warn{margin-left:auto;font-size:.8rem;color:var(--neg)}
+html nav#tabs button[data-tab].on .warn{color:var(--g-on)}
+.nbd{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:.68rem;font-weight:800;background:color-mix(in srgb,var(--gc) 18%,var(--surface));color:var(--ink)}
+html nav#tabs button[data-tab].on .nbd{background:color-mix(in srgb,var(--g-on) 26%,transparent);color:var(--g-on)}
+
+/* ---------- Pied de barre (aéré) ---------- */
+.sbf{order:90;margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.sbl{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+
+/* Solde du jour : réduit de moitié, sans courbe */
+.sbc{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));cursor:pointer;color:var(--ink)}
+.sbc:hover{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.sbc .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sbc .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .v{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbc .v.pos{color:var(--pos)}.sbc .v.neg{color:var(--neg)}
+.sbc .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .f b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Point bas du budget */
+.sbp{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;cursor:pointer;color:var(--ink);
+  --pc:var(--pos);border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));background:color-mix(in srgb,var(--pc) 10%,var(--surface))}
+.sbp.n{--pc:var(--neg)}
+.sbp:hover{background:color-mix(in srgb,var(--pc) 17%,var(--surface))}
+.sbp .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sbp .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbp .y{font-size:var(--t-s,.7rem);font-weight:800;color:var(--pc)}
+.sbp .v{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pc)}
+.sbp .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+
+/* À faire */
+.sbd{display:flex;flex-direction:column;gap:2px}
+.sbd .t{padding:0 6px 8px;font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbi{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-radius:10px;font-size:var(--t-b,.8rem);line-height:1.35;color:var(--ink);cursor:pointer}
+.sbi:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.sbi i{flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%;background:var(--accent)}
+.sbi.w i{background:var(--warn,#8a4b08)}.sbi.ok{cursor:default;color:var(--pos)}.sbi.ok i{background:var(--pos)}
+
+/* Outils */
+.sbt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+html nav#tabs .sbf button{position:static;display:inline-flex;align-items:center;gap:8px;order:0;width:auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:none;font-weight:600;transform:none}
+html nav#tabs .sbf button::before,html nav#tabs .sbf button::after{content:none}
+html nav#tabs .sbf button.ib{width:40px;padding:0;justify-content:center;border-radius:50%}
+html nav#tabs .sbf #syb{flex:1 1 100%;justify-content:flex-start}
+html nav#tabs .sbf button:hover{transform:none}
+
+/* Écran bas : le bloc « À faire » se masque pour que tout le reste tienne */
+@media(min-width:900px) and (max-height:860px){.sbd{display:none}.sbf{gap:12px}}
+
+/* ---------- Rail d'icônes (900–1279 px) ---------- */
+@media(min-width:900px) and (max-width:1279px){
+  html nav#tabs button[data-tab]{padding:0;width:48px;height:44px;min-height:0;justify-content:center;font-size:0}
+  html nav#tabs button[data-tab]::after{left:50%;margin-left:-16px}
+  html nav#tabs button[data-tab]:hover:not(.on){transform:none}
+  html nav#tabs .sbg{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
+  html nav#tabs .sbg[data-g="1"]{border-top:1px solid var(--line)}
+  nav#tabs .sbg::before{display:none}
+  .nbd{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .sbc,.sbp,.sbd{display:none}
+  .sbt{border-top:0;flex-direction:column;padding-top:0}
+  html nav#tabs .sbf #syb{flex:none;width:40px;padding:0;justify-content:center}
+  html nav#tabs .sbf #syb .sl{display:none}
+}
+
+/* ---------- Barre du bas (< 900 px) ---------- */
+@media(max-width:899px){
+  html nav#tabs{background:var(--surface)}
+  html nav#tabs button[data-tab]{min-height:0;padding:4px 8px;gap:2px;font-size:.7rem}
+  html nav#tabs button[data-tab]::after{display:none}
+  html nav#tabs button[data-tab]::before{width:22px;height:22px;-webkit-mask-size:contain;mask-size:contain}
+  html nav#tabs button[data-tab]:hover:not(.on){transform:none}
+  html nav#tabs button[data-tab].on{box-shadow:none}
+  .nbd{position:absolute;top:2px;right:10px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .sbf{display:none}
+}
+</style>
+
+<script>
+/* Barre latérale : pied de barre (solde du jour, point bas du budget, à faire, outils), pastilles */
 (()=>{
 "use strict";
 const nav=document.getElementById("tabs"),hd=document.querySelector("header");
@@ -6849,7 +6980,7 @@ const q=s=>document.querySelector(s);
 
 /* ---------- Structure du pied de barre ---------- */
 const f=document.createElement("div");f.id="sbf";f.className="sbf";
-f.innerHTML=`<div class="sbc" id="sbc" role="button" tabindex="0" data-go="dash" aria-label="Solde total du jour, ouvrir le tableau de bord"></div><div class="sbd" id="sbd" aria-label="À faire"></div><div class="sbt" id="sbt"></div>`;
+f.innerHTML=`<div class="sbc" id="sbc" role="button" tabindex="0" data-go="dash" aria-label="Solde total du jour, ouvrir le tableau de bord"></div><div class="sbp" id="sbp" role="button" tabindex="0" hidden></div><div class="sbd" id="sbd" aria-label="À faire"></div><div class="sbt" id="sbt"></div>`;
 nav.appendChild(f);
 const tbox=f.querySelector("#sbt");
 
@@ -6865,22 +6996,18 @@ place();
 
 /* ---------- Données ---------- */
 const sum=l=>l.reduce((s,t)=>s+t.v,0),cc=n=>n>0?"pos":n<0?"neg":"";
-const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const fe=a=>eur(Math.round(a)).replace("-","−");
 let KEY="";
 
-function spark(){
-  const td=today(),start=day(29),m={};let base=0;
-  S.tx.forEach(t=>{if(t.date<start)base+=t.v;else if(t.date<=td)m[t.date]=(m[t.date]||0)+t.v});
-  const v=[];let r=base;
-  for(let i=29;i>=0;i--){r+=m[day(i)]||0;v.push(r)}
-  const mn=Math.min(...v),mx=Math.max(...v),sp=mx-mn;
-  const pts=v.map((a,i)=>(i*200/29).toFixed(1)+","+(sp?(4+(1-(a-mn)/sp)*26):17).toFixed(1));
-  return `<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0,34 L${pts.join(" L")} L200,34 Z"/><polyline class="ln" points="${pts.join(" ")}"/></svg>`;
+/* Point bas : solde cumulé budgétaire (fin d'année) le plus bas, toutes années confondues */
+function lowPoint(){
+  if(typeof cumulBudgetAnnees!=="function")return null;
+  const D=cumulBudgetAnnees();if(!D.length)return null;
+  return D.reduce((m,d)=>d.v<m.v?d:m,D[0]);
 }
 
 function todo(){
-  const L=[],n0=new Date(),td=today();
-  /* prêts : échéance proche ou dépassée */
+  const L=[],td=today();
   try{
     const lim=typeof tset==="function"?tset("pre","due",7):7;
     prGroups().filter(g=>g.bal&&g.due).forEach(g=>{
@@ -6888,16 +7015,13 @@ function todo(){
       if(n<=lim)L.push({p:n<0?0:1,w:1,go:"pre",t:n<0?`Prêt ${esc(g.name)} : en retard de ${-n} j`:n===0?`Prêt ${esc(g.name)} : échéance aujourd’hui`:`Prêt ${esc(g.name)} : échéance dans ${n} j`});
     });
   }catch(e){}
-  /* abonnements : fin d'engagement dans moins de 30 jours */
   (S.abo||[]).forEach(a=>{
     if(!a.end)return;const n=aboDays(a.end);
     if(n>=0&&n<=30){const t=S.tiers.find(x=>x.id===a.tier);L.push({p:2,w:1,go:"dash",t:`${esc(t?t.name:"Abonnement")} : fin d’engagement dans ${n} j`})}
   });
-  /* opérations non pointées */
   const per={};S.tx.forEach(t=>{if(!t.p&&t.date<=td)per[t.acc]=(per[t.acc]||0)+1});
   const np=Object.values(per).reduce((a,b)=>a+b,0);
   if(np){const best=Object.keys(per).sort((a,b)=>per[b]-per[a])[0];L.push({p:3,go:"acc:"+best,t:`${np} opération(s) non pointée(s)`})}
-  /* sauvegarde */
   const d=typeof tset==="function"?+tset("sav","days",30):30;
   if(d>0&&S.tx.length&&(!S.lastBackup||Date.now()-new Date(S.lastBackup)>d*864e5))L.push({p:4,w:1,go:"sav",t:S.lastBackup?"Sauvegarde ancienne : pensez à exporter":"Aucune sauvegarde effectuée"});
   L.sort((a,b)=>a.p-b.p);
@@ -6907,12 +7031,18 @@ function todo(){
 function refresh(){
   try{
     const td=today(),n=new Date(),lim=iso(new Date(n.getFullYear(),n.getMonth()+1,0)),
-      j=sum(S.tx.filter(t=>t.date<=td)),p=sum(S.tx.filter(t=>t.date<=lim)),sp=spark(),td2=todo();
-    const key=JSON.stringify([j,p,sp,td2.html,td2.np]);
+      j=sum(S.tx.filter(t=>t.date<=td)),p=sum(S.tx.filter(t=>t.date<=lim)),td2=todo(),lo=lowPoint();
+    const key=JSON.stringify([j,p,lo,td2.html,td2.np]);
     if(key===KEY)return;KEY=key;
-    q("#sbc").innerHTML=`<span class="l">Solde du jour</span><b class="v ${cc(j)}">${eur2(j)}</b>${sp}<span class="f">Fin de mois : <b class="${cc(p)}">${eur2(p)}</b></span>`;
+    q("#sbc").innerHTML=`<div class="r"><span class="l">Solde du jour</span><b class="v ${cc(j)}">${eur2(j)}</b></div><span class="f">Fin de mois : <b class="${cc(p)}">${eur2(p)}</b></span>`;
+    const sp=q("#sbp");
+    if(lo){
+      const neg=lo.v<0;
+      sp.hidden=false;sp.className="sbp"+(neg?" n":"");sp.dataset.low=lo.y;
+      sp.setAttribute("aria-label",`Point bas du budget : ${fe(lo.v)} en ${lo.y}. Ouvrir le budget annuel de ${lo.y}`);
+      sp.innerHTML=`<div class="r"><span class="l">Point bas du budget</span><span class="y">${neg?"▼ ":""}${lo.y}</span></div><b class="v">${fe(lo.v)}</b><span class="f">Solde cumulé budgétaire le plus bas</span>`;
+    }else sp.hidden=true;
     q("#sbd").innerHTML=`<div class="t">À faire</div>${td2.html}`;
-    /* pastille sur « Comptes » */
     const b=nav.querySelector('[data-tab="acc"]');
     if(b){let s=b.querySelector(".nbd");
       if(td2.np){if(!s){s=document.createElement("span");s.className="nbd";b.appendChild(s)}s.textContent=td2.np>99?"99+":td2.np;s.setAttribute("aria-label",td2.np+" non pointée(s)")}
@@ -6926,20 +7056,32 @@ function go(x){
   else T=x;
   draw();
 }
-f.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+function openYear(y){
+  const n=new Date();
+  Y=Math.max(2026,Math.min(2045,+y));T="bud";
+  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
+  draw();scrollTo(0,0);
+}
+f.addEventListener("click",e=>{
+  const l=e.target.closest("[data-low]");if(l){openYear(l.dataset.low);return}
+  const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);
+});
 f.addEventListener("keydown",e=>{
   if(e.key!=="Enter"&&e.key!==" ")return;
-  const g=e.target.closest&&e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}
+  const t=e.target.closest&&e.target.closest("[data-low],[data-go]");if(!t)return;
+  e.preventDefault();t.dataset.low?openYear(t.dataset.low):go(t.dataset.go);
 });
 
 /* ---------- Mise à jour ---------- */
 const od=draw;
 window.draw=draw=function(){const r=od.apply(this,arguments);KEY="";refresh();return r};
-let raf=0;
+let tm=0;
 const app=document.getElementById("app");
-if(app)new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;refresh()})}).observe(app,{childList:true,subtree:true});
+if(app)new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(refresh,150)}).observe(app,{childList:true,subtree:true});
 refresh();
 })();
+</script>
+
 </script>
 
 </body>
