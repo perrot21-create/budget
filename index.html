@@ -7490,6 +7490,79 @@ if(typeof T!=="undefined"&&T==="set")drawSet();
 })();
 </script>
 </style>
+ <style id="ecart-entete-logos">
+/* 1. Recherche → contenu : même écart que entre deux blocs (--ecart, réglable comme avant) */
+html body header{margin-bottom:calc(var(--ecart,22px) - 10px)!important}
+html body #bk:not(:empty){margin-bottom:var(--ecart,22px)}
+html body #bk .bkb{margin-bottom:0}
+
+/* 3. Les 4 comptes centrés sur la ligne */
+html body #app .tabs2{justify-content:center;margin-bottom:var(--ecart,22px)}
+
+/* 2. Logos dans Réglages */
+.lgrow .lgp{flex:none;width:36px;height:36px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
+.lgrow .lgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<script>
+/* Comptes : boutons de logo retirés de l'onglet, déplacés dans Réglages > Comptes */
+(()=>{
+"use strict";
+if(window.__lgSet||typeof drawAcc!=="function"||typeof drawSet!=="function")return;
+window.__lgSet=1;
+const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
+let TG=-1;
+
+/* Onglet Comptes : on retire les boutons ajoutés précédemment */
+const oa=drawAcc;
+drawAcc=function(){
+  oa.apply(this,arguments);
+  document.querySelectorAll("#lgadd,#lgdel,#lgfile").forEach(e=>e.remove());
+};
+
+/* Réglages > Comptes : un logo par compte */
+const ds=drawSet;
+drawSet=function(){
+  ds.apply(this,arguments);
+  const h2=document.querySelector(".setr h2");
+  if(!h2||h2.textContent.trim()!=="Comptes"||document.getElementById("lgset"))return;
+  const html=`<div id="lgset"><h3>Logo de la banque de chaque compte</h3>`
+   +S.acc.map((a,i)=>`<div class="crow lgrow">${okLogo(a.logo)?`<img class="lgp" src="${esc(a.logo)}" alt="">`:`<span class="lgp" aria-hidden="true"></span>`}<span class="lgn">${esc(a.name)}${a.bank?' <small class="sub">· '+esc(a.bank)+'</small>':""}</span><button type="button" data-lgs="${i}">${okLogo(a.logo)?"Changer le logo":"Ajouter un logo"}</button><button type="button" data-lgx="${i}"${okLogo(a.logo)?"":" disabled"} aria-label="Retirer le logo de ${esc(a.name)}">Retirer</button></div>`).join("")
+   +`<input type="file" id="lgsfile" accept="image/*" hidden><p class="sub">Image PNG, JPG ou SVG. Le logo s’affiche sur le bouton du compte et sur sa carte du tableau de bord.</p></div>`;
+  const h=[...document.querySelectorAll(".setr h3")].find(x=>/^Apparence de cet onglet/.test(x.textContent));
+  if(h)h.insertAdjacentHTML("beforebegin",html);else h2.closest("section").insertAdjacentHTML("beforeend",html);
+};
+
+document.addEventListener("click",e=>{
+  let b=e.target.closest&&e.target.closest("[data-lgs]");
+  if(b){TG=+b.dataset.lgs;document.getElementById("lgsfile").click();return}
+  b=e.target.closest&&e.target.closest("[data-lgx]");
+  if(b){const a=S.acc[+b.dataset.lgx];if(!a)return;const sn=snap();delete a.logo;save();drawSet();toast("Logo retiré",undoTo(sn))}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id!=="lgsfile")return;
+  const f=e.target.files&&e.target.files[0];e.target.value="";
+  const a=S.acc[TG];if(!f||!a)return;
+  if(f.size>5e6){toast("Image trop lourde (5 Mo maximum)");return}
+  const r=new FileReader();
+  r.onerror=()=>toast("Lecture de l’image impossible");
+  r.onload=()=>{
+    const im=new Image();
+    im.onerror=()=>toast("Image illisible");
+    im.onload=()=>{
+      let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)w=h=96;
+      const m=Math.max(w,h),k=f.type==="image/svg+xml"?96/m:Math.min(1,96/m),cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
+      try{cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+        const sn=snap();a.logo=cv.toDataURL("image/png");save();drawSet();toast("Logo enregistré",undoTo(sn))}
+      catch(err){toast("Image illisible")}
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+if(typeof T!=="undefined"&&(T==="acc"||T==="set"))draw();
+})();
+</script>
 </body>
 </html>
 
