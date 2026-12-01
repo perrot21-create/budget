@@ -679,7 +679,7 @@ function fillFilters(all){
   mk("fpa","Tous les moyens de paiement",PAY.filter(p=>all.some(t=>t.pay===p)).map(p=>[p,p]),FL.y);
   FL.m=$("#fmo").value;FL.t=$("#fti").value;FL.c=$("#fca").value;FL.s=$("#fsu").value;FL.y=$("#fpa").value;
 }
-const PAY=["Carte bancaire","Virement","Virement inter-compte","Prélèvement","Chèque","Espèces","Autre"],VIC="Virement inter-compte";
+const PAY=["Carte bancaire","Virement","Prélèvement","Chèque","Espèces","Autre"];
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const setPt=v=>{const b=$("#opt");b.classList.toggle("on",!!v);b.setAttribute("aria-pressed",!!v)};
 const accTabs=()=>`<div class="tabs2" role="group" aria-label="Comptes">${S.acc.map((x,i)=>`<button class="t${i}${x.id===AI?" on":""}" data-acc="${x.id}"${x.id===AI?' aria-current="true"':""}>${esc(x.name)}</button>`).join("")}</div>`;
@@ -857,7 +857,7 @@ function goMonth(i){const w=$("#bt"),n=new Date(),m=i??(Y===n.getFullYear()?n.ge
 function drawBud(first){
   S.cats.forEach(c=>{if(c.subs.length&&CL[c.id]===undefined)CL[c.id]=true});
   const A={};
-  S.tx.forEach(t=>{if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==Y)return;const k=t.cat+":"+(t.sub||""),m=+t.date.slice(5,7)-1;(A[k]=A[k]||Array(12).fill(0))[m]+=kindOf(t.cat)==="rev"?t.v:-t.v});
+  S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==Y)return;const k=t.cat+":"+(t.sub||""),m=+t.date.slice(5,7)-1;(A[k]=A[k]||Array(12).fill(0))[m]+=kindOf(t.cat)==="rev"?t.v:-t.v});
   const B=(k,m)=>(S.budget[Y+"|"+k]||[])[m]||0,R=(k,m)=>(A[k]||[])[m]||0,E=(k,m,kd)=>(kd==="rev"?1:-1)*(R(k,m)-B(k,m));
   const cmc=m=>(m%2?" mp":" mi")+(m>0&&m%3===0?" q":""),M=[...Array(12).keys()],fe=n=>f(n)+"\u202f€",fm=n=>n?fe(n):"–",fx=n=>{n=Math.round(n);return n>0?"+"+fe(n):fm(n)},sg=n=>n>0?"pos":n<0?"neg":"",ng=n=>n>0?"pos":n<0?"neg":"",no=()=>"";
   const nc=1+M.reduce((s,m)=>s+(CM[m]?3:1),0)+(CA?4:2);
@@ -906,7 +906,7 @@ function drawBud(first){
   const NOW=new Date(),trig=(y,m)=>NOW>=new Date(y,m,1);
   const yearArr=y=>{const rb=Array(12).fill(0),db=Array(12).fill(0),ra=Array(12).fill(0),da=Array(12).fill(0);
     lf.forEach(l=>{const a=S.budget[y+"|"+l.key]||[];M.forEach(m=>{(l.kd==="rev"?rb:db)[m]+=+a[m]||0})});
-    S.tx.forEach(t=>{if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==y)return;const k=t.cat+":"+(t.sub||"");if(!valid.has(k))return;const m=+t.date.slice(5,7)-1;if(kindOf(t.cat)==="rev")ra[m]+=t.v;else da[m]-=t.v});
+    S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==y)return;const k=t.cat+":"+(t.sub||"");if(!valid.has(k))return;const m=+t.date.slice(5,7)-1;if(kindOf(t.cat)==="rev")ra[m]+=t.v;else da[m]-=t.v});
     return{rb,db,ra,da}};
   const chain=(y,s0,r0)=>{const d=yearArr(y),op=[],rc=[];
     M.forEach(m=>{op[m]=m===0?(trig(y,0)?r0:s0):(trig(y,m)?rc[m-1]:op[m-1]+d.rb[m-1]-d.db[m-1]);rc[m]=(m===0?r0:rc[m-1])+d.ra[m]-d.da[m]});
@@ -914,7 +914,7 @@ function drawBud(first){
   let bs=carry,rs=carry;
   for(let y=2026;y<Y;y++){const c=chain(y,bs,rs);bs=c.endB;rs=c.endR}
   const cY=chain(Y,bs,rs),op=cY.op,rcum=cY.rc,run=cY.endB;carry=op[0];
-  const TT={};S.tx.forEach(t=>{if(t.pay===VIC||+t.date.slice(0,4)!==Y)return;const k=t.tier||"",m=+t.date.slice(5,7)-1;(TT[k]=TT[k]||Array(12).fill(0))[m]+=t.v});
+  const TT={};S.tx.forEach(t=>{if(+t.date.slice(0,4)!==Y)return;const k=t.tier||"",m=+t.date.slice(5,7)-1;(TT[k]=TT[k]||Array(12).fill(0))[m]+=t.v});
   const tl=Object.keys(TT).map(k=>({n:k?(S.tiers.find(x=>x.id===k)||{name:"Tiers supprimé"}).name:"Sans tiers",v:TT[k],t:TT[k].reduce((a,b)=>a+b,0)})).sort((a,b)=>a.t-b.t);
   const tiersRows=tl.length?secRow("sec k-syn tier",`<button class="tg" data-tt="1" aria-expanded="${!CT}" aria-label="Ouvrir ou fermer le classement par tiers">${CT?"▸":"▾"}</button> Classement par tiers`)+(CT?"":tl.map((r,i)=>`<tr class="tz${i%2}"><td class="nm">${i+1}. ${esc(r.n)}</td>${M.map(m=>`<td class="g ${sg(r.v[m])}${m>0&&m%3===0?" q":""}">${fm(r.v[m])}</td>${CM[m]?"<td class=\"v\"></td><td class=\"v\"></td>":""}`).join("")}<td class="g ga tt ${sg(r.t)}">${fm(r.t)}</td>${CA?`<td class="v"></td><td class="v"></td>`:""}<td class="v"></td></tr>`).join("")):"";
   const rowB=(name,cls,v,ann,rv)=>`<tr class="${cls}"><td class="nm">${name}</td>${M.map(m=>`<td class="g ${ng(v[m])}${cmc(m)}">${fe(Math.round(v[m]))}</td>${CM[m]?(rv?`<td class="v ri ${ng(rv[m])}${cmc(m)}">${fe(rv[m])}</td><td class="v ${ng(rv[m]-v[m])}${cmc(m)}">${fe(Math.round(rv[m]-v[m]))}</td>`:`<td class="v${cmc(m)}"></td><td class="v${cmc(m)}"></td>`):""}`).join("")}<td class="g ga tt ${ng(ann)}">${fe(Math.round(ann))}</td>${CA?(rv?`<td class="v ri tt ${ng(rv[11])}">${fe(rv[11])}</td><td class="v tt ${ng(rv[11]-ann)}">${fe(Math.round(rv[11]-ann))}</td><td class="v"></td>`:'<td class="v"></td><td class="v"></td><td class="v"></td>'):'<td class="v"></td>'}</tr>`;
@@ -2609,7 +2609,7 @@ const num=el=>{if(!el)return NaN;const i=el.querySelector("input");let t=String(
 
 function maps(){
   const R={},B={},add=(o,k,m,v)=>{(o[k]=o[k]||Array(12).fill(0))[m]+=v};
-  S.tx.forEach(t=>{if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==y)return;const m=+t.date.slice(5,7)-1,v=kindOf(t.cat)==="rev"?t.v:-t.v;add(R,t.cat+":"+(t.sub||""),m,v);add(R,t.cat,m,v)});
+  S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==Y)return;const m=+t.date.slice(5,7)-1,v=kindOf(t.cat)==="rev"?t.v:-t.v;add(R,t.cat+":"+(t.sub||""),m,v);add(R,t.cat,m,v)});
   for(const key in S.budget){const[y,k]=key.split("|");if(+y!==Y)continue;const c=k.split(":")[0];(S.budget[key]||[]).forEach((v,m)=>{add(B,k,m,+v||0);add(B,c,m,+v||0)})}
   return{R,B};
 }
@@ -3110,7 +3110,7 @@ function period(s){
 }
 function filt(s,a,b){
   const A=new Set(s.accs),C=new Set(s.cats),T2=new Set(s.tiers);
-  return S.tx.filter(t=>t.pay!==VIC&&(!A.size||A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||"_")))
+  return S.tx.filter(t=>(!A.size||A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||"_")))
     .sort((x,y)=>y.date.localeCompare(x.date));
 }
 function groups(ops,by){
@@ -3350,7 +3350,7 @@ const cutoff=s=>{const cy=new Date().getFullYear();return s.same&&(s.a===cy||s.b
 const cutLbl=c=>c.slice(3)+"/"+c.slice(0,2);
 function ops(s,y,cut){
   const A=new Set(s.accs),Cs=new Set(s.cats),Ts=new Set(s.tiers);
-  return S.tx.filter(t=>t.pay!==VIC&&+t.date.slice(0,4)===y&&(!cut||t.date.slice(5)<=cut)&&(!A.size||A.has(t.acc))&&(!Cs.size||Cs.has(t.cat))&&(!Ts.size||Ts.has(t.tier||"_")));
+  return S.tx.filter(t=>+t.date.slice(0,4)===y&&(!cut||t.date.slice(5)<=cut)&&(!A.size||A.has(t.acc))&&(!Cs.size||Cs.has(t.cat))&&(!Ts.size||Ts.has(t.tier||"_")));
 }
 const gid=(by,t)=>by==="cat"?(t.cat||"_"):(t.tier||"_");
 const sid=(by,t)=>by==="cat"?(t.sub||""):(t.cat||"_");
@@ -5480,7 +5480,7 @@ const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur2(Math.abs(r2(v))),fe=a=>eur(Math
 
 /* ---------- Règles communes ---------- */
 const subEx=(cid,sid)=>{if(!sid)return false;const c=S.cats.find(x=>x.id===cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
-const isEx=t=>t.pay===VIC||subEx(t.cat,t.sub);
+const isEx=t=>subEx(t.cat,t.sub);
 const keyEx=k=>{const p=k.split(":");return subEx(p[0],p[1])};
 const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
 const sel=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&!isEx(t));
@@ -6593,7 +6593,7 @@ function budData(){
     M.forEach(m=>{const v=+a[m]||0;(kd==="rev"?o.rb:o.db)[m]+=v;if(kd==="dep")o.catb[cid]=(o.catb[cid]||0)+v});
   });
   S.tx.forEach(t=>{
-    if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==Y||!valid.has(t.cat+":"+(t.sub||"")))return;
+    if(!t.cat||+t.date.slice(0,4)!==Y||!valid.has(t.cat+":"+(t.sub||"")))return;
     const m=+t.date.slice(5,7)-1;
     if(kindOf(t.cat)==="rev")o.ra[m]+=t.v;else{o.da[m]-=t.v;o.cat[t.cat]=(o.cat[t.cat]||0)-t.v}
   });
@@ -7320,550 +7320,7 @@ if(app)new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(refresh,150)}).o
 refresh();
 })();
 </script>
-<style id="pret-pleine-largeur">
-/* Prêts entre proches : proches sur toute la largeur (4 colonnes), Historique en dessous, comme dans Comptes */
 
-/* Plus de page verrouillée ni de hauteur fixe : la page défile normalement */
-html.pq-lock,html.pq-lock body{overflow:auto!important}
-html body .pq-root{height:auto!important;display:block}
-
-/* Une seule colonne : formulaire, proches et historique s'empilent sur toute la largeur */
-html body .pq-root>.pq-cols{display:flex!important;flex-direction:column;gap:24px;min-height:0}
-html body .pq-root .pq-lc{display:contents}
-html body .pq-root .pq-pn{flex:none!important;display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
-
-/* Les 4 proches côte à côte (2 par ligne sur écran moyen) */
-html body #pqc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:minmax(170px,auto)!important;flex:none!important;overflow:visible!important;padding-right:0!important}
-@media(min-width:1101px){
-  html body #pqc{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-}
-
-/* Historique : défilement interne comme le tableau des opérations de Comptes */
-html body #pqhl{flex:none!important;max-height:72vh;overflow:auto!important;padding-right:0!important}
-
-/* Historique : une ligne par opération sur toute la largeur */
-@media(min-width:900px){
-  html body .pq-r{grid-template-columns:100px minmax(0,1fr) 130px auto;grid-template-areas:"d m a x";gap:4px 16px;align-items:center}
-}
-</style>
-<style id="bk-logo-css">
-.tabs2 [data-acc]{display:inline-flex;align-items:center;gap:8px}
-.tabs2 .lgb{flex:none;width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:1px}
-.tabs2 .lgt{border-style:dashed;font-size:var(--fs-sm);color:var(--mute)}
-</style>
-<script>
-/* Onglet Comptes : logo de la banque dans les 4 boutons de comptes */
-(()=>{
-"use strict";
-if(window.__accLogoTab||typeof drawAcc!=="function")return;
-window.__accLogoTab=1;
-const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
-
-const od=drawAcc;
-drawAcc=function(){
-  od.apply(this,arguments);
-  /* retire le bloc « Banque » ajouté précédemment */
-  document.querySelectorAll(".bkrow").forEach(e=>e.remove());
-  const row=document.querySelector(".tabs2");if(!row)return;
-  /* logo de chaque banque dans son bouton */
-  row.querySelectorAll("[data-acc]").forEach(b=>{
-    const x=S.acc.find(z=>z.id===b.dataset.acc);if(!x)return;
-    b.innerHTML=(okLogo(x.logo)?`<img class="lgb" src="${esc(x.logo)}" alt="">`:"")+`<span>${esc(x.name)}${x.bank?' <small style="font-weight:400;opacity:.85">· '+esc(x.bank)+'</small>':""}</span>`;
-  });
-  /* import / retrait du logo du compte affiché */
-  const a=S.acc.find(x=>x.id===AI);if(!a)return;
-  row.insertAdjacentHTML("beforeend",
-   `<button type="button" class="lgt" id="lgadd" title="Choisir le logo de la banque pour « ${esc(a.name)} »">🖼 ${okLogo(a.logo)?"Changer le logo":"Ajouter le logo"}</button>`
-   +(okLogo(a.logo)?`<button type="button" class="lgt" id="lgdel" aria-label="Retirer le logo" title="Retirer le logo">✕</button>`:"")
-   +`<input type="file" id="lgfile" accept="image/*" hidden>`);
-};
-
-document.addEventListener("click",e=>{
-  if(e.target.closest("#lgadd")){document.getElementById("lgfile").click();return}
-  if(e.target.closest("#lgdel")){
-    const a=S.acc.find(x=>x.id===AI);if(!a)return;
-    const sn=snap();delete a.logo;save();draw();toast("Logo retiré",undoTo(sn));
-  }
-});
-document.addEventListener("change",e=>{
-  if(e.target.id!=="lgfile")return;
-  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
-  const a=S.acc.find(x=>x.id===AI);if(!a)return;
-  if(f.size>5e6){toast("Image trop lourde (5 Mo maximum)");return}
-  const r=new FileReader();
-  r.onerror=()=>toast("Lecture de l’image impossible");
-  r.onload=()=>{
-    const im=new Image();
-    im.onerror=()=>toast("Image illisible");
-    im.onload=()=>{
-      let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)w=h=96;
-      const m=Math.max(w,h),k=f.type==="image/svg+xml"?96/m:Math.min(1,96/m),cv=document.createElement("canvas");
-      cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
-      try{
-        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-        const sn=snap();a.logo=cv.toDataURL("image/png");save();draw();toast("Logo enregistré",undoTo(sn));
-      }catch(err){toast("Image illisible")}
-    };
-    im.src=r.result;
-  };
-  r.readAsDataURL(f);
-});
-
-if(typeof T!=="undefined"&&T==="acc")draw();
-})();
-</script>
-</script>
-<style id="ecart-uniforme">
-/* ===== LIGNE DE RÉGLAGE : changez uniquement cette valeur (22px par défaut) =====
-   Elle se règle aussi à la souris : Réglages > Général > Texte et formes > « Écart entre les blocs ». */
-:root{--ecart:22px}
-
-/* Blocs empilés : un seul écart vertical */
-html body #app section{margin:0 0 var(--ecart)!important}
-html body #app>.hero{margin:0 0 var(--ecart)!important}
-html body #app .tw{margin-bottom:var(--ecart)}
-
-/* Conteneurs en grille ou en colonnes : l'écart vient de « gap », jamais des marges */
-html body #app :is(.grid2,.lstg,#sv2,.sv-2,.setw,.dcol,.pq-cols,.pq-lc,.axleft,.axmain,.hero,.ath)>section{margin-bottom:0!important}
-html body #app .dcol>*{margin:0!important}
-
-/* Même écart dans les deux sens */
-html body #app.dfit,
-html body #app .dcol,
-html body #app .hero,
-html body #app .grid2,
-html body #app .lstg,
-html body #app #sv2,
-html body #app .sv-2,
-html body #app .sv-k,
-html body #app .dgrid,
-html body #app .setw,
-html body #app .chg,
-html body #app .axmain,
-html body #app .axleft,
-html body #app .axres,
-html body #app .pq-k,
-html body #app .pq-cs,
-html body #app .pq-cols,
-html body #app .pq-lc{gap:var(--ecart)!important}
-html body .pq-root>.pq-cols{gap:var(--ecart)!important}
-
-/* Blocs d'indicateurs suivis d'un autre bloc */
-html body #app .sv-k,
-html body #app .pq-k,
-html body #app .axres,
-html body #app .axmain{margin-top:0!important;margin-bottom:0!important}
-html body #app #sv2>*,
-html body #app .setw>*{margin-top:0!important}
-</style>
-
-<script>
-/* Réglage « Écart entre les blocs » (Réglages > Général > Texte et formes) */
-(()=>{
-"use strict";
-if(window.__ecart||typeof applyUI!=="function"||typeof drawSet!=="function")return;
-window.__ecart=1;
-const root=document.documentElement,MIN=8,MAX=40;
-const val=()=>{const v=+S.ecart;return isFinite(v)&&v>=MIN&&v<=MAX?Math.round(v):22};
-
-const pa=applyUI;
-applyUI=function(){pa.apply(this,arguments);root.style.setProperty("--ecart",val()+"px")};
-
-const ds=drawSet;
-drawSet=function(){
-  ds.apply(this,arguments);
-  const sec=document.querySelector('.setl section[data-sp="texte"]');
-  if(!sec||sec.querySelector("[data-ecart]"))return;
-  sec.insertAdjacentHTML("beforeend",
-   `<div class="frow"><span id="ul-ecart">Écart entre les blocs (tous les onglets)</span><input type="range" data-ecart min="${MIN}" max="${MAX}" step="2" value="${val()}" aria-labelledby="ul-ecart"><span class="sv" id="sv-ecart">${val()} px</span></div>`);
-};
-
-document.addEventListener("input",e=>{
-  if(!e.target.hasAttribute||!e.target.hasAttribute("data-ecart"))return;
-  S.ecart=+e.target.value;save();applyInk();
-  const o=document.getElementById("sv-ecart");if(o)o.textContent=val()+" px";
-  dispatchEvent(new Event("resize"));
-});
-
-applyInk();
-if(typeof T!=="undefined"&&T==="set")drawSet();
-})();
-</script>
-</style>
- <style id="ecart-entete-logos">
-/* 1. Recherche → contenu : même écart que entre deux blocs (--ecart, réglable comme avant) */
-html body header{margin-bottom:calc(var(--ecart,22px) - 10px)!important}
-html body #bk:not(:empty){margin-bottom:var(--ecart,22px)}
-html body #bk .bkb{margin-bottom:0}
-
-/* 3. Les 4 comptes centrés sur la ligne */
-html body #app .tabs2{justify-content:center;margin-bottom:var(--ecart,22px)}
-
-/* 2. Logos dans Réglages */
-.lgrow .lgp{flex:none;width:36px;height:36px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
-.lgrow .lgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-</style>
-<script>
-/* Comptes : boutons de logo retirés de l'onglet, déplacés dans Réglages > Comptes */
-(()=>{
-"use strict";
-if(window.__lgSet||typeof drawAcc!=="function"||typeof drawSet!=="function")return;
-window.__lgSet=1;
-const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
-let TG=-1;
-
-/* Onglet Comptes : on retire les boutons ajoutés précédemment */
-const oa=drawAcc;
-drawAcc=function(){
-  oa.apply(this,arguments);
-  document.querySelectorAll("#lgadd,#lgdel,#lgfile").forEach(e=>e.remove());
-};
-
-/* Réglages > Comptes : un logo par compte */
-const ds=drawSet;
-drawSet=function(){
-  ds.apply(this,arguments);
-  const h2=document.querySelector(".setr h2");
-  if(!h2||h2.textContent.trim()!=="Comptes"||document.getElementById("lgset"))return;
-  const html=`<div id="lgset"><h3>Logo de la banque de chaque compte</h3>`
-   +S.acc.map((a,i)=>`<div class="crow lgrow">${okLogo(a.logo)?`<img class="lgp" src="${esc(a.logo)}" alt="">`:`<span class="lgp" aria-hidden="true"></span>`}<span class="lgn">${esc(a.name)}${a.bank?' <small class="sub">· '+esc(a.bank)+'</small>':""}</span><button type="button" data-lgs="${i}">${okLogo(a.logo)?"Changer le logo":"Ajouter un logo"}</button><button type="button" data-lgx="${i}"${okLogo(a.logo)?"":" disabled"} aria-label="Retirer le logo de ${esc(a.name)}">Retirer</button></div>`).join("")
-   +`<input type="file" id="lgsfile" accept="image/*" hidden><p class="sub">Image PNG, JPG ou SVG. Le logo s’affiche sur le bouton du compte et sur sa carte du tableau de bord.</p></div>`;
-  const h=[...document.querySelectorAll(".setr h3")].find(x=>/^Apparence de cet onglet/.test(x.textContent));
-  if(h)h.insertAdjacentHTML("beforebegin",html);else h2.closest("section").insertAdjacentHTML("beforeend",html);
-};
-
-document.addEventListener("click",e=>{
-  let b=e.target.closest&&e.target.closest("[data-lgs]");
-  if(b){TG=+b.dataset.lgs;document.getElementById("lgsfile").click();return}
-  b=e.target.closest&&e.target.closest("[data-lgx]");
-  if(b){const a=S.acc[+b.dataset.lgx];if(!a)return;const sn=snap();delete a.logo;save();drawSet();toast("Logo retiré",undoTo(sn))}
-});
-document.addEventListener("change",e=>{
-  if(e.target.id!=="lgsfile")return;
-  const f=e.target.files&&e.target.files[0];e.target.value="";
-  const a=S.acc[TG];if(!f||!a)return;
-  if(f.size>5e6){toast("Image trop lourde (5 Mo maximum)");return}
-  const r=new FileReader();
-  r.onerror=()=>toast("Lecture de l’image impossible");
-  r.onload=()=>{
-    const im=new Image();
-    im.onerror=()=>toast("Image illisible");
-    im.onload=()=>{
-      let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)w=h=96;
-      const m=Math.max(w,h),k=f.type==="image/svg+xml"?96/m:Math.min(1,96/m),cv=document.createElement("canvas");
-      cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
-      try{cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-        const sn=snap();a.logo=cv.toDataURL("image/png");save();drawSet();toast("Logo enregistré",undoTo(sn))}
-      catch(err){toast("Image illisible")}
-    };
-    im.src=r.result;
-  };
-  r.readAsDataURL(f);
-});
-if(typeof T!=="undefined"&&(T==="acc"||T==="set"))draw();
-})();
-</script>
-<style id="gs-groupe">
-/* Couleur du groupe « Rechercher » (clair / sombre) */
-:root{--g4:#2563eb}
-:root[data-theme="dark"]{--g4:#7db3ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g4:#7db3ff}}
-nav#tabs .sbg[data-g="0"]{--gg:var(--g4)}
-
-/* Ordre : marque → Rechercher → champ → Suivre → … */
-html nav#tabs .sbb{order:-3}
-html nav#tabs .sbg[data-g="0"]{order:-2;margin-top:2px;border-top:0;padding-top:8px}
-html nav#tabs .gs{order:-1;flex:none;width:100%;max-width:none;margin:4px 0 6px}
-nav#tabs .gs input{height:42px}
-nav#tabs .gs kbd{display:none}
-
-/* « Suivre » n'est plus le premier groupe : il reçoit le trait de séparation comme les autres */
-html nav#tabs .sbg[data-g="1"]{margin-top:14px;padding-top:18px;border-top:1px solid var(--line)}
-
-/* Liste de résultats : à droite de la barre */
-nav#tabs .gs .gsd{position:fixed;left:var(--gdl,240px);top:var(--gdt,120px);right:auto;
-  width:min(520px,calc(100vw - var(--gdl,240px) - 16px));min-width:0;z-index:40}
-
-/* Rail d'icônes (900–1279 px) : icône seule, le champ s'ouvre au clic */
-@media(min-width:900px) and (max-width:1279px){
-  html nav#tabs .gs{width:48px;height:44px;margin:6px auto}
-  nav#tabs .gs input{width:48px;height:44px;padding:0;border-radius:12px;color:transparent;cursor:pointer}
-  nav#tabs .gs .gsi{left:16px;margin-top:-8px}
-  nav#tabs .gs input:focus{position:fixed;left:var(--gdl,76px);top:var(--gdt,120px);width:340px;padding:0 44px 0 40px;color:var(--ink);cursor:text;z-index:41}
-}
-</style>
-
-<script>
-/* Groupe « Rechercher » : titre + champ vide, en haut de la barre latérale */
-(()=>{
-"use strict";
-const gs=document.querySelector(".gs"),nav=document.getElementById("tabs"),hd=document.querySelector("header");
-if(!gs||!nav||!hd||window.__gsGroupe)return;
-window.__gsGroupe=1;
-const inp=gs.querySelector("#gsq"),mq=matchMedia("(max-width:899px)");
-
-/* champ vide : plus de texte d'aide (le libellé d'accessibilité reste) */
-inp.placeholder="";
-inp.setAttribute("aria-label","Rechercher dans mes données");
-
-/* titre du groupe, même habillage que Suivre / Planifier / Organiser */
-const t=document.createElement("span");
-t.className="sbg";t.dataset.g="0";t.textContent="Rechercher";
-
-function place(){
-  if(mq.matches)hd.insertBefore(gs,hd.querySelector(".tools"));
-  else{const b=nav.querySelector(".sbb");b.after(t,gs)}
-}
-function pos(){
-  if(mq.matches)return;
-  const n=nav.getBoundingClientRect(),g=gs.getBoundingClientRect();
-  gs.style.setProperty("--gdl",Math.round(n.right+8)+"px");
-  gs.style.setProperty("--gdt",Math.round(g.top)+"px");
-}
-mq.addEventListener?mq.addEventListener("change",()=>{place();pos()}):mq.addListener(place);
-["focus","input"].forEach(ev=>inp.addEventListener(ev,pos));
-addEventListener("resize",pos);nav.addEventListener("scroll",pos);
-place();pos();
-})();
-</script>
-<style id="sb-rechercher-bas">
-/* Ordre : marque → Suivre → Planifier → Organiser → Rechercher + champ → pied de barre */
-html body nav#tabs .sbg[data-g="0"]{order:40}
-html body nav#tabs .gs{order:41;margin:4px 0 6px}
-
-/* Trait de séparation identique à celui entre Statistiques et Planifier */
-@media(min-width:1280px){
-  html body nav#tabs .sbg[data-g="0"]{margin-top:14px;padding:18px 12px 6px;border-top:1px solid var(--line)}
-}
-/* Rail d'icônes : même trait fin que les autres groupes */
-@media(min-width:900px) and (max-width:1279px){
-  html body nav#tabs .sbg[data-g="0"]{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
-}
-
-/* Trait entre « Point bas du budget » et « À faire » */
-html body .sbd{border-top:1px solid var(--line);padding-top:16px}
-</style>
-
-<script>
-/* Déplace « Rechercher » après « Organiser » (ordre du DOM = ordre du clavier) */
-(()=>{
-"use strict";
-const nav=document.getElementById("tabs"),mq=matchMedia("(max-width:899px)");
-const gs=document.querySelector(".gs"),t=nav&&nav.querySelector('.sbg[data-g="0"]'),f=document.getElementById("sbf");
-if(!nav||!gs||!t||!f||window.__rechBas)return;
-window.__rechBas=1;
-const inp=gs.querySelector("#gsq");
-
-function relocate(){
-  if(mq.matches)return;                 /* mobile : le champ reste dans l'en-tête */
-  nav.insertBefore(t,f);nav.insertBefore(gs,f);
-  pos();
-}
-/* La liste de résultats s'ouvre à droite de la barre, sans dépasser le bas de l'écran */
-function pos(){
-  if(mq.matches)return;
-  const n=nav.getBoundingClientRect(),g=gs.getBoundingClientRect();
-  gs.style.setProperty("--gdl",Math.round(n.right+8)+"px");
-  gs.style.setProperty("--gdt",Math.max(16,Math.min(Math.round(g.top),innerHeight-420))+"px");
-}
-mq.addEventListener?mq.addEventListener("change",relocate):mq.addListener(relocate);
-["focus","input"].forEach(ev=>inp.addEventListener(ev,pos));
-addEventListener("resize",pos);nav.addEventListener("scroll",pos);
-relocate();
-})();
-</script>
-<style id="sb-trait-loupe-solde">
-/* Trait entre le champ de recherche (loupe) et le bloc « Solde du jour » */
-@media(min-width:900px){
-  html body #sbf{
-    border-top:1px solid var(--line);
-    margin-top:auto;
-    padding-top:18px;
-  }
-}
-/* Écran bas ou rail d'icônes : même trait, un peu plus serré */
-@media(min-width:900px) and (max-width:1279px){
-  html body #sbf{margin:8px 10px 0;padding-top:10px}
-}
-</style>
-
- <!-- ============================================================
-  REMPLACE le bloc « Onglet Comptes : 4 cartes » de votre fichier.
-  Dans votre fichier, repérez :
-     <style id="comptes-cartes-css2"> ... </style>
-     suivi du <script> qui commence par « Onglet Comptes : 4 cartes avec tous les soldes »
-  Supprimez ces DEUX éléments (du <style id="comptes-cartes-css2"> jusqu'au </script> qui le suit)
-  et collez à la place tout ce qui suit. Rien d'autre à modifier.
-============================================================ -->
-<style id="comptes-cartes-css2">
-html body #app .ath>section:has(.bals){display:none!important}
-html body #app .ath .tabs2.ccg{display:grid;gap:12px;width:100%;justify-content:stretch;margin-bottom:var(--ecart,22px)}
-html body #app .ath .tabs2.ccg>button.ccd{
-  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;
-  min-width:0;padding:8px 12px;text-align:left;font-weight:400;color:var(--ink);
-  background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ac);
-  border-radius:var(--rc2,12px);box-shadow:var(--sh);
-}
-html body #app .ath .tabs2.ccg>button.ccd:hover:not(.on){background:color-mix(in srgb,var(--ac) 7%,var(--surface))}
-html body #app .ath .tabs2.ccg>button.ccd.on{
-  background:color-mix(in srgb,var(--ac) 12%,var(--surface));color:var(--ink);font-weight:400;
-  box-shadow:inset 0 0 0 2px var(--ac);
-}
-
-/* Ligne 1 : logo + banque + « · nom du compte » */
-.ccd .cdb{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:5px;border-bottom:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
-.ccd .cdl{flex:none;width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
-.ccd .cdi{flex:none;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acf);font-weight:800;font-size:var(--fs-md)}
-.ccd .cdbn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-md);font-weight:700}
-.ccd .cdbn.e{font-weight:400;font-style:italic;color:var(--mute)}
-.ccd .cdn{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-md);font-weight:600;color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
-
-/* Ligne 2 : « Solde du jour » à gauche, gros montant à droite */
-.ccd .cdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0 4px}
-.ccd .cdk{font-size:var(--fs-sm);color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
-.ccd .cdv{font-size:var(--t-n,1.3rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* Ligne 3 : Fin de mois / Solde pointé / Solde non pointé en trois colonnes */
-.ccd .cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:6px;border-top:1px solid var(--line);align-items:start}
-.ccd .cdc{display:flex;flex-direction:column;gap:1px;min-width:0}
-.ccd .cdc .cdk{line-height:1.2}
-.ccd .cdc b{font-size:var(--fs-md);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-
-.ccd .cdv.pos,.ccd .cdc b.pos{color:var(--pos)}
-.ccd .cdv.neg,.ccd .cdc b.neg{color:var(--neg)}
-</style>
-
-<script>
-/* Onglet Comptes : 4 cartes compactes (surveillance directe de la page) */
-(()=>{
-"use strict";
-if(window.__accCards2)return;
-window.__accCards2=1;
-const app=document.getElementById("app");
-if(!app)return;
-const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
-const ini=s=>(String(s||"").trim().charAt(0)||"?").toUpperCase();
-const sum=l=>l.reduce((s,t)=>s+t.v,0),cl=n=>n>0?"pos":n<0?"neg":"";
-const mo=n=>eur2(n).replace("-","−");
-
-function build(){
-  if(T!=="acc")return;
-  const ath=app.querySelector(".ath"),row=ath&&ath.querySelector(".tabs2");
-  if(!row)return;
-  const bals=ath.querySelector(".bals"),sec=bals&&bals.closest("section");
-  if(sec)sec.style.display="none";
-  const td=today(),n0=new Date(),lim=iso(new Date(n0.getFullYear(),n0.getMonth()+1,0));
-  const h=S.acc.map((a,i)=>{
-    const o=S.tx.filter(t=>t.acc===a.id),
-      j=sum(o.filter(t=>t.date<=td)),p=sum(o.filter(t=>t.date<=lim)),
-      pt=sum(o.filter(t=>t.p)),np=sum(o.filter(t=>!t.p)),on=a.id===AI;
-    const lg=okLogo(a.logo)?`<img class="cdl" src="${esc(a.logo)}" alt="">`:`<span class="cdi" aria-hidden="true">${esc(ini(a.bank||a.name))}</span>`;
-    return `<button type="button" class="t${i} ccd${on?" on":""}" data-acc="${a.id}"${on?' aria-current="true"':""}>`
-      +`<span class="cdb">${lg}<span class="cdbn${a.bank?"":" e"}">${a.bank?esc(a.bank):"Banque non renseignée"}</span><span class="cdn">· ${esc(a.name)}</span></span>`
-      +`<span class="cdh"><span class="cdk">Solde du jour</span><span class="cdv ${cl(j)}">${mo(j)}</span></span>`
-      +`<span class="cds">`
-      +`<span class="cdc"><span class="cdk">Fin de mois</span><b class="${cl(p)}">${mo(p)}</b></span>`
-      +`<span class="cdc"><span class="cdk">Solde pointé</span><b class="${cl(pt)}">${mo(pt)}</b></span>`
-      +`<span class="cdc"><span class="cdk">Solde non pointé</span><b class="${cl(np)}">${mo(np)}</b></span>`
-      +`</span></button>`;
-  }).join("");
-  const key=AI+"|"+S.acc.length+"|"+h;
-  if(row.dataset.k===key&&row.classList.contains("ccg"))return;
-  row.dataset.k=key;
-  row.className="tabs2 ccg";
-  row.style.gridTemplateColumns=matchMedia("(max-width:760px)").matches?"repeat(2,minmax(0,1fr))":"repeat("+S.acc.length+",minmax(0,1fr))";
-  row.innerHTML=h;
-}
-
-new MutationObserver(build).observe(app,{childList:true,subtree:true});
-addEventListener("resize",()=>{const r=app.querySelector(".tabs2.ccg");if(r)r.dataset.k="";build()});
-build();
-})();
-</script>
-
-<style id="sb-fit-css">
-/* ===== Barre latérale : tout tient à l'écran, sans défilement ===== */
-@media(min-width:900px){
-  html body nav#tabs{
-    --sb-item:50px;--sb-ic:32px;--sb-ms:18px;--sb-gt:18px;--sb-gm:14px;--sb-gb:6px;--sb-fg:16px;
-    --sb-cp:10px;--sb-ng:3px;--sb-bp:16px;--sb-np:14px;--sb-tb:40px;--sb-ip:10px;--sb-in:42px;
-    overflow:hidden;gap:var(--sb-ng);
-    padding-top:calc(env(safe-area-inset-top,0px) + var(--sb-np));padding-bottom:var(--sb-np);
-  }
-  html body nav#tabs[data-sbd="1"]{--sb-item:46px;--sb-ic:30px;--sb-gt:14px;--sb-gm:10px;--sb-gb:4px;--sb-fg:12px;--sb-cp:8px;--sb-ng:2px;--sb-bp:12px;--sb-np:12px;--sb-ip:8px;--sb-in:40px}
-  html body nav#tabs[data-sbd="2"]{--sb-item:42px;--sb-ic:28px;--sb-ms:16px;--sb-gt:10px;--sb-gm:8px;--sb-gb:3px;--sb-fg:10px;--sb-cp:7px;--sb-ng:2px;--sb-bp:8px;--sb-np:10px;--sb-tb:36px;--sb-ip:6px;--sb-in:38px}
-  html body nav#tabs[data-sbd="3"]{--sb-item:38px;--sb-ic:26px;--sb-ms:16px;--sb-gt:8px;--sb-gm:6px;--sb-gb:2px;--sb-fg:8px;--sb-cp:6px;--sb-ng:1px;--sb-bp:6px;--sb-np:8px;--sb-tb:34px;--sb-ip:5px;--sb-in:36px}
-  html body nav#tabs[data-sbd="4"],
-  html body nav#tabs[data-sbd="5"],
-  html body nav#tabs[data-sbd="6"]{--sb-item:34px;--sb-ic:24px;--sb-ms:14px;--sb-gt:6px;--sb-gm:4px;--sb-gb:2px;--sb-fg:6px;--sb-cp:4px;--sb-ng:0px;--sb-bp:4px;--sb-np:6px;--sb-tb:32px;--sb-ip:3px;--sb-in:34px}
-  /* dernier recours : on masque « À faire », puis on autorise le défilement */
-  html body nav#tabs[data-sbd="5"] .sbd,
-  html body nav#tabs[data-sbd="6"] .sbd{display:none}
-  html body nav#tabs[data-sbd="6"]{overflow-y:auto}
-
-  html body nav#tabs .sbb{padding-bottom:var(--sb-bp)}
-  html body nav#tabs button[data-tab]{min-height:var(--sb-item)}
-  html body nav#tabs button[data-tab]::after{width:var(--sb-ic);height:var(--sb-ic);margin-top:calc(var(--sb-ic) / -2)}
-  html body nav#tabs button[data-tab]::before{width:var(--sb-ic);height:var(--sb-ic);-webkit-mask:var(--ic) center/var(--sb-ms) var(--sb-ms) no-repeat;mask:var(--ic) center/var(--sb-ms) var(--sb-ms) no-repeat}
-  html body nav#tabs .sbf button{min-height:var(--sb-tb)}
-  html body nav#tabs .sbf button.ib{width:var(--sb-tb)}
-  html body #sbf{gap:var(--sb-fg);padding-top:var(--sb-fg)}
-  html body .sbt{padding-top:var(--sb-fg)}
-  html body .sbc,html body .sbp{padding-top:var(--sb-cp);padding-bottom:var(--sb-cp)}
-  html body .sbi{padding-top:var(--sb-ip);padding-bottom:var(--sb-ip)}
-  html body .sbd .t{padding-bottom:var(--sb-ip)}
-}
-
-/* Barre complète : titres de groupes, champ de recherche et « À faire » */
-@media(min-width:1280px){
-  html body nav#tabs .sbg[data-g]{margin-top:var(--sb-gm);padding:var(--sb-gt) 12px var(--sb-gb)}
-  html body nav#tabs .gs input{height:var(--sb-in)}
-  html body nav#tabs .sbd{display:flex}
-  /* « Solde du jour » : libellé et montant tiennent sur une ligne */
-  html body .sbc .l{white-space:nowrap}
-  html body .sbc .v{font-size:1rem}
-}
-
-/* Rail d'icônes (900–1279 px) */
-@media(min-width:900px) and (max-width:1279px){
-  html body nav#tabs button[data-tab]{height:var(--sb-item);min-height:0}
-  html body nav#tabs button[data-tab]::after{margin-left:calc(var(--sb-ic) / -2)}
-}
-</style>
-
-<script>
-/* Barre latérale : choisit le niveau d'espacement le plus aéré qui tient dans la hauteur de l'écran */
-(()=>{
-"use strict";
-const nav=document.getElementById("tabs");
-if(!nav||window.__sbFit||typeof draw!=="function")return;
-window.__sbFit=1;
-const mq=matchMedia("(max-width:899px)");
-let raf=0;
-function fit(){
-  if(mq.matches){nav.removeAttribute("data-sbd");return}
-  for(let l=0;l<=6;l++){
-    nav.setAttribute("data-sbd",l);
-    if(nav.scrollHeight<=nav.clientHeight+1)return;
-  }
-}
-const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
-const od=draw;
-window.draw=draw=function(){const r=od.apply(this,arguments);sched();return r};
-addEventListener("resize",sched);
-addEventListener("load",()=>{sched();setTimeout(fit,300)});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched);
-const f=document.getElementById("sbf");
-if(f)new MutationObserver(sched).observe(f,{childList:true,subtree:true});
-sched();
-})();
-</script>
- <style id="comptes-ecart-blocs">
-/* Onglet Comptes : même écart entre les blocs que dans les autres onglets (réglable dans Réglages > Texte et formes) */
-html body #app#app .ath>section{margin-bottom:var(--ecart,22px)!important}
-html body #app#app .ath>section:last-child{margin-bottom:0!important}
-</style>
 </body>
- 
 </html>
 
