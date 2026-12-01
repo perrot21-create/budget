@@ -7562,6 +7562,7 @@ document.addEventListener("change",e=>{
 });
 if(typeof T!=="undefined"&&(T==="acc"||T==="set"))draw();
 })();
+</script>
 <style id="gs-groupe">
 /* Couleur du groupe « Rechercher » (clair / sombre) */
 :root{--g4:#2563eb}
@@ -7626,33 +7627,7 @@ place();pos();
 })();
 </script>
 
-<script>
-/* Recherche globale : placée dans la barre latérale (≥ 900 px), dans l'en-tête sinon */
-(()=>{
-"use strict";
-const gs=document.querySelector(".gs"),nav=document.getElementById("tabs"),hd=document.querySelector("header");
-if(!gs||!nav||!hd||window.__gsSide)return;
-window.__gsSide=1;
-const inp=gs.querySelector("#gsq"),mq=matchMedia("(max-width:899px)");
 
-function place(){
-  if(mq.matches)hd.insertBefore(gs,hd.querySelector(".tools"));
-  else nav.insertBefore(gs,nav.querySelector('[data-tab="acc"]'));   /* même ordre pour le clavier */
-}
-/* position de la liste : à droite de la barre, alignée sur le champ */
-function pos(){
-  if(mq.matches)return;
-  const n=nav.getBoundingClientRect(),g=gs.getBoundingClientRect();
-  gs.style.setProperty("--gdl",Math.round(n.right+8)+"px");
-  gs.style.setProperty("--gdt",Math.round(g.top)+"px");
-}
-mq.addEventListener?mq.addEventListener("change",()=>{place();pos()}):mq.addListener(place);
-["focus","input"].forEach(ev=>inp.addEventListener(ev,pos));
-addEventListener("resize",pos);
-nav.addEventListener("scroll",pos);
-place();pos();
-})();
-</script>
 </body>
 </html>
 
