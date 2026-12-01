@@ -7393,6 +7393,20 @@ relocate();
 })();
 </script>
 </script>
+ <style id="sb-trait-loupe-solde">
+/* Trait entre le champ de recherche (loupe) et le bloc « Solde du jour » */
+@media(min-width:900px){
+  html body #sbf{
+    border-top:1px solid var(--line);
+    margin-top:auto;
+    padding-top:18px;
+  }
+}
+/* Écran bas ou rail d'icônes : même trait, un peu plus serré */
+@media(min-width:900px) and (max-width:1279px){
+  html body #sbf{margin:8px 10px 0;padding-top:10px}
+}
+</style>
 </body>
 </html>
 
