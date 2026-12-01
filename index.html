@@ -7320,7 +7320,32 @@ if(app)new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(refresh,150)}).o
 refresh();
 })();
 </script>
+<style id="pret-pleine-largeur">
+/* Prêts entre proches : proches sur toute la largeur (4 colonnes), Historique en dessous, comme dans Comptes */
 
+/* Plus de page verrouillée ni de hauteur fixe : la page défile normalement */
+html.pq-lock,html.pq-lock body{overflow:auto!important}
+html body .pq-root{height:auto!important;display:block}
+
+/* Une seule colonne : formulaire, proches et historique s'empilent sur toute la largeur */
+html body .pq-root>.pq-cols{display:flex!important;flex-direction:column;gap:24px;min-height:0}
+html body .pq-root .pq-lc{display:contents}
+html body .pq-root .pq-pn{flex:none!important;display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+
+/* Les 4 proches côte à côte (2 par ligne sur écran moyen) */
+html body #pqc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:minmax(170px,auto)!important;flex:none!important;overflow:visible!important;padding-right:0!important}
+@media(min-width:1101px){
+  html body #pqc{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* Historique : défilement interne comme le tableau des opérations de Comptes */
+html body #pqhl{flex:none!important;max-height:72vh;overflow:auto!important;padding-right:0!important}
+
+/* Historique : une ligne par opération sur toute la largeur */
+@media(min-width:900px){
+  html body .pq-r{grid-template-columns:100px minmax(0,1fr) 130px auto;grid-template-areas:"d m a x";gap:4px 16px;align-items:center}
+}
+</style>
 </body>
 </html>
 
