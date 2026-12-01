@@ -7346,82 +7346,52 @@ html body #pqhl{flex:none!important;max-height:72vh;overflow:auto!important;padd
   html body .pq-r{grid-template-columns:100px minmax(0,1fr) 130px auto;grid-template-areas:"d m a x";gap:4px 16px;align-items:center}
 }
 </style>
- <style id="sb-fit-css">
-/* ===== Barre latérale : tout tient à l'écran, sans défilement ===== */
-@media(min-width:900px){
-  html body nav#tabs{
-    --sb-item:50px;--sb-ic:32px;--sb-ms:18px;--sb-gt:18px;--sb-gm:14px;--sb-gb:6px;--sb-fg:16px;
-    --sb-cp:10px;--sb-ng:3px;--sb-bp:16px;--sb-np:14px;--sb-tb:40px;--sb-ip:10px;--sb-in:42px;
-    overflow:hidden;gap:var(--sb-ng);
-    padding-top:calc(env(safe-area-inset-top,0px) + var(--sb-np));padding-bottom:var(--sb-np);
-  }
-  html body nav#tabs[data-sbd="1"]{--sb-item:46px;--sb-ic:30px;--sb-gt:14px;--sb-gm:10px;--sb-gb:4px;--sb-fg:12px;--sb-cp:8px;--sb-ng:2px;--sb-bp:12px;--sb-np:12px;--sb-ip:8px;--sb-in:40px}
-  html body nav#tabs[data-sbd="2"]{--sb-item:42px;--sb-ic:28px;--sb-ms:16px;--sb-gt:10px;--sb-gm:8px;--sb-gb:3px;--sb-fg:10px;--sb-cp:7px;--sb-ng:2px;--sb-bp:8px;--sb-np:10px;--sb-tb:36px;--sb-ip:6px;--sb-in:38px}
-  html body nav#tabs[data-sbd="3"]{--sb-item:38px;--sb-ic:26px;--sb-ms:16px;--sb-gt:8px;--sb-gm:6px;--sb-gb:2px;--sb-fg:8px;--sb-cp:6px;--sb-ng:1px;--sb-bp:6px;--sb-np:8px;--sb-tb:34px;--sb-ip:5px;--sb-in:36px}
-  html body nav#tabs[data-sbd="4"],
-  html body nav#tabs[data-sbd="5"],
-  html body nav#tabs[data-sbd="6"]{--sb-item:34px;--sb-ic:24px;--sb-ms:14px;--sb-gt:6px;--sb-gm:4px;--sb-gb:2px;--sb-fg:6px;--sb-cp:4px;--sb-ng:0px;--sb-bp:4px;--sb-np:6px;--sb-tb:32px;--sb-ip:3px;--sb-in:34px}
-  /* dernier recours : on masque « À faire », puis on autorise le défilement */
-  html body nav#tabs[data-sbd="5"] .sbd,
-  html body nav#tabs[data-sbd="6"] .sbd{display:none}
-  html body nav#tabs[data-sbd="6"]{overflow-y:auto}
+<style id="sb-rechercher-bas">
+/* Ordre : marque → Suivre → Planifier → Organiser → Rechercher + champ → pied de barre */
+html body nav#tabs .sbg[data-g="0"]{order:40}
+html body nav#tabs .gs{order:41;margin:4px 0 6px}
 
-  html body nav#tabs .sbb{padding-bottom:var(--sb-bp)}
-  html body nav#tabs button[data-tab]{min-height:var(--sb-item)}
-  html body nav#tabs button[data-tab]::after{width:var(--sb-ic);height:var(--sb-ic);margin-top:calc(var(--sb-ic) / -2)}
-  html body nav#tabs button[data-tab]::before{width:var(--sb-ic);height:var(--sb-ic);-webkit-mask:var(--ic) center/var(--sb-ms) var(--sb-ms) no-repeat;mask:var(--ic) center/var(--sb-ms) var(--sb-ms) no-repeat}
-  html body nav#tabs .sbf button{min-height:var(--sb-tb)}
-  html body nav#tabs .sbf button.ib{width:var(--sb-tb)}
-  html body #sbf{gap:var(--sb-fg);padding-top:var(--sb-fg)}
-  html body .sbt{padding-top:var(--sb-fg)}
-  html body .sbc,html body .sbp{padding-top:var(--sb-cp);padding-bottom:var(--sb-cp)}
-  html body .sbi{padding-top:var(--sb-ip);padding-bottom:var(--sb-ip)}
-  html body .sbd .t{padding-bottom:var(--sb-ip)}
-}
-
-/* Barre complète : titres de groupes, champ de recherche et « À faire » */
+/* Trait de séparation identique à celui entre Statistiques et Planifier */
 @media(min-width:1280px){
-  html body nav#tabs .sbg[data-g]{margin-top:var(--sb-gm);padding:var(--sb-gt) 12px var(--sb-gb)}
-  html body nav#tabs .gs input{height:var(--sb-in)}
-  html body nav#tabs .sbd{display:flex}
-  /* « Solde du jour » : libellé et montant tiennent sur une ligne */
-  html body .sbc .l{white-space:nowrap}
-  html body .sbc .v{font-size:1rem}
+  html body nav#tabs .sbg[data-g="0"]{margin-top:14px;padding:18px 12px 6px;border-top:1px solid var(--line)}
+}
+/* Rail d'icônes : même trait fin que les autres groupes */
+@media(min-width:900px) and (max-width:1279px){
+  html body nav#tabs .sbg[data-g="0"]{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
 }
 
-/* Rail d'icônes (900–1279 px) */
-@media(min-width:900px) and (max-width:1279px){
-  html body nav#tabs button[data-tab]{height:var(--sb-item);min-height:0}
-  html body nav#tabs button[data-tab]::after{margin-left:calc(var(--sb-ic) / -2)}
-}
+/* Trait entre « Point bas du budget » et « À faire » */
+html body .sbd{border-top:1px solid var(--line);padding-top:16px}
 </style>
 
 <script>
-/* Barre latérale : choisit le niveau d'espacement le plus aéré qui tient dans la hauteur de l'écran */
+/* Déplace « Rechercher » après « Organiser » (ordre du DOM = ordre du clavier) */
 (()=>{
 "use strict";
-const nav=document.getElementById("tabs");
-if(!nav||window.__sbFit||typeof draw!=="function")return;
-window.__sbFit=1;
-const mq=matchMedia("(max-width:899px)");
-let raf=0;
-function fit(){
-  if(mq.matches){nav.removeAttribute("data-sbd");return}
-  for(let l=0;l<=6;l++){
-    nav.setAttribute("data-sbd",l);
-    if(nav.scrollHeight<=nav.clientHeight+1)return;
-  }
+const nav=document.getElementById("tabs"),mq=matchMedia("(max-width:899px)");
+const gs=document.querySelector(".gs"),t=nav&&nav.querySelector('.sbg[data-g="0"]'),f=document.getElementById("sbf");
+if(!nav||!gs||!t||!f||window.__rechBas)return;
+window.__rechBas=1;
+const inp=gs.querySelector("#gsq");
+
+function relocate(){
+  if(mq.matches)return;                 /* mobile : le champ reste dans l'en-tête */
+  nav.insertBefore(t,f);nav.insertBefore(gs,f);
+  pos();
 }
-const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
-const od=draw;
-window.draw=draw=function(){const r=od.apply(this,arguments);sched();return r};
-addEventListener("resize",sched);
-addEventListener("load",()=>{sched();setTimeout(fit,300)});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched);
-const f=document.getElementById("sbf");
-if(f)new MutationObserver(sched).observe(f,{childList:true,subtree:true});
-sched();
+/* La liste de résultats s'ouvre à droite de la barre, sans dépasser le bas de l'écran */
+function pos(){
+  if(mq.matches)return;
+  const n=nav.getBoundingClientRect(),g=gs.getBoundingClientRect();
+  gs.style.setProperty("--gdl",Math.round(n.right+8)+"px");
+  gs.style.setProperty("--gdt",Math.max(16,Math.min(Math.round(g.top),innerHeight-420))+"px");
+}
+mq.addEventListener?mq.addEventListener("change",relocate):mq.addListener(relocate);
+["focus","input"].forEach(ev=>inp.addEventListener(ev,pos));
+addEventListener("resize",pos);nav.addEventListener("scroll",pos);
+relocate();
 })();
+</script>
 </script>
 </body>
 </html>
