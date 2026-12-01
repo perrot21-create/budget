@@ -857,7 +857,7 @@ function goMonth(i){const w=$("#bt"),n=new Date(),m=i??(Y===n.getFullYear()?n.ge
 function drawBud(first){
   S.cats.forEach(c=>{if(c.subs.length&&CL[c.id]===undefined)CL[c.id]=true});
   const A={};
-  S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==Y)return;const k=t.cat+":"+(t.sub||""),m=+t.date.slice(5,7)-1;(A[k]=A[k]||Array(12).fill(0))[m]+=kindOf(t.cat)==="rev"?t.v:-t.v});
+  S.tx.forEach(t=>{if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==Y)return;const k=t.cat+":"+(t.sub||""),m=+t.date.slice(5,7)-1;(A[k]=A[k]||Array(12).fill(0))[m]+=kindOf(t.cat)==="rev"?t.v:-t.v});
   const B=(k,m)=>(S.budget[Y+"|"+k]||[])[m]||0,R=(k,m)=>(A[k]||[])[m]||0,E=(k,m,kd)=>(kd==="rev"?1:-1)*(R(k,m)-B(k,m));
   const cmc=m=>(m%2?" mp":" mi")+(m>0&&m%3===0?" q":""),M=[...Array(12).keys()],fe=n=>f(n)+"\u202f€",fm=n=>n?fe(n):"–",fx=n=>{n=Math.round(n);return n>0?"+"+fe(n):fm(n)},sg=n=>n>0?"pos":n<0?"neg":"",ng=n=>n>0?"pos":n<0?"neg":"",no=()=>"";
   const nc=1+M.reduce((s,m)=>s+(CM[m]?3:1),0)+(CA?4:2);
@@ -906,7 +906,7 @@ function drawBud(first){
   const NOW=new Date(),trig=(y,m)=>NOW>=new Date(y,m,1);
   const yearArr=y=>{const rb=Array(12).fill(0),db=Array(12).fill(0),ra=Array(12).fill(0),da=Array(12).fill(0);
     lf.forEach(l=>{const a=S.budget[y+"|"+l.key]||[];M.forEach(m=>{(l.kd==="rev"?rb:db)[m]+=+a[m]||0})});
-    S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==y)return;const k=t.cat+":"+(t.sub||"");if(!valid.has(k))return;const m=+t.date.slice(5,7)-1;if(kindOf(t.cat)==="rev")ra[m]+=t.v;else da[m]-=t.v});
+    S.tx.forEach(t=>{if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==y)return;const k=t.cat+":"+(t.sub||"");if(!valid.has(k))return;const m=+t.date.slice(5,7)-1;if(kindOf(t.cat)==="rev")ra[m]+=t.v;else da[m]-=t.v});
     return{rb,db,ra,da}};
   const chain=(y,s0,r0)=>{const d=yearArr(y),op=[],rc=[];
     M.forEach(m=>{op[m]=m===0?(trig(y,0)?r0:s0):(trig(y,m)?rc[m-1]:op[m-1]+d.rb[m-1]-d.db[m-1]);rc[m]=(m===0?r0:rc[m-1])+d.ra[m]-d.da[m]});
@@ -2609,7 +2609,7 @@ const num=el=>{if(!el)return NaN;const i=el.querySelector("input");let t=String(
 
 function maps(){
   const R={},B={},add=(o,k,m,v)=>{(o[k]=o[k]||Array(12).fill(0))[m]+=v};
-  S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==Y)return;const m=+t.date.slice(5,7)-1,v=kindOf(t.cat)==="rev"?t.v:-t.v;add(R,t.cat+":"+(t.sub||""),m,v);add(R,t.cat,m,v)});
+  S.tx.forEach(t=>{if(!t.cat||t.pay===VIC||+t.date.slice(0,4)!==y)return;const m=+t.date.slice(5,7)-1,v=kindOf(t.cat)==="rev"?t.v:-t.v;add(R,t.cat+":"+(t.sub||""),m,v);add(R,t.cat,m,v)});
   for(const key in S.budget){const[y,k]=key.split("|");if(+y!==Y)continue;const c=k.split(":")[0];(S.budget[key]||[]).forEach((v,m)=>{add(B,k,m,+v||0);add(B,c,m,+v||0)})}
   return{R,B};
 }
