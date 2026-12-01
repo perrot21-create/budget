@@ -7562,15 +7562,24 @@ document.addEventListener("change",e=>{
 });
 if(typeof T!=="undefined"&&(T==="acc"||T==="set"))draw();
 })();
-</script>
- <style id="gs-sidebar">
-/* Ordre dans la barre : Tableau de bord (2) → Recherche (3) → Comptes (4) → Statistiques (5) */
-html nav#tabs .gs{order:3;flex:none;width:100%;max-width:none;margin:6px 0}
-html nav#tabs button[data-tab="acc"]{order:4}
-html nav#tabs button[data-tab="stats"]{order:5}
-nav#tabs .gs input{height:42px}
+<style id="gs-groupe">
+/* Couleur du groupe « Rechercher » (clair / sombre) */
+:root{--g4:#2563eb}
+:root[data-theme="dark"]{--g4:#7db3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g4:#7db3ff}}
+nav#tabs .sbg[data-g="0"]{--gg:var(--g4)}
 
-/* Liste de résultats : sortie de la barre (qui défile), affichée à droite d'elle */
+/* Ordre : marque → Rechercher → champ → Suivre → … */
+html nav#tabs .sbb{order:-3}
+html nav#tabs .sbg[data-g="0"]{order:-2;margin-top:2px;border-top:0;padding-top:8px}
+html nav#tabs .gs{order:-1;flex:none;width:100%;max-width:none;margin:4px 0 6px}
+nav#tabs .gs input{height:42px}
+nav#tabs .gs kbd{display:none}
+
+/* « Suivre » n'est plus le premier groupe : il reçoit le trait de séparation comme les autres */
+html nav#tabs .sbg[data-g="1"]{margin-top:14px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* Liste de résultats : à droite de la barre */
 nav#tabs .gs .gsd{position:fixed;left:var(--gdl,240px);top:var(--gdt,120px);right:auto;
   width:min(520px,calc(100vw - var(--gdl,240px) - 16px));min-width:0;z-index:40}
 
@@ -7578,13 +7587,44 @@ nav#tabs .gs .gsd{position:fixed;left:var(--gdl,240px);top:var(--gdt,120px);righ
 @media(min-width:900px) and (max-width:1279px){
   html nav#tabs .gs{width:48px;height:44px;margin:6px auto}
   nav#tabs .gs input{width:48px;height:44px;padding:0;border-radius:12px;color:transparent;cursor:pointer}
-  nav#tabs .gs input::placeholder{color:transparent}
-  nav#tabs .gs kbd{display:none}
   nav#tabs .gs .gsi{left:16px;margin-top:-8px}
   nav#tabs .gs input:focus{position:fixed;left:var(--gdl,76px);top:var(--gdt,120px);width:340px;padding:0 44px 0 40px;color:var(--ink);cursor:text;z-index:41}
-  nav#tabs .gs input:focus::placeholder{color:var(--mute)}
 }
 </style>
+
+<script>
+/* Groupe « Rechercher » : titre + champ vide, en haut de la barre latérale */
+(()=>{
+"use strict";
+const gs=document.querySelector(".gs"),nav=document.getElementById("tabs"),hd=document.querySelector("header");
+if(!gs||!nav||!hd||window.__gsGroupe)return;
+window.__gsGroupe=1;
+const inp=gs.querySelector("#gsq"),mq=matchMedia("(max-width:899px)");
+
+/* champ vide : plus de texte d'aide (le libellé d'accessibilité reste) */
+inp.placeholder="";
+inp.setAttribute("aria-label","Rechercher dans mes données");
+
+/* titre du groupe, même habillage que Suivre / Planifier / Organiser */
+const t=document.createElement("span");
+t.className="sbg";t.dataset.g="0";t.textContent="Rechercher";
+
+function place(){
+  if(mq.matches)hd.insertBefore(gs,hd.querySelector(".tools"));
+  else{const b=nav.querySelector(".sbb");b.after(t,gs)}
+}
+function pos(){
+  if(mq.matches)return;
+  const n=nav.getBoundingClientRect(),g=gs.getBoundingClientRect();
+  gs.style.setProperty("--gdl",Math.round(n.right+8)+"px");
+  gs.style.setProperty("--gdt",Math.round(g.top)+"px");
+}
+mq.addEventListener?mq.addEventListener("change",()=>{place();pos()}):mq.addListener(place);
+["focus","input"].forEach(ev=>inp.addEventListener(ev,pos));
+addEventListener("resize",pos);nav.addEventListener("scroll",pos);
+place();pos();
+})();
+</script>
 
 <script>
 /* Recherche globale : placée dans la barre latérale (≥ 900 px), dans l'en-tête sinon */
