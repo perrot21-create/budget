@@ -7413,56 +7413,82 @@ if(typeof T!=="undefined"&&T==="acc")draw();
 })();
 </script>
 </script>
- <style id="ecart-blocs">
-/* ===== Écart uniforme entre les blocs : un seul réglage =====
-   Pour aérer plus ou moins, changez uniquement le « + 6px » ci-dessous.
-   Le réglage « Densité » (Réglages) reste pris en compte. */
-html body{--gap:calc(var(--sm,16px) + 6px)}
+<style id="ecart-uniforme">
+/* ===== LIGNE DE RÉGLAGE : changez uniquement cette valeur (22px par défaut) =====
+   Elle se règle aussi à la souris : Réglages > Général > Texte et formes > « Écart entre les blocs ». */
+:root{--ecart:22px}
 
-/* Blocs empilés (Comptes, Échéances, Actions, Budget annuel, Réglages…) */
-html body #app section{margin-bottom:var(--gap)}
-html body #app .tw,
-html body #app .hero~section,
-html body #app .hero~.dgrid2,
-html body #app .hero~.dalert{margin-bottom:var(--gap)}
+/* Blocs empilés : un seul écart vertical */
+html body #app section{margin:0 0 var(--ecart)!important}
+html body #app>.hero{margin:0 0 var(--ecart)!important}
+html body #app .tw{margin-bottom:var(--ecart)}
 
-/* Tableau de bord : bloc du haut puis blocs suivants */
-html body div.hero{margin-top:var(--gap);margin-bottom:var(--gap);gap:var(--gap)}
-html body .hero section{margin-bottom:0}
+/* Conteneurs en grille ou en colonnes : l'écart vient de « gap », jamais des marges */
+html body #app :is(.grid2,.lstg,#sv2,.sv-2,.setw,.dcol,.pq-cols,.pq-lc,.axleft,.axmain,.hero,.ath)>section{margin-bottom:0!important}
+html body #app .dcol>*{margin:0!important}
 
-/* Tableau de bord en 2 colonnes : écart entre colonnes et entre blocs d'une colonne */
+/* Même écart dans les deux sens */
 html body #app.dfit,
-html body #app.dfit .dcol{gap:var(--gap)}
+html body #app .dcol,
+html body #app .hero,
+html body #app .grid2,
+html body #app .lstg,
+html body #app #sv2,
+html body #app .sv-2,
+html body #app .sv-k,
+html body #app .dgrid,
+html body #app .setw,
+html body #app .chg,
+html body #app .axmain,
+html body #app .axleft,
+html body #app .axres,
+html body #app .pq-k,
+html body #app .pq-cs,
+html body #app .pq-cols,
+html body #app .pq-lc{gap:var(--ecart)!important}
+html body .pq-root>.pq-cols{gap:var(--ecart)!important}
 
-/* Grilles de blocs : les écarts sont gérés par « gap », pas par les marges */
-html body .grid2,
-html body .lstg,
-html body #sv2,
-html body .sv-2,
-html body .setw,
-html body .chg{gap:var(--gap)}
-html body .grid2>section,
-html body .lstg>section,
-html body #sv2>section,
-html body .sv-2>section{margin-bottom:0}
+/* Blocs d'indicateurs suivis d'un autre bloc */
+html body #app .sv-k,
+html body #app .pq-k,
+html body #app .axres,
+html body #app .axmain{margin-top:0!important;margin-bottom:0!important}
+html body #app #sv2>*,
+html body #app .setw>*{margin-top:0!important}
+</style>
 
-/* Statistiques : indicateurs au-dessus des tableaux */
-html body #sv2 .sv-k{margin:0}
+<script>
+/* Réglage « Écart entre les blocs » (Réglages > Général > Texte et formes) */
+(()=>{
+"use strict";
+if(window.__ecart||typeof applyUI!=="function"||typeof drawSet!=="function")return;
+window.__ecart=1;
+const root=document.documentElement,MIN=8,MAX=40;
+const val=()=>{const v=+S.ecart;return isFinite(v)&&v>=MIN&&v<=MAX?Math.round(v):22};
 
-/* Actions */
-html body #acw .axmain,
-html body #acw .axleft{gap:var(--gap)}
-html body #acw .axres{margin-bottom:var(--gap)}
-html body #acw .axleft>section,
-html body #acw .axops{margin-bottom:0}
-html body #acw .axmain{margin-bottom:var(--gap)}
+const pa=applyUI;
+applyUI=function(){pa.apply(this,arguments);root.style.setProperty("--ecart",val()+"px")};
 
-/* Prêts entre proches */
-html body .pq-k{margin-bottom:var(--gap)}
-html body .pq-root>.pq-cols{gap:var(--gap)!important}
-html body .pq-cols,
-html body .pq-lc{gap:var(--gap)}
-html body .pq-root .pq-pn{margin-bottom:0}
+const ds=drawSet;
+drawSet=function(){
+  ds.apply(this,arguments);
+  const sec=document.querySelector('.setl section[data-sp="texte"]');
+  if(!sec||sec.querySelector("[data-ecart]"))return;
+  sec.insertAdjacentHTML("beforeend",
+   `<div class="frow"><span id="ul-ecart">Écart entre les blocs (tous les onglets)</span><input type="range" data-ecart min="${MIN}" max="${MAX}" step="2" value="${val()}" aria-labelledby="ul-ecart"><span class="sv" id="sv-ecart">${val()} px</span></div>`);
+};
+
+document.addEventListener("input",e=>{
+  if(!e.target.hasAttribute||!e.target.hasAttribute("data-ecart"))return;
+  S.ecart=+e.target.value;save();applyInk();
+  const o=document.getElementById("sv-ecart");if(o)o.textContent=val()+" px";
+  dispatchEvent(new Event("resize"));
+});
+
+applyInk();
+if(typeof T!=="undefined"&&T==="set")drawSet();
+})();
+</script>
 </style>
 </body>
 </html>
