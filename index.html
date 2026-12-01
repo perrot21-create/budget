@@ -7346,6 +7346,51 @@ html body #pqhl{flex:none!important;max-height:72vh;overflow:auto!important;padd
   html body .pq-r{grid-template-columns:100px minmax(0,1fr) 130px auto;grid-template-areas:"d m a x";gap:4px 16px;align-items:center}
 }
 </style>
-</body>
+ <style id="bk-compte-css">
+.bkrow{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.bkrow label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);font-weight:600;color:var(--mute);flex:1 1 260px;max-width:420px}
+.bkrow input{height:42px;font-size:var(--fs-lg);color:var(--ink);background:var(--surface);width:100%}
+.bkrow .bkl{flex:none;width:44px;height:44px;border-radius:11px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
+.tabs2 .abk{font-weight:400;opacity:.85}
+</style>
+<script>
+/* Onglet Comptes : nom de la banque (champ + affichage sur les boutons) */
+(()=>{
+"use strict";
+if(window.__accBankTab||typeof drawAcc!=="function")return;
+window.__accBankTab=1;
+const BANKS=["Crédit Agricole","BNP Paribas","Société Générale","LCL","Caisse d’Epargne","Banque Populaire","La Banque Postale","Crédit Mutuel","CIC","Boursorama","Hello bank!","Fortuneo","ING","Revolut","N26","Qonto","Livret A","Autre"];
+const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
+
+const od=drawAcc;
+drawAcc=function(){
+  od.apply(this,arguments);
+  const a=S.acc.find(x=>x.id===AI);if(!a)return;
+  /* banque sur chaque bouton de compte */
+  document.querySelectorAll(".tabs2 [data-acc]").forEach(b=>{
+    const x=S.acc.find(z=>z.id===b.dataset.acc);
+    if(x&&x.bank)b.innerHTML=esc(x.name)+' <small class="abk">· '+esc(x.bank)+'</small>';
+  });
+  /* champ de saisie au-dessus des soldes */
+  const first=document.querySelector(".ath section");if(!first)return;
+  first.insertAdjacentHTML("beforebegin",
+   `<section class="bkrow">${okLogo(a.logo)?`<img class="bkl" src="${esc(a.logo)}" alt="">`:""}
+    <label>Banque du compte « ${esc(a.name)} »
+    <input id="bkin" list="bkl" maxlength="40" autocomplete="off" placeholder="Ex. Crédit Agricole" value="${esc(a.bank||"")}"></label>
+    <datalist id="bkl">${BANKS.map(b=>`<option value="${esc(b)}">`).join("")}</datalist></section>`);
+};
+
+document.addEventListener("change",e=>{
+  if(e.target.id!=="bkin")return;
+  const a=S.acc.find(x=>x.id===AI);if(!a)return;
+  const v=e.target.value.trim();
+  if(v)a.bank=v;else delete a.bank;
+  save();draw();
+  toast(v?"Banque enregistrée":"Banque retirée");
+});
+
+if(typeof T!=="undefined"&&T==="acc")draw();
+})();
+</script></body>
 </html>
 
