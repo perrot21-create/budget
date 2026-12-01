@@ -679,7 +679,7 @@ function fillFilters(all){
   mk("fpa","Tous les moyens de paiement",PAY.filter(p=>all.some(t=>t.pay===p)).map(p=>[p,p]),FL.y);
   FL.m=$("#fmo").value;FL.t=$("#fti").value;FL.c=$("#fca").value;FL.s=$("#fsu").value;FL.y=$("#fpa").value;
 }
-const PAY=["Carte bancaire","Virement","Prélèvement","Chèque","Espèces","Autre"];
+const PAY=["Carte bancaire","Virement","Virement inter-compte","Prélèvement","Chèque","Espèces","Autre"],VIC="Virement inter-compte";
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const setPt=v=>{const b=$("#opt");b.classList.toggle("on",!!v);b.setAttribute("aria-pressed",!!v)};
 const accTabs=()=>`<div class="tabs2" role="group" aria-label="Comptes">${S.acc.map((x,i)=>`<button class="t${i}${x.id===AI?" on":""}" data-acc="${x.id}"${x.id===AI?' aria-current="true"':""}>${esc(x.name)}</button>`).join("")}</div>`;
