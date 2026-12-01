@@ -7346,51 +7346,73 @@ html body #pqhl{flex:none!important;max-height:72vh;overflow:auto!important;padd
   html body .pq-r{grid-template-columns:100px minmax(0,1fr) 130px auto;grid-template-areas:"d m a x";gap:4px 16px;align-items:center}
 }
 </style>
- <style id="bk-compte-css">
-.bkrow{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
-.bkrow label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);font-weight:600;color:var(--mute);flex:1 1 260px;max-width:420px}
-.bkrow input{height:42px;font-size:var(--fs-lg);color:var(--ink);background:var(--surface);width:100%}
-.bkrow .bkl{flex:none;width:44px;height:44px;border-radius:11px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
-.tabs2 .abk{font-weight:400;opacity:.85}
+<style id="bk-logo-css">
+.tabs2 [data-acc]{display:inline-flex;align-items:center;gap:8px}
+.tabs2 .lgb{flex:none;width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:1px}
+.tabs2 .lgt{border-style:dashed;font-size:var(--fs-sm);color:var(--mute)}
 </style>
 <script>
-/* Onglet Comptes : nom de la banque (champ + affichage sur les boutons) */
+/* Onglet Comptes : logo de la banque dans les 4 boutons de comptes */
 (()=>{
 "use strict";
-if(window.__accBankTab||typeof drawAcc!=="function")return;
-window.__accBankTab=1;
-const BANKS=["Crédit Agricole","BNP Paribas","Société Générale","LCL","Caisse d’Epargne","Banque Populaire","La Banque Postale","Crédit Mutuel","CIC","Boursorama","Hello bank!","Fortuneo","ING","Revolut","N26","Qonto","Livret A","Autre"];
+if(window.__accLogoTab||typeof drawAcc!=="function")return;
+window.__accLogoTab=1;
 const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
 
 const od=drawAcc;
 drawAcc=function(){
   od.apply(this,arguments);
-  const a=S.acc.find(x=>x.id===AI);if(!a)return;
-  /* banque sur chaque bouton de compte */
-  document.querySelectorAll(".tabs2 [data-acc]").forEach(b=>{
-    const x=S.acc.find(z=>z.id===b.dataset.acc);
-    if(x&&x.bank)b.innerHTML=esc(x.name)+' <small class="abk">· '+esc(x.bank)+'</small>';
+  /* retire le bloc « Banque » ajouté précédemment */
+  document.querySelectorAll(".bkrow").forEach(e=>e.remove());
+  const row=document.querySelector(".tabs2");if(!row)return;
+  /* logo de chaque banque dans son bouton */
+  row.querySelectorAll("[data-acc]").forEach(b=>{
+    const x=S.acc.find(z=>z.id===b.dataset.acc);if(!x)return;
+    b.innerHTML=(okLogo(x.logo)?`<img class="lgb" src="${esc(x.logo)}" alt="">`:"")+`<span>${esc(x.name)}${x.bank?' <small style="font-weight:400;opacity:.85">· '+esc(x.bank)+'</small>':""}</span>`;
   });
-  /* champ de saisie au-dessus des soldes */
-  const first=document.querySelector(".ath section");if(!first)return;
-  first.insertAdjacentHTML("beforebegin",
-   `<section class="bkrow">${okLogo(a.logo)?`<img class="bkl" src="${esc(a.logo)}" alt="">`:""}
-    <label>Banque du compte « ${esc(a.name)} »
-    <input id="bkin" list="bkl" maxlength="40" autocomplete="off" placeholder="Ex. Crédit Agricole" value="${esc(a.bank||"")}"></label>
-    <datalist id="bkl">${BANKS.map(b=>`<option value="${esc(b)}">`).join("")}</datalist></section>`);
+  /* import / retrait du logo du compte affiché */
+  const a=S.acc.find(x=>x.id===AI);if(!a)return;
+  row.insertAdjacentHTML("beforeend",
+   `<button type="button" class="lgt" id="lgadd" title="Choisir le logo de la banque pour « ${esc(a.name)} »">🖼 ${okLogo(a.logo)?"Changer le logo":"Ajouter le logo"}</button>`
+   +(okLogo(a.logo)?`<button type="button" class="lgt" id="lgdel" aria-label="Retirer le logo" title="Retirer le logo">✕</button>`:"")
+   +`<input type="file" id="lgfile" accept="image/*" hidden>`);
 };
 
+document.addEventListener("click",e=>{
+  if(e.target.closest("#lgadd")){document.getElementById("lgfile").click();return}
+  if(e.target.closest("#lgdel")){
+    const a=S.acc.find(x=>x.id===AI);if(!a)return;
+    const sn=snap();delete a.logo;save();draw();toast("Logo retiré",undoTo(sn));
+  }
+});
 document.addEventListener("change",e=>{
-  if(e.target.id!=="bkin")return;
+  if(e.target.id!=="lgfile")return;
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   const a=S.acc.find(x=>x.id===AI);if(!a)return;
-  const v=e.target.value.trim();
-  if(v)a.bank=v;else delete a.bank;
-  save();draw();
-  toast(v?"Banque enregistrée":"Banque retirée");
+  if(f.size>5e6){toast("Image trop lourde (5 Mo maximum)");return}
+  const r=new FileReader();
+  r.onerror=()=>toast("Lecture de l’image impossible");
+  r.onload=()=>{
+    const im=new Image();
+    im.onerror=()=>toast("Image illisible");
+    im.onload=()=>{
+      let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)w=h=96;
+      const m=Math.max(w,h),k=f.type==="image/svg+xml"?96/m:Math.min(1,96/m),cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
+      try{
+        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+        const sn=snap();a.logo=cv.toDataURL("image/png");save();draw();toast("Logo enregistré",undoTo(sn));
+      }catch(err){toast("Image illisible")}
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
 });
 
 if(typeof T!=="undefined"&&T==="acc")draw();
 })();
-</script></body>
+</script>
+</script>
+</body>
 </html>
 
