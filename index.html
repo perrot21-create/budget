@@ -7760,6 +7760,100 @@ new MutationObserver(build).observe(app,{childList:true,subtree:true});
 addEventListener("resize",()=>{const r=app.querySelector(".tabs2.ccg");if(r)r.dataset.k="";build()});
 build();
 })();
+ <!-- ============================================================
+  REMPLACE le bloc « Onglet Comptes : 4 cartes » de votre fichier.
+  Dans votre fichier, repérez :
+     <style id="comptes-cartes-css2"> ... </style>
+     suivi du <script> qui commence par « Onglet Comptes : 4 cartes avec tous les soldes »
+  Supprimez ces DEUX éléments (du <style id="comptes-cartes-css2"> jusqu'au </script> qui le suit)
+  et collez à la place tout ce qui suit. Rien d'autre à modifier.
+============================================================ -->
+<style id="comptes-cartes-css2">
+html body #app .ath>section:has(.bals){display:none!important}
+html body #app .ath .tabs2.ccg{display:grid;gap:12px;width:100%;justify-content:stretch;margin-bottom:var(--ecart,22px)}
+html body #app .ath .tabs2.ccg>button.ccd{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;
+  min-width:0;padding:8px 12px;text-align:left;font-weight:400;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ac);
+  border-radius:var(--rc2,12px);box-shadow:var(--sh);
+}
+html body #app .ath .tabs2.ccg>button.ccd:hover:not(.on){background:color-mix(in srgb,var(--ac) 7%,var(--surface))}
+html body #app .ath .tabs2.ccg>button.ccd.on{
+  background:color-mix(in srgb,var(--ac) 12%,var(--surface));color:var(--ink);font-weight:400;
+  box-shadow:inset 0 0 0 2px var(--ac);
+}
+
+/* Ligne 1 : logo + banque + « · nom du compte » */
+.ccd .cdb{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:5px;border-bottom:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+.ccd .cdl{flex:none;width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:2px}
+.ccd .cdi{flex:none;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acf);font-weight:800;font-size:var(--fs-md)}
+.ccd .cdbn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-md);font-weight:700}
+.ccd .cdbn.e{font-weight:400;font-style:italic;color:var(--mute)}
+.ccd .cdn{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-md);font-weight:600;color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
+
+/* Ligne 2 : « Solde du jour » à gauche, gros montant à droite */
+.ccd .cdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0 4px}
+.ccd .cdk{font-size:var(--fs-sm);color:color-mix(in srgb,var(--mute) 68%,var(--ink))}
+.ccd .cdv{font-size:var(--t-n,1.3rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Ligne 3 : Fin de mois / Solde pointé / Solde non pointé en trois colonnes */
+.ccd .cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:6px;border-top:1px solid var(--line);align-items:start}
+.ccd .cdc{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ccd .cdc .cdk{line-height:1.2}
+.ccd .cdc b{font-size:var(--fs-md);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.ccd .cdv.pos,.ccd .cdc b.pos{color:var(--pos)}
+.ccd .cdv.neg,.ccd .cdc b.neg{color:var(--neg)}
+</style>
+
+<script>
+/* Onglet Comptes : 4 cartes compactes (surveillance directe de la page) */
+(()=>{
+"use strict";
+if(window.__accCards2)return;
+window.__accCards2=1;
+const app=document.getElementById("app");
+if(!app)return;
+const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
+const ini=s=>(String(s||"").trim().charAt(0)||"?").toUpperCase();
+const sum=l=>l.reduce((s,t)=>s+t.v,0),cl=n=>n>0?"pos":n<0?"neg":"";
+const mo=n=>eur2(n).replace("-","−");
+
+function build(){
+  if(T!=="acc")return;
+  const ath=app.querySelector(".ath"),row=ath&&ath.querySelector(".tabs2");
+  if(!row)return;
+  const bals=ath.querySelector(".bals"),sec=bals&&bals.closest("section");
+  if(sec)sec.style.display="none";
+  const td=today(),n0=new Date(),lim=iso(new Date(n0.getFullYear(),n0.getMonth()+1,0));
+  const h=S.acc.map((a,i)=>{
+    const o=S.tx.filter(t=>t.acc===a.id),
+      j=sum(o.filter(t=>t.date<=td)),p=sum(o.filter(t=>t.date<=lim)),
+      pt=sum(o.filter(t=>t.p)),np=sum(o.filter(t=>!t.p)),on=a.id===AI;
+    const lg=okLogo(a.logo)?`<img class="cdl" src="${esc(a.logo)}" alt="">`:`<span class="cdi" aria-hidden="true">${esc(ini(a.bank||a.name))}</span>`;
+    return `<button type="button" class="t${i} ccd${on?" on":""}" data-acc="${a.id}"${on?' aria-current="true"':""}>`
+      +`<span class="cdb">${lg}<span class="cdbn${a.bank?"":" e"}">${a.bank?esc(a.bank):"Banque non renseignée"}</span><span class="cdn">· ${esc(a.name)}</span></span>`
+      +`<span class="cdh"><span class="cdk">Solde du jour</span><span class="cdv ${cl(j)}">${mo(j)}</span></span>`
+      +`<span class="cds">`
+      +`<span class="cdc"><span class="cdk">Fin de mois</span><b class="${cl(p)}">${mo(p)}</b></span>`
+      +`<span class="cdc"><span class="cdk">Solde pointé</span><b class="${cl(pt)}">${mo(pt)}</b></span>`
+      +`<span class="cdc"><span class="cdk">Solde non pointé</span><b class="${cl(np)}">${mo(np)}</b></span>`
+      +`</span></button>`;
+  }).join("");
+  const key=AI+"|"+S.acc.length+"|"+h;
+  if(row.dataset.k===key&&row.classList.contains("ccg"))return;
+  row.dataset.k=key;
+  row.className="tabs2 ccg";
+  row.style.gridTemplateColumns=matchMedia("(max-width:760px)").matches?"repeat(2,minmax(0,1fr))":"repeat("+S.acc.length+",minmax(0,1fr))";
+  row.innerHTML=h;
+}
+
+new MutationObserver(build).observe(app,{childList:true,subtree:true});
+addEventListener("resize",()=>{const r=app.querySelector(".tabs2.ccg");if(r)r.dataset.k="";build()});
+build();
+})();
+</script>
+
 </script>
 
 <style id="sb-fit-css">
