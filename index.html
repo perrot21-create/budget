@@ -7413,6 +7413,57 @@ if(typeof T!=="undefined"&&T==="acc")draw();
 })();
 </script>
 </script>
+ <style id="ecart-blocs">
+/* ===== Écart uniforme entre les blocs : un seul réglage =====
+   Pour aérer plus ou moins, changez uniquement le « + 6px » ci-dessous.
+   Le réglage « Densité » (Réglages) reste pris en compte. */
+html body{--gap:calc(var(--sm,16px) + 6px)}
+
+/* Blocs empilés (Comptes, Échéances, Actions, Budget annuel, Réglages…) */
+html body #app section{margin-bottom:var(--gap)}
+html body #app .tw,
+html body #app .hero~section,
+html body #app .hero~.dgrid2,
+html body #app .hero~.dalert{margin-bottom:var(--gap)}
+
+/* Tableau de bord : bloc du haut puis blocs suivants */
+html body div.hero{margin-top:var(--gap);margin-bottom:var(--gap);gap:var(--gap)}
+html body .hero section{margin-bottom:0}
+
+/* Tableau de bord en 2 colonnes : écart entre colonnes et entre blocs d'une colonne */
+html body #app.dfit,
+html body #app.dfit .dcol{gap:var(--gap)}
+
+/* Grilles de blocs : les écarts sont gérés par « gap », pas par les marges */
+html body .grid2,
+html body .lstg,
+html body #sv2,
+html body .sv-2,
+html body .setw,
+html body .chg{gap:var(--gap)}
+html body .grid2>section,
+html body .lstg>section,
+html body #sv2>section,
+html body .sv-2>section{margin-bottom:0}
+
+/* Statistiques : indicateurs au-dessus des tableaux */
+html body #sv2 .sv-k{margin:0}
+
+/* Actions */
+html body #acw .axmain,
+html body #acw .axleft{gap:var(--gap)}
+html body #acw .axres{margin-bottom:var(--gap)}
+html body #acw .axleft>section,
+html body #acw .axops{margin-bottom:0}
+html body #acw .axmain{margin-bottom:var(--gap)}
+
+/* Prêts entre proches */
+html body .pq-k{margin-bottom:var(--gap)}
+html body .pq-root>.pq-cols{gap:var(--gap)!important}
+html body .pq-cols,
+html body .pq-lc{gap:var(--gap)}
+html body .pq-root .pq-pn{margin-bottom:0}
+</style>
 </body>
 </html>
 
