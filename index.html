@@ -5652,11 +5652,12 @@ box.querySelector(".cyt").innerHTML=
  `<button type="button" class="cyk s-${sl}" data-cyy="${lo2.y}" aria-label="Point bas : ${fe(v[imin])} en ${lo2.y}, ${lab[sl]}. Ouvrir le budget annuel ${lo2.y}"><span class="sub">Plus bas · ${lo2.y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b><small><i class="vy" aria-hidden="true"></i>${dans(lo2.y)} · ${lab[sl]}</small></button>`+
  `<button type="button" class="cyk s-o" data-cyy="${hi2.y}" aria-label="Point haut : ${fe(v[imax])} en ${hi2.y}. Ouvrir le budget annuel ${hi2.y}"><span class="sub">Plus haut · ${hi2.y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b><small>${dans(hi2.y)}</small></button>`+
  `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg?negY.slice(0,3).join(", ")+(neg>3?" +"+(neg-3):""):"Aucune"}</b><small>${neg?neg+" sur "+n+" ans":"sur "+n+" ans"}</small></div>`;
- box.querySelectorAll(".cyb button").forEach(b=>{
+  box.querySelectorAll(".cyb button").forEach(b=>{
   const w=+b.dataset.cyw;
   b.textContent=w?w+" ans":"Toutes ("+total+")";
   b.setAttribute("aria-pressed",String(win()===w));
 });
+}
 let RO=null,REDRAW=null;
 function fillCum(){
   if(RO){RO.disconnect();RO=null}
