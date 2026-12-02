@@ -7564,8 +7564,34 @@ render();
   html nav#tabs .sbf .sbt{margin-top:0}
 }
 </style>
+<style id="ech-fixe">
+/* Échéances : le bloc « Nouvelle échéance » reste visible sous l'en-tête pendant que la liste défile */
+@media(min-width:900px) and (min-height:720px){
+  #ecw>section:first-child{
+    position:sticky;
+    top:calc(env(safe-area-inset-top,0px) + var(--ech,64px) + 4px);
+    z-index:15;
+  }
+}
+</style>
 
-
+<script>
+/* hauteur de l'en-tête, pour caler le bloc juste en dessous */
+(()=>{
+"use strict";
+const app=document.getElementById("app");
+if(!app||window.__echFixe)return;
+window.__echFixe=1;
+const set=()=>{
+  const h=document.querySelector("header"),w=document.getElementById("ecw");
+  if(h&&w)w.style.setProperty("--ech",h.offsetHeight+"px");
+};
+/* le bloc est reconstruit à chaque modification ou annulation : on recale après chaque rendu */
+new MutationObserver(set).observe(app,{childList:true,subtree:false});
+addEventListener("resize",set);
+set();
+})();
+</script>
 </body>
 </html>
 
