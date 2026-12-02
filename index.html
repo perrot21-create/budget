@@ -7555,6 +7555,15 @@ window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
 render();
 })();
 </script>
+ <style id="sb-espaces-4">
+@media(min-width:900px){
+  /* le menu répartit son espace libre entre ses éléments du haut ; le pied de barre reste collé en bas */
+  html nav#tabs{justify-content:space-between}
+  html nav#tabs .sbf{flex:0 0 auto;margin-top:0;justify-content:flex-start;gap:10px}
+  html nav#tabs .sbf .sbd,
+  html nav#tabs .sbf .sbt{margin-top:0}
+}
+</style>
 </body>
 </html>
 
