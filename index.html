@@ -7359,16 +7359,15 @@ refresh();
 .gs kbd{display:none}
 .gs.insb .gsd{min-width:0}
 </style>
+
 <script>
 (()=>{
 "use strict";
 const nav=document.getElementById("tabs"),gs=document.querySelector(".gs"),hd=document.querySelector("header");
-if(!nav||!gs||!hd||document.getElementById("sbr"))return;
+if(!nav||!gs||!hd||gs.dataset.placed)return;
+gs.dataset.placed="1";
 const inp=gs.querySelector("#gsq"),dd=gs.querySelector("#gsd"),brand=nav.querySelector(".sbb");
-inp.placeholder="";                       /* rien d'écrit dans la barre */
-const tit=document.createElement("span");
-tit.className="sbg";tit.id="sbr";tit.dataset.g="0";tit.textContent="Rechercher";
-(brand?brand:nav.firstChild).after(tit);
+inp.placeholder="";
 
 function pos(){
   if(!gs.classList.contains("insb"))return;
@@ -7378,8 +7377,8 @@ function pos(){
 }
 function place(){
   const wide=matchMedia("(min-width:1280px)").matches;
-  if(wide)tit.after(gs);else hd.insertBefore(gs,hd.querySelector(".tools"));
-  gs.classList.toggle("insb",wide);tit.hidden=!wide;
+  if(wide&&brand)brand.after(gs);else hd.insertBefore(gs,hd.querySelector(".tools"));
+  gs.classList.toggle("insb",wide);
   if(!wide){dd.style.top=dd.style.left=dd.style.right=dd.style.width=""}
   pos();
 }
@@ -7390,6 +7389,7 @@ addEventListener("resize",pos);
 place();
 })();
 </script>
+
 </body>
 </html>
 
