@@ -7401,6 +7401,71 @@ place();
   html nav#tabs .sbg[data-g="1"]{margin-top:10px;padding-top:14px}
 }
 </style>
+ <script>
+/* « À faire » : alerte quand au moins une ligne de dépense du budget est inférieure au réel (année en cours) */
+(()=>{
+"use strict";
+const box=document.getElementById("sbd"),app=document.getElementById("app");
+if(!box||typeof S==="undefined"||typeof draw!=="function"||box.dataset.ovInit)return;
+box.dataset.ovInit="1";
+
+/* même règle que l'alerte « Dépassements » du Budget annuel : réel de l'année > budget de l'année, par catégorie / sous-catégorie de dépenses */
+function count(yr){
+  const bud={},rea={};
+  for(const key in S.budget){
+    const[y,k]=key.split("|");if(+y!==yr)continue;
+    if(kindOf(k.split(":")[0])!=="dep")continue;
+    bud[k]=(S.budget[key]||[]).reduce((a,b)=>a+(+b||0),0);
+  }
+  S.tx.forEach(t=>{
+    if(!t.cat||+t.date.slice(0,4)!==yr||kindOf(t.cat)!=="dep")return;
+    const k=t.cat+":"+(t.sub||"");rea[k]=(rea[k]||0)-t.v;
+  });
+  let n=0;
+  Object.keys(rea).forEach(k=>{if(rea[k]>0&&rea[k]-(bud[k]||0)>0)n++});
+  return n;
+}
+
+function sync(){
+  const yr=new Date().getFullYear(),n=count(yr),cur=box.querySelector("[data-ov]");
+  const txt=n+" ligne(s) du budget "+yr+" dépassée(s)";
+  if(!n){if(cur)cur.remove();return}
+  if(cur){
+    const s=cur.querySelector("span");
+    if(s.textContent!==txt)s.textContent=txt;
+    return;
+  }
+  const ok=box.querySelector(".sbi.ok");if(ok)ok.remove();
+  const el=document.createElement("div");
+  el.className="sbi w";el.dataset.ov=yr;el.setAttribute("role","button");el.tabIndex=0;
+  el.setAttribute("aria-label","Budget dépassé : ouvrir le budget annuel "+yr);
+  el.innerHTML='<i aria-hidden="true"></i><span></span>';
+  el.querySelector("span").textContent=txt;
+  const t=box.querySelector(".t");
+  t?t.after(el):box.prepend(el);
+}
+
+function open(yr){
+  const n=new Date();
+  Y=Math.max(2026,Math.min(2045,+yr));T="bud";
+  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
+  draw();scrollTo(0,0);
+}
+box.addEventListener("click",e=>{const o=e.target.closest("[data-ov]");if(o)open(o.dataset.ov)});
+box.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const o=e.target.closest&&e.target.closest("[data-ov]");if(o){e.preventDefault();open(o.dataset.ov)}
+});
+
+/* la liste « À faire » est réécrite par la barre latérale : on remet l'alerte après chaque réécriture */
+let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(sync,120)};
+new MutationObserver(later).observe(box,{childList:true});
+if(app)new MutationObserver(later).observe(app,{childList:true,subtree:true});
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
+sync();
+})();
+</script>
 </body>
 </html>
 
