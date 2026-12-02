@@ -4095,7 +4095,7 @@ document.addEventListener("click",async e=>{
   if(x=e.target.closest("[data-ecedit]")){EDIT=x.dataset.ecedit;PRE=null;render();document.getElementById("ecf").scrollIntoView({block:"center"})}
   else if(e.target.closest("[data-eccancel]")){EDIT=null;PRE=null;render()}
    
-  }
+  
   else if(x=e.target.closest("[data-ecdel]")){
     if(!await ask("Supprimer cette échéance ? Les écritures déjà créées sont conservées.","Supprimer"))return;
     const sn=snap();S.ech=E().filter(z=>z.id!==x.dataset.ecdel);save();render();toast("Échéance supprimée",undoTo(sn));
