@@ -4092,7 +4092,7 @@ document.addEventListener("submit",async e=>{
 });
 document.addEventListener("click",async e=>{
   if(!inEc(e))return;let x;
-  if(x=e.target.closest("[data-ecedit]")){EDIT=x.dataset.ecedit;PRE=null;render();document.getElementById("ecf").scrollIntoView({block:"center"})}
+  if(x=e.target.closest("[data-ecedit]")){EDIT=x.dataset.ecedit;PRE=null;render();scrollTo({top:0,behavior:"smooth"});const f=document.getElementById("ec_t");if(f)f.focus({preventScroll:true})}
   else if(e.target.closest("[data-eccancel]")){EDIT=null;PRE=null;render()}
    
   
