@@ -4009,9 +4009,11 @@ function status(e){
 
 let SORT={k:"start",d:1};
 const tn=x=>{const t=S.tiers.find(k=>k.id===x.tier);return t?t.name:""};
+ const an=x=>{const a=S.acc.find(k=>k.id===x.acc);return a?a.name:""};
 const prog=x=>x.n>0?(x.done||[]).length/x.n:2;   /* « Sans fin » après les 100 % */
 const CMP={
   tiers:(a,b)=>(tn(a)||"\uffff").localeCompare(tn(b)||"\uffff","fr",{sensitivity:"base"}),
+  acc:(a,b)=>an(a).localeCompare(an(b),"fr",{sensitivity:"base"}),
   amt:(a,b)=>a.v-b.v,
   start:(a,b)=>(a.start||"").localeCompare(b.start||""),
   prog:(a,b)=>prog(a)-prog(b)
@@ -4024,7 +4026,7 @@ function listHtml(){
   const rows=L.map(x=>{
     const c=S.cats.find(k=>k.id===x.cat),q=c&&c.subs.find(k=>k.id===x.sub),t=S.tiers.find(k=>k.id===x.tier),a=S.acc.find(k=>k.id===x.acc),rev=c&&c.kind==="rev";
     return`<tr><td>${t?esc(t.name):"—"}${x.note?`<small class="sub" style="display:block">${esc(x.note)}</small>`:""}</td><td>${c?dot(c.id)+esc(c.name)+(q?" → "+esc(q.name):""):"<span class='warn'>Catégorie supprimée</span>"}</td><td>${a?esc(a.name):"—"}</td><td>${x.pay?esc(x.pay):"—"}</td><td class="r ${rev?"pos":"neg"}">${rev?"+":"−"}${eur2(x.v)}</td><td>${dfr(x.start)}</td><td>${x.n>0?(x.done||[]).length+" / "+x.n+" mois":"Sans fin"}</td><td>${status(x)}</td><td class="x"><button data-ecedit="${x.id}" aria-label="Modifier" title="Modifier">✎</button> <button data-ecdel="${x.id}" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>`}).join("");
-  return`<section id="ecl"><h2>Mes échéances <span class="sub">(${L.length})</span></h2>${L.length?`<div class="tw2"><table class="lt" aria-label="Échéances"><thead><tr>${th("tiers","Tiers")}<th>Catégorie</th><th>Compte</th><th>Paiement</th>${th("amt","Montant","r")}${th("start","Début")}${th("prog","Avancement")}<th>Statut</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="empty">Aucune échéance pour l’instant.</p>`}</section>`;
+  return`<section id="ecl"><h2>Mes échéances <span class="sub">(${L.length})</span></h2>${L.length?`<div class="tw2"><table class="lt" aria-label="Échéances"><thead><tr>${th("tiers","Tiers")}<th>Catégorie</th>${th("acc","Compte")}<th>Paiement</th>${th("amt","Montant","r")}${th("start","Début")}${th("prog","Avancement")}<th>Statut</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="empty">Aucune échéance pour l’instant.</p>`}</section>`;
 }
 
 function render(){
@@ -4092,10 +4094,7 @@ document.addEventListener("click",async e=>{
   if(!inEc(e))return;let x;
   if(x=e.target.closest("[data-ecedit]")){EDIT=x.dataset.ecedit;PRE=null;render();document.getElementById("ecf").scrollIntoView({block:"center"})}
   else if(e.target.closest("[data-eccancel]")){EDIT=null;PRE=null;render()}
-   else if(x=e.target.closest("[data-ecsort]")){
-    const k=x.dataset.ecsort;SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:1};
-    const el=document.getElementById("ecl");if(el)el.outerHTML=listHtml();
-    const b=document.querySelector(`[data-ecsort="${k}"]`);if(b)b.focus();return;
+   
   }
   else if(x=e.target.closest("[data-ecdel]")){
     if(!await ask("Supprimer cette échéance ? Les écritures déjà créées sont conservées.","Supprimer"))return;
@@ -4117,7 +4116,13 @@ document.addEventListener("click",e=>{
   PRE={tier:t.tier||"",cat:t.cat,sub:t.sub||"",acc:t.acc,pay:t.pay||"",v:Math.abs(t.v),start:t.date.slice(0,7)+"-01",note:t.note||"",date:t.date,skip:t.date.slice(0,7)};
   EDIT=null;T="ech";draw();
 });
-
+document.addEventListener("click",e=>{
+  const x=e.target.closest&&e.target.closest("#ecw [data-ecsort]");if(!x)return;
+  const k=x.dataset.ecsort;
+  SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:1};
+  const el=document.getElementById("ecl");if(el)el.outerHTML=listHtml();
+  const b=document.querySelector(`#ecw [data-ecsort="${k}"]`);if(b)b.focus();
+});
 draw();
 })();
 </script>
