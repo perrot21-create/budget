@@ -7665,6 +7665,13 @@ if(app)new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{ra
 pass();
 })();
 </script>
+ <style id="dash-largeur">
+/* Tableau de bord : même largeur que l'onglet Comptes */
+html body main:has(#app.dz){width:var(--mwn,75%)!important}
+@media(max-width:1500px){
+  html body main:has(#app.dz){width:98%!important}
+}
+</style>
 </body>
 </html>
 
