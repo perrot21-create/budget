@@ -8099,7 +8099,57 @@ apply();
 })();
 </script>
 
+<style id="acc-haut">
+/* Liseré à la couleur du compte actif */
+#app .ath > section:first-of-type{border-left:5px solid var(--ac)}
 
+@media(min-width:761px){
+  /* 3 ou 4 colonnes égales, étiquettes alignées en haut, séparateurs pleine hauteur */
+  #app .ath .bals{
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    align-items:stretch;gap:0;
+  }
+  #app .ath .bals>div,
+  #app .ath .bals>div:not(:first-child){
+    display:flex;flex-direction:column;justify-content:flex-start;gap:2px;
+    margin:0;padding:6px 24px;border-left:1px solid var(--line);
+  }
+  #app .ath .bals>div:first-child{border-left:0;padding-left:4px}
+}
+
+/* Montant non pointé : neutre (le rouge est réservé aux vrais problèmes) */
+#app .ath #bn.neg{color:var(--ink)}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__accHaut||typeof drawOps!=="function")return;
+window.__accHaut=1;
+const o=drawOps;
+drawOps=function(){
+  o.apply(this,arguments);
+  const bal=document.getElementById("bal"),fc=document.getElementById("fc"),
+        bn=document.getElementById("bn"),bp=document.getElementById("bp");
+  if(!bal||!fc)return;
+
+  /* « Fin de mois » seulement s'il diffère du solde du jour */
+  fc.parentElement.style.display=bal.textContent===fc.textContent?"none":"";
+
+  /* Nombre d'opérations pointées / à pointer sous les deux soldes */
+  const ops=S.tx.filter(t=>t.acc===AI),
+        np=ops.filter(t=>!t.p).length,p=ops.length-np;
+  const put=(el,txt)=>{
+    let s=el.parentElement.querySelector(".cnt");
+    if(!s){s=document.createElement("div");s.className="sub cnt";el.after(s)}
+    s.textContent=txt;
+  };
+  if(bp)put(bp,p+" opération(s) pointée(s)");
+  if(bn)put(bn,np?np+" à pointer":"Tout est pointé ✓");
+};
+if(typeof T!=="undefined"&&T==="acc")drawAcc();
+})();
+</script>
 </body>
  
 </html>
