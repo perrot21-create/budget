@@ -6532,7 +6532,7 @@ function enhEmpty(){
     changed=true;
   });
   qa("#app .pq-empty:not([data-es])").forEach(el=>{el.dataset.es="1";el.insertAdjacentHTML("afterbegin",ill("people"));changed=true});
-  if(changed)dispatchEvent(new Event("resize"));   /* le Tableau de bord recalcule sa mise en page */
+  if(changed&&T==="dash")dispatchEvent(new Event("resize"));   /* le Tableau de bord recalcule sa mise en page */
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-esa]");
