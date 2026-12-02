@@ -8150,6 +8150,56 @@ drawOps=function(){
 if(typeof T!=="undefined"&&T==="acc")drawAcc();
 })();
 </script>
+ <style id="acc-logo">
+/* Onglets de compte : logo + nom */
+.tabs2 button[data-acc]{display:inline-flex;align-items:center;gap:8px}
+.tabs2 .ac-lg,.tabs2 .ac-ini{width:24px;height:24px;border-radius:6px;font-size:.8rem}
+.tabs2 .ac-lg{padding:1px}
+.tabs2 button.on .ac-ini{background:var(--acf);color:var(--ac)}
+/* Ligne banque dans le bloc des soldes */
+.ath .acbk{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--ac)}
+.ath .acbk .ac-lg,.ath .acbk .ac-ini{width:40px;height:40px;border-radius:10px;font-size:1.1rem}
+.ath .acbk b{display:block;font-size:var(--fs-lg)}
+.ath .acbk small{color:var(--mute)}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__accLogo||typeof drawAcc!=="function"||typeof S==="undefined")return;
+window.__accLogo=1;
+
+const okLogo=s=>typeof s==="string"&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(s);
+const ini=s=>(String(s||"").trim().charAt(0)||"?").toUpperCase();
+const mark=a=>okLogo(a.logo)
+  ?`<img class="ac-lg" src="${esc(a.logo)}" alt="">`
+  :`<span class="ac-ini" aria-hidden="true">${esc(ini(a.bank||a.name))}</span>`;
+
+function decorate(){
+  if(typeof T==="undefined"||T!=="acc")return;
+  /* onglets : nom lu dans S.acc (toujours à jour) + logo */
+  document.querySelectorAll(".tabs2 button[data-acc]").forEach(b=>{
+    const a=S.acc.find(x=>x.id===b.dataset.acc);if(!a)return;
+    b.innerHTML=mark(a)+`<span>${esc(a.name)}</span>`;
+  });
+  /* ligne banque au-dessus des soldes */
+  const a=S.acc.find(x=>x.id===AI),sec=document.querySelector(".ath > section"),bals=sec&&sec.querySelector(".bals");
+  if(!a||!bals)return;
+  let row=sec.querySelector(".acbk");
+  if(!row){row=document.createElement("div");row.className="acbk";sec.insertBefore(row,bals)}
+  row.innerHTML=mark(a)+`<div><b>${a.bank?esc(a.bank):"Banque non renseignée"}</b><small>${esc(a.name)}</small></div>`;
+}
+
+const od=drawAcc;
+drawAcc=function(){const r=od.apply(this,arguments);decorate();return r};
+
+/* si le nom / la banque / le logo est modifié ailleurs (tableau de bord), l'onglet Comptes suit */
+const odr=draw;
+window.draw=draw=function(){const r=odr.apply(this,arguments);decorate();return r};
+
+if(typeof T!=="undefined"&&T==="acc")drawAcc();
+})();
+</script>
 </body>
  
 </html>
