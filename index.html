@@ -7523,6 +7523,25 @@ addEventListener("resize",fit);
 fit();
 })();
 </script>
+ <style id="stats-fixe3">
+@media(min-width:900px) and (min-height:640px){
+  html.svlock #sv2{
+    padding:0 6px 12px 0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-gutter:stable;
+  }
+  html.svlock #sv2>section:first-child{
+    top:0;
+    /* masque tout ce qui passerait au-dessus du bloc */
+    box-shadow:0 -14px 0 0 var(--bg), var(--sh);
+  }
+  html.svlock #sv2>section:first-child::before{
+    content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:var(--bg);z-index:-1;
+  }
+}
+</style>
 </body>
 </html>
 
