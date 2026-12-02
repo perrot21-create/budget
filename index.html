@@ -6454,6 +6454,326 @@ html #bt#bt thead th.m-past{opacity:.85}
 </style>
 
 <script>
+/* Finitions : états vides, notifications, chargement, alertes, graphiques, accessibilité */
+(()=>{
+"use strict";
+if(typeof draw!=="function"||typeof S==="undefined"||window.__fin)return;
+window.__fin=1;
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const nav=document.getElementById("tabs"),app=document.getElementById("app");
+
+/* ===== 1. Ordre du clavier = ordre visuel de la barre latérale ===== */
+if(nav&&nav.querySelector(".sbb")&&!nav.dataset.ordered){
+  const b=t=>nav.querySelector(`[data-tab="${t}"]`),g=n=>nav.querySelector(`.sbg[data-g="${n}"]`);
+  const seq=[nav.querySelector(".sbb"),g(1),b("dash"),b("acc"),b("stats"),g(2),b("bud"),b("ech"),b("act"),b("pre"),g(3),b("lst"),b("sav")].filter(Boolean);
+  [...seq,...[...nav.children].filter(x=>!seq.includes(x))].forEach(x=>nav.appendChild(x));
+  nav.dataset.ordered="1";
+}
+
+/* ===== 2. Notifications : style unique, icône + rôle selon le type ===== */
+const KIND=m=>/impossible|échou|illisible|erreur|invalide|trop lourde|Indiquez|Renseignez|Choisissez|Saisissez|ne peut pas|autorisez/i.test(m)?"err":/attention/i.test(m)?"warn":/annulée/i.test(m)?"info":"ok";
+const ICO={ok:"✓",err:"✕",warn:"⚠",info:"ⓘ"};
+{
+  const ot=toast;
+  /* toast(message, annuler?, type?) — type facultatif : "ok" | "info" | "warn" | "err" */
+  toast=function(msg,undo,kind){
+    ot.apply(this,arguments);
+    const box=document.getElementById("toasts"),el=box&&box.lastElementChild;
+    if(!el)return;
+    const k=kind||KIND(String(msg));
+    el.classList.add("ts-"+k);
+    el.insertAdjacentHTML("afterbegin",`<span class="ti" aria-hidden="true">${ICO[k]}</span>`);
+    if(k==="err")el.setAttribute("role","alert");
+  };
+}
+
+/* ===== 3. Chargement et erreurs : synchro du fichier partagé, sauvegarde ===== */
+if(typeof syWrite==="function"){
+  const ow=syWrite;
+  syWrite=async function(){const b=document.getElementById("syb");if(b)b.dataset.busy="1";try{return await ow.apply(this,arguments)}finally{if(b)delete b.dataset.busy}};
+}
+if(typeof syState==="function"){
+  const os=syState;let prev="";
+  syState=function(st){
+    os.apply(this,arguments);
+    if(st!==prev){
+      if(st==="err")toast("La synchronisation du fichier partagé a échoué. Vos données restent enregistrées dans ce navigateur.",null,"err");
+      else if(st==="ok"&&(prev==="err"||prev==="perm"))toast("Fichier partagé synchronisé");
+      prev=st;
+    }
+  };
+}
+if(typeof svAct==="function"){
+  const o=svAct;
+  svAct=async function(a){
+    const b=q(`[data-sv="${a}"]`),before=S.lastBackup;
+    if(b)b.classList.add("is-busy");
+    try{await o.apply(this,arguments)}finally{if(b)b.classList.remove("is-busy")}
+    if((a==="go"||a==="copy")&&S.lastBackup!==before)toast("Sauvegarde enregistrée");
+  };
+}
+
+/* ===== 4. États vides : illustration, phrase, bouton ===== */
+const ILL={
+ list:'<rect class="a" x="22" y="12" width="70" height="64" rx="8"/><path class="m" d="M36 30h42M36 44h42M36 58h24"/><circle class="a" cx="92" cy="66" r="15"/><path class="p" d="M92 59v14M85 66h14"/>',
+ search:'<circle class="a" cx="52" cy="40" r="25"/><path class="m" d="M71 59l22 22"/><path class="p" d="M42 40h20"/>',
+ people:'<circle class="a" cx="44" cy="32" r="14"/><path class="a" d="M16 78a28 28 0 0 1 56 0z"/><circle class="m" cx="84" cy="38" r="10"/><path class="m" d="M72 76a14 14 0 0 1 28 0"/>',
+ tags:'<path class="a" d="M18 44V18h26l44 44-26 26z"/><circle class="p" cx="34" cy="34" r="4"/>',
+ cal:'<rect class="a" x="18" y="20" width="84" height="62" rx="8"/><path class="m" d="M18 38h84M40 12v14M80 12v14"/><circle class="p" cx="40" cy="56" r="3.5"/><circle class="p" cx="60" cy="56" r="3.5"/><circle class="p" cx="80" cy="56" r="3.5"/>',
+ repeat:'<path class="m" d="M30 42a30 30 0 0 1 54-12"/><path class="p" d="M86 12v18H68"/><path class="m" d="M90 50a30 30 0 0 1-54 12"/><path class="p" d="M34 78V60h18"/>',
+ check:'<circle class="a" cx="60" cy="45" r="30"/><path class="p" d="M45 46l11 11 20-22"/>',
+ box:'<path class="a" d="M18 34l42-18 42 18v34L60 86 18 68z"/><path class="m" d="M18 34l42 18 42-18M60 52v34"/>'
+};
+const ill=k=>`<svg class="es-i" viewBox="0 0 120 92" aria-hidden="true" focusable="false">${ILL[k]||ILL.box}</svg>`;
+const focusEl=sel=>()=>{const e=q(sel);if(e){e.scrollIntoView({block:"center"});e.focus()}};
+const resetF=()=>{
+  if(T==="acc"){F.p=true;F.n=true;FL={q:"",m:"",t:"",c:"",s:"",y:""};drawAcc()}
+  else if(T==="stats"){const b=q("[data-svreset]");if(b)b.click()}
+  else if(T==="pre"&&typeof PQF!=="undefined"){PQF={q:"",t:"",w:""};drawPre()}
+};
+const MAP=[
+ {re:/aucune operation (avec ces filtres|pour ces criteres)/,k:"search",cta:{l:"Réinitialiser les filtres",f:resetF}},
+ {re:/aucune operation sur ce compte/,k:"list",cta:{l:"Ajouter une opération",f:focusEl("#oamt")}},
+ {re:/aucun tiers/,k:"people",cta:{l:"Ajouter un tiers",f:focusEl('form[data-add="tier"] input')}},
+ {re:/aucune categorie/,k:"tags",cta:{l:"Ajouter une catégorie",f:focusEl('form[data-add="cat"] input')}},
+ {re:/aucun abonnement/,k:"repeat",cta:{l:"Ajouter un abonnement",f:()=>{const f=document.getElementById("abof"),b=q("[data-abotg]");if(f&&f.hidden&&b)b.click();focusEl("#abof select")()}}},
+ {re:/ajoutez d.abord vos tiers/,k:"people",cta:{l:"Ajouter des tiers",f:()=>{T="lst";draw()}}},
+ {re:/aucune echeance/,k:"cal",cta:{l:"Créer une échéance",f:focusEl("#ec_c")}},
+ {re:/tous les comptes sont soldes/,k:"check",cta:null},
+ {re:/aucun pret/,k:"people",cta:{l:"Ajouter un prêt",f:()=>{if(T!=="pre"){T="pre";draw()}setTimeout(()=>{const b=q("[data-pq-new]");if(b)b.click()},0)}}},
+ {re:/rien a afficher/,k:"people",cta:null}
+];
+function enhEmpty(){
+  let changed=false;
+  qa("#app .empty:not([data-es])").forEach(el=>{
+    el.dataset.es="1";
+    const btns=[...el.querySelectorAll("button")];
+    const txt=([...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim())||el.textContent.trim();
+    const n=norm(txt),i=MAP.findIndex(x=>x.re.test(n)),m=MAP[i];
+    el.classList.add("es");
+    el.innerHTML=`<div class="es-w">${ill(m?m.k:"box")}<p class="es-t">${esc(txt)}</p><div class="es-a"></div></div>`;
+    const a=el.querySelector(".es-a");
+    btns.forEach(b=>a.appendChild(b));
+    if(!btns.length&&m&&m.cta)a.innerHTML=`<button type="button" class="primary" data-esa="${i}">${esc(m.cta.l)}</button>`;
+    if(!a.children.length)a.remove();
+    changed=true;
+  });
+  qa("#app .pq-empty:not([data-es])").forEach(el=>{el.dataset.es="1";el.insertAdjacentHTML("afterbegin",ill("people"));changed=true});
+  if(changed&&T==="dash")dispatchEvent(new Event("resize"));   /* le Tableau de bord recalcule sa mise en page */
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-esa]");
+  if(b){const m=MAP[+b.dataset.esa];if(m&&m.cta)m.cta.f()}
+});
+
+/* ===== 5. Infobulle commune (souris, tactile, clavier) ===== */
+const tip=document.createElement("div");tip.id="ctip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.appendChild(tip);
+const place=(x,y)=>{
+  const r=tip.getBoundingClientRect();let l=x+14,t=y-r.height-12;
+  if(l+r.width>innerWidth-8)l=x-r.width-14;if(l<8)l=8;if(t<8)t=y+18;
+  tip.style.left=l+"px";tip.style.top=t+"px";
+};
+const show=(el,x,y)=>{tip.innerHTML=el.dataset.tip;tip.hidden=false;place(x,y)};
+const hide=()=>{tip.hidden=true};
+const tipEl=e=>e.target.closest&&e.target.closest("[data-tip]");
+document.addEventListener("mouseover",e=>{const t=tipEl(e);if(t)show(t,e.clientX,e.clientY)});
+document.addEventListener("mousemove",e=>{if(!tip.hidden&&tipEl(e))place(e.clientX,e.clientY)});
+document.addEventListener("mouseout",e=>{if(tipEl(e))hide()});
+document.addEventListener("focusin",e=>{const t=tipEl(e);if(t){const r=t.getBoundingClientRect();show(t,r.left+r.width/2,r.top)}});
+document.addEventListener("focusout",e=>{if(tipEl(e))hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+
+/* ===== 6. Courbe du Tableau de bord : animation d'entrée, infobulles, légende ===== */
+function enhCum(){
+  qa("#app .cyc svg:not([data-e])").forEach(svg=>{
+    svg.dataset.e="1";svg.setAttribute("role","group");
+    svg.querySelectorAll("polyline").forEach(p=>{p.setAttribute("pathLength","1");p.classList.add("cdraw")});
+    svg.querySelectorAll("path[clip-path]").forEach(p=>p.classList.add("cfade"));
+    svg.querySelectorAll("circle").forEach(c=>{
+      /* on garde le <title> (le clic « ouvrir l'année » du Tableau de bord le lit) ; le cercle ne reçoit plus la souris, un cercle invisible plus grand prend le relais */
+      const t=c.querySelector("title"),m=t&&t.textContent.match(/^(\d{4}) : (.+)$/);
+      if(!m)return;
+      const nb=/budget non renseigné/.test(m[2]),val=m[2].replace(/\s*\(budget non renseigné\)/,"");
+      c.style.pointerEvents="none";
+      const h=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      h.setAttribute("cx",c.getAttribute("cx"));h.setAttribute("cy",c.getAttribute("cy"));h.setAttribute("r","11");
+      h.setAttribute("class","chit");h.setAttribute("tabindex","0");h.setAttribute("role","img");
+      h.setAttribute("aria-label",m[1]+" : "+val+(nb?", budget non renseigné":""));
+      h.dataset.tip=`<b>${m[1]}</b><span>${esc(val)}</span>${nb?"<small>Budget non renseigné</small>":""}<small>Cliquer pour ouvrir l’année</small>`;
+      svg.appendChild(h);
+    });
+  });
+  qa("#app .cyx").forEach(b=>{if(!b.querySelector(".cyl"))b.insertAdjacentHTML("beforeend",'<div class="cyl" aria-hidden="true"><span class="p">Solde positif</span><span class="n">Solde négatif</span><span class="o">Budget non renseigné</span></div>')});
+}
+
+/* ===== 7. Budget annuel : graphiques (barres budget / réel, dépenses par catégorie) ===== */
+let CHK="dep",visit=0,lastKey="",PT2=null;
+const r2=n=>Math.round(n*100)/100,fe=n=>(n<0?"−":"")+eur(Math.abs(Math.round(n)));
+const fk=n=>{const a=Math.abs(n);return a>=1000?(Math.round(a/100)/10).toString().replace(".",",")+" k":String(Math.round(a))};
+const nice=mx=>{const p=Math.pow(10,Math.floor(Math.log10(mx))),st=[1,2,2.5,5,10].map(x=>x*p).find(s=>mx/s<=4);return{st,top:Math.ceil(mx/st)*st}};
+function budData(){
+  const M=[...Array(12).keys()],valid=new Set();
+  S.cats.forEach(c=>{c.subs.forEach(s=>valid.add(c.id+":"+s.id));valid.add(c.id+":")});
+  const o={rb:Array(12).fill(0),db:Array(12).fill(0),ra:Array(12).fill(0),da:Array(12).fill(0),cat:{},catb:{}};
+  valid.forEach(k=>{
+    const cid=k.split(":")[0],kd=kindOf(cid),a=S.budget[Y+"|"+k]||[];
+    M.forEach(m=>{const v=+a[m]||0;(kd==="rev"?o.rb:o.db)[m]+=v;if(kd==="dep")o.catb[cid]=(o.catb[cid]||0)+v});
+  });
+  S.tx.forEach(t=>{
+    if(!t.cat||+t.date.slice(0,4)!==Y||!valid.has(t.cat+":"+(t.sub||"")))return;
+    const m=+t.date.slice(5,7)-1;
+    if(kindOf(t.cat)==="rev")o.ra[m]+=t.v;else{o.da[m]-=t.v;o.cat[t.cat]=(o.cat[t.cat]||0)-t.v}
+  });
+  return o;
+}
+function barsSvg(d,kind,anim){
+  const B=(kind==="rev"?d.rb:d.db).map(r2),R=(kind==="rev"?d.ra:d.da).map(r2),W=560,H=250,L=48,T0=14,Bt=216,gw=(W-L-6)/12,
+    {st,top}=nice(Math.max(1,...B,...R)),y=v=>Bt-v/top*(Bt-T0),bw=gw*.32;
+  let s=`<svg class="cha${anim?"":" noa"}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Budget et réel par mois, ${Y}">`;
+  for(let t=0;t<=top+1e-9;t+=st)s+=`<line class="gl" x1="${L}" x2="${W-6}" y1="${y(t)}" y2="${y(t)}"/><text class="ct2" x="${L-8}" y="${y(t)+4}" text-anchor="end">${fk(t)}</text>`;
+  for(let m=0;m<12;m++){
+    const x0=L+m*gw,xb=x0+gw*.14,xr=xb+bw+gw*.04,b=B[m],r=R[m],e=r2(r-b),good=kind==="dep"?e<=0:e>=0;
+    const tp=`<b>${MOIS[m]} ${Y}</b><span><i class="sw" style="background:var(--bl)"></i>Budget : ${fe(b)}</span><span><i class="sw" style="background:var(--reel)"></i>Réel : ${fe(r)}</span>`+((b||r)?`<small class="${good?"pos":"neg"}">Écart : ${e>0?"+":""}${fe(e)}</small>`:"");
+    const al=`${MOIS[m]} : budget ${fe(b)}, réel ${fe(r)}`;
+    s+=`<g tabindex="0" role="img" aria-label="${esc(al)}" data-tip="${esc(tp)}"><rect class="hit" x="${x0}" y="${T0}" width="${gw}" height="${Bt-T0}" rx="4"/>`
+      +`<rect class="b bb" style="--i:${m}" x="${xb}" y="${y(b)}" width="${bw}" height="${Math.max(0,Bt-y(b))}" rx="2"/>`
+      +`<rect class="b br" style="--i:${m}" x="${xr}" y="${y(r)}" width="${bw}" height="${Math.max(0,Bt-y(r))}" rx="2"/></g>`
+      +`<text class="ct2" x="${x0+gw/2}" y="${H-12}" text-anchor="middle">${MOIS[m].slice(0,3)}</text>`;
+  }
+  return s+`<line class="ax" x1="${L}" x2="${W-6}" y1="${Bt}" y2="${Bt}"/></svg>`;
+}
+function catSvg(d,anim){
+  const list=Object.keys(d.cat).map(id=>({id,v:r2(d.cat[id]),b:r2(d.catb[id]||0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
+  if(!list.length)return `<p class="empty">Aucune dépense saisie en ${Y}.</p>`;
+  const W=560,L0=130,RH=32,mx=Math.max(...list.map(x=>x.v)),mw=W-L0-96;
+  let s=`<svg class="cha${anim?"":" noa"}" viewBox="0 0 ${W} ${list.length*RH+8}" role="group" aria-label="Dépenses par catégorie, ${Y}">`;
+  list.forEach((x,i)=>{
+    const c=S.cats.find(k=>k.id===x.id),nm=c?c.name:"Catégorie supprimée",w=Math.max(2,x.v/mx*mw),yy=4+i*RH,pc=x.b>0?Math.round(x.v/x.b*100):null;
+    const tp=`<b>${esc(nm)}</b><span>Réel : ${fe(x.v)}</span>`+(x.b>0?`<span>Budget : ${fe(x.b)}</span><small class="${pc>100?"neg":"pos"}">${pc} % du budget</small>`:`<small>Aucun budget défini</small>`);
+    s+=`<g tabindex="0" role="img" aria-label="${esc(nm+" : "+fe(x.v)+(x.b>0?", "+pc+" % du budget":""))}" data-tip="${esc(tp)}"><rect class="hit" x="0" y="${yy}" width="${W}" height="${RH-4}" rx="4"/>`
+      +`<text class="ct2" x="0" y="${yy+18}" style="fill:var(--ink);font-size:13px">${esc(nm.length>17?nm.slice(0,16)+"…":nm)}</text>`
+      +`<rect class="bh" style="--i:${i};fill:${cco(x.id)}" x="${L0}" y="${yy+3}" width="${w}" height="${RH-10}" rx="3"/>`
+      +`<text class="ct2" x="${L0+w+8}" y="${yy+18}" style="fill:var(--ink);font-size:13px">${fe(x.v)}</text></g>`;
+  });
+  return s+"</svg>";
+}
+function chartsHtml(open,anim){
+  const d=budData();
+  return `<details class="chs"${open?" open":""}><summary><b>Graphiques ${Y}</b></summary><div class="chg">
+  <div class="chc"><div class="chh"><h3>Budget et réel par mois</h3><div class="sv-seg chseg" role="group" aria-label="Type de montants"><button type="button" data-chk="dep" aria-pressed="${CHK==="dep"}">Dépenses</button><button type="button" data-chk="rev" aria-pressed="${CHK==="rev"}">Revenus</button></div></div>${barsSvg(d,CHK,anim)}<div class="cl" aria-hidden="true"><span><i style="background:var(--bl)"></i>Budget</span><span><i style="background:var(--reel)"></i>Réel</span></div></div>
+  <div class="chc"><div class="chh"><h3>Dépenses par catégorie (réel)</h3></div>${catSvg(d,anim)}</div></div></details>`;
+}
+function fillCharts(){
+  const box=document.getElementById("bch");if(!box)return;
+  const old=box.querySelector("details"),explicit=!!(S.tabset&&S.tabset.bud&&S.tabset.bud.fold===false);
+  const key=Y+"|"+CHK+"|"+visit,anim=key!==lastKey;lastKey=key;
+  hide();box.innerHTML=chartsHtml(old?old.open:explicit,anim);
+}
+if(typeof window.drawBud==="function"){
+  const odb=window.drawBud;
+  window.drawBud=function(){const r=odb.apply(this,arguments);try{fillCharts()}catch(e){console.error("graphiques :",e)}return r};
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-chk]");
+  if(b){CHK=b.dataset.chk==="rev"?"rev":"dep";fillCharts()}
+});
+
+/* ===== 8. Branchement sur draw() ===== */
+{
+  const od=draw;
+  window.draw=draw=function(){
+    const ent=T!==PT2;PT2=T;
+    if(ent&&T==="bud")visit++;
+    od.apply(this,arguments);
+    if(ent){
+      app.classList.remove("tabin");void app.offsetWidth;app.classList.add("tabin");
+      /* graphiques repliés à l'ouverture du Budget annuel (sauf réglage contraire explicite) : la page garde sa hauteur fixe */
+      if(T==="bud"){const d=q("#bch details");if(d)d.open=!!(S.tabset&&S.tabset.bud&&S.tabset.bud.fold===false)}
+    }
+    enhEmpty();enhCum();
+  };
+  let raf=0;
+  new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;enhEmpty();enhCum()})}).observe(app,{childList:true,subtree:true});
+  app.addEventListener("animationend",e=>{if(e.target===app)app.classList.remove("tabin")});
+  enhEmpty();enhCum();
+}
+
+/* ===== 9. Contrôle d'accessibilité : Ctrl + Alt + A (à lancer en clair puis en sombre, onglet par onglet) ===== */
+function audit(){
+  const cvs=document.createElement("canvas");cvs.width=cvs.height=1;
+  const cx=cvs.getContext("2d",{willReadFrequently:true}),cache=new Map();
+  const rgba=c=>{if(cache.has(c))return cache.get(c);cx.clearRect(0,0,1,1);cx.fillStyle="#ff00ff";cx.fillStyle=c;cx.fillRect(0,0,1,1);const d=cx.getImageData(0,0,1,1).data,v=[d[0],d[1],d[2],d[3]/255];cache.set(c,v);return v};
+  const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+  const mix=(t,b)=>{const a=t[3];return[t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1]};
+  const hex=c=>"#"+c.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+  const sig=el=>el.tagName.toLowerCase()+(el.className&&typeof el.className==="string"?"."+el.className.trim().split(/\s+/).slice(0,2).join("."):"");
+  const bgOf=el=>{
+    const layers=[];let n=el,img=false;
+    while(n&&n.nodeType===1){const cs=getComputedStyle(n),c=rgba(cs.backgroundColor);if(cs.backgroundImage!=="none")img=true;if(c[3]>0)layers.push(c);if(c[3]>=.99)break;n=n.parentElement}
+    let acc=layers.length&&layers[layers.length-1][3]>=.99?layers.pop():[255,255,255,1];
+    while(layers.length)acc=mix(layers.pop(),acc);
+    return{c:acc,img};
+  };
+  const res=new Map(),touch=new Map();
+  const seen=qa("#app *, header *, nav#tabs *");
+  seen.forEach(el=>{
+    if(el.closest(".vh")||!el.getClientRects().length)return;
+    const cs=getComputedStyle(el);
+    if(cs.visibility==="hidden"||cs.display==="none")return;
+    const form=/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)&&el.type!=="checkbox"&&el.type!=="radio"&&el.type!=="color"&&el.type!=="range";
+    const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+    if(own||(form&&String(el.value||"").trim())){
+      let op=1,n=el;while(n&&n.nodeType===1){op*=parseFloat(getComputedStyle(n).opacity);n=n.parentElement}
+      const fg0=rgba(cs.color),bg=bgOf(el),fg=mix([fg0[0],fg0[1],fg0[2],fg0[3]*op],bg.c);
+      const L1=lum(fg),L2=lum(bg.c),ratio=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+      const px=parseFloat(cs.fontSize),big=px>=24||(px>=18.66&&parseInt(cs.fontWeight)>=700),need=big?3:4.5;
+      if(ratio<need){
+        const k=sig(el)+hex(fg)+hex(bg.c);
+        if(!res.has(k))res.set(k,{el:sig(el),txt:(el.textContent||el.value||"").trim().slice(0,28),ratio:Math.round(ratio*100)/100,need,fg:hex(fg),bg:hex(bg.c)+(bg.img?" + dégradé (à vérifier)":""),n:1});else res.get(k).n++;
+      }
+    }
+    if(el.matches("button,a[href],input:not([type=hidden]),select,summary,[role=button],[role=option]")&&!el.classList.contains("rz")){
+      const r=el.getBoundingClientRect();
+      if(Math.min(r.width,r.height)<24){const k=sig(el);if(!touch.has(k))touch.set(k,{el:k,w:Math.round(r.width),h:Math.round(r.height),n:1});else touch.get(k).n++}
+    }
+  });
+  return{contraste:[...res.values()].sort((a,b)=>a.ratio-b.ratio),cibles:[...touch.values()]};
+}
+window.auditA11y=audit;
+function showAudit(){
+  let p=document.getElementById("a11yp");if(p){p.remove();return}
+  const r=audit(),mode=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  console.info("Accessibilité (",T,mode,")");console.table(r.contraste);console.table(r.cibles);
+  p=document.createElement("div");p.id="a11yp";p.setAttribute("role","dialog");p.setAttribute("aria-label","Contrôle d’accessibilité");
+  const li=a=>a.slice(0,40).map(x=>`<li>${x.ratio!==undefined?`<b>${x.ratio}:1</b> (min. ${x.need}) · <code>${esc(x.el)}</code> « ${esc(x.txt)} » · texte ${x.fg} sur ${esc(x.bg)}${x.n>1?" · ×"+x.n:""}`:`<code>${esc(x.el)}</code> · cible de ${x.w}×${x.h} px${x.n>1?" · ×"+x.n:""}`}</li>`).join("");
+  p.innerHTML=`<div class="bar"><h2>Onglet « ${esc(T)} », mode ${mode}</h2><button type="button" data-a11yx>Fermer</button></div>
+  <p class="sub">${r.contraste.length} contraste(s) insuffisant(s) · ${r.cibles.length} type(s) de cible(s) de moins de 24 px. Relancez en changeant de mode et d’onglet.</p>
+  ${r.contraste.length?`<h3>Contrastes</h3><ul>${li(r.contraste)}</ul>`:'<p class="pos">✓ Tous les textes visibles atteignent le contraste requis.</p>'}
+  ${r.cibles.length?`<h3>Zones tactiles</h3><ul>${li(r.cibles)}</ul>`:""}`;
+  document.body.appendChild(p);p.querySelector("button").focus();
+}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-a11yx]")){const p=document.getElementById("a11yp");if(p)p.remove()}});
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey&&e.altKey&&(e.key==="a"||e.key==="A")){e.preventDefault();showAudit()}
+  else if(e.key==="Escape"){const p=document.getElementById("a11yp");if(p)p.remove()}
+});
+})();
+</script>
+
+
+<script>
+<!-- ============================================================
+  VERSION 2 : REMPLACE entièrement le bloc « barre_laterale_plus » précédent
+  (supprimez l'ancien <style id="sbp-css"> et son <script>, puis collez ceci).
+  À coller TOUT À LA FIN de votre fichier, juste avant </body>,
+  après le dernier <script> (celui des « Finitions »).
+
+  Nouveautés :
+  - items et groupes aérés ; pied de barre aéré
+  - « Solde du jour » réduit de moitié (sans mini-courbe)
+  - nouveau bloc « Point bas du budget » : solde cumulé budgétaire le plus bas, toutes années
+  Couleurs des 3 groupes : variables --g1 / --g2 / --g3 ci-dessous.
+============================================================ -->
 <style id="sbp-css">
 /* ---------- Couleurs des groupes (clair / sombre) ---------- */
 :root{--g1:#0f766e;--g2:#b45309;--g3:#6d4fb5;--g-on:#fff}
@@ -6465,46 +6785,32 @@ html nav#tabs button[data-tab="bud"],html nav#tabs button[data-tab="ech"],html n
 html nav#tabs button[data-tab="lst"],html nav#tabs button[data-tab="sav"]{--gc:var(--g3)}
 nav#tabs .sbg[data-g="1"]{--gg:var(--g1)}nav#tabs .sbg[data-g="2"]{--gg:var(--g2)}nav#tabs .sbg[data-g="3"]{--gg:var(--g3)}
 
-/* ---------- Fond de barre, marque & recherche intégrée ---------- */
-html nav#tabs{
-  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 55%);
-  gap:2px;padding-bottom:14px;
-}
-@media(min-width:1280px){
-  html nav#tabs .sbb{order:-3;padding-bottom:10px}
-  html nav#tabs #sbr{order:-2;margin-top:0;border-top:0;padding-top:4px;--gg:var(--accent)}
-  html nav#tabs .gs{order:-1;flex:none;width:100%;max-width:none;margin:4px 0 8px}
-  html nav#tabs .gs input{height:36px;font-size:.85rem;background:var(--bg)}
-  html nav#tabs .sbg[data-g="1"]{margin-top:6px;border-top:1px solid var(--line);padding-top:12px}
-}
-.gs kbd{display:none}
-.gs.insb .gsd{min-width:0}
-nav#tabs .sbb svg{width:30px;height:30px;padding:4px;border-radius:9px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+/* ---------- Fond de barre, marque ---------- */
+html nav#tabs{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 55%);gap:3px}
+nav#tabs .sbb{padding-bottom:16px}
+nav#tabs .sbb svg{width:32px;height:32px;padding:4px;border-radius:9px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 
-/* ---------- Titres de groupes ---------- */
-html nav#tabs .sbg{
-  margin-top:10px;padding:12px 12px 4px;border-top:1px solid var(--line);
-  font-size:var(--t-s,.68rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-  color:color-mix(in srgb,var(--ink) 68%,var(--surface));
-}
+/* ---------- Titres de groupes (aérés) ---------- */
+html nav#tabs .sbg{margin-top:14px;padding:18px 12px 6px;border-top:1px solid var(--line);font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+html nav#tabs .sbg[data-g="1"]{margin-top:2px;border-top:0;padding-top:8px}
 nav#tabs .sbg::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--gg);vertical-align:1px}
 
-/* ---------- Items : icône en pastille colorée ---------- */
+/* ---------- Items : icône en pastille colorée (aérés) ---------- */
 html nav#tabs button[data-tab]{
-  min-height:42px;padding:6px 10px 6px 8px;gap:11px;border-radius:11px;
-  color:color-mix(in srgb,var(--ink) 80%,var(--surface));font-weight:600;
+  min-height:50px;padding:8px 10px 8px 8px;gap:12px;border-radius:12px;
+  color:color-mix(in srgb,var(--ink) 78%,var(--surface));font-weight:600;
 }
 html nav#tabs button[data-tab]::after{
-  content:"";position:absolute;left:8px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:9px;
+  content:"";position:absolute;left:8px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:10px;
   background:color-mix(in srgb,var(--gc) 14%,var(--surface));z-index:0;transition:background-color .15s;
 }
 html nav#tabs button[data-tab]::before{
-  position:relative;z-index:1;width:30px;height:30px;background:var(--gc);
-  -webkit-mask:var(--ic) center/17px 17px no-repeat;mask:var(--ic) center/17px 17px no-repeat;
+  position:relative;z-index:1;width:32px;height:32px;background:var(--gc);
+  -webkit-mask:var(--ic) center/18px 18px no-repeat;mask:var(--ic) center/18px 18px no-repeat;
 }
 html nav#tabs button[data-tab]:hover:not(.on){background:color-mix(in srgb,var(--gc) 9%,var(--surface));color:var(--ink);transform:translateX(2px)}
 html nav#tabs button[data-tab]:hover:not(.on)::after{background:color-mix(in srgb,var(--gc) 24%,var(--surface))}
-html nav#tabs button[data-tab].on{background:var(--gc);color:var(--g-on);font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--gc) 32%,transparent)}
+html nav#tabs button[data-tab].on{background:var(--gc);color:var(--g-on);font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--gc) 35%,transparent)}
 html nav#tabs button[data-tab].on::after{background:color-mix(in srgb,var(--g-on) 22%,transparent)}
 html nav#tabs button[data-tab].on::before{background:var(--g-on)}
 
@@ -6514,62 +6820,62 @@ html nav#tabs button[data-tab].on .warn{color:var(--g-on)}
 .nbd{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:.68rem;font-weight:800;background:color-mix(in srgb,var(--gc) 18%,var(--surface));color:var(--ink)}
 html nav#tabs button[data-tab].on .nbd{background:color-mix(in srgb,var(--g-on) 26%,transparent);color:var(--g-on)}
 
-/* ---------- Pied de barre structuré ---------- */
-.sbf{
-  order:90;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
-  display:flex;flex-direction:column;gap:10px;flex:1 1 auto;
-}
+/* ---------- Pied de barre (aéré) ---------- */
+.sbf{order:90;margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.sbl{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
 
-/* Solde du jour */
-.sbc{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));cursor:pointer;color:var(--ink)}
+/* Solde du jour : réduit de moitié, sans courbe */
+.sbc{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));cursor:pointer;color:var(--ink)}
 .sbc:hover{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
-.sbc .r,.sbp .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.sbc .l,.sbp .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 72%,var(--surface))}
-.sbc .v{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbc .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sbc .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .v{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sbc .v.pos{color:var(--pos)}.sbc .v.neg{color:var(--neg)}
-.sbc .f,.sbp .f{font-size:var(--t-s,.68rem);color:color-mix(in srgb,var(--ink) 68%,var(--surface))}
+.sbc .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
 .sbc .f b{color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* Point bas du budget */
-.sbp{
-  display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:11px;cursor:pointer;color:var(--ink);
-  --pc:var(--pos);border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));background:color-mix(in srgb,var(--pc) 10%,var(--surface));
-}
+.sbp{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;cursor:pointer;color:var(--ink);
+  --pc:var(--pos);border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));background:color-mix(in srgb,var(--pc) 10%,var(--surface))}
 .sbp.n{--pc:var(--neg)}
 .sbp:hover{background:color-mix(in srgb,var(--pc) 17%,var(--surface))}
+.sbp .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sbp .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
 .sbp .y{font-size:var(--t-s,.7rem);font-weight:800;color:var(--pc)}
-.sbp .v{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pc)}
+.sbp .v{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pc)}
+.sbp .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
 
 /* À faire */
-.sbd{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line)}
-.sbd .t{padding:0 4px 4px;font-size:var(--t-s,.68rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 68%,var(--surface))}
-.sbi{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border-radius:9px;font-size:var(--t-b,.78rem);line-height:1.3;color:var(--ink);cursor:pointer}
+.sbd{display:flex;flex-direction:column;gap:2px}
+.sbd .t{padding:0 6px 8px;font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbi{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-radius:10px;font-size:var(--t-b,.8rem);line-height:1.35;color:var(--ink);cursor:pointer}
 .sbi:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
-.sbi i{flex:none;width:7px;height:7px;margin-top:.45em;border-radius:50%;background:var(--accent)}
+.sbi i{flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%;background:var(--accent)}
 .sbi.w i{background:var(--warn,#8a4b08)}.sbi.ok{cursor:default;color:var(--pos)}.sbi.ok i{background:var(--pos)}
 
-/* Outils en bas : poussés tout en bas uniquement s'il reste de la hauteur libre */
-.sbt{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
-html nav#tabs .sbf button{position:static;display:inline-flex;align-items:center;gap:8px;order:0;width:auto;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:none;font-weight:600;transform:none}
+/* Outils */
+.sbt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+html nav#tabs .sbf button{position:static;display:inline-flex;align-items:center;gap:8px;order:0;width:auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:none;font-weight:600;transform:none}
 html nav#tabs .sbf button::before,html nav#tabs .sbf button::after{content:none}
-html nav#tabs .sbf button.ib{width:38px;padding:0;justify-content:center;border-radius:50%}
+html nav#tabs .sbf button.ib{width:40px;padding:0;justify-content:center;border-radius:50%}
 html nav#tabs .sbf #syb{flex:1 1 100%;justify-content:flex-start}
 html nav#tabs .sbf button:hover{transform:none}
 
-/* Écran bas : masque « À faire » pour éviter le scroll de la barre */
-@media(min-width:900px) and (max-height:860px){.sbd{display:none}}
+/* Écran bas : le bloc « À faire » se masque pour que tout le reste tienne */
+@media(min-width:900px) and (max-height:860px){.sbd{display:none}.sbf{gap:12px}}
 
 /* ---------- Rail d'icônes (900–1279 px) ---------- */
 @media(min-width:900px) and (max-width:1279px){
   html nav#tabs button[data-tab]{padding:0;width:48px;height:44px;min-height:0;justify-content:center;font-size:0}
-  html nav#tabs button[data-tab]::after{left:50%;margin-left:-15px}
+  html nav#tabs button[data-tab]::after{left:50%;margin-left:-16px}
   html nav#tabs button[data-tab]:hover:not(.on){transform:none}
   html nav#tabs .sbg{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
+  html nav#tabs .sbg[data-g="1"]{border-top:1px solid var(--line)}
   nav#tabs .sbg::before{display:none}
   .nbd{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
   .sbc,.sbp,.sbd{display:none}
   .sbt{border-top:0;flex-direction:column;padding-top:0}
-  html nav#tabs .sbf #syb{flex:none;width:38px;padding:0;justify-content:center}
+  html nav#tabs .sbf #syb{flex:none;width:40px;padding:0;justify-content:center}
   html nav#tabs .sbf #syb .sl{display:none}
 }
 
@@ -6587,96 +6893,403 @@ html nav#tabs .sbf button:hover{transform:none}
 </style>
 
 <script>
-/* Barre latérale unifiée : pied de barre, recherche intégrée, pastilles et alertes budget */
+<!-- ============================================================
+  À COLLER TOUT À LA FIN de votre fichier, juste avant </body>,
+  APRÈS le dernier <script> (celui des « Finitions »).
+  Il habille la barre latérale existante : rien d'autre à modifier.
+  Pour changer les couleurs des 3 groupes : variables --g1 / --g2 / --g3 ci-dessous.
+============================================================ -->
+<style id="sbp-css">
+/* ---------- Couleurs des groupes (clair / sombre) ---------- */
+:root{--g1:#0f766e;--g2:#b45309;--g3:#6d4fb5;--g-on:#fff}
+:root[data-theme="dark"]{--g1:#5fd0c4;--g2:#f0b35c;--g3:#b9a3f0;--g-on:#10161d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#5fd0c4;--g2:#f0b35c;--g3:#b9a3f0;--g-on:#10161d}}
+
+html nav#tabs button[data-tab="dash"],html nav#tabs button[data-tab="acc"],html nav#tabs button[data-tab="stats"]{--gc:var(--g1)}
+html nav#tabs button[data-tab="bud"],html nav#tabs button[data-tab="ech"],html nav#tabs button[data-tab="act"],html nav#tabs button[data-tab="pre"]{--gc:var(--g2)}
+html nav#tabs button[data-tab="lst"],html nav#tabs button[data-tab="sav"]{--gc:var(--g3)}
+nav#tabs .sbg[data-g="1"]{--gg:var(--g1)}nav#tabs .sbg[data-g="2"]{--gg:var(--g2)}nav#tabs .sbg[data-g="3"]{--gg:var(--g3)}
+
+/* ---------- Fond de barre, marque ---------- */
+html nav#tabs{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 55%);gap:3px}
+nav#tabs .sbb svg{width:32px;height:32px;padding:4px;border-radius:9px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+
+/* ---------- Titres de groupes ---------- */
+html nav#tabs .sbg{margin-top:10px;padding:16px 12px 4px;border-top:1px solid var(--line);font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+html nav#tabs .sbg[data-g="1"]{margin-top:2px;border-top:0}
+nav#tabs .sbg::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--gg);vertical-align:1px}
+
+/* ---------- Items : icône en pastille colorée ---------- */
+html nav#tabs button[data-tab]{
+  min-height:46px;padding:7px 10px 7px 8px;gap:12px;border-radius:12px;
+  color:color-mix(in srgb,var(--ink) 78%,var(--surface));font-weight:600;
+}
+html nav#tabs button[data-tab]::after{
+  content:"";position:absolute;left:8px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:10px;
+  background:color-mix(in srgb,var(--gc) 14%,var(--surface));z-index:0;transition:background-color .15s;
+}
+html nav#tabs button[data-tab]::before{
+  position:relative;z-index:1;width:32px;height:32px;background:var(--gc);
+  -webkit-mask:var(--ic) center/18px 18px no-repeat;mask:var(--ic) center/18px 18px no-repeat;
+}
+html nav#tabs button[data-tab]:hover:not(.on){background:color-mix(in srgb,var(--gc) 9%,var(--surface));color:var(--ink);transform:translateX(2px)}
+html nav#tabs button[data-tab]:hover:not(.on)::after{background:color-mix(in srgb,var(--gc) 24%,var(--surface))}
+
+/* Item actif : fond plein de la couleur du groupe */
+html nav#tabs button[data-tab].on{background:var(--gc);color:var(--g-on);font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--gc) 35%,transparent)}
+html nav#tabs button[data-tab].on::after{background:color-mix(in srgb,var(--g-on) 22%,transparent)}
+html nav#tabs button[data-tab].on::before{background:var(--g-on)}
+
+/* Pastilles : sauvegarde à faire, opérations non pointées */
+html nav#tabs button[data-tab] .warn{margin-left:auto;font-size:.8rem;color:var(--neg)}
+html nav#tabs button[data-tab].on .warn{color:var(--g-on)}
+.nbd{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:.68rem;font-weight:800;background:color-mix(in srgb,var(--gc) 18%,var(--surface));color:var(--ink)}
+html nav#tabs button[data-tab].on .nbd{background:color-mix(in srgb,var(--g-on) 26%,transparent);color:var(--g-on)}
+
+/* ---------- Pied de barre ---------- */
+.sbf{order:90;margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.sbc{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));cursor:pointer;color:var(--ink)}
+.sbc:hover{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.sbc .l{font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .v{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbc .v.pos{color:var(--pos)}.sbc .v.neg{color:var(--neg)}
+.sbc svg{display:block;width:100%;height:34px;margin:4px 0 2px;overflow:visible}
+.sbc svg .ar{fill:color-mix(in srgb,var(--accent) 16%,transparent);stroke:none}
+.sbc svg .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sbc .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .f b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sbd{display:flex;flex-direction:column;gap:2px}
+.sbd .t{padding:0 4px 4px;font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbi{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border-radius:10px;font-size:var(--t-b,.8rem);line-height:1.3;color:var(--ink);cursor:pointer}
+.sbi:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.sbi i{flex:none;width:8px;height:8px;margin-top:.4em;border-radius:50%;background:var(--accent)}
+.sbi.w i{background:var(--warn,#8a4b08)}.sbi.ok{cursor:default;color:var(--pos)}.sbi.ok i{background:var(--pos)}
+.sbt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+/* boutons déplacés dans la barre : on neutralise les règles des items de navigation */
+html nav#tabs .sbf button{position:static;display:inline-flex;align-items:center;gap:8px;order:0;width:auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:none;font-weight:600;transform:none}
+html nav#tabs .sbf button::before,html nav#tabs .sbf button::after{content:none}
+html nav#tabs .sbf button.ib{width:40px;padding:0;justify-content:center;border-radius:50%}
+html nav#tabs .sbf #syb{flex:1 1 100%;justify-content:flex-start}
+html nav#tabs .sbf button:hover{transform:none}
+
+/* ---------- Rail d'icônes (900–1279 px) ---------- */
+@media(min-width:900px) and (max-width:1279px){
+  html nav#tabs button[data-tab]{padding:0;width:48px;height:44px;min-height:0;justify-content:center;font-size:0}
+  html nav#tabs button[data-tab]::after{left:50%;margin-left:-16px}
+  html nav#tabs button[data-tab]:hover:not(.on){transform:none}
+  html nav#tabs .sbg{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
+  html nav#tabs .sbg[data-g="1"]{border-top:1px solid var(--line)}
+  nav#tabs .sbg::before{display:none}
+  .nbd{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .sbc,.sbd{display:none}
+  .sbt{border-top:0;flex-direction:column;padding-top:0}
+  html nav#tabs .sbf #syb{flex:none;width:40px;padding:0;justify-content:center}
+  html nav#tabs .sbf #syb .sl{display:none}
+}
+
+/* ---------- Barre du bas (< 900 px) ---------- */
+@media(max-width:899px){
+  html nav#tabs{background:var(--surface)}
+  html nav#tabs button[data-tab]{min-height:0;padding:4px 8px;gap:2px;font-size:.7rem}
+  html nav#tabs button[data-tab]::after{display:none}
+  html nav#tabs button[data-tab]::before{width:22px;height:22px;-webkit-mask-size:contain;mask-size:contain}
+  html nav#tabs button[data-tab]:hover:not(.on){transform:none}
+  html nav#tabs button[data-tab].on{box-shadow:none}
+  .nbd{position:absolute;top:2px;right:10px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .sbf{display:none}
+}
+</style>
+
+<script>
+/* Barre latérale : pied de barre (solde du jour, à faire, outils), pastilles */
 (()=>{
 "use strict";
-const nav=document.getElementById("tabs"),hd=document.querySelector("header"),app=document.getElementById("app");
+const nav=document.getElementById("tabs"),hd=document.querySelector("header");
 if(!nav||!hd||typeof draw!=="function"||typeof S==="undefined"||document.getElementById("sbf"))return;
 const q=s=>document.querySelector(s);
 
-/* 1. Structure du pied de barre */
+/* ---------- Structure du pied de barre ---------- */
+const f=document.createElement("div");f.id="sbf";f.className="sbf";
+f.innerHTML=`<div class="sbc" id="sbc" role="button" tabindex="0" data-go="dash" aria-label="Solde total du jour, ouvrir le tableau de bord"></div><div class="sbd" id="sbd" aria-label="À faire"></div><div class="sbt" id="sbt"></div>`;
+nav.appendChild(f);
+const tbox=f.querySelector("#sbt");
+
+/* ---------- Outils : dans la barre (≥ 900 px), dans l'en-tête sinon ---------- */
+const tools=q(".tools"),IDS=["syb","rsg","syg","thm"];
+function place(){
+  const mobile=matchMedia("(max-width:899px)").matches;
+  IDS.forEach(id=>{const e=document.getElementById(id);if(!e)return;(mobile?tools:tbox).appendChild(e)});
+}
+const mq=matchMedia("(max-width:899px)");
+mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);
+place();
+
+/* ---------- Données ---------- */
+const sum=l=>l.reduce((s,t)=>s+t.v,0),cc=n=>n>0?"pos":n<0?"neg":"";
+const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+let KEY="";
+
+function spark(){
+  const td=today(),start=day(29),m={};let base=0;
+  S.tx.forEach(t=>{if(t.date<start)base+=t.v;else if(t.date<=td)m[t.date]=(m[t.date]||0)+t.v});
+  const v=[];let r=base;
+  for(let i=29;i>=0;i--){r+=m[day(i)]||0;v.push(r)}
+  const mn=Math.min(...v),mx=Math.max(...v),sp=mx-mn;
+  const pts=v.map((a,i)=>(i*200/29).toFixed(1)+","+(sp?(4+(1-(a-mn)/sp)*26):17).toFixed(1));
+  return `<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0,34 L${pts.join(" L")} L200,34 Z"/><polyline class="ln" points="${pts.join(" ")}"/></svg>`;
+}
+
+function todo(){
+  const L=[],n0=new Date(),td=today();
+  /* prêts : échéance proche ou dépassée */
+  try{
+    const lim=typeof tset==="function"?tset("pre","due",7):7;
+    prGroups().filter(g=>g.bal&&g.due).forEach(g=>{
+      const n=aboDays(g.due);
+      if(n<=lim)L.push({p:n<0?0:1,w:1,go:"pre",t:n<0?`Prêt ${esc(g.name)} : en retard de ${-n} j`:n===0?`Prêt ${esc(g.name)} : échéance aujourd’hui`:`Prêt ${esc(g.name)} : échéance dans ${n} j`});
+    });
+  }catch(e){}
+  /* abonnements : fin d'engagement dans moins de 30 jours */
+  (S.abo||[]).forEach(a=>{
+    if(!a.end)return;const n=aboDays(a.end);
+    if(n>=0&&n<=30){const t=S.tiers.find(x=>x.id===a.tier);L.push({p:2,w:1,go:"dash",t:`${esc(t?t.name:"Abonnement")} : fin d’engagement dans ${n} j`})}
+  });
+  /* opérations non pointées */
+  const per={};S.tx.forEach(t=>{if(!t.p&&t.date<=td)per[t.acc]=(per[t.acc]||0)+1});
+  const np=Object.values(per).reduce((a,b)=>a+b,0);
+  if(np){const best=Object.keys(per).sort((a,b)=>per[b]-per[a])[0];L.push({p:3,go:"acc:"+best,t:`${np} opération(s) non pointée(s)`})}
+  /* sauvegarde */
+  const d=typeof tset==="function"?+tset("sav","days",30):30;
+  if(d>0&&S.tx.length&&(!S.lastBackup||Date.now()-new Date(S.lastBackup)>d*864e5))L.push({p:4,w:1,go:"sav",t:S.lastBackup?"Sauvegarde ancienne : pensez à exporter":"Aucune sauvegarde effectuée"});
+  L.sort((a,b)=>a.p-b.p);
+  return {np,html:L.length?L.slice(0,3).map(x=>`<div class="sbi${x.w?" w":""}" role="button" tabindex="0" data-go="${x.go}"><i aria-hidden="true"></i><span>${x.t}</span></div>`).join(""):`<div class="sbi ok"><i aria-hidden="true"></i><span>Rien à signaler</span></div>`};
+}
+
+function refresh(){
+  try{
+    const td=today(),n=new Date(),lim=iso(new Date(n.getFullYear(),n.getMonth()+1,0)),
+      j=sum(S.tx.filter(t=>t.date<=td)),p=sum(S.tx.filter(t=>t.date<=lim)),sp=spark(),td2=todo();
+    const key=JSON.stringify([j,p,sp,td2.html,td2.np]);
+    if(key===KEY)return;KEY=key;
+    q("#sbc").innerHTML=`<span class="l">Solde du jour</span><b class="v ${cc(j)}">${eur2(j)}</b>${sp}<span class="f">Fin de mois : <b class="${cc(p)}">${eur2(p)}</b></span>`;
+    q("#sbd").innerHTML=`<div class="t">À faire</div>${td2.html}`;
+    /* pastille sur « Comptes » */
+    const b=nav.querySelector('[data-tab="acc"]');
+    if(b){let s=b.querySelector(".nbd");
+      if(td2.np){if(!s){s=document.createElement("span");s.className="nbd";b.appendChild(s)}s.textContent=td2.np>99?"99+":td2.np;s.setAttribute("aria-label",td2.np+" non pointée(s)")}
+      else if(s)s.remove()}
+  }catch(e){console.error("barre latérale :",e)}
+}
+
+/* ---------- Actions ---------- */
+function go(x){
+  if(x.startsWith("acc:")){T="acc";AI=x.slice(4);FL={q:"",m:"",t:"",c:"",s:"",y:""};F.p=false;F.n=true}
+  else T=x;
+  draw();
+}
+f.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+f.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const g=e.target.closest&&e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}
+});
+
+/* ---------- Mise à jour ---------- */
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);KEY="";refresh();return r};
+let raf=0;
+const app=document.getElementById("app");
+if(app)new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;refresh()})}).observe(app,{childList:true,subtree:true});
+refresh();
+})();
+</script>
+
+</script>
+
+</script>
+<!-- ============================================================
+  VERSION 2 : REMPLACE entièrement le bloc « barre_laterale_plus » précédent
+  (supprimez l'ancien <style id="sbp-css"> et son <script>, puis collez ceci).
+  À coller TOUT À LA FIN de votre fichier, juste avant </body>,
+  après le dernier <script> (celui des « Finitions »).
+
+  Nouveautés :
+  - items et groupes aérés ; pied de barre aéré
+  - « Solde du jour » réduit de moitié (sans mini-courbe)
+  - nouveau bloc « Point bas du budget » : solde cumulé budgétaire le plus bas, toutes années
+  Couleurs des 3 groupes : variables --g1 / --g2 / --g3 ci-dessous.
+============================================================ -->
+<style id="sbp-css">
+/* ---------- Couleurs des groupes (clair / sombre) ---------- */
+:root{--g1:#0f766e;--g2:#b45309;--g3:#6d4fb5;--g-on:#fff}
+:root[data-theme="dark"]{--g1:#5fd0c4;--g2:#f0b35c;--g3:#b9a3f0;--g-on:#10161d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#5fd0c4;--g2:#f0b35c;--g3:#b9a3f0;--g-on:#10161d}}
+
+html nav#tabs button[data-tab="dash"],html nav#tabs button[data-tab="acc"],html nav#tabs button[data-tab="stats"]{--gc:var(--g1)}
+html nav#tabs button[data-tab="bud"],html nav#tabs button[data-tab="ech"],html nav#tabs button[data-tab="act"],html nav#tabs button[data-tab="pre"]{--gc:var(--g2)}
+html nav#tabs button[data-tab="lst"],html nav#tabs button[data-tab="sav"]{--gc:var(--g3)}
+nav#tabs .sbg[data-g="1"]{--gg:var(--g1)}nav#tabs .sbg[data-g="2"]{--gg:var(--g2)}nav#tabs .sbg[data-g="3"]{--gg:var(--g3)}
+
+/* ---------- Fond de barre, marque ---------- */
+html nav#tabs{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 55%);gap:3px}
+nav#tabs .sbb{padding-bottom:16px}
+nav#tabs .sbb svg{width:32px;height:32px;padding:4px;border-radius:9px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+
+/* ---------- Titres de groupes (aérés) ---------- */
+html nav#tabs .sbg{margin-top:14px;padding:18px 12px 6px;border-top:1px solid var(--line);font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+html nav#tabs .sbg[data-g="1"]{margin-top:2px;border-top:0;padding-top:8px}
+nav#tabs .sbg::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--gg);vertical-align:1px}
+
+/* ---------- Items : icône en pastille colorée (aérés) ---------- */
+html nav#tabs button[data-tab]{
+  min-height:50px;padding:8px 10px 8px 8px;gap:12px;border-radius:12px;
+  color:color-mix(in srgb,var(--ink) 78%,var(--surface));font-weight:600;
+}
+html nav#tabs button[data-tab]::after{
+  content:"";position:absolute;left:8px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:10px;
+  background:color-mix(in srgb,var(--gc) 14%,var(--surface));z-index:0;transition:background-color .15s;
+}
+html nav#tabs button[data-tab]::before{
+  position:relative;z-index:1;width:32px;height:32px;background:var(--gc);
+  -webkit-mask:var(--ic) center/18px 18px no-repeat;mask:var(--ic) center/18px 18px no-repeat;
+}
+html nav#tabs button[data-tab]:hover:not(.on){background:color-mix(in srgb,var(--gc) 9%,var(--surface));color:var(--ink);transform:translateX(2px)}
+html nav#tabs button[data-tab]:hover:not(.on)::after{background:color-mix(in srgb,var(--gc) 24%,var(--surface))}
+html nav#tabs button[data-tab].on{background:var(--gc);color:var(--g-on);font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--gc) 35%,transparent)}
+html nav#tabs button[data-tab].on::after{background:color-mix(in srgb,var(--g-on) 22%,transparent)}
+html nav#tabs button[data-tab].on::before{background:var(--g-on)}
+
+/* Pastilles : sauvegarde à faire, opérations non pointées */
+html nav#tabs button[data-tab] .warn{margin-left:auto;font-size:.8rem;color:var(--neg)}
+html nav#tabs button[data-tab].on .warn{color:var(--g-on)}
+.nbd{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:.68rem;font-weight:800;background:color-mix(in srgb,var(--gc) 18%,var(--surface));color:var(--ink)}
+html nav#tabs button[data-tab].on .nbd{background:color-mix(in srgb,var(--g-on) 26%,transparent);color:var(--g-on)}
+
+/* ---------- Pied de barre (aéré) ---------- */
+.sbf{order:90;margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.sbl{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+
+/* Solde du jour : réduit de moitié, sans courbe */
+.sbc{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));cursor:pointer;color:var(--ink)}
+.sbc:hover{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.sbc .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sbc .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .v{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbc .v.pos{color:var(--pos)}.sbc .v.neg{color:var(--neg)}
+.sbc .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbc .f b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Point bas du budget */
+.sbp{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;cursor:pointer;color:var(--ink);
+  --pc:var(--pos);border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));background:color-mix(in srgb,var(--pc) 10%,var(--surface))}
+.sbp.n{--pc:var(--neg)}
+.sbp:hover{background:color-mix(in srgb,var(--pc) 17%,var(--surface))}
+.sbp .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sbp .l{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbp .y{font-size:var(--t-s,.7rem);font-weight:800;color:var(--pc)}
+.sbp .v{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pc)}
+.sbp .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+
+/* À faire */
+.sbd{display:flex;flex-direction:column;gap:2px}
+.sbd .t{padding:0 6px 8px;font-size:var(--t-s,.7rem);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbi{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-radius:10px;font-size:var(--t-b,.8rem);line-height:1.35;color:var(--ink);cursor:pointer}
+.sbi:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.sbi i{flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%;background:var(--accent)}
+.sbi.w i{background:var(--warn,#8a4b08)}.sbi.ok{cursor:default;color:var(--pos)}.sbi.ok i{background:var(--pos)}
+
+/* Outils */
+.sbt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+html nav#tabs .sbf button{position:static;display:inline-flex;align-items:center;gap:8px;order:0;width:auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:none;font-weight:600;transform:none}
+html nav#tabs .sbf button::before,html nav#tabs .sbf button::after{content:none}
+html nav#tabs .sbf button.ib{width:40px;padding:0;justify-content:center;border-radius:50%}
+html nav#tabs .sbf #syb{flex:1 1 100%;justify-content:flex-start}
+html nav#tabs .sbf button:hover{transform:none}
+
+/* Écran bas : le bloc « À faire » se masque pour que tout le reste tienne */
+@media(min-width:900px) and (max-height:860px){.sbd{display:none}.sbf{gap:12px}}
+
+/* ---------- Rail d'icônes (900–1279 px) ---------- */
+@media(min-width:900px) and (max-width:1279px){
+  html nav#tabs button[data-tab]{padding:0;width:48px;height:44px;min-height:0;justify-content:center;font-size:0}
+  html nav#tabs button[data-tab]::after{left:50%;margin-left:-16px}
+  html nav#tabs button[data-tab]:hover:not(.on){transform:none}
+  html nav#tabs .sbg{font-size:0;height:0;padding:0;margin:8px 10px;width:calc(100% - 20px);border-top:1px solid var(--line)}
+  html nav#tabs .sbg[data-g="1"]{border-top:1px solid var(--line)}
+  nav#tabs .sbg::before{display:none}
+  .nbd{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .sbc,.sbp,.sbd{display:none}
+  .sbt{border-top:0;flex-direction:column;padding-top:0}
+  html nav#tabs .sbf #syb{flex:none;width:40px;padding:0;justify-content:center}
+  html nav#tabs .sbf #syb .sl{display:none}
+}
+
+/* ---------- Barre du bas (< 900 px) ---------- */
+@media(max-width:899px){
+  html nav#tabs{background:var(--surface)}
+  html nav#tabs button[data-tab]{min-height:0;padding:4px 8px;gap:2px;font-size:.7rem}
+  html nav#tabs button[data-tab]::after{display:none}
+  html nav#tabs button[data-tab]::before{width:22px;height:22px;-webkit-mask-size:contain;mask-size:contain}
+  html nav#tabs button[data-tab]:hover:not(.on){transform:none}
+  html nav#tabs button[data-tab].on{box-shadow:none}
+  .nbd{position:absolute;top:2px;right:10px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .sbf{display:none}
+}
+</style>
+
+<script>
+/* Barre latérale : pied de barre (solde du jour, point bas du budget, à faire, outils), pastilles */
+(()=>{
+"use strict";
+const nav=document.getElementById("tabs"),hd=document.querySelector("header");
+if(!nav||!hd||typeof draw!=="function"||typeof S==="undefined"||document.getElementById("sbf"))return;
+const q=s=>document.querySelector(s);
+
+/* ---------- Structure du pied de barre ---------- */
 const f=document.createElement("div");f.id="sbf";f.className="sbf";
 f.innerHTML=`<div class="sbc" id="sbc" role="button" tabindex="0" data-go="dash" aria-label="Solde total du jour, ouvrir le tableau de bord"></div><div class="sbp" id="sbp" role="button" tabindex="0" hidden></div><div class="sbd" id="sbd" aria-label="À faire"></div><div class="sbt" id="sbt"></div>`;
 nav.appendChild(f);
 const tbox=f.querySelector("#sbt");
 
-/* 2. Placement adaptatif des outils et de la recherche globale */
+/* ---------- Outils : dans la barre (≥ 900 px), dans l'en-tête sinon ---------- */
 const tools=q(".tools"),IDS=["syb","rsg","syg","thm"];
-const gs=q(".gs"),inp=gs&&gs.querySelector("#gsq"),dd=gs&&gs.querySelector("#gsd"),brand=nav.querySelector(".sbb");
-if(inp)inp.placeholder="Rechercher…";
-
-function posSearch(){
-  if(!gs||!gs.classList.contains("insb")||!inp||!dd)return;
-  const r=inp.getBoundingClientRect();
-  dd.style.top=(r.bottom+6)+"px";dd.style.left=r.left+"px";dd.style.right="auto";
-  dd.style.width=Math.max(260,Math.min(520,innerWidth-r.left-16))+"px";
-}
-
-function placeAll(){
+function place(){
   const mobile=matchMedia("(max-width:899px)").matches;
-  const wide=matchMedia("(min-width:1280px)").matches;
-  IDS.forEach(id=>{const e=document.getElementById(id);if(e)(mobile?tools:tbox).appendChild(e)});
-  if(gs&&dd){
-    if(wide&&brand)brand.after(gs);else hd.insertBefore(gs,tools);
-    gs.classList.toggle("insb",wide);
-    if(!wide)dd.style.top=dd.style.left=dd.style.right=dd.style.width="";
-    posSearch();
-  }
+  IDS.forEach(id=>{const e=document.getElementById(id);if(!e)return;(mobile?tools:tbox).appendChild(e)});
 }
-[matchMedia("(max-width:899px)"),matchMedia("(min-width:1280px)")].forEach(m=>{
-  m.addEventListener?m.addEventListener("change",placeAll):m.addListener(placeAll);
-});
-if(inp)["input","focus"].forEach(ev=>inp.addEventListener(ev,posSearch));
-addEventListener("resize",posSearch);
-placeAll();
+const mq=matchMedia("(max-width:899px)");
+mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);
+place();
 
-/* 3. Calculs et liste « À faire » (incluant dépassements budgétaires) */
+/* ---------- Données ---------- */
 const sum=l=>l.reduce((s,t)=>s+t.v,0),cc=n=>n>0?"pos":n<0?"neg":"";
 const fe=a=>eur(Math.round(a)).replace("-","−");
 let KEY="";
 
+/* Point bas : solde cumulé budgétaire (fin d'année) le plus bas, toutes années confondues */
 function lowPoint(){
   if(typeof cumulBudgetAnnees!=="function")return null;
   const D=cumulBudgetAnnees();if(!D.length)return null;
   return D.reduce((m,d)=>d.v<m.v?d:m,D[0]);
 }
 
-function overBudgetCount(yr){
-  if(typeof kindOf!=="function")return 0;
-  const bud={},rea={};
-  for(const key in S.budget){
-    const[y,k]=key.split("|");if(+y!==yr||kindOf(k.split(":")[0])!=="dep")continue;
-    bud[k]=(S.budget[key]||[]).reduce((a,b)=>a+(+b||0),0);
-  }
-  S.tx.forEach(t=>{
-    if(!t.cat||+t.date.slice(0,4)!==yr||kindOf(t.cat)!=="dep")return;
-    const k=t.cat+":"+(t.sub||"");rea[k]=(rea[k]||0)-t.v;
-  });
-  let n=0;
-  Object.keys(rea).forEach(k=>{if(rea[k]>0&&rea[k]-(bud[k]||0)>0)n++});
-  return n;
-}
-
 function todo(){
-  const L=[],td=today(),yr=new Date().getFullYear();
+  const L=[],td=today();
   try{
     const lim=typeof tset==="function"?tset("pre","due",7):7;
     prGroups().filter(g=>g.bal&&g.due).forEach(g=>{
       const n=aboDays(g.due);
-      if(n<=lim)L.push({p:n<0?0:1,w:1,go:"pre",t:n<0?`Prêt ${esc(g.name)} : retard de ${-n} j`:n===0?`Prêt ${esc(g.name)} : échéance aujourd’hui`:`Prêt ${esc(g.name)} : échéance dans ${n} j`});
+      if(n<=lim)L.push({p:n<0?0:1,w:1,go:"pre",t:n<0?`Prêt ${esc(g.name)} : en retard de ${-n} j`:n===0?`Prêt ${esc(g.name)} : échéance aujourd’hui`:`Prêt ${esc(g.name)} : échéance dans ${n} j`});
     });
   }catch(e){}
-  const ov=overBudgetCount(yr);
-  if(ov>0)L.push({p:2,w:1,go:"bud:"+yr,t:`${ov} ligne(s) du budget ${yr} dépassée(s)`});
   (S.abo||[]).forEach(a=>{
     if(!a.end)return;const n=aboDays(a.end);
-    if(n>=0&&n<=30){const t=S.tiers.find(x=>x.id===a.tier);L.push({p:3,w:1,go:"dash",t:`${esc(t?t.name:"Abonnement")} : fin dans ${n} j`})}
+    if(n>=0&&n<=30){const t=S.tiers.find(x=>x.id===a.tier);L.push({p:2,w:1,go:"dash",t:`${esc(t?t.name:"Abonnement")} : fin d’engagement dans ${n} j`})}
   });
   const per={};S.tx.forEach(t=>{if(!t.p&&t.date<=td)per[t.acc]=(per[t.acc]||0)+1});
   const np=Object.values(per).reduce((a,b)=>a+b,0);
-  if(np){const best=Object.keys(per).sort((a,b)=>per[b]-per[a])[0];L.push({p:4,go:"acc:"+best,t:`${np} opération(s) non pointée(s)`})}
+  if(np){const best=Object.keys(per).sort((a,b)=>per[b]-per[a])[0];L.push({p:3,go:"acc:"+best,t:`${np} opération(s) non pointée(s)`})}
   const d=typeof tset==="function"?+tset("sav","days",30):30;
-  if(d>0&&S.tx.length&&(!S.lastBackup||Date.now()-new Date(S.lastBackup)>d*864e5))L.push({p:5,w:1,go:"sav",t:S.lastBackup?"Sauvegarde ancienne : exporter":"Aucune sauvegarde effectuée"});
+  if(d>0&&S.tx.length&&(!S.lastBackup||Date.now()-new Date(S.lastBackup)>d*864e5))L.push({p:4,w:1,go:"sav",t:S.lastBackup?"Sauvegarde ancienne : pensez à exporter":"Aucune sauvegarde effectuée"});
   L.sort((a,b)=>a.p-b.p);
   return {np,html:L.length?L.slice(0,3).map(x=>`<div class="sbi${x.w?" w":""}" role="button" tabindex="0" data-go="${x.go}"><i aria-hidden="true"></i><span>${x.t}</span></div>`).join(""):`<div class="sbi ok"><i aria-hidden="true"></i><span>Rien à signaler</span></div>`};
 }
@@ -6697,25 +7310,23 @@ function refresh(){
     }else sp.hidden=true;
     q("#sbd").innerHTML=`<div class="t">À faire</div>${td2.html}`;
     const b=nav.querySelector('[data-tab="acc"]');
-    if(b){
-      let s=b.querySelector(".nbd");
+    if(b){let s=b.querySelector(".nbd");
       if(td2.np){if(!s){s=document.createElement("span");s.className="nbd";b.appendChild(s)}s.textContent=td2.np>99?"99+":td2.np;s.setAttribute("aria-label",td2.np+" non pointée(s)")}
-      else if(s)s.remove();
-    }
+      else if(s)s.remove()}
   }catch(e){console.error("barre latérale :",e)}
 }
 
-/* 4. Navigation au clic et au clavier */
+/* ---------- Actions ---------- */
+function go(x){
+  if(x.startsWith("acc:")){T="acc";AI=x.slice(4);FL={q:"",m:"",t:"",c:"",s:"",y:""};F.p=false;F.n=true}
+  else T=x;
+  draw();
+}
 function openYear(y){
   const n=new Date();
   Y=Math.max(2026,Math.min(2045,+y));T="bud";
   if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
   draw();scrollTo(0,0);
-}
-function go(x){
-  if(x.startsWith("acc:")){T="acc";AI=x.slice(4);FL={q:"",m:"",t:"",c:"",s:"",y:""};F.p=false;F.n=true;draw()}
-  else if(x.startsWith("bud:"))openYear(x.slice(4));
-  else{T=x;draw()}
 }
 f.addEventListener("click",e=>{
   const l=e.target.closest("[data-low]");if(l){openYear(l.dataset.low);return}
@@ -6727,16 +7338,142 @@ f.addEventListener("keydown",e=>{
   e.preventDefault();t.dataset.low?openYear(t.dataset.low):go(t.dataset.go);
 });
 
-/* 5. Rafraîchissement synchronisé */
+/* ---------- Mise à jour ---------- */
 const od=draw;
 window.draw=draw=function(){const r=od.apply(this,arguments);KEY="";refresh();return r};
 let tm=0;
+const app=document.getElementById("app");
 if(app)new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(refresh,150)}).observe(app,{childList:true,subtree:true});
 refresh();
 })();
 </script>
-</body>
-</html>
-</body>
-</html>
+<style id="sbr-css">
+@media(min-width:1280px){
+  html nav#tabs .sbb{order:-3}
+  html nav#tabs #sbr{order:-2;margin-top:0;border-top:0;padding-top:8px;--gg:var(--accent)}
+  html nav#tabs .gs{order:-1;flex:none;width:100%;max-width:none;margin:2px 0 4px}
+  html nav#tabs .sbg[data-g="1"]{margin-top:14px;border-top:1px solid var(--line);padding-top:18px}
+  html nav#tabs .sbf{border-top:1px solid var(--line)}
+  html nav#tabs .sbd{border-top:1px solid var(--line);padding-top:16px}
+}
+.gs kbd{display:none}
+.gs.insb .gsd{min-width:0}
+</style>
+
+<script>
+(()=>{
+"use strict";
+const nav=document.getElementById("tabs"),gs=document.querySelector(".gs"),hd=document.querySelector("header");
+if(!nav||!gs||!hd||gs.dataset.placed)return;
+gs.dataset.placed="1";
+const inp=gs.querySelector("#gsq"),dd=gs.querySelector("#gsd"),brand=nav.querySelector(".sbb");
+inp.placeholder="";
+
+function pos(){
+  if(!gs.classList.contains("insb"))return;
+  const r=inp.getBoundingClientRect();
+  dd.style.top=(r.bottom+6)+"px";dd.style.left=r.left+"px";dd.style.right="auto";
+  dd.style.width=Math.max(260,Math.min(520,innerWidth-r.left-16))+"px";
+}
+function place(){
+  const wide=matchMedia("(min-width:1280px)").matches;
+  if(wide&&brand)brand.after(gs);else hd.insertBefore(gs,hd.querySelector(".tools"));
+  gs.classList.toggle("insb",wide);
+  if(!wide){dd.style.top=dd.style.left=dd.style.right=dd.style.width=""}
+  pos();
+}
+const mq=matchMedia("(min-width:1280px)");
+mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place);
+["input","focus"].forEach(e=>inp.addEventListener(e,pos));
+addEventListener("resize",pos);
+place();
+})();
 </script>
+<style id="sb-espaces">
+/* Barre latérale : on resserre, et l'espace libre passe sous « À faire », au-dessus des boutons du bas */
+@media(min-width:900px){
+  html nav#tabs .sbf{margin-top:0;padding-top:14px;flex:1 1 auto;gap:12px}
+  html nav#tabs .sbf .sbt{margin-top:auto}
+}
+@media(min-width:1280px){
+  html nav#tabs button[data-tab]{min-height:44px}
+  html nav#tabs .sbg{margin-top:8px;padding:14px 12px 4px}
+  html nav#tabs .sbg[data-g="1"]{margin-top:10px;padding-top:14px}
+}
+</style>
+ <script>
+/* « À faire » : alerte quand au moins une ligne de dépense du budget est inférieure au réel (année en cours) */
+(()=>{
+"use strict";
+const box=document.getElementById("sbd"),app=document.getElementById("app");
+if(!box||typeof S==="undefined"||typeof draw!=="function"||box.dataset.ovInit)return;
+box.dataset.ovInit="1";
+
+/* même règle que l'alerte « Dépassements » du Budget annuel : réel de l'année > budget de l'année, par catégorie / sous-catégorie de dépenses */
+function count(yr){
+  const bud={},rea={};
+  for(const key in S.budget){
+    const[y,k]=key.split("|");if(+y!==yr)continue;
+    if(kindOf(k.split(":")[0])!=="dep")continue;
+    bud[k]=(S.budget[key]||[]).reduce((a,b)=>a+(+b||0),0);
+  }
+  S.tx.forEach(t=>{
+    if(!t.cat||+t.date.slice(0,4)!==yr||kindOf(t.cat)!=="dep")return;
+    const k=t.cat+":"+(t.sub||"");rea[k]=(rea[k]||0)-t.v;
+  });
+  let n=0;
+  Object.keys(rea).forEach(k=>{if(rea[k]>0&&rea[k]-(bud[k]||0)>0)n++});
+  return n;
+}
+
+function sync(){
+  const yr=new Date().getFullYear(),n=count(yr),cur=box.querySelector("[data-ov]");
+  const txt=n+" ligne(s) du budget "+yr+" dépassée(s)";
+  if(!n){if(cur)cur.remove();return}
+  if(cur){
+    const s=cur.querySelector("span");
+    if(s.textContent!==txt)s.textContent=txt;
+    return;
+  }
+  const ok=box.querySelector(".sbi.ok");if(ok)ok.remove();
+  const el=document.createElement("div");
+  el.className="sbi w";el.dataset.ov=yr;el.setAttribute("role","button");el.tabIndex=0;
+  el.setAttribute("aria-label","Budget dépassé : ouvrir le budget annuel "+yr);
+  el.innerHTML='<i aria-hidden="true"></i><span></span>';
+  el.querySelector("span").textContent=txt;
+  const t=box.querySelector(".t");
+  t?t.after(el):box.prepend(el);
+}
+
+function open(yr){
+  const n=new Date();
+  Y=Math.max(2026,Math.min(2045,+yr));T="bud";
+  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
+  draw();scrollTo(0,0);
+}
+box.addEventListener("click",e=>{const o=e.target.closest("[data-ov]");if(o)open(o.dataset.ov)});
+box.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const o=e.target.closest&&e.target.closest("[data-ov]");if(o){e.preventDefault();open(o.dataset.ov)}
+});
+
+/* la liste « À faire » est réécrite par la barre latérale : on remet l'alerte après chaque réécriture */
+let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(sync,120)};
+new MutationObserver(later).observe(box,{childList:true});
+if(app)new MutationObserver(later).observe(app,{childList:true,subtree:true});
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
+sync();
+})();
+</script>
+ <style id="sb-espaces-2">
+@media(min-width:900px){
+  /* le pied de barre occupe toute la hauteur restante et répartit l'espace libre entre ses blocs */
+  html nav#tabs .sbf{flex:1 1 auto;justify-content:space-between;gap:12px}
+  /* les boutons du bas ne sont plus poussés à part : ils suivent « À faire » avec le même espacement */
+  html nav#tabs .sbf .sbt{margin-top:0}
+}
+</style>
+</body>
+</html>
+
