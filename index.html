@@ -7389,7 +7389,18 @@ addEventListener("resize",pos);
 place();
 })();
 </script>
-
+<style id="sb-espaces">
+/* Barre latérale : on resserre, et l'espace libre passe sous « À faire », au-dessus des boutons du bas */
+@media(min-width:900px){
+  html nav#tabs .sbf{margin-top:0;padding-top:14px;flex:1 1 auto;gap:12px}
+  html nav#tabs .sbf .sbt{margin-top:auto}
+}
+@media(min-width:1280px){
+  html nav#tabs button[data-tab]{min-height:44px}
+  html nav#tabs .sbg{margin-top:8px;padding:14px 12px 4px}
+  html nav#tabs .sbg[data-g="1"]{margin-top:10px;padding-top:14px}
+}
+</style>
 </body>
 </html>
 
