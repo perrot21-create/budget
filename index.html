@@ -7466,6 +7466,14 @@ window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
 sync();
 })();
 </script>
+ <style id="sb-espaces-2">
+@media(min-width:900px){
+  /* le pied de barre occupe toute la hauteur restante et répartit l'espace libre entre ses blocs */
+  html nav#tabs .sbf{flex:1 1 auto;justify-content:space-between;gap:12px}
+  /* les boutons du bas ne sont plus poussés à part : ils suivent « À faire » avec le même espacement */
+  html nav#tabs .sbf .sbt{margin-top:0}
+}
+</style>
 </body>
 </html>
 
