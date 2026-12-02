@@ -7939,7 +7939,7 @@ function blocksApply(){
     if(!on)return;
     const o=l.o.indexOf(id);
     b.style.setProperty("order",String(o<0?99:o+1),"important");
-    b.style.setProperty("grid-row","auto","important");
+    b.style.setProperty("grid-row",id==="sta"&&!(l.h&&l.h.sta>0)?"span 2":"auto","important");
     b.style.setProperty("grid-column","span "+(l.w[id]||DEFW[id]||12),"important");
     if(l.h&&l.h[id]>0){b.style.setProperty("height",l.h[id]+"px","important");b.style.setProperty("overflow","auto","important")}
   });
