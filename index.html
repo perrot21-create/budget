@@ -3977,7 +3977,7 @@ let EDIT=null,PRE=null;
 const ym=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
 const parseAmt=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."));
 const idx=(start,n0)=>{const n=n0||new Date();return(n.getFullYear()-+start.slice(0,4))*12+n.getMonth()-(+start.slice(5,7)-1)};
-
+{const s=document.createElement("style");s.textContent="#ecw .abf label.chip{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;height:40px;padding:0 14px;color:var(--ink);font-size:var(--fs-md);white-space:nowrap}#ecw .abf label.chip input{width:20px;height:20px;min-width:0;flex:none;padding:0;accent-color:var(--accent)}";document.head.appendChild(s)}
 /* Création des écritures manquantes : une par échéance et par mois, datée du 1er, du mois de début jusqu'au mois en cours */
 function gen(){
   let made=0;
