@@ -7747,6 +7747,7 @@ addEventListener("resize",apply);
 apply();
 })();
 </script>
+
 <!-- ============================================================
   À COLLER TOUT À LA FIN de votre fichier, juste avant </body>,
   APRÈS le dernier <script> (celui de la largeur de la barre latérale).
@@ -7884,6 +7885,165 @@ window.draw=draw=function(){const r=od.apply(this,arguments);loanCards();return 
 loanCards();
 })();
 </script>
+
+<!-- ============================================================
+  ORGANISER : déplacer et redimensionner les blocs à la souris (ou au doigt)
+  Bouton « Organiser » au-dessus du tableau de bord (écran ≥ 1100 px).
+  La disposition est enregistrée avec vos données (sauvegarde + fichier partagé).
+============================================================ -->
+<style id="dash-organiser">
+html body #app#app.dz{position:relative;margin-top:44px}
+.dzt{position:absolute;top:-40px;right:0;display:flex;gap:8px;z-index:30}
+.dzt button{height:34px;padding:0 14px}
+.dzt button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
+html body #app#app.dfit.dz.dzc{grid-template-rows:none!important;grid-auto-flow:row dense}
+#app.dze [data-dz]:not([data-dz="pre"]){position:relative;outline:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:-2px}
+.dzm{position:absolute;top:6px;right:6px;z-index:40;width:30px;height:24px;padding:0;border:0;border-radius:8px;background:var(--accent);color:var(--onacc);cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;box-shadow:var(--sh)}
+.dzm:active{cursor:grabbing}
+.dzr{position:absolute;right:2px;bottom:2px;z-index:40;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 0 50%,var(--accent) 50% 100%);border-radius:0 0 10px 0}
+[data-dz].dzdrag{opacity:.45}
+.dzi{position:fixed;z-index:200;pointer-events:none;background:var(--accent);border-radius:2px;display:none}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__dashOrg||typeof draw!=="function"||typeof S==="undefined")return;
+window.__dashOrg=1;
+
+const ID=["hero","cmp","sta","abo","cum","ops"];
+const DEFW={hero:12,cmp:7,sta:5,abo:7,cum:12,ops:12};
+const app=document.getElementById("app");
+const wide=()=>matchMedia("(min-width:1100px)").matches;
+const dsh=()=>{const t=S.tabset||(S.tabset={});return t.dash||(t.dash={})};
+const L=()=>{const l=dsh().lay2;return l&&Array.isArray(l.o)?l:null};
+const blocks=()=>[...app.querySelectorAll("[data-dz]")];
+let EDIT=false;
+
+function ensure(){
+  const d=dsh();
+  if(!d.lay2)d.lay2={o:ID.slice(),w:Object.assign({},DEFW),h:{}};
+  const l=d.lay2;l.w=l.w||{};l.h=l.h||{};
+  ID.forEach(id=>{if(!l.o.includes(id))l.o.push(id)});
+  return l;
+}
+
+function blocksApply(){
+  const l=L(),on=!!l&&wide()&&app.classList.contains("dz");
+  app.classList.toggle("dzc",on);
+  blocks().forEach(b=>{
+    const id=b.dataset.dz;
+    ["order","grid-row","grid-column","height","overflow"].forEach(p=>b.style.removeProperty(p));
+    if(!on)return;
+    const o=l.o.indexOf(id);
+    b.style.setProperty("order",String(o<0?99:o+1),"important");
+    b.style.setProperty("grid-row","auto","important");
+    b.style.setProperty("grid-column","span "+(l.w[id]||DEFW[id]||12),"important");
+    if(l.h&&l.h[id]>0){b.style.setProperty("height",l.h[id]+"px","important");b.style.setProperty("overflow","auto","important")}
+  });
+}
+
+function deco(){
+  let t=app.querySelector(":scope > .dzt");
+  const ok=typeof T!=="undefined"&&T==="dash"&&app.classList.contains("dz")&&wide();
+  if(!ok){
+    if(t)t.remove();
+    app.querySelectorAll(".dzm,.dzr").forEach(x=>x.remove());
+    app.classList.remove("dze");
+    if(typeof T!=="undefined"&&T!=="dash")EDIT=false;
+    return;
+  }
+  if(!t){t=document.createElement("div");t.className="dzt";app.appendChild(t)}
+  t.innerHTML=`<button type="button" data-dzo aria-pressed="${EDIT}">⋮⋮ ${EDIT?"Terminer":"Organiser"}</button>`+(EDIT?'<button type="button" data-dzr>↺ Disposition d’origine</button>':"");
+  app.classList.toggle("dze",EDIT);
+  blocks().forEach(b=>{
+    if(b.dataset.dz==="pre")return;
+    const m=b.querySelector(":scope > .dzm");
+    if(EDIT&&!m)b.insertAdjacentHTML("beforeend",'<button type="button" class="dzm" title="Déplacer ce bloc" aria-label="Déplacer ce bloc">⋮⋮</button><span class="dzr" title="Redimensionner (double-clic : taille automatique)" aria-label="Redimensionner ce bloc"></span>');
+    else if(!EDIT&&m){m.remove();const r=b.querySelector(":scope > .dzr");if(r)r.remove()}
+  });
+}
+const apply=()=>{blocksApply();deco()};
+
+const track=(mv,up)=>{
+  const m=e=>mv(e),u=e=>{removeEventListener("pointermove",m);removeEventListener("pointerup",u);removeEventListener("pointercancel",u);up(e)};
+  addEventListener("pointermove",m);addEventListener("pointerup",u);addEventListener("pointercancel",u);
+};
+
+function move(b){
+  const l=ensure();blocksApply();
+  b.classList.add("dzdrag");document.body.style.userSelect="none";
+  const ind=document.createElement("div");ind.className="dzi";document.body.appendChild(ind);
+  let tgt=null,before=true;
+  track(ev=>{
+    const x=ev.clientX,y=ev.clientY;let best=null,bd=1e12;
+    blocks().forEach(n=>{
+      if(n===b||n.dataset.dz==="pre")return;
+      const r=n.getBoundingClientRect();if(!r.width||!r.height)return;
+      const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=dx*dx+dy*dy;
+      if(d<bd){bd=d;best=n}
+    });
+    tgt=best;
+    if(!best){ind.style.display="none";return}
+    const r=best.getBoundingClientRect(),ax=(x-(r.left+r.width/2))/r.width,ay=(y-(r.top+r.height/2))/r.height,h=Math.abs(ax)>Math.abs(ay);
+    before=h?ax<0:ay<0;
+    ind.style.display="block";
+    if(h){ind.style.width="4px";ind.style.height=r.height+"px";ind.style.top=r.top+"px";ind.style.left=(before?r.left-7:r.right+3)+"px"}
+    else{ind.style.height="4px";ind.style.width=r.width+"px";ind.style.left=r.left+"px";ind.style.top=(before?r.top-7:r.bottom+3)+"px"}
+  },()=>{
+    ind.remove();b.classList.remove("dzdrag");document.body.style.userSelect="";
+    if(!tgt)return;
+    const id=b.dataset.dz,o=l.o.filter(z=>z!==id);
+    let i=o.indexOf(tgt.dataset.dz);if(i<0)i=o.length;
+    o.splice(before?i:i+1,0,id);l.o=o;
+    save();blocksApply();
+  });
+}
+
+function resize(b){
+  const l=ensure();blocksApply();
+  const id=b.dataset.dz,r0=b.getBoundingClientRect(),cs=getComputedStyle(app),
+    gap=parseFloat(cs.columnGap)||14,aw=app.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),
+    cw=(aw-11*gap)/12,x0=window.__x0,y0=window.__y0;
+  document.body.style.userSelect="none";
+  track(ev=>{
+    l.w[id]=Math.max(3,Math.min(12,Math.round((r0.width+ev.clientX-x0+gap)/(cw+gap))));
+    const dh=ev.clientY-y0;
+    if(Math.abs(dh)>6||l.h[id])l.h[id]=Math.max(90,Math.round(r0.height+dh));
+    blocksApply();
+  },()=>{document.body.style.userSelect="";save()});
+}
+
+document.addEventListener("pointerdown",e=>{
+  if(!EDIT||e.button>0)return;
+  const m=e.target.closest&&e.target.closest(".dzm,.dzr");if(!m)return;
+  const b=m.closest("[data-dz]");if(!b)return;
+  e.preventDefault();
+  window.__x0=e.clientX;window.__y0=e.clientY;
+  m.classList.contains("dzm")?move(b):resize(b);
+});
+document.addEventListener("dblclick",e=>{
+  const m=EDIT&&e.target.closest&&e.target.closest(".dzr");if(!m)return;
+  const b=m.closest("[data-dz]"),l=L();if(!b||!l)return;
+  delete l.h[b.dataset.dz];delete l.w[b.dataset.dz];save();blocksApply();
+});
+document.addEventListener("click",async e=>{
+  const o=e.target.closest&&e.target.closest("[data-dzo]");
+  if(o){EDIT=!EDIT;deco();return}
+  const r=e.target.closest&&e.target.closest("[data-dzr]");
+  if(r){
+    if(!await ask("Rétablir la disposition d’origine du tableau de bord (emplacement et taille des blocs) ?","Remplacer"))return;
+    const d=dsh();delete d.lay2;save();EDIT=false;draw();
+  }
+});
+
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);apply();return r};
+addEventListener("resize",()=>{if(typeof T!=="undefined"&&T==="dash")apply()});
+apply();
+})();
+</script>
+
 
 </body>
  
