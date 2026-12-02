@@ -7563,39 +7563,59 @@ render();
   html nav#tabs .sbf .sbd,
   html nav#tabs .sbf .sbt{margin-top:0}
 }
+
+
 </style>
-<style id="ech-fixe">
-/* Échéances : le bloc « Nouvelle échéance » reste visible sous l'en-tête pendant que la liste défile */
+ <style id="ech-fixe2">
 @media(min-width:900px) and (min-height:720px){
-  #ecw>section:first-child{
-    position:sticky;
-    top:calc(env(safe-area-inset-top,0px) + var(--ech,64px) + 4px);
-    z-index:15;
-  }
+  html.echlock,html.echlock body{overflow:hidden!important;height:100%}
+  html.echlock #ecw{display:flex;flex-direction:column;gap:16px}
+  html.echlock #ecw>section{margin:0}
+  html.echlock #ecw>section:first-child{position:static;flex:0 0 auto}
+  html.echlock #ecw>#ecl{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  html.echlock #ecl>h2{flex:none}
+  html.echlock #ecl .tw2{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+  html.echlock #ecl thead th{position:sticky;top:0;z-index:2;background:var(--surface)}
 }
 </style>
 
 <script>
-/* hauteur de l'en-tête, pour caler le bloc juste en dessous */
 (()=>{
 "use strict";
-const app=document.getElementById("app");
-if(!app||window.__echFixe)return;
-window.__echFixe=1;
-const set=()=>{
-  const h=document.querySelector("header"),w=document.getElementById("ecw");
-  if(h&&w)w.style.setProperty("--ech",h.offsetHeight+"px");
+if(window.__echFixe2||typeof draw!=="function")return;
+window.__echFixe2=1;
+const root=document.documentElement,
+  mq=matchMedia("(min-width:900px) and (min-height:720px)");
+
+function fit(){
+  const w=document.getElementById("ecw");
+  if(typeof T==="undefined"||T!=="ech"||!w||!mq.matches){
+    root.classList.remove("echlock");
+    if(w)w.style.height="";
+    return;
+  }
+  root.classList.add("echlock");
+  scrollTo(0,0);
+  w.style.height="";
+  const top=w.getBoundingClientRect().top;
+  w.style.height=Math.max(300,Math.floor(innerHeight-top-24))+"px";
+}
+
+const od=draw;
+window.draw=draw=function(){
+  const r=od.apply(this,arguments);
+  fit();
+  requestAnimationFrame(fit);
+  return r;
 };
-/* le bloc est reconstruit à chaque modification ou annulation : on recale après chaque rendu */
-new MutationObserver(set).observe(app,{childList:true,subtree:false});
-addEventListener("resize",set);
-set();
+
+/* le formulaire ou la liste sont redessinés (ajout, tri, modification) : on recale */
+const app=document.getElementById("app");
+if(app)new MutationObserver(()=>requestAnimationFrame(fit)).observe(app,{childList:true,subtree:true});
+addEventListener("resize",fit);
+fit();
 })();
 </script>
- <style id="anti-bougé">
-html,body{overscroll-behavior:none}
-html{overflow-anchor:none}
-</style>
 </body>
 </html>
 
