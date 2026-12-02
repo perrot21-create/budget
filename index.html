@@ -5500,7 +5500,7 @@ sched();
 "use strict";
 if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 
-const YEARS=10,H=230,DIST=22,SEL="#app .cyc svg",EXCL=/transfert inter/;
+const YEARS=10,MINH=230,DIST=22,SEUIL=1000,SEL="#app .cyc svg",EXCL=/transfert inter/;
 const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const r2=n=>Math.round(n*100)/100,cc=n=>n>0?"pos":n<0?"neg":"",sg=n=>n>0?"+":n<0?"−":"";
 const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur2(Math.abs(r2(v))),fe=a=>eur(Math.round(a)).replace("-","−");
@@ -5592,31 +5592,50 @@ function build(){
 
 /* ---------- Courbe du solde cumulé ---------- */
 const win=()=>S.cyw===0?0:YEARS;
-function paintCum(box,W){
+function paintCum(box,W,H){
   let D=cumulBudgetAnnees();const total=D.length;
   if(win()&&total>win())D=D.slice(0,win());
   const n=D.length;
   if(n<2){box.querySelector(".cyc").innerHTML="";return}
-  const v=D.map(d=>d.v),L=44,R=W-14,T0=22,B=H-30;
-  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
-  const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
-  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=4)||100000;
-  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
+  const v=D.map(d=>d.v),L=56,R=W-34,T0=46,B=H-30,anyNeg=Math.min(...v)<0;
+  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.08;hi+=pad;lo=anyNeg?lo-pad:0;
+  const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0),gap=(R-L)/(n-1);
+  const want=Math.max(3,Math.floor((B-T0)/60)),
+    step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=want)||100000;
+  const pts=v.map((a,i)=>X(i).toFixed(1)+","+Y(a).toFixed(1)).join(" "),
+    area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(n-1)+","+z+" Z";
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,H-z)}"/></clipPath></defs>`;
+  /* bande rouge sous zéro */
+  if(anyNeg)s+=`<rect x="${L}" y="${z}" width="${R-L}" height="${Math.max(0,B-z)}" style="fill:var(--neg);fill-opacity:.07"/><text x="${L+6}" y="${z+14}" style="font-size:10px;font-weight:700;fill:var(--neg)">Zone négative</text>`;
+  /* grille */
   for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)
     s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':""}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?"0":(t/1000).toString().replace(".",",")+" k"}</text>`;
+  /* seuil de sécurité */
+  if(SEUIL>0&&SEUIL<hi&&SEUIL>lo)
+    s+=`<line x1="${L}" x2="${R}" y1="${Y(SEUIL)}" y2="${Y(SEUIL)}" stroke-dasharray="6 4" style="stroke:var(--warn,#8a4b08);stroke-width:1.5"/><text x="${R}" y="${Y(SEUIL)-5}" text-anchor="end" style="font-size:10px;font-weight:700;fill:var(--warn,#8a4b08)">Seuil ${fe(SEUIL)}</text>`;
+  /* aire et courbe */
   s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
   s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
-  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
+  /* années */
+  const k=Math.max(1,Math.ceil(46/gap));
   D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
-  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
-  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
-  const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?"start":x>R-80?"end":"middle"),dx=an==="start"?8:an==="end"?-8:0;
-    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--surface)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
-  lab(0,D[0].y+" · en cours",-12,"var(--accent)","start");
-  if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+" : 1er négatif",-12,"#e9a23b");
-  if(v[imin]<0)lab(imin,D[imin].y+" · "+fe(v[imin]),16,"var(--neg)");
-  if(imax>0)lab(imax,D[imax].y+" · "+fe(v[imax]),-12,"var(--pos)");
+  /* points (les <title> servent à l'infobulle et au clic) */
+  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3.5" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
+  /* montants sur les points */
+  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),kk=Math.max(1,Math.ceil(58/gap));
+  v.forEach((a,i)=>{
+    if(i%kk&&i!==imin&&i!==imax)return;
+    const low=(i===0?a<v[1]:i===n-1?a<v[n-2]:a<=v[i-1]&&a<=v[i+1])&&Y(a)+18<=B+2,
+      y=Y(a)+(low?18:-11),col=i===0?"var(--accent)":a<0?"var(--neg)":i===imax?"var(--pos)":"var(--ink)";
+    s+=`<text x="${X(i)}" y="${y}" text-anchor="middle" style="font-size:11px;font-weight:${i===0||i===imin||i===imax?800:600};fill:${col};pointer-events:none">${fe(a)}</text>`;
+    if(i===0)s+=`<text x="${X(0)}" y="${low?Y(a)-11:Y(a)-25}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--accent);pointer-events:none">en cours</text>`;
+  });
+  /* variation entre deux années (au-dessus de la courbe) */
+  if(gap>=96)for(let i=0;i<n-1;i++){
+    const dv=v[i+1]-v[i];if(Math.round(dv)===0)continue;
+    const mx=(X(i)+X(i+1))/2,my=(Y(v[i])+Y(v[i+1]))/2,sl=Math.abs((Y(v[i+1])-Y(v[i]))/(X(i+1)-X(i))),oy=8+sl*28;
+    s+=`<text x="${mx}" y="${my-oy}" text-anchor="middle" style="font-size:10px;font-weight:600;fill:${dv>0?"var(--pos)":"var(--neg)"};pointer-events:none">${dv>0?"+":"−"}${eur(Math.abs(Math.round(dv)))}</text>`;
+  }
   box.querySelector(".cyc").innerHTML=s+"</svg>";
   const neg=v.filter(a=>a<0).length,sc=a=>a<0?"neg":"pos";
   box.querySelector(".cyt").innerHTML=
@@ -5631,9 +5650,13 @@ let RO=null,REDRAW=null;
 function fillCum(){
   if(RO){RO.disconnect();RO=null}
   const box=document.querySelector("#app .cyx");if(!box)return;
-  let last=0;const go=f=>{const w=Math.round(box.clientWidth);if(w>200&&(f||w!==last)){last=w;paintCum(box,w)}};
+  let lw=0,lh=0;
+  const go=f=>{
+    const c=box.querySelector(".cyc"),w=Math.round(box.clientWidth),h=c?Math.round(c.clientHeight):0;
+    if(w>200&&(f||w!==lw||h!==lh)){lw=w;lh=h;paintCum(box,w,Math.max(MINH,h))}
+  };
   REDRAW=()=>go(true);go();requestAnimationFrame(()=>requestAnimationFrame(()=>go()));
-  if(window.ResizeObserver){RO=new ResizeObserver(()=>go());RO.observe(box)}
+  if(window.ResizeObserver){RO=new ResizeObserver(()=>go());RO.observe(box);const c=box.querySelector(".cyc");if(c)RO.observe(c)}
 }
 
 /* ---------- Suivi des abonnements : formulaire replié derrière « + Ajouter » ---------- */
@@ -7905,6 +7928,10 @@ html body #app#app.dfit.dz.dzc{grid-template-rows:none!important;grid-auto-flow:
 .dzi{position:fixed;z-index:200;pointer-events:none;background:var(--accent);border-radius:2px;display:none}
  /* Anciennes poignées (dashboard_une_page v4) : désactivées */
 .dzl,.dzg,.dzh,.dzv{display:none!important;pointer-events:none!important}
+ html body #app section:has(>.cyx){display:flex;flex-direction:column}
+html body #app .cyx{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+html body #app .cyx .cyc{flex:1 1 auto;position:relative;min-height:230px}
+html body #app .cyx .cyc svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
 
 <script>
