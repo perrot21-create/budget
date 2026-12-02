@@ -7616,6 +7616,32 @@ addEventListener("resize",fit);
 fit();
 })();
 </script>
+ <style id="stats-fixe">
+@media(min-width:900px) and (min-height:640px){
+  #sv2>section:first-child{
+    position:sticky;
+    top:calc(env(safe-area-inset-top,0px) + var(--svh,64px) + 4px);
+    z-index:15;
+    background:var(--surface);
+  }
+}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__statsFixe)return;
+window.__statsFixe=1;
+const set=()=>{
+  const h=document.querySelector("header");
+  if(h)document.documentElement.style.setProperty("--svh",h.offsetHeight+"px");
+};
+addEventListener("resize",set);
+const app=document.getElementById("app");
+if(app)new MutationObserver(set).observe(app,{childList:true});
+set();
+})();
+</script>
 </body>
 </html>
 
