@@ -7452,17 +7452,7 @@ if(app)new MutationObserver(()=>requestAnimationFrame(fit)).observe(app,{childLi
 addEventListener("resize",fit);
 fit();
 })();
-</script>
- <style id="stats-fixe">
-@media(min-width:900px) and (min-height:640px){
-  #sv2>section:first-child{
-    position:sticky;
-    top:calc(env(safe-area-inset-top,0px) + var(--svh,64px) + 4px);
-    z-index:15;
-    background:var(--surface);
-  }
-}
-</style>
+
 
 <script>
 (()=>{
@@ -7477,6 +7467,60 @@ addEventListener("resize",set);
 const app=document.getElementById("app");
 if(app)new MutationObserver(set).observe(app,{childList:true});
 set();
+})();
+</script>
+ <style id="stats-fixe2">
+@media(min-width:900px) and (min-height:640px){
+  html.svlock,html.svlock body{overflow:hidden!important;height:100%}
+  html.svlock #sv2{
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    align-content:start;
+    padding:2px 6px 12px 2px;
+  }
+  html.svlock #sv2>section:first-child{
+    position:sticky;
+    top:0;
+    z-index:15;
+    background:var(--surface);
+  }
+}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__statsFixe2||typeof draw!=="function")return;
+window.__statsFixe2=1;
+const root=document.documentElement,
+  mq=matchMedia("(min-width:900px) and (min-height:640px)");
+
+function fit(){
+  const w=document.getElementById("sv2");
+  if(typeof T==="undefined"||T!=="stats"||!w||!mq.matches){
+    root.classList.remove("svlock");
+    if(w)w.style.height="";
+    return;
+  }
+  root.classList.add("svlock");
+  scrollTo(0,0);
+  w.style.height="";
+  const top=w.getBoundingClientRect().top;
+  w.style.height=Math.max(300,Math.floor(innerHeight-top-24))+"px";
+}
+
+const od=draw;
+window.draw=draw=function(){
+  const r=od.apply(this,arguments);
+  fit();
+  requestAnimationFrame(fit);
+  return r;
+};
+
+const app=document.getElementById("app");
+if(app)new MutationObserver(()=>requestAnimationFrame(fit)).observe(app,{childList:true,subtree:true});
+addEventListener("resize",fit);
+fit();
 })();
 </script>
 </body>
