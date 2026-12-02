@@ -7474,6 +7474,87 @@ sync();
   html nav#tabs .sbf .sbt{margin-top:0}
 }
 </style>
+ <style id="sb-cartes">
+/* Solde du jour et Point bas : deux cartes jumelles de même hauteur */
+html nav#tabs #sbc,html nav#tabs #sbp{
+  position:relative;display:block;overflow:hidden;box-sizing:border-box;
+  height:92px;padding:0;gap:0;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);cursor:pointer;color:var(--ink);
+}
+html nav#tabs #sbp[hidden]{display:none}
+html nav#tabs #sbc:hover,html nav#tabs #sbp:hover{background:color-mix(in srgb,var(--cc,var(--accent)) 8%,var(--surface))}
+html nav#tabs #sbc::before,html nav#tabs #sbp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc,var(--accent))}
+html nav#tabs #sbc:focus-visible,html nav#tabs #sbp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.sbn{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px 12px 18px}
+.sbn .h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbn .h span{display:flex;align-items:center;gap:8px;min-width:0}
+.sbn .h b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbn .ic{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--cc,var(--accent)) 16%,var(--surface));color:var(--cc,var(--accent))}
+.sbn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbn .h>svg{flex:none;width:16px;height:16px;color:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.sbn .m{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cc,var(--ink))}
+.sbn .f{font-size:var(--t-s,.7rem);color:color-mix(in srgb,var(--ink) 70%,var(--surface));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+
+<script>
+/* Cartes « Solde du jour » et « Point bas du budget » : même gabarit, même hauteur */
+(()=>{
+"use strict";
+const nav=document.getElementById("tabs");
+if(!nav||typeof S==="undefined"||typeof draw!=="function"||window.__sbCartes)return;
+window.__sbCartes=1;
+
+const SEUIL=1000;   /* « Point bas » passe en ambre sous ce montant (€) */
+
+const $=s=>document.getElementById(s),sum=l=>l.reduce((s,t)=>s+t.v,0);
+const fe=a=>eur(Math.round(a)).replace("-","−");
+const I={
+  wallet:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M20 12v4h-4a2 2 0 0 1 0-4z"/></svg>',
+  down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></svg>',
+  next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+};
+
+function lowPoint(){
+  if(typeof cumulBudgetAnnees!=="function")return null;
+  const D=cumulBudgetAnnees();
+  return D.length?D.reduce((m,d)=>d.v<m.v?d:m,D[0]):null;
+}
+
+function put(el,h,col){
+  const k=h.length+":"+h.slice(0,200);
+  if(el.firstElementChild&&el.firstElementChild.dataset.k===k&&el.style.getPropertyValue("--cc")===col)return;
+  el.style.setProperty("--cc",col);
+  el.innerHTML=h.replace('class="sbn"','class="sbn" data-k="'+k.replace(/"/g,"&quot;")+'"');
+}
+
+function render(){
+  const c=$("sbc"),p=$("sbp");if(!c||!p)return;
+  const td=today(),n=new Date(),lim=iso(new Date(n.getFullYear(),n.getMonth()+1,0)),
+    j=sum(S.tx.filter(t=>t.date<=td)),f=sum(S.tx.filter(t=>t.date<=lim)),d=Math.round((f-j)*100)/100;
+
+  /* Solde du jour */
+  const note=d===0?"Aucun mouvement prévu d’ici fin de mois"
+    :(d>0?"▲ ":"▼ ")+eur2(Math.abs(d))+" d’ici fin de mois";
+  put(c,`<div class="sbn"><div class="h"><span><i class="ic">${I.wallet}</i><b>Solde du jour</b></span></div><div class="m" style="color:${j<0?"var(--neg)":"var(--pos)"}">${eur2(j)}</div><div class="f">${note}</div></div>`,j<0?"var(--neg)":"var(--pos)");
+  c.setAttribute("aria-label","Solde du jour : "+eur2(j)+". Ouvrir le tableau de bord");
+
+  /* Point bas du budget */
+  const lo=lowPoint();if(!lo||p.hidden)return;
+  const col=lo.v<0?"var(--neg)":lo.v<SEUIL?"var(--warn,#8a4b08)":"var(--pos)";
+  const sub=(lo.v<0?"Négatif":"Atteint")+" fin "+lo.y+" · voir le budget";
+  put(p,`<div class="sbn"><div class="h"><span><i class="ic">${I.down}</i><b>Point le plus bas du budget</b></span>${I.next}</div><div class="m">${fe(lo.v)}</div><div class="f">${sub}</div></div>`,col);
+  p.setAttribute("aria-label","Point le plus bas du budget : "+fe(lo.v)+" fin "+lo.y+". Ouvrir le budget annuel de "+lo.y);
+}
+
+/* la barre latérale réécrit ces deux blocs à chaque mise à jour : on repasse derrière */
+let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(render,0)};
+["sbc","sbp"].forEach(id=>{const e=$(id);if(e)new MutationObserver(later).observe(e,{childList:true})});
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
+render();
+})();
+</script>
 </body>
 </html>
 
