@@ -7672,6 +7672,75 @@ html body main:has(#app.dz){width:var(--mwn,75%)!important}
   html body main:has(#app.dz){width:98%!important}
 }
 </style>
+ <style id="sb-redim">
+#sbrz{position:fixed;top:0;bottom:0;left:calc(var(--sbw) - 4px);width:9px;z-index:26;cursor:col-resize;touch-action:none;display:none}
+@media(min-width:1280px){#sbrz{display:block}}
+#sbrz::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background-color .15s}
+#sbrz:hover::after,#sbrz.on::after,#sbrz:focus-visible::after{background:var(--accent)}
+#sbrz:focus-visible{outline:none}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__sbRedim||typeof draw!=="function"||typeof S==="undefined")return;
+window.__sbRedim=1;
+
+const MIN=180,MAX=400,DEF=232,STEP=16;
+const root=document.documentElement,mq=matchMedia("(min-width:1280px)");
+const nav=document.getElementById("tabs");
+if(!nav)return;
+
+const lim=()=>Math.min(MAX,Math.floor(innerWidth*.4));
+const clamp=v=>Math.max(MIN,Math.min(lim(),Math.round(v)));
+
+const h=document.createElement("div");
+h.id="sbrz";h.tabIndex=0;
+h.setAttribute("role","separator");h.setAttribute("aria-orientation","vertical");
+h.setAttribute("aria-label","Largeur de la barre latérale");
+h.title="Glisser pour changer la largeur (double-clic : valeur d’origine)";
+document.body.appendChild(h);
+
+let raf=0;
+const ping=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;dispatchEvent(new Event("resize"))})};
+
+function apply(){
+  const w=S.sbw>0&&mq.matches?clamp(S.sbw):0;
+  if(w)root.style.setProperty("--sbw",w+"px");else root.style.removeProperty("--sbw");
+  const cur=w||DEF;
+  h.setAttribute("aria-valuemin",MIN);h.setAttribute("aria-valuemax",lim());h.setAttribute("aria-valuenow",cur);
+}
+function set(w){S.sbw=clamp(w);apply();ping()}
+function reset(){delete S.sbw;save();apply();ping()}
+
+h.addEventListener("pointerdown",e=>{
+  if(e.button>0)return;
+  e.preventDefault();
+  const x0=e.clientX,w0=nav.getBoundingClientRect().width;
+  h.setPointerCapture(e.pointerId);h.classList.add("on");document.body.style.userSelect="none";
+  const mv=ev=>set(w0+ev.clientX-x0);
+  const up=()=>{
+    h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);
+    h.classList.remove("on");document.body.style.userSelect="";
+    save();dispatchEvent(new Event("resize"));
+  };
+  h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up);
+});
+h.addEventListener("dblclick",reset);
+h.addEventListener("keydown",e=>{
+  const cur=nav.getBoundingClientRect().width;
+  if(e.key==="ArrowLeft"){e.preventDefault();set(cur-STEP);save()}
+  else if(e.key==="ArrowRight"){e.preventDefault();set(cur+STEP);save()}
+  else if(e.key==="Home"){e.preventDefault();reset()}
+});
+
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);apply();return r};
+mq.addEventListener?mq.addEventListener("change",apply):mq.addListener(apply);
+addEventListener("resize",apply);
+apply();
+})();
+</script>
 </body>
 </html>
 
