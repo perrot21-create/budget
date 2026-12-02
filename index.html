@@ -2371,7 +2371,7 @@ if(T==="lst")drawLst();
    
    */
 (()=>{
-const PAGES=["dash","lst","sav","act"];
+const PAGES=["dash","lst","sav","act","stats","ech","set"];
 const st=document.createElement("style");
 st.textContent=`
 html.accfix,html.accfix body{overflow:hidden!important;height:100%}
@@ -7592,6 +7592,10 @@ addEventListener("resize",set);
 set();
 })();
 </script>
+ <style id="anti-bougé">
+html,body{overscroll-behavior:none}
+html{overflow-anchor:none}
+</style>
 </body>
 </html>
 
