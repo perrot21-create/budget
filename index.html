@@ -3971,7 +3971,7 @@ document.addEventListener("click",e=>{
 "use strict";
 if(typeof draw!=="function"||!document.getElementById("tabs"))return;
 
-{const s=document.createElement("style");s.textContent="#ecw .lt th:nth-child(5),#ecw .lt td:nth-child(5){padding-left:56px}";document.head.appendChild(s)}
+{const s=document.createElement("style");s.textContent="#ecw .lt th:nth-child(6),#ecw .lt td:nth-child(6){padding-left:56px}#ecw th .tg{font:inherit;font-weight:600;color:inherit}";document.head.appendChild(s)}
 const E=()=>S.ech||(S.ech=[]);
 let EDIT=null,PRE=null;
 const ym=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
@@ -3989,7 +3989,7 @@ function gen(){
       if(e.n>0&&i>=e.n)break;
       const k=ym(sy+Math.floor((sm+i)/12),(sm+i)%12);
       if(e.done.includes(k))continue;
-      S.tx.push({id:uid(),acc:S.acc.some(a=>a.id===e.acc)?e.acc:S.acc[0].id,date:k+"-01",tier:e.tier||"",cat:e.cat,sub:e.sub||"",pay:"",chq:"",note:e.note||"Échéance",v:kindOf(e.cat)==="rev"?e.v:-e.v,p:false,ech:e.id});
+      S.tx.push({id:uid(),acc:S.acc.some(a=>a.id===e.acc)?e.acc:S.acc[0].id,date:k+"-01",tier:e.tier||"",cat:e.cat,sub:e.sub||"",pay:e.pay||"",chq:"",note:e.note||"Échéance",v:kindOf(e.cat)==="rev"?e.v:-e.v,p:false,ech:e.id});
       e.done.push(k);made++;
     }
   });
@@ -4007,13 +4007,29 @@ function status(e){
   return`<b class="pos">Active</b>`;
 }
 
-function render(){
-  const app=document.getElementById("app"),ed=EDIT&&E().find(x=>x.id===EDIT);if(EDIT&&!ed)EDIT=null;
-  const pr=!ed&&PRE,e=ed||(pr?{tier:pr.tier,cat:pr.cat,sub:pr.sub,acc:pr.acc,v:pr.v,start:pr.start,n:12,note:pr.note}:{tier:"",cat:"",sub:"",acc:typeof AI!=="undefined"?AI:S.acc[0].id,v:"",start:today().slice(0,8)+"01",n:12,note:""});
-  const L=[...E()].sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+let SORT={k:"start",d:1};
+const tn=x=>{const t=S.tiers.find(k=>k.id===x.tier);return t?t.name:""};
+const prog=x=>x.n>0?(x.done||[]).length/x.n:2;   /* « Sans fin » après les 100 % */
+const CMP={
+  tiers:(a,b)=>(tn(a)||"\uffff").localeCompare(tn(b)||"\uffff","fr",{sensitivity:"base"}),
+  amt:(a,b)=>a.v-b.v,
+  start:(a,b)=>(a.start||"").localeCompare(b.start||""),
+  prog:(a,b)=>prog(a)-prog(b)
+};
+const payOpts=s=>`<option value="">Non précisé</option>`+PAY.map(p=>`<option${p===s?" selected":""}>${esc(p)}</option>`).join("");
+
+function listHtml(){
+  const L=[...E()].sort((a,b)=>CMP[SORT.k](a,b)*SORT.d||(a.start||"").localeCompare(b.start||""));
+  const th=(k,l,c)=>`<th${c?` class="${c}"`:""} aria-sort="${SORT.k===k?(SORT.d>0?"ascending":"descending"):"none"}"><button type="button" class="tg" data-ecsort="${k}" title="Trier par ${l.toLowerCase()}">${l}${SORT.k===k?(SORT.d>0?" ▲":" ▼"):""}</button></th>`;
   const rows=L.map(x=>{
     const c=S.cats.find(k=>k.id===x.cat),q=c&&c.subs.find(k=>k.id===x.sub),t=S.tiers.find(k=>k.id===x.tier),a=S.acc.find(k=>k.id===x.acc),rev=c&&c.kind==="rev";
-    return`<tr><td>${t?esc(t.name):"—"}${x.note?`<small class="sub" style="display:block">${esc(x.note)}</small>`:""}</td><td>${c?dot(c.id)+esc(c.name)+(q?" → "+esc(q.name):""):"<span class='warn'>Catégorie supprimée</span>"}</td><td>${a?esc(a.name):"—"}</td><td class="r ${rev?"pos":"neg"}">${rev?"+":"−"}${eur2(x.v)}</td><td>${dfr(x.start)}</td><td>${x.n>0?(x.done||[]).length+" / "+x.n+" mois":"Sans fin"}</td><td>${status(x)}</td><td class="x"><button data-ecedit="${x.id}" aria-label="Modifier" title="Modifier">✎</button> <button data-ecdel="${x.id}" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>`}).join("");
+    return`<tr><td>${t?esc(t.name):"—"}${x.note?`<small class="sub" style="display:block">${esc(x.note)}</small>`:""}</td><td>${c?dot(c.id)+esc(c.name)+(q?" → "+esc(q.name):""):"<span class='warn'>Catégorie supprimée</span>"}</td><td>${a?esc(a.name):"—"}</td><td>${x.pay?esc(x.pay):"—"}</td><td class="r ${rev?"pos":"neg"}">${rev?"+":"−"}${eur2(x.v)}</td><td>${dfr(x.start)}</td><td>${x.n>0?(x.done||[]).length+" / "+x.n+" mois":"Sans fin"}</td><td>${status(x)}</td><td class="x"><button data-ecedit="${x.id}" aria-label="Modifier" title="Modifier">✎</button> <button data-ecdel="${x.id}" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>`}).join("");
+  return`<section id="ecl"><h2>Mes échéances <span class="sub">(${L.length})</span></h2>${L.length?`<div class="tw2"><table class="lt" aria-label="Échéances"><thead><tr>${th("tiers","Tiers")}<th>Catégorie</th><th>Compte</th><th>Paiement</th>${th("amt","Montant","r")}${th("start","Début")}${th("prog","Avancement")}<th>Statut</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="empty">Aucune échéance pour l’instant.</p>`}</section>`;
+}
+
+function render(){
+  const app=document.getElementById("app"),ed=EDIT&&E().find(x=>x.id===EDIT);if(EDIT&&!ed)EDIT=null;
+  const pr=!ed&&PRE,e=ed||(pr?{tier:pr.tier,cat:pr.cat,sub:pr.sub,acc:pr.acc,pay:pr.pay,v:pr.v,start:pr.start,n:12,note:pr.note}:{tier:"",cat:"",sub:"",acc:typeof AI!=="undefined"?AI:S.acc[0].id,pay:"",v:"",start:today().slice(0,8)+"01",n:12,note:""});
   app.innerHTML=`<div id="ecw"><section><h2>${ed?"Modifier l’échéance":"Nouvelle échéance"}</h2>
   ${pr?`<p class="sub">À partir de l’écriture du ${dfr(pr.date)} : ce mois est déjà compté, la prochaine écriture sera créée le 1er du mois suivant. Choisissez la durée, puis cliquez sur Ajouter.</p>`:""}
   <form id="ecf" class="abf" autocomplete="off">
@@ -4021,6 +4037,7 @@ function render(){
   <label>Catégorie<select id="ec_c" required>${catOpts(e.cat)}</select></label>
   <label>Sous-catégorie<select id="ec_s">${subOpts(e.cat,e.sub)}</select></label>
   <label>Compte<select id="ec_a">${S.acc.map(a=>`<option value="${a.id}"${a.id===e.acc?" selected":""}>${esc(a.name)}</option>`).join("")}</select></label>
+  <label>Paiement<select id="ec_p">${payOpts(e.pay)}</select></label>
   <label>Montant (€)<input id="ec_v" inputmode="decimal" placeholder="0,00" required value="${e.v===""?"":String(e.v).replace(".",",")}"></label>
   <label>Date de début<input type="date" id="ec_d" required value="${esc(e.start)}"></label>
   <label>Durée (mois)<input type="number" id="ec_n" min="1" max="600" value="${e.n>0?e.n:12}"${e.n===0?" disabled":""}></label>
@@ -4029,7 +4046,7 @@ function render(){
   <button class="primary">${ed?"Enregistrer":"Ajouter"}</button>${ed||pr?`<button type="button" data-eccancel="1">Annuler</button>`:""}
   </form>
   <p class="sub">Chaque 1er du mois, une écriture non pointée est créée automatiquement à l’ouverture de la page. Si vous n’ouvrez pas la page pendant plusieurs mois, les écritures manquantes sont rattrapées, chacune datée du 1er de son mois. Modifier ou supprimer une échéance ne touche pas aux écritures déjà créées.</p></section>
-  <section><h2>Mes échéances <span class="sub">(${L.length})</span></h2>${L.length?`<div class="tw2"><table class="lt" aria-label="Échéances"><thead><tr><th>Tiers</th><th>Catégorie</th><th>Compte</th><th class="r">Montant</th><th>Début</th><th>Avancement</th><th>Statut</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="empty">Aucune échéance pour l’instant.</p>`}</section></div>`;
+  ${listHtml()}</div>`;
 }
 
 /* Onglet et dessin */
@@ -4061,7 +4078,7 @@ document.addEventListener("submit",async e=>{
   if(e.target.id!=="ecf")return;
   const g=i=>document.getElementById(i),v=Math.round(parseAmt(g("ec_v").value)*100)/100;
   if(!(v>0)||!g("ec_c").value||!g("ec_d").value){toast("Renseignez la catégorie, un montant supérieur à 0 et la date de début");return}
-  const o={tier:g("ec_t").value,cat:g("ec_c").value,sub:g("ec_s").value,acc:g("ec_a").value,v,start:g("ec_d").value,n:g("ec_inf").checked?0:Math.max(1,Math.round(+g("ec_n").value)||1),note:g("ec_o").value.trim()};
+  const o={tier:g("ec_t").value,cat:g("ec_c").value,sub:g("ec_s").value,acc:g("ec_a").value,pay:g("ec_p").value,v,start:g("ec_d").value,n:g("ec_inf").checked?0:Math.max(1,Math.round(+g("ec_n").value)||1),note:g("ec_o").value.trim()};
   const sn=snap(),ex=EDIT&&E().find(x=>x.id===EDIT);
   if(ex){Object.assign(ex,o);EDIT=null}
   else{
@@ -4075,6 +4092,11 @@ document.addEventListener("click",async e=>{
   if(!inEc(e))return;let x;
   if(x=e.target.closest("[data-ecedit]")){EDIT=x.dataset.ecedit;PRE=null;render();document.getElementById("ecf").scrollIntoView({block:"center"})}
   else if(e.target.closest("[data-eccancel]")){EDIT=null;PRE=null;render()}
+   else if(x=e.target.closest("[data-ecsort]")){
+    const k=x.dataset.ecsort;SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:1};
+    const el=document.getElementById("ecl");if(el)el.outerHTML=listHtml();
+    const b=document.querySelector(`[data-ecsort="${k}"]`);if(b)b.focus();return;
+  }
   else if(x=e.target.closest("[data-ecdel]")){
     if(!await ask("Supprimer cette échéance ? Les écritures déjà créées sont conservées.","Supprimer"))return;
     const sn=snap();S.ech=E().filter(z=>z.id!==x.dataset.ecdel);save();render();toast("Échéance supprimée",undoTo(sn));
@@ -4092,7 +4114,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-ecnew]");if(!b)return;
   const t=S.tx.find(z=>z.id===b.dataset.ecnew);if(!t)return;
   if(!t.cat){toast("Choisissez d’abord une catégorie pour cette écriture");return}
-  PRE={tier:t.tier||"",cat:t.cat,sub:t.sub||"",acc:t.acc,v:Math.abs(t.v),start:t.date.slice(0,7)+"-01",note:t.note||"",date:t.date,skip:t.date.slice(0,7)};
+  PRE={tier:t.tier||"",cat:t.cat,sub:t.sub||"",acc:t.acc,pay:t.pay||"",v:Math.abs(t.v),start:t.date.slice(0,7)+"-01",note:t.note||"",date:t.date,skip:t.date.slice(0,7)};
   EDIT=null;T="ech";draw();
 });
 
