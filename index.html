@@ -5578,7 +5578,7 @@ function build(){
   const ops=`<section><div class="lhead"><h2>Dernières opérations <span class="sub exn" style="font-weight:400;font-size:var(--fs-sm)">· hors transfert inter-compte</span></h2><button data-tab="acc">Tout voir ›</button></div>${last?`<div class="tw2"><table class="lt dlast" aria-label="Dernières opérations"><thead><tr><th>Date</th><th>Compte</th><th>Tiers</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th></tr></thead><tbody>${last}</tbody></table></div>`:`<p class="empty">Aucune opération pour l’instant. <button class="primary" data-tab="acc">Ajouter une opération</button></p>`}</section>`;
 
   /* Solde cumulé budgétaire (la courbe est dessinée ensuite, quand la largeur est connue) */
-  const cum=`<section><h2>Solde cumulé budgétaire</h2><div class="cyx cum"><div class="cyt"></div><div class="cyb" role="group" aria-label="Années affichées"><button type="button" data-cyw="10"></button><button type="button" data-cyw="0"></button></div><div class="cyc"></div></div></section>`;
+  const cum=`<section><h2>Solde cumulé budgétaire</h2><div class="cyx cum"><div class="cyt"></div><div class="cyb" role="group" aria-label="Années affichées"><button type="button" data-cyw="5"></button><button type="button" data-cyw="10"></button><button type="button" data-cyw="0"></button></div><div class="cyc"></div></div></section>`;
 
   /* Prêts entre proches */
   const G=typeof prGroups==="function"?prGroups():[],dueG=G.filter(g=>g.bal>0),oweG=G.filter(g=>g.bal<0),
@@ -5591,7 +5591,7 @@ function build(){
 }
 
 /* ---------- Courbe du solde cumulé ---------- */
-const win=()=>S.cyw===0?0:YEARS;
+const win=()=>S.cyw===0?0:(+S.cyw>0?+S.cyw:YEARS);
 function paintCum(box,W,H){
   let D=cumulBudgetAnnees();const total=D.length;
   if(win()&&total>win())D=D.slice(0,win());
@@ -5618,7 +5618,11 @@ function paintCum(box,W,H){
   s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
   /* années */
   const k=Math.max(1,Math.ceil(46/gap));
-  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
+  D.forEach((d,i)=>{
+  const c=d.v<0?"var(--neg)":d.v<SEUIL?"var(--warn,#8a4b08)":"var(--pos)";
+  s+=`<circle cx="${X(i)}" cy="${H-22}" r="3.5" style="fill:${c};pointer-events:none"/>`;
+  if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`;
+});
   /* points (les <title> servent à l'infobulle et au clic) */
   D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3.5" style="fill:${d.b?(d.v<0?"var(--neg)":"var(--pos)"):"var(--surface)"};stroke:${d.v<0?"var(--neg)":"var(--pos)"}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?"":" (budget non renseigné)"}</title></circle>`});
   /* montants sur les points */
@@ -5648,9 +5652,11 @@ box.querySelector(".cyt").innerHTML=
  `<button type="button" class="cyk s-${sl}" data-cyy="${lo2.y}" aria-label="Point bas : ${fe(v[imin])} en ${lo2.y}, ${lab[sl]}. Ouvrir le budget annuel ${lo2.y}"><span class="sub">Plus bas · ${lo2.y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b><small><i class="vy" aria-hidden="true"></i>${dans(lo2.y)} · ${lab[sl]}</small></button>`+
  `<button type="button" class="cyk s-o" data-cyy="${hi2.y}" aria-label="Point haut : ${fe(v[imax])} en ${hi2.y}. Ouvrir le budget annuel ${hi2.y}"><span class="sub">Plus haut · ${hi2.y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b><small>${dans(hi2.y)}</small></button>`+
  `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg?negY.slice(0,3).join(", ")+(neg>3?" +"+(neg-3):""):"Aucune"}</b><small>${neg?neg+" sur "+n+" ans":"sur "+n+" ans"}</small></div>`;
-  const bs=box.querySelectorAll(".cyb button");
-  if(bs.length){bs[0].textContent=YEARS+" ans";bs[0].setAttribute("aria-pressed",String(win()>0));bs[1].textContent="Toutes ("+total+")";bs[1].setAttribute("aria-pressed",String(win()===0))}
-}
+ box.querySelectorAll(".cyb button").forEach(b=>{
+  const w=+b.dataset.cyw;
+  b.textContent=w?w+" ans":"Toutes ("+total+")";
+  b.setAttribute("aria-pressed",String(win()===w));
+});
 let RO=null,REDRAW=null;
 function fillCum(){
   if(RO){RO.disconnect();RO=null}
@@ -5688,7 +5694,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{                       /* 10 ans / Toutes */
   const b=e.target.closest&&e.target.closest("[data-cyw]");if(!b)return;
-  S.cyw=b.dataset.cyw==="0"?0:YEARS;save();if(REDRAW)REDRAW();
+  S.cyw=+b.dataset.cyw;save();if(REDRAW)REDRAW();
 });
 function nearYear(e){                                         /* point de la courbe le plus proche du pointeur */
   const svg=e.target.closest&&e.target.closest(SEL);if(!svg)return null;
@@ -6474,7 +6480,7 @@ function enhCum(){
       svg.appendChild(h);
     });
   });
-  qa("#app .cyx").forEach(b=>{if(!b.querySelector(".cyl"))b.insertAdjacentHTML("beforeend",'<div class="cyl" aria-hidden="true"><span class="p">Solde positif</span><span class="n">Solde négatif</span><span class="o">Budget non renseigné</span></div>')});
+  qa("#app .cyx").forEach(b=>{if(!b.querySelector(".cyl"))b.insertAdjacentHTML("beforeend",'<div class="cyl" aria-hidden="true"><span class="p">Solde positif</span><span class="w">Sous le seuil</span><span class="n">Solde négatif</span><span class="o">Budget non renseigné</span></div>')});
 }
 
 /* ===== 7. Budget annuel : graphiques (barres budget / réel, dépenses par catégorie) ===== */
@@ -7950,6 +7956,7 @@ html body .cyt>button.cyk:hover{background:color-mix(in srgb,var(--vc,var(--pos)
 .cyk.s-n{--vc:var(--neg)}.cyk.s-w{--vc:var(--warn,#8a4b08)}.cyk.s-o{--vc:var(--pos)}
 .cyk .vy{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--vc);vertical-align:0}
 .cyk small::after{content:" ›";color:var(--vc);font-weight:700}
+ .cyl .w{--c:var(--warn,#8a4b08)}
 </style>
 
 <script>
