@@ -7747,6 +7747,130 @@ addEventListener("resize",apply);
 apply();
 })();
 </script>
+ <!-- ============================================================
+  À COLLER TOUT À LA FIN de votre fichier, juste avant </body>,
+  APRÈS le dernier <script> (celui de la largeur de la barre latérale).
+  Il doit rester le dernier bloc.
+
+  Ce qu'il fait :
+  1. Bandes : indicateurs (4 cartes) / comptes + statistiques / courbe + abonnements / dernières opérations
+  2. Chaque bloc prend sa hauteur naturelle (plus de cadres étirés ni de défilement interne), la page défile normalement
+  3. Le bloc « Prêts entre proches » disparaît du tableau de bord : « On me doit » et « Je dois »
+     deviennent des cartes cliquables qui ouvrent l'onglet Prêts entre proches
+  4. Le « Solde du jour » de la barre latérale est retiré (doublon)
+============================================================ -->
+<style id="dash-bandes">
+/* ---- 4. Doublon retiré ---- */
+html nav#tabs #sbc{display:none!important}
+
+/* ---- 3. Bloc Prêts masqué (ses chiffres passent dans les indicateurs) ---- */
+#app #pqd{display:none!important}
+
+/* ---- Page : défilement normal sur le tableau de bord ---- */
+html.accfix:has(#app.dz),html.accfix:has(#app.dz) body{overflow:auto!important;height:auto!important}
+
+/* ---- 1. Indicateurs : une bande de 4 cartes compactes ---- */
+html body #app#app .hero{
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;
+  gap:14px!important;margin:0 0 4px!important;
+}
+html body #app#app .hero .hcard{padding:12px 14px;min-width:0}
+html body #app#app .hero .hcard > h2{font-size:var(--fs-md)!important;margin:0 0 6px!important;padding-bottom:6px}
+html body #app#app .hero .hcard .hbig{font-size:1.6rem!important;margin:2px 0 4px!important;line-height:1.15}
+html body #app#app .hero .hcard .pb2{margin:4px 0 2px;height:6px}
+html body #app#app .hero .hcard p.sub{font-size:var(--fs-sm);margin:2px 0}
+html body #app#app .hero .hl{cursor:pointer;border-left-width:5px;border-left-style:solid}
+html body #app#app .hero .hl.p{border-left-color:var(--pos);background:color-mix(in srgb,var(--pos) 8%,var(--surface))}
+html body #app#app .hero .hl.n{border-left-color:var(--neg);background:color-mix(in srgb,var(--neg) 8%,var(--surface))}
+html body #app#app .hero .hl:hover{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+html body #app#app .hero .hl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body #app#app .hero .hl .go{font-size:var(--fs-sm);color:var(--mute)}
+
+/* ---- 2. Blocs à hauteur naturelle, répartis sur une grille de 12 colonnes ---- */
+html body #app#app.dfit.dz{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:none!important;
+  align-items:start;gap:14px;
+  height:auto!important;
+}
+html body #app#app.dz .dcol{display:contents!important}
+html body #app#app.dz [data-dz]{
+  flex:none!important;min-height:0!important;overflow:visible!important;
+  margin:0!important;grid-column:1/-1;
+}
+html body #app#app.dz [data-dz="hero"]{order:1}
+html body #app#app.dz [data-dz="cmp"]{order:2}
+html body #app#app.dz [data-dz="sta"]{order:3}
+html body #app#app.dz [data-dz="cum"]{order:4}
+html body #app#app.dz [data-dz="abo"]{order:5}
+html body #app#app.dz [data-dz="ops"]{order:6}
+
+@media(min-width:1100px){
+  html body #app#app.dfit.dz{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+  html body #app#app.dz [data-dz="cmp"],
+  html body #app#app.dz [data-dz="cum"]{grid-column:span 7}
+  html body #app#app.dz [data-dz="sta"],
+  html body #app#app.dz [data-dz="abo"]{grid-column:span 5}
+}
+
+/* ---- Mes comptes : les cartes sur une seule rangée ---- */
+html body #app#app.dz section:has(>.dgrid)>.dgrid{
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;
+  grid-auto-rows:auto!important;gap:10px;
+}
+html body #app#app .dcard[data-gacc]{padding:10px 12px;gap:6px}
+html body #app#app .dcard[data-gacc] .ac-lg,
+html body #app#app .dcard[data-gacc] .ac-ini{width:32px;height:32px;border-radius:8px;font-size:1rem}
+html body #app#app .dcard[data-gacc] .ac-bk{gap:8px;padding-bottom:6px}
+html body #app#app .dcard[data-gacc] .dv{font-size:1.35rem!important;margin:0}
+
+/* ---- Statistiques : plus de hauteur forcée ---- */
+html body #app#app #sv2d{overflow:visible!important}
+
+/* ---- Abonnements et opérations : plus de défilement interne ---- */
+html body #app#app.dz #abo{min-height:0!important}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__dashBandes||typeof draw!=="function"||typeof S==="undefined")return;
+window.__dashBandes=1;
+
+function loanCards(){
+  if(typeof T==="undefined"||T!=="dash")return;
+  const hero=document.querySelector("#app .hero");
+  if(!hero||hero.querySelector(".hl"))return;
+  let due=0,owe=0;
+  try{
+    prGroups().forEach(g=>{if(g.bal>0)due+=g.bal;else if(g.bal<0)owe-=g.bal});
+  }catch(e){return}
+  const card=(cls,label,v,col)=>{
+    const s=document.createElement("section");
+    s.className="hcard hl "+cls;
+    s.setAttribute("data-tab","pre");           /* le gestionnaire de clics existant ouvre l'onglet */
+    s.setAttribute("role","button");s.tabIndex=0;
+    s.setAttribute("aria-label",label+" : "+eur2(v)+". Ouvrir Prêts entre proches");
+    s.innerHTML=`<h2>${label}</h2><div class="hbig ${v?col:""}">${eur2(v)}</div><p class="sub go">Prêts entre proches ›</p>`;
+    return s;
+  };
+  hero.appendChild(card("p","On me doit",due,"pos"));
+  hero.appendChild(card("n","Je dois",owe,"neg"));
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const c=e.target.closest&&e.target.closest(".hero .hl");
+  if(c){e.preventDefault();c.click()}
+});
+
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);loanCards();return r};
+loanCards();
+})();
+</script>
+
 </body>
 </html>
 
