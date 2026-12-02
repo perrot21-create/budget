@@ -7466,13 +7466,7 @@ window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
 sync();
 })();
 </script>
- <style id="sb-espaces-2">
-@media(min-width:900px){
-  /* le pied de barre occupe toute la hauteur restante et répartit l'espace libre entre ses blocs */
-  html nav#tabs .sbf{flex:1 1 auto;justify-content:space-between;gap:12px}
-  /* les boutons du bas ne sont plus poussés à part : ils suivent « À faire » avec le même espacement */
-  html nav#tabs .sbf .sbt{margin-top:0}
-}
+
 </style>
  <style id="sb-cartes">
 /* Solde du jour et Point bas : deux cartes jumelles de même hauteur */
@@ -7555,12 +7549,14 @@ window.draw=draw=function(){const r=od.apply(this,arguments);later();return r};
 render();
 })();
 </script>
- <style id="sb-espaces-3">
+ 
+ <style id="sb-espaces-4">
 @media(min-width:900px){
-  html nav#tabs .sbf{justify-content:flex-start;gap:10px}
-  /* le vide libre est partagé en deux, au-dessus de « À faire » et au-dessus des boutons du bas */
-  html nav#tabs .sbf .sbd{margin-top:auto}
-  html nav#tabs .sbf .sbt{margin-top:auto}
+  /* le menu répartit son espace libre entre ses éléments du haut ; le pied de barre reste collé en bas */
+  html nav#tabs{justify-content:space-between}
+  html nav#tabs .sbf{flex:0 0 auto;margin-top:0;justify-content:flex-start;gap:10px}
+  html nav#tabs .sbf .sbd,
+  html nav#tabs .sbf .sbt{margin-top:0}
 }
 </style>
 </body>
