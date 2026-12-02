@@ -7553,6 +7553,118 @@ fit();
   }
 }
 </style>
+ <style id="dash-allege">
+/* ---- 1. Bloc du haut : un seul chiffre par carte ---- */
+html body #app .hero .hcard.hmain p.sub{display:none!important}
+html body #app .hero .hcard .hcmp{display:none!important}
+
+/* ---- 1. Cartes de comptes : banque, nom, solde ---- */
+html body #app .dcard[data-gacc] .dv + .sub + .sub{display:none!important}   /* non pointées */
+html body #app .dcard[data-gacc] .dv + .sub{display:none!important}          /* fin de mois, sauf si différent */
+html body #app .dcard[data-gacc].fmd .dv + .sub{display:flex!important}
+html body #app .dcard[data-gacc]{justify-content:flex-start!important;gap:6px}
+#app.dz section:has(>.dgrid)>.dgrid{grid-auto-rows:auto!important;flex:0 0 auto!important;align-content:start}
+#app.dz [data-dz="cmp"]{flex:0 0 auto!important}
+
+/* ---- 2. Statistiques : on retire « Dépenses par compte » ---- */
+html body #app #sv2d #sx{grid-template-columns:1fr!important}
+html body #app #sv2d #sx > div:nth-child(2){display:none!important}
+
+/* ---- 4. Statistiques : deux indicateurs, sans comparaison ---- */
+html body #app #sv2d .sv-k{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body #app #sv2d .sv-k .sv-c:nth-child(3){display:none!important}
+html body #app #sv2d .sv-c small{display:none!important}
+
+/* ---- 3. Top 7 : une ligne par catégorie (nom, barre, montant) ---- */
+html body #app #sv2d #sx .sx-l{
+  display:grid!important;
+  grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:12px!important;
+  row-gap:0!important;
+}
+html body #app #sv2d #sx .sx-l > span:first-child{grid-column:1!important;grid-row:1!important}
+html body #app #sv2d #sx .sx-l > .pb2{grid-column:2!important;grid-row:1!important;margin:0!important}
+html body #app #sv2d #sx .sx-l > b{grid-column:3!important;grid-row:1!important}
+html body #app #sv2d #sx .sx-l > .sub{display:none!important}
+
+/* ---- 7. Prêts : « On me doit » et « Je dois » seulement ---- */
+html body #app #pqd .pd-k{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body #app #pqd .pd-k .pd-c:nth-child(3){display:none!important}
+html body #app #pqd .pd-l,
+html body #app #pqd > p.empty{display:none!important}
+
+/* ---- 8. Abonnements : lignes masquées hors des 60 jours ---- */
+#abo tr.abo-h{display:none!important}
+#abo .abo60{margin:8px 0 0}
+#abo [data-abo60]{border:0;background:none;box-shadow:none;padding:2px 4px;min-height:0;font-size:var(--fs-md);font-weight:600;color:var(--mute)}
+#abo [data-abo60]:hover{color:var(--accent);text-decoration:underline;background:none;box-shadow:none}
+</style>
+
+<script>
+(()=>{
+"use strict";
+if(window.__dashAllege||typeof draw!=="function"||typeof S==="undefined")return;
+window.__dashAllege=1;
+const app=document.getElementById("app");
+const DAYS=60;
+let ALL=false;
+
+function pass(){
+  if(typeof T==="undefined"||T!=="dash")return;
+
+  /* 1. Cartes de comptes : « Fin de mois » visible seulement s'il diffère du solde */
+  app.querySelectorAll(".dcard[data-gacc]").forEach(c=>{
+    const dv=c.querySelector(".dv"),b=c.querySelector(".dv + .sub b");
+    if(!dv||!b)return;
+    c.classList.toggle("fmd",dv.textContent.trim()!==b.textContent.trim());
+  });
+
+  /* 3. Top 7 : le détail passe en infobulle */
+  app.querySelectorAll("#sx .sx-l").forEach(l=>{
+    const g=l.querySelector(".sub.gap");
+    if(g&&!l.title)l.title=g.textContent.replace(/\s+/g," ").trim();
+  });
+
+  /* 8. Abonnements : uniquement ceux qui échoient dans les 60 jours */
+  const abo=document.getElementById("abo");
+  if(abo&&typeof aboDays==="function"){
+    const rows=[...abo.querySelectorAll("tbody tr")];
+    let hidden=0;
+    rows.forEach(tr=>{
+      const e=tr.querySelector('input[type="date"]'),v=e&&e.value,n=v?aboDays(v):null;
+      const keep=ALL||(n!==null&&n>=0&&n<=DAYS);
+      tr.classList.toggle("abo-h",!keep);
+      if(!keep)hidden++;
+    });
+    const tw=abo.querySelector(".tw2");
+    if(tw)tw.style.display=rows.length&&hidden===rows.length?"none":"";
+    let msg=abo.querySelector(".abo60");
+    if(rows.length&&hidden===rows.length){
+      if(!msg){msg=document.createElement("p");msg.className="sub abo60";msg.textContent="Aucune échéance dans les "+DAYS+" prochains jours.";(tw||abo).after(msg)}
+    }else if(msg)msg.remove();
+    const head=abo.querySelector(".lhead");
+    let btn=abo.querySelector("[data-abo60]");
+    if(head&&rows.length&&(hidden||ALL)){
+      const txt=ALL?"Voir moins":"Tout voir ("+hidden+")";
+      if(!btn){btn=document.createElement("button");btn.type="button";btn.setAttribute("data-abo60","1");const add=head.querySelector("[data-abotg]");add?head.insertBefore(btn,add):head.appendChild(btn)}
+      if(btn.textContent!==txt)btn.textContent=txt;
+    }else if(btn)btn.remove();
+  }
+}
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest||!e.target.closest("[data-abo60]"))return;
+  ALL=!ALL;pass();dispatchEvent(new Event("resize"));
+});
+
+const od=draw;
+window.draw=draw=function(){const r=od.apply(this,arguments);pass();return r};
+let raf=0;
+if(app)new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;pass()})}).observe(app,{childList:true,subtree:true});
+pass();
+})();
+</script>
 </body>
 </html>
 
