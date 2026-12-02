@@ -5637,12 +5637,17 @@ function paintCum(box,W,H){
     s+=`<text x="${mx}" y="${my-oy}" text-anchor="middle" style="font-size:10px;font-weight:600;fill:${dv>0?"var(--pos)":"var(--neg)"};pointer-events:none">${dv>0?"+":"−"}${eur(Math.abs(Math.round(dv)))}</text>`;
   }
   box.querySelector(".cyc").innerHTML=s+"</svg>";
-  const neg=v.filter(a=>a<0).length,sc=a=>a<0?"neg":"pos";
-  box.querySelector(".cyt").innerHTML=
-   `<div><span class="sub">Fin ${D[0].y}</span><b class="${sc(v[0])}">${fe(v[0])}</b></div>`+
-   `<div><span class="sub">Plus bas · ${D[imin].y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b></div>`+
-   `<div><span class="sub">Plus haut · ${D[imax].y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b></div>`+
-   `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg} sur ${n}</b></div>`;
+  const neg=v.filter(a=>a<0).length,sc=a=>a<0?"neg":"pos",cy=new Date().getFullYear();
+const negY=D.filter(d=>d.v<0).map(d=>d.y);
+const dans=y=>y<=cy?"cette année":y-cy===1?"dans 1 an":"dans "+(y-cy)+" ans";
+const stt=a=>a<0?"n":a<SEUIL?"w":"o",
+  lab={n:"sous zéro",w:"sous le seuil de "+fe(SEUIL),o:"marge confortable"};
+const lo2=D[imin],hi2=D[imax],sl=stt(v[imin]);
+box.querySelector(".cyt").innerHTML=
+ `<div><span class="sub">Fin ${D[0].y}</span><b class="${sc(v[0])}">${fe(v[0])}</b><small>Solde de fin d’année prévu</small></div>`+
+ `<button type="button" class="cyk s-${sl}" data-cyy="${lo2.y}" aria-label="Point bas : ${fe(v[imin])} en ${lo2.y}, ${lab[sl]}. Ouvrir le budget annuel ${lo2.y}"><span class="sub">Plus bas · ${lo2.y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b><small><i class="vy" aria-hidden="true"></i>${dans(lo2.y)} · ${lab[sl]}</small></button>`+
+ `<button type="button" class="cyk s-o" data-cyy="${hi2.y}" aria-label="Point haut : ${fe(v[imax])} en ${hi2.y}. Ouvrir le budget annuel ${hi2.y}"><span class="sub">Plus haut · ${hi2.y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b><small>${dans(hi2.y)}</small></button>`+
+ `<div><span class="sub">Années négatives</span><b class="${neg?"neg":"pos"}">${neg?negY.slice(0,3).join(", ")+(neg>3?" +"+(neg-3):""):"Aucune"}</b><small>${neg?neg+" sur "+n+" ans":"sur "+n+" ans"}</small></div>`;
   const bs=box.querySelectorAll(".cyb button");
   if(bs.length){bs[0].textContent=YEARS+" ans";bs[0].setAttribute("aria-pressed",String(win()>0));bs[1].textContent="Toutes ("+total+")";bs[1].setAttribute("aria-pressed",String(win()===0))}
 }
@@ -5675,6 +5680,12 @@ document.addEventListener("click",e=>{
   if(!f.hidden){const s=f.querySelector("select");if(s)s.focus()}
   dispatchEvent(new Event("resize"));
 },true);
+ document.addEventListener("click",e=>{                       /* cartes Plus bas / Plus haut */
+  const b=e.target.closest&&e.target.closest("[data-cyy]");if(!b)return;
+  const n=new Date();Y=Math.max(2026,Math.min(2045,+b.dataset.cyy));T="bud";
+  if(Y===n.getFullYear())CM[n.getMonth()]=true;else CM={};
+  draw();scrollTo(0,0);
+});
 document.addEventListener("click",e=>{                       /* 10 ans / Toutes */
   const b=e.target.closest&&e.target.closest("[data-cyw]");if(!b)return;
   S.cyw=b.dataset.cyw==="0"?0:YEARS;save();if(REDRAW)REDRAW();
@@ -7932,6 +7943,13 @@ html body #app#app.dfit.dz.dzc{grid-template-rows:none!important;grid-auto-flow:
 html body #app .cyx{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 html body #app .cyx .cyc{flex:1 1 auto;position:relative;min-height:230px}
 html body #app .cyx .cyc svg{position:absolute;inset:0;width:100%;height:100%}
+ .cyt small{display:block;margin-top:2px;font-size:var(--fs-sm);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cyt>button.cyk{display:block;width:100%;text-align:left;padding:6px 10px;border:0;border-left:4px solid var(--vc,var(--pos));border-radius:var(--rc2,12px);background:color-mix(in srgb,var(--vc,var(--pos)) 10%,var(--surface));color:var(--ink);cursor:pointer;min-width:0}
+html body .cyt>button.cyk:hover{background:color-mix(in srgb,var(--vc,var(--pos)) 18%,var(--surface))}
+.cyt>button.cyk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cyk.s-n{--vc:var(--neg)}.cyk.s-w{--vc:var(--warn,#8a4b08)}.cyk.s-o{--vc:var(--pos)}
+.cyk .vy{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--vc);vertical-align:0}
+.cyk small::after{content:" ›";color:var(--vc);font-weight:700}
 </style>
 
 <script>
