@@ -679,7 +679,7 @@ function fillFilters(all){
   mk("fpa","Tous les moyens de paiement",PAY.filter(p=>all.some(t=>t.pay===p)).map(p=>[p,p]),FL.y);
   FL.m=$("#fmo").value;FL.t=$("#fti").value;FL.c=$("#fca").value;FL.s=$("#fsu").value;FL.y=$("#fpa").value;
 }
-const PAY=["Carte bancaire","Virement","Prélèvement","Chèque","Espèces","Autre"];
+const PAY=["Carte bancaire","Virement","Virement inter-compte","Prélèvement","Chèque","Espèces","Autre"];
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const setPt=v=>{const b=$("#opt");b.classList.toggle("on",!!v);b.setAttribute("aria-pressed",!!v)};
 const accTabs=()=>`<div class="tabs2" role="group" aria-label="Comptes">${S.acc.map((x,i)=>`<button class="t${i}${x.id===AI?" on":""}" data-acc="${x.id}"${x.id===AI?' aria-current="true"':""}>${esc(x.name)}</button>`).join("")}</div>`;
@@ -3110,7 +3110,7 @@ function period(s){
 }
 function filt(s,a,b){
   const A=new Set(s.accs),C=new Set(s.cats),T2=new Set(s.tiers);
-  return S.tx.filter(t=>(!A.size||A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||"_")))
+  return S.tx.filter(t=>(!A.size||A.has(t.acc))&&t.pay!=="Virement inter-compte"&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||"_")))
     .sort((x,y)=>y.date.localeCompare(x.date));
 }
 function groups(ops,by){
@@ -3350,7 +3350,7 @@ const cutoff=s=>{const cy=new Date().getFullYear();return s.same&&(s.a===cy||s.b
 const cutLbl=c=>c.slice(3)+"/"+c.slice(0,2);
 function ops(s,y,cut){
   const A=new Set(s.accs),Cs=new Set(s.cats),Ts=new Set(s.tiers);
-  return S.tx.filter(t=>+t.date.slice(0,4)===y&&(!cut||t.date.slice(5)<=cut)&&(!A.size||A.has(t.acc))&&(!Cs.size||Cs.has(t.cat))&&(!Ts.size||Ts.has(t.tier||"_")));
+  return S.tx.filter(t=>+t.date.slice(0,4)===y&&t.pay!=="Virement inter-compte"&&(!cut||t.date.slice(5)<=cut)&&(!A.size||A.has(t.acc))&&(!Cs.size||Cs.has(t.cat))&&(!Ts.size||Ts.has(t.tier||"_")));
 }
 const gid=(by,t)=>by==="cat"?(t.cat||"_"):(t.tier||"_");
 const sid=(by,t)=>by==="cat"?(t.sub||""):(t.cat||"_");
@@ -5480,7 +5480,7 @@ const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur2(Math.abs(r2(v))),fe=a=>eur(Math
 
 /* ---------- Règles communes ---------- */
 const subEx=(cid,sid)=>{if(!sid)return false;const c=S.cats.find(x=>x.id===cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
-const isEx=t=>subEx(t.cat,t.sub);
+const isEx=t=>subEx(t.cat,t.sub)||t.pay==="Virement inter-compte";
 const keyEx=k=>{const p=k.split(":");return subEx(p[0],p[1])};
 const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?"rev":"dep");
 const sel=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&!isEx(t));
@@ -5749,7 +5749,7 @@ const sum=l=>l.reduce((s,t)=>s+t.v,0),cl=n=>n>0?"pos":n<0?"neg":"";
 const COL=[["#0F766E","#E6F4F1"],["#4A56B0","#EEF0FB"],["#B54708","#FDF1E3"],["#A1417A","#F8EAF2"],["#475467","#EEF0F3"]];
 const cv=i=>`--c:${COL[i%5][0]};--b:${COL[i%5][1]}`;
 const kindOf=id=>(D.cats.find(c=>c.id===id)||{}).kind;
-const PAY=["Carte bancaire","Virement","Prélèvement","Chèque","Espèces","Autre"];
+const PAY=["Carte bancaire","Virement","Virement inter-compte","Prélèvement","Chèque","Espèces","Autre"];
 let tab="dash",AI=D.acc[0].id;
 
 /* ---------- Style ---------- */
