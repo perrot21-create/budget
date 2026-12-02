@@ -5500,7 +5500,7 @@ sched();
 "use strict";
 if(typeof drawDash!=="function"||typeof cumulBudgetAnnees!=="function")return;
 
-const YEARS=10,H=150,DIST=22,SEL="#app .cyc svg",EXCL=/transfert inter/;
+const YEARS=10,H=230,DIST=22,SEL="#app .cyc svg",EXCL=/transfert inter/;
 const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const r2=n=>Math.round(n*100)/100,cc=n=>n>0?"pos":n<0?"neg":"",sg=n=>n>0?"+":n<0?"−":"";
 const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur2(Math.abs(r2(v))),fe=a=>eur(Math.round(a)).replace("-","−");
