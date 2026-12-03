@@ -236,6 +236,7 @@ table.ot{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .ot .r{text-align:right}.ot .c{text-align:center}
 .ot tr.tn td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .ot tbody tr:hover td{background:color-mix(in srgb,var(--text) 5%,transparent)}
+.ot td.nw{white-space:normal;min-width:180px;max-width:420px;color:var(--mute)}
 .ot .nt{display:block;color:var(--mute);font-size:12px;white-space:normal;max-width:260px}
 .ot td.a{font-weight:600}
 .ot td.empty{text-align:center;color:var(--mute);padding:28px 10px;white-space:normal}
@@ -601,7 +602,7 @@ function settingsView2(){
     p=`<div class='card pane'><h3>Blocs affichés</h3><p>Choisissez ce qui apparaît dans la barre latérale. Un bloc masqué conserve ses données.</p>${rows}</div><div class='card pane' style='margin-top:16px'><h3>Taille des blocs</h3><p>Activez la personnalisation, puis faites glisser les traits de séparation de la barre latérale. Un double-clic sur un trait rétablit la répartition d’origine.</p><button class='btn p' id='cz'>${custom?'Terminer la personnalisation':'Personnaliser'}</button> <button class='btn' id='rz'>Réinitialiser les tailles</button></div>`;
   }else if(sub==='comptes'){
     const c=cfg.acc,sw=(k,l)=>`<div class='row'><strong>${l}</strong><input type='checkbox' class='tg' data-ca='${k}' ${c[k]?'checked':''} aria-label='${l}'></div>`;
-    p=`<div class='card pane'><h3>Registre des opérations</h3><p>Affichage par défaut dans l’onglet Comptes. Ces réglages ne concernent que cet onglet.</p>${sw('showP','Afficher les opérations pointées')}${sw('showU','Afficher les opérations non pointées')}${sw('dense','Affichage compact (lignes resserrées)')}</div>`;
+    p=`<div class='card pane'><h3>Registre des opérations</h3><p>Affichage par défaut dans l’onglet Comptes. Ces réglages ne concernent que cet onglet.</p>${sw('showP','Afficher les opérations pointées')}${sw('showU','Afficher les opérations non pointées')}${sw('dense','Affichage compact (lignes resserrées)')}</div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de toute l’application. « Automatique » s’adapte à la taille de votre écran. Sur grand écran, le registre affiche aussi des colonnes supplémentaires (note complète, n° de chèque, sous-catégorie).</p><div class='seg'>${[['auto','Automatique'],['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'auto')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
   }else p=`<div class='card pane'><h3>${TITLES[sub]}</h3><p>Aucun réglage disponible pour le moment.</p></div>`;
   return `<div class='set'><div class='ssub'>${subs.map(([k,t])=>`<button class='sbtn${k===sub?' on':''}' data-sub='${k}'>${t}</button>`).join('')}</div><div class='pane-w'>${p}</div></div>`;
 }
@@ -611,6 +612,7 @@ function bindSet(){
   document.querySelectorAll('[data-sub]').forEach(b=>{b.onclick=()=>{sub=b.dataset.sub;refreshSet()}});
   document.querySelectorAll('[data-h]').forEach(c=>{c.onchange=()=>{if(c.checked)delete cfg.hidden[c.dataset.h];else cfg.hidden[c.dataset.h]=1;saveCfg();renderNav();refreshSet()}});
   document.querySelectorAll('[data-ca]').forEach(c=>{c.onchange=()=>{const k=c.dataset.ca;cfg.acc[k]=c.checked;if(k==='showP')A.showP=c.checked;if(k==='showU')A.showU=c.checked;saveCfg()}});
+  document.querySelectorAll('[data-ui]').forEach(b=>{b.onclick=()=>{cfg.ui=b.dataset.ui==='auto'?'auto':b.dataset.ui;saveCfg();applyZoom();lastX=null;refreshSet()}});
   const cz=$('#cz');if(cz)cz.onclick=()=>{custom=!custom;renderNav();refreshSet()};
   const rz=$('#rz');if(rz)rz.onclick=()=>{cfg.w={};saveCfg();applyW()};
   applyTheme(mode);
@@ -635,6 +637,23 @@ let S=null;try{S=JSON.parse(store.get(KEY)||'null')}catch(e){}
 S=S&&Array.isArray(S.acc)?norm(S):fresh();
 const save=()=>store.set(KEY,JSON.stringify(S));
 cfg.acc=Object.assign({showP:true,showU:true,dense:false,fold:false},cfg.acc);
+/* Taille d’interface : auto (selon l’écran) ou fixe. Appliquée par zoom CSS sur toute la page. */
+const UIS={s:.9,n:1,l:1.15,xl:1.3};
+let ZOOM=1;
+function autoZoom(){const w=innerWidth;return w<1500?1:w<1900?1.1:w<2400?1.2:1.35}
+function applyZoom(){
+  const u=cfg.ui||'auto';ZOOM=u==='auto'?autoZoom():(UIS[u]||1);
+  if(innerWidth<761)ZOOM=u==='s'?.9:1;
+  document.documentElement.style.zoom=ZOOM===1?'':String(ZOOM);
+}
+const isX=()=>innerWidth/ZOOM>=1560;
+let lastX=null;
+function reflow(){
+  const x=isX();if(x===lastX)return;lastX=x;
+  if(document.querySelector('#tw'))drawOps();else if(document.querySelector('#rtw'))drawRes();
+}
+applyZoom();
+addEventListener('resize',()=>{const z=ZOOM;applyZoom();if(z!==ZOOM||true)reflow()});
 
 const nf2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const eur=n=>nf2.format(Math.round(n*100)/100+0)+' €';
@@ -1006,7 +1025,7 @@ function matchQ(t,f){
   }
   return true;
 }
-const SK={tier:t=>(tierOf(t.tier)||{name:''}).name,cat:t=>t.xf?'Virement':(catOf(t.cat)||{name:''}).name,pay:t=>t.pay||'',acc:t=>(accOf(t.acc)||{name:''}).name,amt:t=>t.v};
+const SK={tier:t=>(tierOf(t.tier)||{name:''}).name,cat:t=>t.xf?'Virement':(catOf(t.cat)||{name:''}).name,pay:t=>t.pay||'',acc:t=>(accOf(t.acc)||{name:''}).name,amt:t=>t.v,note:t=>t.note||'',sub:t=>(subOf(t)||{name:''}).name,chq:t=>t.chq||''};
 function listOps(){
   const asc=S.tx.slice().sort(cmpT),bm={},run={};
   S.acc.forEach(a=>run[a.id]=a.open);
@@ -1023,22 +1042,25 @@ function row(t,o){
   const c=catOf(t.cat),s=subOf(t),ti=tierOf(t.tier),a=accOf(t.acc),fut=t.date>today(),sl=o.sel&&SEL.has(t.id);
   let cc;
   if(t.xf){const pr=(o.xm[t.xf]||[]).find(x=>x!==t),pa=pr&&accOf(pr.acc);cc=`<span class="xft">⇄ Virement ${t.v<0?'vers':'depuis'} ${esc(pa?pa.name:'?')}</span>`}
-  else cc=c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}${s?' › '+esc(s.name):''}`:'<span class="hint">—</span>';
+  else cc=c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}${s&&!o.x?' › '+esc(s.name):''}`:'<span class="hint">—</span>';
   const ed='title="Double-clic pour modifier"';
   return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+
    `<td class="c"><input type="checkbox" data-pt ${t.p?'checked':''} aria-label="Pointer l’opération"></td><td data-f="date" ${ed}>${fdate(t.date)}${fut?' <span class="fb">à venir</span>':''}</td>`+
    (o.acc?`<td><span class="acc-tag" style="--c:${a?accCol(a):'var(--mute)'}"><i></i>${esc(a?a.name:'?')}</span></td>`:'')+
-   `<td ${t.xf?'':`data-f="tier" ${ed}`}>${ti?esc(ti.name):'<span class="hint">—</span>'}${t.note?`<span class="nt">${esc(t.note)}</span>`:''}</td>`+
+   `<td ${t.xf?'':`data-f="tier" ${ed}`}>${ti?esc(ti.name):'<span class="hint">—</span>'}${t.note&&!o.x?`<span class="nt">${esc(t.note)}</span>`:''}</td>`+
+   (o.x?`<td class="nw" data-f="note" ${ed}>${t.note?esc(t.note):'<span class="hint">—</span>'}</td>`:'')+
    `<td ${t.xf?'':`data-f="cat" ${ed}`}>${cc}</td>`+
-   `<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq?' n° '+esc(t.chq):''}${!t.pay&&!t.chq?'<span class="hint">—</span>':''}</td><td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`+
+   (o.x?`<td ${t.xf?'':`data-f="cat" ${ed}`}>${s&&!t.xf?esc(s.name):'<span class="hint">—</span>'}</td>`:'')+
+   `<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq&&!o.x?' n° '+esc(t.chq):''}${!t.pay&&(o.x||!t.chq)?'<span class="hint">—</span>':''}</td>`+
+   (o.x?`<td data-f="chq" ${ed}>${t.chq?esc(t.chq):'<span class="hint">—</span>'}</td>`:'')+`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`+
    (o.bal&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:o.bal?'<td></td>':'')+
    `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-du title="Dupliquer" aria-label="Dupliquer">⧉</button><button data-de title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`;
 }
 function opsTable(L,o){
-  const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;
+  const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
   const th=(k,l,cls='')=>o.sort?`<th class="sortable ${cls}" data-sort="${k}" aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}</th>`:`<th class="${cls}">${l}</th>`;
   const shown=L.slice(0,MAXR);
-  return `<table class="ot"><thead><tr><th class="c">Pointé</th>${th('date','Date')}${o.acc?th('acc','Compte'):''}${th('tier','Tiers / note')}${th('cat','Catégorie')}${th('pay','Paiement')}${th('amt','Montant','r')}${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="10">${o.empty}</td></tr>`}</tbody></table>`+
+  return `<table class="ot"><thead><tr><th class="c">Pointé</th>${th('date','Date')}${o.acc?th('acc','Compte'):''}${o.x?th('tier','Tiers')+th('note','Note'):th('tier','Tiers / note')}${th('cat','Catégorie')}${o.x?th('sub','Sous-catégorie'):''}${th('pay','Paiement')}${o.x?th('chq','N° chèque'):''}${th('amt','Montant','r')}${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="12">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumLine(L){
@@ -1083,6 +1105,7 @@ function cellEdit(td,t){
   if(t.xf&&(f==='tier'||f==='cat'))return;
   if(f==='date'){el=document.createElement('input');el.type='date';el.value=t.date}
   else if(f==='amt'){el=document.createElement('input');el.inputMode='decimal';el.value=String(Math.abs(t.v)).replace('.',',')}
+  else if(f==='note'||f==='chq'){el=document.createElement('input');el.value=t[f]||'';if(f==='chq')el.maxLength=20}
   else{
     el=document.createElement('select');
     if(f==='tier'){el.innerHTML=opt('','— aucun —')+S.tiers.slice().sort(byName).map(x=>opt(x.id,x.name)).join('');el.value=t.tier||''}
@@ -1098,6 +1121,7 @@ function cellEdit(td,t){
     const v=el.value,s=snap(),ls=legs(t);
     if(f==='date'){if(!v){afterData();return}ls.forEach(x=>x.date=v)}
     else if(f==='amt'){const a=Math.abs(num(v));if(!(a>0)){afterData();return}const sgn=t.v<0?-1:1;ls.forEach(x=>{x.v=x===t?sgn*a:-sgn*a})}
+    else if(f==='note'||f==='chq'){ls.forEach(x=>{if(f==='note'||x===t)x[f]=v.trim()});if(f==='chq'&&v.trim()&&!t.pay)t.pay='Chèque'}
     else if(f==='tier')t.tier=v;
     else if(f==='cat'){const[c,sb]=v.split('|');t.cat=c;t.sub=sb||''}
     else{t.pay=v;if(v!=='Chèque')t.chq=''}
