@@ -733,7 +733,7 @@ function autoZoom(){return Math.min(1.8,Math.max(.4,Math.min(innerWidth/1900,inn
 function applyZoom(){
   const u=cfg.ui||'auto';ZOOM=u==='auto'?autoZoom():(UIS[u]||1);
   if(innerWidth<761)ZOOM=u==='s'?.9:1;
-  document.documentElement.style.zoom=ZOOM===1?'':String(ZOOM);if(typeof fitSide==='function')setTimeout(fitSide,0);
+  document.documentElement.style.zoom=ZOOM===1?'':String(ZOOM);if(typeof scaleMQ==='function')scaleMQ();if(typeof fitSide==='function')setTimeout(fitSide,0);
 }
 const isX=()=>innerWidth/ZOOM>=1560;
 let lastX=null;
@@ -742,6 +742,9 @@ function reflow(){
   if(document.querySelector('#tw'))drawOps();else if(document.querySelector('#rtw'))drawRes();
 }
 function fitSide(){const r=document.documentElement;r.classList.remove('sbt');const n=document.getElementById('nav');if(n&&n.scrollHeight>n.clientHeight+1)r.classList.add('sbt')}
+/* Les media queries portent sur la fenêtre réelle : on les met à l'échelle du zoom pour qu'elles se comportent comme sur la largeur de mise en page */
+const MQEL=[...document.querySelectorAll('style')].find(s=>s.textContent.includes('--accent')),MQ0=MQEL?MQEL.textContent:'';let MQZ=1;
+function scaleMQ(){if(!MQEL||Math.abs(MQZ-ZOOM)<.005)return;MQZ=ZOOM;MQEL.textContent=ZOOM===1?MQ0:MQ0.replace(/(\((?:max|min)-(?:width|height)\s*:\s*)(\d+(?:\.\d+)?)px/g,(m,x,n)=>x+Math.round(n*ZOOM)+'px')}
 applyZoom();
 addEventListener('resize',()=>{applyZoom();reflow();fitSide()});
 setTimeout(fitSide,0);addEventListener('load',fitSide);
