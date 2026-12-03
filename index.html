@@ -577,7 +577,9 @@ function drawAuth(){
 const BL=[];NAV.forEach(n=>{if(n.g||!BL.length)BL.push({k:n.g||'dash',items:[]});if(!n.g)BL[BL.length-1].items.push(n)});
 let cfg={hidden:{},w:{}},custom=false,cur='dashboard',sub='general';
 try{Object.assign(cfg,JSON.parse(store.get('cfg')||'{}'))}catch(e){}
-const saveCfg=()=>store.set('cfg',JSON.stringify(cfg));
+var SYNC=null;
+const touch=()=>{store.set('mcb-ts',String(Date.now()));if(SYNC&&SYNC.push)SYNC.push()};
+const saveCfg=()=>{store.set('cfg',JSON.stringify(cfg));touch()};
 const vItems=b=>b.items.filter(i=>!cfg.hidden[i.id||'todo']);
 const bVis=b=>b.k==='dash'||(!cfg.hidden[b.k]&&vItems(b).length>0);
 const secs=()=>[...document.querySelectorAll('#nav .sec')];
@@ -646,7 +648,7 @@ function norm(o){
 const fresh=()=>norm({cats:[mk('Revenus','rev',['Salaire','Autres revenus']),mk('Logement','dep',['Loyer','Énergie','Assurance']),mk('Courses','dep'),mk('Transport','dep',['Carburant','Transports en commun']),mk('Loisirs','dep'),mk('Santé','dep'),mk('Abonnements','dep')]});
 let S=null;try{S=JSON.parse(store.get(KEY)||'null')}catch(e){}
 S=S&&Array.isArray(S.acc)?norm(S):fresh();
-const save=()=>store.set(KEY,JSON.stringify(S));
+const save=()=>{store.set(KEY,JSON.stringify(S));touch()};
 cfg.acc=Object.assign({showP:true,showU:true,dense:false,fold:false},cfg.acc);
 /* Taille d’interface : auto (selon l’écran) ou fixe. Appliquée par zoom CSS sur toute la page. */
 const UIS={s:.9,n:1,l:1.15,xl:1.3};
@@ -1268,13 +1270,14 @@ function parseBk(txt){
 function drawSav(){
   const last=store.get('lastBackup');
   $('#view').innerHTML=`<div class="page"><div class="g2">
-  <div class="panel"><h3>Exporter mes données</h3><p>Téléchargez une copie complète (comptes, opérations, tiers, catégories) au format .json, compatible avec l’ancienne version de l’application.</p><p class="hint">Contenu actuel : ${cntTxt(S)}.<br>${last?'Dernière sauvegarde téléchargée : '+esc(last):'Aucune sauvegarde téléchargée sur cet appareil.'}</p><button class="btn p" id="bk">Télécharger la sauvegarde</button>
+  <div class="panel"><h3>Exporter mes données</h3><p>Téléchargez une copie complète (comptes, opérations, tiers, catégories) au format .json, compatible avec l’ancienne version de l’application.</p><p class="hint">Contenu actuel : ${cntTxt(S)}.<br>${last?'Dernière sauvegarde téléchargée : '+esc(last):'Aucune sauvegarde téléchargée sur cet appareil.'}</p><p class="hint" id="syncst" style="margin-top:0">${esc(SYNCTXT())}</p><button class="btn p" id="bk">Télécharger la sauvegarde</button>
    <details id="bkd"><summary>Afficher le texte de la sauvegarde</summary><textarea class="tx" id="bkt" readonly></textarea><button class="btn sm" id="bkc">Copier le texte</button></details></div>
   <div class="panel"><h3>Importer une sauvegarde</h3><p>Choisissez un fichier .json (nouvelle ou ancienne version) ou collez son contenu. Vos données actuelles seront remplacées ; vous pourrez annuler juste après.</p><input type="file" id="bkf" accept=".json,application/json"><textarea class="tx" id="bki" placeholder="…ou collez ici le contenu de la sauvegarde"></textarea><div id="bkp"></div><button class="btn" id="bka">Analyser</button></div>
   <div class="panel"><h3>Effacer toutes les données</h3><p>Supprime comptes, opérations, tiers et catégories de cet appareil. Pensez à exporter d’abord.</p><button class="btn danger" id="bkx">Tout effacer</button></div>
   </div></div>`;
   PEND=null;
-  $('#bk').onclick=()=>{
+  $('#bk').onclick=async()=>{
+    try{const d=await window.claude.use('downloads');if(d){await d.save({filename:'comptes-budget-'+today()+'.json',data:JSON.stringify(envelope(),null,1)});store.set('lastBackup',new Date().toLocaleString('fr-FR'));toast('Sauvegarde enregistrée.');return}}catch(e){if(e&&e.code==='declined')return}
     const blob=new Blob([JSON.stringify(envelope(),null,1)],{type:'application/json'}),a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download='comptes-budget-'+today()+'.json';document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
@@ -1311,6 +1314,66 @@ renderNav();
 renderProf();if(REQUIRE_LOGIN&&!user)showAuth('in');
 
 go(location.hash.slice(1)||'dashboard');applyTheme(mode);
+
+/* =====================================================================
+   COPIE DURABLE : les données sont aussi enregistrées dans le stockage privé de l’artefact
+   (indépendant du navigateur). Le plus récent l’emporte ; une copie locale vide est toujours restaurée.
+   ===================================================================== */
+const SYT={st:'init',at:''};
+function SYNCTXT(){
+  return SYT.st==='ok'?'Copie durable : synchronisée'+(SYT.at?' à '+SYT.at:'')+'. Vos données survivent à un changement d’appareil ou de navigateur.':
+    SYT.st==='busy'?'Copie durable : enregistrement en cours…':
+    SYT.st==='err'?'Copie durable : échec de l’enregistrement, réessai automatique. Pensez à télécharger une sauvegarde.':
+    SYT.st==='off'?'Copie durable indisponible dans ce mode d’affichage : téléchargez régulièrement une sauvegarde.':'Copie durable : connexion…';
+}
+function syncUi(){const e=document.getElementById('syncst');if(e)e.textContent=SYNCTXT()}
+(async()=>{
+  let col=null;
+  const CH=90000;
+  try{
+    const c=window.claude;if(!c||!c.use)throw 0;
+    const[db,us]=await Promise.all([c.use('db'),c.use('user')]);
+    const id=us&&await us.id();
+    if(!db||!id)throw 0;
+    col=db.collection('data/users/'+id);
+  }catch(e){SYT.st='off';syncUi();return}
+  const payload=()=>JSON.stringify({S,cfg});
+  let running=false,dirty=false,timer=null;
+  async function write(){
+    if(running){dirty=true;return}
+    running=true;dirty=false;SYT.st='busy';syncUi();
+    try{
+      const txt=payload(),ts=Number(store.get('mcb-ts'))||Date.now(),n=Math.ceil(txt.length/CH)||1;
+      let old=0;try{const m=await col.doc('bkmain').get();if(m.exists)old=m.data().n||0}catch(e){}
+      for(let i=0;i<n;i++)await col.doc('bk'+i).set({t:txt.slice(i*CH,(i+1)*CH)});
+      await col.doc('bkmain').set({ts,n,len:txt.length});
+      for(let i=n;i<old;i++){try{await col.doc('bk'+i).delete()}catch(e){}}
+      SYT.st='ok';SYT.at=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    }catch(e){SYT.st='err';dirty=true;setTimeout(()=>{if(dirty)SYNC.push()},30000)}
+    running=false;syncUi();
+    if(dirty&&SYT.st==='ok')SYNC.push();
+  }
+  SYNC={push(){clearTimeout(timer);timer=setTimeout(write,2000)}};
+  try{
+    const m=await col.doc('bkmain').get(),lts=Number(store.get('mcb-ts'))||0,empty=!S.acc.length&&!S.tx.length;
+    if(m.exists&&(empty||m.data().ts>lts)){
+      const d=m.data();let txt='';
+      for(let i=0;i<d.n;i++){const s=await col.doc('bk'+i).get();if(!s.exists)throw new Error('chunk');txt+=s.data().t}
+      const p=JSON.parse(txt);
+      if(p&&p.S&&Array.isArray(p.S.acc)){
+        S=norm(p.S);A.acc='';A.edit=null;
+        if(p.cfg&&typeof p.cfg==='object'){Object.assign(cfg,p.cfg);cfg.acc=Object.assign({showP:true,showU:true,dense:false,fold:false},cfg.acc);A.showP=cfg.acc.showP;A.showU=cfg.acc.showU}
+        store.set(KEY,JSON.stringify(S));store.set('cfg',JSON.stringify(cfg));store.set('mcb-ts',String(d.ts));
+        try{applyZoom();lastX=null;renderNav();applyW()}catch(e){}
+        afterData();
+        if(!empty||S.acc.length)toast('Données restaurées depuis la copie durable.');
+      }
+      SYT.st='ok';SYT.at=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    }else if(!empty||m.exists){ if(!m.exists||m.data().ts<lts)write(); else{SYT.st='ok';} }
+    else SYT.st='ok';
+  }catch(e){SYT.st='err'}
+  syncUi();
+})();
 </script>
 </body>
 </html>
