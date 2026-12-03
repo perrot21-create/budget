@@ -1056,9 +1056,9 @@ function matchQ(t,f){
   if(f.unp){const ac=accOf(t.acc);if(t.p||t.date>today()||(ac&&ac.arch))return false}
   if(f.text){
     const q=norm1(f.text.trim()),c=catOf(t.cat),s=subOf(t),ti=tierOf(t.tier),ac=accOf(t.acc);
-    const hay=norm1([ti&&ti.name,t.note,c&&c.name,s&&s.name,ac&&ac.name,t.pay,t.chq,fdate(t.date),t.xf?'virement':''].join(' '));
+    const hay=norm1([ti&&ti.name,t.note,c&&c.name,s&&s.name,ac&&ac.name,t.pay,t.chq,fdate(t.date),t.date,t.xf?'virement':''].join(' '));
     const qn=q.replace(',','.');
-    if(!(hay.includes(q)||(/^\d+(\.\d*)?$/.test(qn)&&a.toFixed(2).includes(qn))))return false;
+    if(!(hay.includes(q)||(/^\d+(\.\d*)?$/.test(qn)&&Math.abs(a-parseFloat(qn))<0.005)))return false;
   }
   return true;
 }
