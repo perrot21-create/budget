@@ -1,4 +1,3 @@
-1111
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -553,7 +552,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v42'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
