@@ -403,6 +403,12 @@ input[type=file]{max-width:100%}
 :root[data-theme="dark"]{--bg:#242d38;--panel:#2a343f;--side:#1c252e;--side-2:#222c37;--side-line:#303c48;--side-text:#cfd8e1;--side-mute:#8795a4;--side-act:#2d3a48;--text:#e9eef3;--mute:#9aa7b4;--line:#3d4956;--pline:#3d4956;--th-bg:#1f2c45;--th-fg:#e3e9f2;--row:#2a343f;--row-tn:#313c48;--row-h:#38444f;--rline:#35414d;--strip:#242e39;--band:#27323e;--sel:#334252;--shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.2)}
 :root[data-theme="dark"] .panel input,:root[data-theme="dark"] .panel select,:root[data-theme="dark"]  .fbar input,:root[data-theme="dark"]  .fbar select{background:transparent;border-color:#4a5663}:root[data-theme="dark"]  .ac{background:transparent;border-color:#4a5663;border-top-color:var(--c)}:root[data-theme="dark"]  .ac.on{background:#2f3a46}:root[data-theme="dark"]  .top{background:linear-gradient(90deg,#222c37,#2a3646)}
 @media (min-width:761px){.top{display:none!important}.view.fit,.view{padding-top:18px}}
+.ot td.act{white-space:nowrap;padding:0 4px;width:1%}
+.ot .act button{width:34px;height:34px;font-size:18px;line-height:1;border-radius:8px;padding:0}
+.ot .act button:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-2)}
+.ot .act button[data-de]:hover{background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg)}
+.ot th[draggable=true]{cursor:grab}.ot th.dov{box-shadow:inset 3px 0 0 #fff;filter:brightness(1.25)}
+@media (max-width:1500px){.ot th,.ot td{padding-left:7px;padding-right:7px}.ot td.act{padding:0 3px}.ot th{letter-spacing:.03em}}
 </style>
 </head>
 <body>
@@ -638,7 +644,7 @@ function settingsView2(){
     p=`<div class='card pane'><h3>Blocs affichés</h3><p>Choisissez ce qui apparaît dans la barre latérale. Un bloc masqué conserve ses données.</p>${rows}</div><div class='card pane' style='margin-top:16px'><h3>Taille des blocs</h3><p>Activez la personnalisation, puis faites glisser les traits de séparation de la barre latérale. Un double-clic sur un trait rétablit la répartition d’origine.</p><button class='btn p' id='cz'>${custom?'Terminer la personnalisation':'Personnaliser'}</button> <button class='btn' id='rz'>Réinitialiser les tailles</button></div>`;
   }else if(sub==='comptes'){
     const c=cfg.acc,sw=(k,l)=>`<div class='row'><strong>${l}</strong><input type='checkbox' class='tg' data-ca='${k}' ${c[k]?'checked':''} aria-label='${l}'></div>`;
-    p=`<div class='card pane'><h3>Registre des opérations</h3><p>Affichage par défaut dans l’onglet Comptes. Ces réglages ne concernent que cet onglet.</p>${sw('showP','Afficher les opérations pointées')}${sw('showU','Afficher les opérations non pointées')}${sw('dense','Affichage compact (lignes resserrées)')}</div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de toute l’application. « Automatique » s’adapte à la taille de votre écran. Sur grand écran, le registre affiche aussi des colonnes supplémentaires (note complète, n° de chèque, sous-catégorie).</p><div class='seg'>${[['auto','Automatique'],['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'auto')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
+    p=`<div class='card pane'><h3>Registre des opérations</h3><p>Affichage par défaut dans l’onglet Comptes. Ces réglages ne concernent que cet onglet.</p>${sw('showP','Afficher les opérations pointées')}${sw('showU','Afficher les opérations non pointées')}${sw('dense','Affichage compact (lignes resserrées)')}<div class='row'><strong>Ordre des colonnes</strong><button class='btn sm' id='rcols'>Rétablir l’ordre d’origine</button></div><p class='hint' style='margin:8px 0 0'>Dans le registre, faites glisser le titre d’une colonne pour la déplacer.</p></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de toute l’application. « Automatique » s’adapte à la taille de votre écran. Sur grand écran, le registre affiche aussi des colonnes supplémentaires (note complète, n° de chèque, sous-catégorie).</p><div class='seg'>${[['auto','Automatique'],['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'auto')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
   }else p=`<div class='card pane'><h3>${TITLES[sub]}</h3><p>Aucun réglage disponible pour le moment.</p></div>`;
   return `<div class='set'><div class='ssub'>${subs.map(([k,t])=>`<button class='sbtn${k===sub?' on':''}' data-sub='${k}'>${t}</button>`).join('')}</div><div class='pane-w'>${p}</div></div>`;
 }
@@ -649,6 +655,7 @@ function bindSet(){
   document.querySelectorAll('[data-h]').forEach(c=>{c.onchange=()=>{if(c.checked)delete cfg.hidden[c.dataset.h];else cfg.hidden[c.dataset.h]=1;saveCfg();renderNav();refreshSet()}});
   document.querySelectorAll('[data-ca]').forEach(c=>{c.onchange=()=>{const k=c.dataset.ca;cfg.acc[k]=c.checked;if(k==='showP')A.showP=c.checked;if(k==='showU')A.showU=c.checked;saveCfg()}});
   document.querySelectorAll('[data-ui]').forEach(b=>{b.onclick=()=>{cfg.ui=b.dataset.ui==='auto'?'auto':b.dataset.ui;saveCfg();applyZoom();lastX=null;refreshSet()}});
+  const rc=$('#rcols');if(rc)rc.onclick=()=>{delete cfg.acc.cols;saveCfg();toast('Ordre des colonnes rétabli.')};
   const cz=$('#cz');if(cz)cz.onclick=()=>{custom=!custom;renderNav();refreshSet()};
   const rz=$('#rz');if(rz)rz.onclick=()=>{cfg.w={};saveCfg();applyW()};
   applyTheme(mode);
@@ -1100,29 +1107,46 @@ function listOps(){
   else if(SK[k])L.sort((x,y)=>{const a=SK[k](x),b=SK[k](y);return d*(k==='amt'?a-b:String(a).localeCompare(String(b),'fr'))});
   return{L,bm};
 }
+const COLDEF=['pt','date','acc','tier','note','cat','sub','pay','chq','amt','bal'];
+const COLLAB={pt:'Pointé',date:'Date',acc:'Compte',tier:'Tiers / note',note:'Note',cat:'Catégorie',sub:'Sous-catégorie',pay:'Paiement',chq:'N° chèque',amt:'Montant',bal:'Solde'};
+function colOrder(o){
+  const vis=new Set(['pt','date','tier','cat','sub','pay','amt']);
+  if(o.acc)vis.add('acc');if(o.x){vis.add('note');vis.add('chq')}if(o.bal)vis.add('bal');
+  let full=Array.isArray(cfg.acc.cols)?cfg.acc.cols.filter(k=>COLDEF.includes(k)):[];
+  COLDEF.forEach(k=>{if(!full.includes(k)){const di=COLDEF.indexOf(k);let at=full.length;for(let q=di+1;q<COLDEF.length;q++){const f=full.indexOf(COLDEF[q]);if(f>=0){at=f;break}}full.splice(at,0,k)}});
+  return{full,show:full.filter(k=>vis.has(k))};
+}
 function row(t,o){
   const c=catOf(t.cat),s=subOf(t),ti=tierOf(t.tier),a=accOf(t.acc),fut=t.date>today(),sl=o.sel&&SEL.has(t.id);
   let cc;
   if(t.xf){const pr=(o.xm[t.xf]||[]).find(x=>x!==t),pa=pr&&accOf(pr.acc);cc=`<span class="xft">⇄ Virement ${t.v<0?'vers':'depuis'} ${esc(pa?pa.name:'?')}</span>`}
   else cc=c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}`:'<span class="hint">—</span>';
-  const ed='title="Double-clic pour modifier"';
-  return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+
-   `<td class="c"><input type="checkbox" data-pt ${t.p?'checked':''} aria-label="Pointer l’opération"></td><td data-f="date" ${ed}>${fdate(t.date)}${fut?' <span class="fb">à venir</span>':''}</td>`+
-   (o.acc?`<td><span class="acc-tag" style="--c:${a?accCol(a):'var(--mute)'}"><i></i>${esc(a?a.name:'?')}</span></td>`:'')+
-   `<td ${t.xf?'':`data-f="tier" ${ed}`}>${ti?esc(ti.name):'<span class="hint">—</span>'}${t.note&&!o.x?`<span class="nt">${esc(t.note)}</span>`:''}</td>`+
-   (o.x?`<td class="nw" data-f="note" ${ed}>${t.note?esc(t.note):'<span class="hint">—</span>'}</td>`:'')+
-   `<td ${t.xf?'':`data-f="cat" ${ed}`}>${cc}</td>`+
-   `<td ${t.xf?'':`data-f="cat" ${ed}`}>${s&&!t.xf?esc(s.name):'<span class="hint">—</span>'}</td>`+
-   `<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq&&!o.x?' n° '+esc(t.chq):''}${!t.pay&&(o.x||!t.chq)?'<span class="hint">—</span>':''}</td>`+
-   (o.x?`<td data-f="chq" ${ed}>${t.chq?esc(t.chq):'<span class="hint">—</span>'}</td>`:'')+`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`+
-   (o.bal&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:o.bal?'<td></td>':'')+
+  const ed='title="Double-clic pour modifier"',dash='<span class="hint">—</span>';
+  const C={
+   pt:`<td class="c"><input type="checkbox" data-pt ${t.p?'checked':''} aria-label="Pointer l’opération"></td>`,
+   date:`<td data-f="date" ${ed}>${fdate(t.date)}${fut?' <span class="fb">à venir</span>':''}</td>`,
+   acc:`<td><span class="acc-tag" style="--c:${a?accCol(a):'var(--mute)'}"><i></i>${esc(a?a.name:'?')}</span></td>`,
+   tier:`<td ${t.xf?'':`data-f="tier" ${ed}`}>${ti?esc(ti.name):dash}${t.note&&!o.x?`<span class="nt">${esc(t.note)}</span>`:''}</td>`,
+   note:`<td class="nw" data-f="note" ${ed}>${t.note?esc(t.note):dash}</td>`,
+   cat:`<td ${t.xf?'':`data-f="cat" ${ed}`}>${cc}</td>`,
+   sub:`<td ${t.xf?'':`data-f="cat" ${ed}`}>${s&&!t.xf?esc(s.name):dash}</td>`,
+   pay:`<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq&&!o.x?' n° '+esc(t.chq):''}${!t.pay&&(o.x||!t.chq)?dash:''}</td>`,
+   chq:`<td data-f="chq" ${ed}>${t.chq?esc(t.chq):dash}</td>`,
+   amt:`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`,
+   bal:o.bm&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:'<td></td>'};
+  return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+o.cols.map(k=>C[k]).join('')+
    `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-du title="Dupliquer" aria-label="Dupliquer">⧉</button><button data-de title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`;
 }
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
-  const th=(k,l,cls='')=>o.sort?`<th class="sortable ${cls}" data-sort="${k}" aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}</th>`:`<th class="${cls}">${l}</th>`;
+  o.cols=colOrder(o).show;
+  const th=k=>{
+    const l=o.x&&k==='tier'?'Tiers':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':'',dr=o.sort?' draggable="true" title="Glisser pour déplacer la colonne"':'';
+    if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}</th>`;
+    return `<th class="${cls}" data-col="${k}"${dr}>${l}</th>`;
+  };
   const shown=L.slice(0,MAXR);
-  return `<table class="ot"><thead><tr><th class="c">Pointé</th>${th('date','Date')}${o.acc?th('acc','Compte'):''}${o.x?th('tier','Tiers')+th('note','Note'):th('tier','Tiers / note')}${th('cat','Catégorie')}${th('sub','Sous-catégorie')}${th('pay','Paiement')}${o.x?th('chq','N° chèque'):''}${th('amt','Montant','r')}${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="13">${o.empty}</td></tr>`}</tbody></table>`+
+  return `<table class="ot"><thead><tr>${o.cols.map(th).join('')}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumLine(L){
@@ -1195,6 +1219,19 @@ function cellEdit(td,t){
 }
 /* Clics dans un tableau d’opérations (registre et résultats) */
 function bindOps(root,vis){
+  let DRC=null;
+  const clr=()=>root.querySelectorAll('th.dov').forEach(x=>x.classList.remove('dov'));
+  root.ondragstart=e=>{const th=e.target.closest&&e.target.closest('th[data-col]');if(!th)return;DRC=th.dataset.col;try{e.dataTransfer.setData('text/plain',DRC);e.dataTransfer.effectAllowed='move'}catch(x){}};
+  root.ondragover=e=>{const th=e.target.closest&&e.target.closest('th[data-col]');if(!DRC||!th)return;e.preventDefault();if(!th.classList.contains('dov')){clr();th.classList.add('dov')}};
+  root.ondragleave=e=>{if(!root.contains(e.relatedTarget))clr()};
+  root.ondragend=()=>{DRC=null;clr()};
+  root.ondrop=e=>{
+    const th=e.target.closest&&e.target.closest('th[data-col]');clr();if(!DRC||!th)return;e.preventDefault();
+    const from=DRC,to=th.dataset.col;DRC=null;if(from===to)return;
+    const orig=colOrder({acc:true,x:true,bal:true}).full,fi=orig.indexOf(from),ti=orig.indexOf(to),full=orig.filter(k=>k!==from),ix=full.indexOf(to);
+    full.splice(fi<ti?ix+1:ix,0,from);
+    cfg.acc.cols=full;saveCfg();if(cur==='recherche')drawRes();else drawOps();
+  };
   root.ondblclick=e=>{
     const td=e.target.closest('td[data-f]');if(!td||e.target.closest('input,select,button'))return;
     const t=S.tx.find(x=>x.id===td.parentNode.dataset.id);if(t)cellEdit(td,t);
