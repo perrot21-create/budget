@@ -394,6 +394,12 @@ input[type=file]{max-width:100%}
 .ot tbody tr:hover td{background:var(--row-h)}
 .ot tr.sl td{background:color-mix(in srgb,var(--accent) 18%,var(--row))}
 .strip{background:var(--strip)}
+
+/* Thème nuit « Ardoise » */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#242d38;--panel:#2a343f;--side:#1c252e;--side-2:#222c37;--side-line:#303c48;--side-text:#cfd8e1;--side-mute:#8795a4;--side-act:#2d3a48;--text:#e9eef3;--mute:#9aa7b4;--line:#3d4956;--pline:#3d4956;--th-bg:#1f2c45;--th-fg:#e3e9f2;--row:#2a343f;--row-tn:#313c48;--row-h:#38444f;--rline:#35414d;--strip:#242e39;--band:#27323e;--sel:#334252;--shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.2)}
+:root:not([data-theme="light"]) .panel input,:root:not([data-theme="light"]) .panel select,:root:not([data-theme="light"])  .fbar input,:root:not([data-theme="light"])  .fbar select{background:transparent;border-color:#4a5663}:root:not([data-theme="light"])  .ac{background:transparent;border-color:#4a5663;border-top-color:var(--c)}:root:not([data-theme="light"])  .ac.on{background:#2f3a46}:root:not([data-theme="light"])  .top{background:linear-gradient(90deg,#222c37,#2a3646)}}
+:root[data-theme="dark"]{--bg:#242d38;--panel:#2a343f;--side:#1c252e;--side-2:#222c37;--side-line:#303c48;--side-text:#cfd8e1;--side-mute:#8795a4;--side-act:#2d3a48;--text:#e9eef3;--mute:#9aa7b4;--line:#3d4956;--pline:#3d4956;--th-bg:#1f2c45;--th-fg:#e3e9f2;--row:#2a343f;--row-tn:#313c48;--row-h:#38444f;--rline:#35414d;--strip:#242e39;--band:#27323e;--sel:#334252;--shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.2)}
+:root[data-theme="dark"] .panel input,:root[data-theme="dark"] .panel select,:root[data-theme="dark"]  .fbar input,:root[data-theme="dark"]  .fbar select{background:transparent;border-color:#4a5663}:root[data-theme="dark"]  .ac{background:transparent;border-color:#4a5663;border-top-color:var(--c)}:root[data-theme="dark"]  .ac.on{background:#2f3a46}:root[data-theme="dark"]  .top{background:linear-gradient(90deg,#222c37,#2a3646)}
 </style>
 </head>
 <body>
