@@ -299,6 +299,15 @@ input[type=file]{max-width:100%}
 .kseg button.on,.seg button.on{background:var(--sel);color:#fff}
 .lhead h3{font-size:15px}
 @media (max-width:760px){.top{padding:0 16px}}
+.cmenu{position:fixed;z-index:95;min-width:220px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(10,16,28,.3)}
+.cmenu .cm-t{padding:6px 10px 8px;font-size:12px;font-weight:650;color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:4px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmenu button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:7px;background:none;color:var(--text);cursor:pointer}
+.cmenu button:hover:not(:disabled),.cmenu button:focus-visible{background:var(--bg)}
+.cmenu button:disabled{opacity:.4;cursor:default}
+.cmenu .cm-s{height:1px;background:var(--line);margin:4px 0}
+.cmenu .cm-d{color:var(--neg)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.2em;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+#aact{flex:1;justify-content:flex-end}#aact .hint{text-align:right;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -657,13 +666,36 @@ async function accDlg(a){
   else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};S.acc.push(a);A.acc=a.id;toast('Compte créé.',s)}
   save();afterData();
 }
+let LPD=false,LPT=null;
 async function delAcc(a){
-  const n=S.tx.filter(t=>t.acc===a.id).length;
-  const ok=await confirmD('Supprimer le compte',`Supprimer le compte <b>${esc(a.name)}</b>${n?` et ses <b>${n}</b> opération(s)`:''} ?<br><span class="hint">Pour le conserver sans l’afficher, archivez-le plutôt (Modifier le compte).</span>`,'Supprimer');
+  const n=S.tx.filter(t=>t.acc===a.id).length,code=String(Math.floor(1000+Math.random()*9000));
+  const ok=await dlg('Supprimer le compte',
+    `<p style="margin:0;color:var(--text)">Vous allez supprimer le compte <b>${esc(a.name)}</b>${n?` et ses <b>${n}</b> opération(s)`:''}. Pour confirmer, saisissez le code <b class="code">${code}</b> :</p><label>Code de confirmation<input id="dc" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Code à 4 chiffres"></label><div id="dce" class="neg" role="alert" style="min-height:1.3em;font-size:12.5px"></div><p class="hint" style="margin:0">Pour le conserver sans l’afficher, archivez-le plutôt (clic droit sur le compte).</p>`,
+    {ok:'Supprimer définitivement',danger:true,get:o=>{const i=o.querySelector('#dc');if(i.value.trim()!==code){o.querySelector('#dce').textContent='Code incorrect : recopiez exactement '+code+'.';i.select();return false}return true}});
   if(!ok)return;
   const s=snap(),xs=new Set(S.tx.filter(t=>t.acc===a.id&&t.xf).map(t=>t.xf));
   S.acc=S.acc.filter(x=>x!==a);S.tx=S.tx.filter(t=>t.acc!==a.id&&!(t.xf&&xs.has(t.xf)));A.acc='';
   save();afterData();toast('Compte supprimé.',s);
+}
+/* Menu contextuel d’un compte (clic droit ou appui long) */
+function closeMenu(){const m=document.querySelector('.cmenu');if(m)m.remove()}
+function accMenu(a,x,y){
+  closeMenu();
+  const v=visAcc(),i=v.indexOf(a),m=document.createElement('div');m.className='cmenu';m.setAttribute('role','menu');
+  const it=(k,l,dis,cls)=>`<button role="menuitem" data-k="${k}" class="${cls||''}" ${dis?'disabled':''}>${l}</button>`;
+  m.innerHTML=`<div class="cm-t">${esc(a.name)}</div>`+it('edit','Modifier le compte…')+it('left','Déplacer à gauche',i<=0)+it('right','Déplacer à droite',i<0||i>=v.length-1)+it('arch',a.arch?'Réactiver le compte':'Archiver le compte')+'<div class="cm-s"></div>'+it('del','Supprimer le compte…',false,'cm-d');
+  document.body.append(m);
+  const r=m.getBoundingClientRect();
+  m.style.left=Math.max(8,Math.min(x,innerWidth-r.width-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-r.height-8))+'px';
+  const off=()=>{closeMenu();document.removeEventListener('mousedown',away,true);document.removeEventListener('keydown',esc2,true);removeEventListener('resize',off);removeEventListener('blur',off)};
+  const away=e=>{if(!m.contains(e.target))off()},esc2=e=>{if(e.key==='Escape'){e.stopPropagation();off()}};
+  document.addEventListener('mousedown',away,true);document.addEventListener('keydown',esc2,true);addEventListener('resize',off);addEventListener('blur',off);
+  m.onclick=e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;off();
+    if(k==='edit')accDlg(a);else if(k==='left')moveAcc(a,-1);else if(k==='right')moveAcc(a,1);else if(k==='del')delAcc(a);
+    else if(k==='arch'){const s=snap();if(a.arch)delete a.arch;else{a.arch=true;if(A.acc===a.id&&!A.showArch)A.acc=''}save();afterData();toast(a.arch?'Compte archivé.':'Compte réactivé.',s)}
+  };
+  const f=m.querySelector('button:not([disabled])');if(f)f.focus();
 }
 function moveAcc(a,d){
   const v=visAcc(),n=v[v.indexOf(a)+d];if(!n)return;
@@ -693,13 +725,14 @@ function drawAcc(){
     <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><span class="sp"></span><button type="button" class="btn" id="ocancel" hidden>Annuler la modification</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form>
-   <p class="hint fh">Entrée : enregistrer · Échap : annuler la modification · touche N : nouvelle opération · double-clic dans le registre : modifier une cellule.</p></div></div>
+   <p class="hint fh">Entrée : enregistrer · Échap : annuler la modification · touche N : nouvelle opération · double-clic dans le registre : modifier une cellule · Ctrl+clic : sélectionner des lignes.</p></div></div>
   <div class="panel"><div class="lhead"><h3>Registre</h3><span class="hint" id="cnt"></span></div>
    <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></div>
    <div class="fadv"><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
    <div class="fsum" id="fsum"></div><div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
   $('#chips').onclick=e=>{
+    if(LPD){LPD=false;return}
     const b=e.target.closest('button');if(!b)return;
     if(b.id==='nacc2')return accDlg();
     if(b.id==='narch'){A.showArch=!A.showArch;if(!A.showArch&&accOf(A.acc)&&accOf(A.acc).arch)A.acc='';drawChips();drawBal();drawOps();return}
@@ -710,6 +743,10 @@ function drawAcc(){
     const b=e.target.closest('button');if(!b)return;const a=accOf(A.acc);if(!a)return;
     if(b.id==='eacc')accDlg(a);else if(b.id==='dacc')delAcc(a);else if(b.id==='mvl')moveAcc(a,-1);else if(b.id==='mvr')moveAcc(a,1);
   };
+  const chipAcc=e=>{const b=e.target.closest('.achip[data-acc]');return b&&b.dataset.acc?accOf(b.dataset.acc):null};
+  $('#chips').oncontextmenu=e=>{const a=chipAcc(e);if(!a)return;e.preventDefault();accMenu(a,e.clientX,e.clientY)};
+  $('#chips').addEventListener('touchstart',e=>{const a=chipAcc(e);if(!a)return;const t=e.touches[0];clearTimeout(LPT);LPT=setTimeout(()=>{LPD=true;accMenu(a,t.clientX,t.clientY)},550)},{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(n=>$('#chips').addEventListener(n,()=>clearTimeout(LPT),{passive:true}));
   document.querySelectorAll('.kseg button').forEach(b=>b.onclick=()=>setKind(b.dataset.k,true));
   $('#otier').onchange=async e=>{
     if(e.target.value==='__new'){
@@ -768,10 +805,10 @@ function refreshAcc(){
 function drawChips(){
   const na=S.acc.filter(a=>a.arch).length;
   $('#chips').innerHTML=`<button class="achip${A.acc?'':' on'}" style="--c:var(--accent)" data-acc=""><i></i>Tous les comptes</button>`+
-    visAcc().map(a=>`<button class="achip${A.acc===a.id?' on':''}${a.arch?' arch':''}" style="--c:${accCol(a)}" data-acc="${esc(a.id)}"><i></i>${esc(a.name)}${a.arch?' (archivé)':''}</button>`).join('')+
+    visAcc().map(a=>`<button class="achip${A.acc===a.id?' on':''}${a.arch?' arch':''}" style="--c:${accCol(a)}" title="Clic droit : options du compte" data-acc="${esc(a.id)}"><i></i>${esc(a.name)}${a.arch?' (archivé)':''}</button>`).join('')+
     `<button class="achip add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="achip add${A.showArch?' sw':''}" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
-  $('#aact').innerHTML=A.acc?`<button class="btn sm" id="mvl" title="Déplacer à gauche" aria-label="Déplacer le compte à gauche">◀</button><button class="btn sm" id="mvr" title="Déplacer à droite" aria-label="Déplacer le compte à droite">▶</button><button class="btn sm" id="eacc">Modifier le compte</button><button class="btn sm" id="dacc">Supprimer</button>`:'';
+  $('#aact').innerHTML='<span class="hint">Clic droit sur un compte : options</span>';
 }
 const bcard=(l,v,c,s)=>`<div class="bal"><div class="lb">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
 function drawBal(){
@@ -929,7 +966,6 @@ function row(t,o){
   else cc=c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}${s?' › '+esc(s.name):''}`:'<span class="hint">—</span>';
   const ed='title="Double-clic pour modifier"';
   return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+
-   (o.sel?`<td class="c"><input type="checkbox" data-sel ${sl?'checked':''} aria-label="Sélectionner la ligne"></td>`:'')+
    `<td class="c"><input type="checkbox" data-pt ${t.p?'checked':''} aria-label="Pointer l’opération"></td><td data-f="date" ${ed}>${fdate(t.date)}${fut?' <span class="fb">à venir</span>':''}</td>`+
    (o.acc?`<td><span class="acc-tag" style="--c:${a?accCol(a):'var(--mute)'}"><i></i>${esc(a?a.name:'?')}</span></td>`:'')+
    `<td ${t.xf?'':`data-f="tier" ${ed}`}>${ti?esc(ti.name):'<span class="hint">—</span>'}${t.note?`<span class="nt">${esc(t.note)}</span>`:''}</td>`+
@@ -941,8 +977,8 @@ function row(t,o){
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;
   const th=(k,l,cls='')=>o.sort?`<th class="sortable ${cls}" data-sort="${k}" aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}</th>`:`<th class="${cls}">${l}</th>`;
-  const shown=L.slice(0,MAXR),allSel=o.sel&&shown.length&&shown.every(t=>SEL.has(t.id));
-  return `<table class="ot"><thead><tr>${o.sel?`<th class="c"><input type="checkbox" data-selall ${allSel?'checked':''} aria-label="Tout sélectionner"></th>`:''}<th class="c">Pointé</th>${th('date','Date')}${o.acc?th('acc','Compte'):''}${th('tier','Tiers / note')}${th('cat','Catégorie')}${th('pay','Paiement')}${th('amt','Montant','r')}${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="10">${o.empty}</td></tr>`}</tbody></table>`+
+  const shown=L.slice(0,MAXR);
+  return `<table class="ot"><thead><tr><th class="c">Pointé</th>${th('date','Date')}${o.acc?th('acc','Compte'):''}${th('tier','Tiers / note')}${th('cat','Catégorie')}${th('pay','Paiement')}${th('amt','Montant','r')}${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="10">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumLine(L){
@@ -1020,16 +1056,10 @@ function bindOps(root,vis){
   root.onclick=async e=>{
     const th=e.target.closest('th[data-sort]');
     if(th){const k=th.dataset.sort;A.sort=A.sort.k===k?{k,d:-A.sort.d}:{k,d:(k==='date'||k==='amt')?-1:1};drawOps();return}
-    if(e.target.matches('[data-selall]')){const on=e.target.checked;vis().slice(0,MAXR).forEach(t=>on?SEL.add(t.id):SEL.delete(t.id));drawOps();return}
     const tr=e.target.closest('tr[data-id]');if(!tr)return;
     const id=tr.dataset.id,t=S.tx.find(x=>x.id===id);if(!t)return;
-    if(e.target.matches('[data-sel]')){
-      const on=e.target.checked;
-      if(e.shiftKey&&LASTSEL&&LASTSEL!==id){
-        const ids=vis().map(x=>x.id),i=ids.indexOf(LASTSEL),j=ids.indexOf(id);
-        if(i>=0&&j>=0)ids.slice(Math.min(i,j),Math.max(i,j)+1).forEach(x=>on?SEL.add(x):SEL.delete(x));else on?SEL.add(id):SEL.delete(id);
-      }else on?SEL.add(id):SEL.delete(id);
-      LASTSEL=id;drawOps();return;
+    if((e.ctrlKey||e.metaKey)&&cur==='comptes'&&!e.target.closest('input,select,button')){
+      if(SEL.has(id))SEL.delete(id);else SEL.add(id);drawOps();return;
     }
     if(e.target.matches('[data-pt]')){
       const on=e.target.checked;
