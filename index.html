@@ -354,6 +354,12 @@ input[type=file]{max-width:100%}
 .ac .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .ac .s{font-size:12px;color:var(--mute);margin-top:1px}.ac .s .ok{font-style:normal;color:var(--pos);font-weight:700}
 .ac .n{display:flex;align-items:center;gap:8px;overflow:visible}.ac .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac .lg{width:22px;height:22px;flex:none;border-radius:6px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.ac .lg.mono{display:grid;place-items:center;border:0;color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.strip .sn img.lg{width:20px;height:20px;border-radius:5px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.lgrow{display:flex;gap:14px;align-items:center}
+.lgp{width:64px;height:64px;flex:none;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;background:#fff;overflow:hidden}
+.lgp img{max-width:100%;max-height:100%;object-fit:contain}.lgp em{font-style:normal;font-size:11px;color:#94a3b8}
 .ac .od{font-style:normal;flex:none;padding:0 7px;border-radius:99px;background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg);font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
 .ac.add{flex:0 0 auto;padding-left:14px;padding-right:14px}
 .ac:hover{border-color:var(--c)}
@@ -740,14 +746,36 @@ function perRange(){
 }
 const legs=t=>t.xf?S.tx.filter(x=>x.xf===t.xf):[t];
 
+function readLogo(file){
+  return new Promise((res,rej)=>{
+    if(!file||!/^image\//.test(file.type)||file.size>6e6){rej();return}
+    const fr=new FileReader();
+    fr.onerror=rej;
+    fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+      const m=128,w0=im.naturalWidth||im.width||m,h0=im.naturalHeight||im.height||m,k=Math.min(1,m/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),hh=Math.max(1,Math.round(h0*k));
+      const c=document.createElement('canvas');c.width=w;c.height=hh;c.getContext('2d').drawImage(im,0,0,w,hh);
+      try{res(c.toDataURL('image/png'))}catch(e){rej(e)}
+    };im.src=fr.result};
+    fr.readAsDataURL(file);
+  });
+}
 async function accDlg(a){
+  let LG=a&&a.logo||'';
+  setTimeout(()=>{
+    const el=[...document.querySelectorAll('.ov.show')].pop();if(!el)return;
+    const f=el.querySelector('#alf'),b=el.querySelector('#alb'),x=el.querySelector('#alx'),pv=el.querySelector('#lgp');
+    const show=()=>{pv.innerHTML=LG?`<img src="${esc(LG)}" alt="">`:'<em>Logo</em>';x.hidden=!LG};
+    b.onclick=()=>f.click();
+    x.onclick=()=>{LG='';show()};
+    f.onchange=async()=>{try{LG=await readLogo(f.files[0]);show()}catch(e){toast('Image non reconnue (6 Mo maximum).')}f.value=''};
+  },0);
   const r=await dlg(a?'Modifier le compte':'Nouveau compte',
-    `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label>${a?`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="aa" ${a.arch?'checked':''} style="width:18px;height:18px"> Compte clos (archivé)</label>`:''}<p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie. Un compte archivé est masqué mais ses données sont conservées.</p>`,
-    {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value,ar:!!(o.querySelector('#aa')&&o.querySelector('#aa').checked)}}});
+    `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label><div class="lgrow"><span class="lgp" id="lgp">${a&&a.logo?`<img src="${esc(a.logo)}" alt="">`:'<em>Logo</em>'}</span><div><b style="font-size:13px">Logo de la banque (facultatif)</b><div class="hint" style="margin:2px 0 6px">Importez l’image de votre banque (PNG, JPG, SVG). Elle est redimensionnée et reste sur cet appareil.</div><input type="file" id="alf" accept="image/*" hidden><button type="button" class="btn sm" id="alb">Choisir une image…</button> <button type="button" class="btn sm" id="alx" ${a&&a.logo?'':'hidden'}>Retirer</button></div></div>${a?`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="aa" ${a.arch?'checked':''} style="width:18px;height:18px"> Compte clos (archivé)</label>`:''}<p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie. Un compte archivé est masqué mais ses données sont conservées.</p>`,
+    {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value,lg:LG,ar:!!(o.querySelector('#aa')&&o.querySelector('#aa').checked)}}});
   if(!r)return;
   const s=snap();
-  if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
-  else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};S.acc.push(a);A.acc=a.id;toast('Compte créé.',s)}
+  if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.lg)a.logo=r.lg;else delete a.logo;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
+  else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;S.acc.push(a);A.acc=a.id;toast('Compte créé.',s)}
   save();afterData();
 }
 let LPD=false,LPT=null;
@@ -882,18 +910,19 @@ function refreshAcc(){
 }
 function drawChips(){
   const na=S.acc.filter(a=>a.arch).length,tt=totals('');
-  const card=(id,name,t,c,cls)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n"><span class="nm">${esc(name)}</span>${t.cur<-0.004?'<em class="od">Découvert</em>':''}</span><span class="v${t.cur<-0.004?' neg':''}">${eur(t.cur)}</span><span class="s">${t.un?`${t.un} à pointer · ${sg(t.u)}`:'<i class="ok">✓</i> Tout pointé'}</span></button>`;
+  const lgo=(a,c)=>a&&a.logo?`<img class="lg" src="${esc(a.logo)}" alt="">`:(a?`<i class="lg mono" style="background:${c}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`:'');
+  const card=(id,name,t,c,cls,a)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${t.cur<-0.004?'<em class="od">Découvert</em>':''}</span><span class="v${t.cur<-0.004?' neg':''}">${eur(t.cur)}</span><span class="s">${t.un?`${t.un} à pointer · ${sg(t.u)}`:'<i class="ok">✓</i> Tout pointé'}</span></button>`;
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
   $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+
-    visAcc().map(a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),a.arch?' arch':'')).join('')+
+    visAcc().map(a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),a.arch?' arch':'',a)).join('')+
     `<button class="ac add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 }
 function drawBal(){
   const a=accOf(A.acc),t=totals(A.acc);let rs='';
   if(a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
-  $('#bals').innerHTML=`<b class="sn"><i style="background:${a?accCol(a):'var(--accent)'}"></i>${a?esc(a.name):'Tous les comptes'}</b>`+
+  $('#bals').innerHTML=`<b class="sn">${a&&a.logo?`<img class="lg" src="${esc(a.logo)}" alt="">`:`<i style="background:${a?accCol(a):'var(--accent)'}"></i>`}${a?esc(a.name):'Tous les comptes'}</b>`+
    `<span>Pointé <b>${eur(t.pt)}</b></span>`+
    `<span>À pointer <b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b> <em>(${t.un})</em></span>`+
    `<span>Prévisionnel <b>${eur(t.all)}</b>${t.fut?` <em>(dont ${t.fut} à venir)</em>`:''}</span>${rs}${a?'<button class="btn sm" id="brec">Rapprocher</button>':''}`;
