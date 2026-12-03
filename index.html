@@ -347,6 +347,27 @@ input[type=file]{max-width:100%}
  .view.fit .chips{gap:6px}
  .view.fit #rres{white-space:nowrap}
 }
+.acs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ac{flex:1 1 150px;min-width:150px;max-width:260px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--panel);cursor:pointer;color:var(--text)}
+.ac .n{font-size:12.5px;color:var(--mute);font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ac:hover{border-color:var(--c)}
+.ac.on{box-shadow:0 6px 18px rgba(27,36,51,.16);border-color:var(--c);transform:translateY(-2px)}
+.ac.arch{opacity:.65}
+.ac.add{flex:0 0 auto;min-width:0;max-width:none;justify-content:center;align-items:center;border:2px dashed var(--line);border-top:2px dashed var(--line);color:var(--mute);font-weight:600;padding:10px 18px}
+.ac.add:hover{border-color:var(--accent);color:var(--accent)}
+.ac.mini{font-size:12.5px;font-weight:500;padding:6px 12px;align-self:center}
+.strip{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:var(--bg);border-radius:10px;color:var(--mute)}
+.strip b{color:var(--text)}.strip em{font-style:normal;font-size:12px}.strip>span{white-space:nowrap}
+.strip .sn{display:inline-flex;align-items:center;gap:8px;font-size:14px}.strip .sn i{width:9px;height:9px;border-radius:50%}
+.strip .sp{flex:1}.strip .btn{height:32px}
+.strip .rok{color:var(--pos);font-weight:600}.strip .rko{color:var(--neg);font-weight:600}
+.recres{min-height:1.4em;color:var(--mute)}.recres.ok{color:var(--pos);font-weight:600}.recres.ko{color:var(--neg);font-weight:600}
+@media (min-width:761px){
+ .view.fit .acs{margin-bottom:10px}
+ .view.fit .ac{padding:7px 14px}.view.fit .ac.add{padding:7px 16px}
+ .view.fit .strip{padding:7px 14px}
+}
 </style>
 </head>
 <body>
@@ -749,7 +770,7 @@ function drawAcc(){
     $('#nacc').onclick=()=>accDlg();return;
   }
   v.innerHTML=`<div class="page">
-  <div class="panel"><div class="lhead"><div class="chips" id="chips"></div><div class="chips" id="aact"></div></div><div class="bals" id="bals"></div><div class="rec" id="rec" hidden></div></div>
+  <div class="panel"><div class="acs" id="chips"></div><div class="strip" id="bals"></div></div>
   <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint">Entrée : enregistrer · Échap : annuler · N : nouvelle opération</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
    <div id="fbody"><form id="of" class="af" novalidate>
     
@@ -777,11 +798,7 @@ function drawAcc(){
     A.acc=b.dataset.acc||'';if(!A.edit&&A.acc)$('#oacc').value=A.acc;
     drawChips();drawBal();drawOps();
   };
-  $('#aact').onclick=e=>{
-    const b=e.target.closest('button');if(!b)return;const a=accOf(A.acc);if(!a)return;
-    if(b.id==='eacc')accDlg(a);else if(b.id==='dacc')delAcc(a);else if(b.id==='mvl')moveAcc(a,-1);else if(b.id==='mvr')moveAcc(a,1);
-  };
-  const chipAcc=e=>{const b=e.target.closest('.achip[data-acc]');return b&&b.dataset.acc?accOf(b.dataset.acc):null};
+  const chipAcc=e=>{const b=e.target.closest('.ac[data-acc]');return b&&b.dataset.acc?accOf(b.dataset.acc):null};
   $('#chips').oncontextmenu=e=>{const a=chipAcc(e);if(!a)return;e.preventDefault();accMenu(a,e.clientX,e.clientY)};
   $('#chips').addEventListener('touchstart',e=>{const a=chipAcc(e);if(!a)return;const t=e.touches[0];clearTimeout(LPT);LPT=setTimeout(()=>{LPD=true;accMenu(a,t.clientX,t.clientY)},550)},{passive:true});
   ['touchend','touchmove','touchcancel'].forEach(n=>$('#chips').addEventListener(n,()=>clearTimeout(LPT),{passive:true}));
@@ -841,37 +858,42 @@ function refreshAcc(){
   drawChips();drawBal();fillForm();fillFilters();drawOps();
 }
 function drawChips(){
-  const na=S.acc.filter(a=>a.arch).length;
-  $('#chips').innerHTML=`<button class="achip${A.acc?'':' on'}" style="--c:var(--accent)" data-acc=""><i></i>Tous les comptes</button>`+
-    visAcc().map(a=>`<button class="achip${A.acc===a.id?' on':''}${a.arch?' arch':''}" style="--c:${accCol(a)}" title="Clic droit : options du compte" data-acc="${esc(a.id)}"><i></i>${esc(a.name)}${a.arch?' (archivé)':''}</button>`).join('')+
-    `<button class="achip add" id="nacc2">＋ Compte</button>`+
-    (na?`<button class="achip add${A.showArch?' sw':''}" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
-  $('#aact').innerHTML='';
+  const na=S.acc.filter(a=>a.arch).length,tt=totals('');
+  const card=(id,name,val,c,cls)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${esc(name)}</span><span class="v${val<-0.004?' neg':''}">${eur(val)}</span></button>`;
+  $('#chips').innerHTML=card('','Tous les comptes',tt.cur,'var(--accent)','')+
+    visAcc().map(a=>card(a.id,a.name+(a.arch?' (archivé)':''),totals(a.id).cur,accCol(a),a.arch?' arch':'')).join('')+
+    `<button class="ac add" id="nacc2">＋ Compte</button>`+
+    (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 }
-const bcard=(l,v,c,s)=>`<div class="bal"><div class="lb">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
 function drawBal(){
-  const t=totals(A.acc);
-  $('#bals').innerHTML=
-   bcard('Solde du jour',eur(t.cur),t.cur<0?'neg':'','Opérations jusqu’à aujourd’hui')+
-   bcard('Solde pointé',eur(t.pt),t.pt<0?'neg':'','Confirmé sur le relevé')+
-   bcard('À pointer',sg(t.u),t.u<0?'neg':t.u>0?'pos':'',t.un+' opération(s) à pointer')+
-   bcard('Solde prévisionnel',eur(t.all),t.all<0?'neg':'',t.fut?'dont '+t.fut+' opération(s) à venir':t.n+' opération(s) au total');
-  drawRec();
+  const a=accOf(A.acc),t=totals(A.acc);let rs='';
+  if(a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
+  $('#bals').innerHTML=`<b class="sn"><i style="background:${a?accCol(a):'var(--accent)'}"></i>${a?esc(a.name):'Tous les comptes'}</b>`+
+   `<span>Pointé <b>${eur(t.pt)}</b></span>`+
+   `<span>À pointer <b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b> <em>(${t.un})</em></span>`+
+   `<span>Prévisionnel <b>${eur(t.all)}</b>${t.fut?` <em>(dont ${t.fut} à venir)</em>`:''}</span><span class="sp"></span>${rs}${a?'<button class="btn sm" id="brec">Rapprocher</button>':''}`;
+  const b=$('#brec');if(b)b.onclick=()=>recDlg(a);
 }
-function drawRec(){
-  const a=accOf(A.acc),el=$('#rec');
-  if(!a){el.hidden=true;el.innerHTML='';return}
-  el.hidden=false;
-  el.innerHTML=`<label>Rapprochement : solde de mon relevé<input id="rin" inputmode="decimal" placeholder="Ex. 1 250,00" value="${a.stmt!=null?String(a.stmt).replace('.',','):''}"></label><div id="rres" role="status"></div>`;
-  $('#rin').oninput=e=>{const x=num(e.target.value);if(isNaN(x))delete a.stmt;else a.stmt=x;save();recRes()};
-  recRes();
-}
-function recRes(){
-  const a=accOf(A.acc),r=$('#rres');if(!r||!a)return;
-  if(a.stmt==null){r.className='';r.textContent='Saisissez le solde de votre relevé pour calculer l’écart avec le solde pointé.';return}
-  const d=a.stmt-totals(a.id).pt;
-  if(Math.abs(d)<0.005){r.className='ok';r.textContent='✓ Compte rapproché';r.title='Le solde pointé correspond au relevé.'}
-  else{r.className='ko';r.textContent='Écart de '+sg(d)+' avec le relevé';r.title='Vérifiez les opérations à pointer ou une saisie manquante.'}
+async function recDlg(a){
+  const t=totals(a.id);
+  const pr=dlg('Rapprochement : '+a.name,
+    `<label>Solde indiqué sur mon relevé (€)<input id="rs" inputmode="decimal" autocomplete="off" placeholder="Ex. 1 250,00" value="${a.stmt!=null?String(a.stmt).replace('.',','):''}"></label><label>Pointer toutes les opérations jusqu’au (facultatif)<input id="rd" type="date"></label><div id="rr" class="recres" role="status"></div><p class="hint" style="margin:0">Solde pointé actuel : <b>${eur(t.pt)}</b>. Indiquez la date de fin de votre relevé pour pointer d’un coup les opérations jusqu’à cette date.</p>`,
+    {ok:'Enregistrer',get:o=>({s:num(o.querySelector('#rs').value),d:o.querySelector('#rd').value})});
+  const el=[...document.querySelectorAll('.ov.show')].pop();
+  const calc=()=>{
+    const s=num(el.querySelector('#rs').value),d=el.querySelector('#rd').value,rr=el.querySelector('#rr');let pp=0,n=0;
+    if(d)S.tx.forEach(x=>{if(x.acc===a.id&&!x.p&&x.date<=d){pp+=x.v;n++}});
+    const proj=t.pt+pp,pre=d?n+' opération(s) seront pointées. ':'';
+    if(isNaN(s)){rr.className='recres';rr.textContent=d?pre+'Solde pointé : '+eur(proj)+'.':'Saisissez le solde du relevé pour calculer l’écart.';return}
+    const e=s-proj;
+    if(Math.abs(e)<0.005){rr.className='recres ok';rr.textContent=pre+'✓ Compte rapproché'}else{rr.className='recres ko';rr.textContent=pre+'Écart de '+sg(e)+' avec le relevé'}
+  };
+  el.querySelector('#rs').oninput=calc;el.querySelector('#rd').oninput=calc;calc();
+  const r=await pr;if(!r)return;
+  const s=snap();let n=0;
+  if(!isNaN(r.s))a.stmt=r.s;
+  if(r.d)S.tx.forEach(x=>{if(x.acc===a.id&&!x.p&&x.date<=r.d){x.p=true;n++}});
+  save();afterData();toast(n?n+' opération(s) pointée(s).':'Solde du relevé enregistré.',s);
 }
 function fillForm(){
   fillSel($('#oacc'),formAccs($('#oacc').value).map(a=>opt(a.id,a.name)).join(''));
