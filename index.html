@@ -417,6 +417,9 @@ input[type=file]{max-width:100%}
 .ot.fx{table-layout:fixed}
 .ot.fx td{overflow:hidden;text-overflow:ellipsis}.ot.fx td.nw{white-space:nowrap}
 body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
+.ot .act button{margin:0 5px}
+@media (max-width:1500px){.ot .act button{width:30px;height:32px;margin:0 2px;font-size:16px}}
+@media (max-width:1400px){.ot th,.ot td{padding-left:5px;padding-right:5px}.ot .act button{width:28px;margin:0 1px}.ot th{letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -677,7 +680,7 @@ const PAYS=['Carte bancaire','Virement','Prélèvement','Chèque','Espèces'];
 const PAL=['#2a9d8f','#e76f51','#6c8ebf','#e9a23b','#9b6bcb','#d6567a','#5aa469','#4f86c6','#c9803a','#8c9a3d','#3fa7b8','#b5655c'];
 const mk=(n,k,subs=[])=>({id:uid(),name:n,kind:k,subs:subs.map(s=>({id:uid(),name:s}))});
 function norm(o){
-  o.acc=Array.isArray(o.acc)?o.acc:[];o.tiers=Array.isArray(o.tiers)?o.tiers:[];o.cats=Array.isArray(o.cats)?o.cats:[];o.tx=Array.isArray(o.tx)?o.tx:[];
+  o.acc=Array.isArray(o.acc)?o.acc:[];o.tiers=Array.isArray(o.tiers)?o.tiers:[];o.cats=Array.isArray(o.cats)?o.cats:[];o.tx=Array.isArray(o.tx)?o.tx:[];o.ech=Array.isArray(o.ech)?o.ech:[];
   o.budget=o.budget&&typeof o.budget==='object'?o.budget:{};
   o.cats.forEach(c=>{c.subs=Array.isArray(c.subs)?c.subs:[]});
   o.acc.forEach(a=>{a.open=Number(a.open)||0});
@@ -739,7 +742,7 @@ const snap=()=>JSON.stringify(S);
 function undoTo(j){S=norm(JSON.parse(j));save();afterData();toast('Modification annulée.')}
 function afterData(){
   updNb();
-  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();
+  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();
 }
 function dlg(title,body,o={}){
   return new Promise(res=>{
@@ -1143,7 +1146,7 @@ function row(t,o){
    amt:`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`,
    bal:o.bm&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:'<td></td>'};
   return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+o.cols.map(k=>C[k]).join('')+
-   `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-du title="Dupliquer" aria-label="Dupliquer">⧉</button><button data-de title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`;
+   `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-du title="Dupliquer" aria-label="Dupliquer">⧉</button><button data-ec title="Créer une échéance à partir de cette opération" aria-label="Créer une échéance">↻</button><button data-de title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`;
 }
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
@@ -1155,7 +1158,7 @@ function opsTable(L,o){
     return `<th class="${cls}" data-col="${k}"${dr}>${l}${gr}</th>`;
   };
   const shown=L.slice(0,MAXR);
-  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||140}px">`).join('')}<col data-col="act" style="width:${cw.act||116}px"></colgroup>`:'';
+  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||140}px">`).join('')}<col data-col="act" style="width:${cw.act||176}px"></colgroup>`:'';
   return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th data-col="act" class="actth">${gr}</th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
@@ -1243,7 +1246,7 @@ function bindOps(root,vis){
     }
     const col=tb.querySelector('col[data-col="'+k+'"]'),x0=e.clientX,w0=parseFloat(col.style.width)||th.offsetWidth;
     document.body.classList.add('rzing');
-    const mv=ev=>{const w=Math.max(k==='act'?112:44,Math.round(w0+(ev.clientX-x0)/(ZOOM||1)));col.style.width=w+'px';cfg.acc.cw[k]=w};
+    const mv=ev=>{const w=Math.max(k==='act'?170:44,Math.round(w0+(ev.clientX-x0)/(ZOOM||1)));col.style.width=w+'px';cfg.acc.cw[k]=w};
     const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.classList.remove('rzing');saveCfg();SUPCLICK=Date.now()};
     document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
   };
@@ -1285,6 +1288,12 @@ function bindOps(root,vis){
     else if(e.target.closest('[data-du]')){
       const s=snap(),xn=uid();legs(t).forEach(x=>{const c={...x,id:uid(),p:false,date:today()};if(x.xf)c.xf=xn;S.tx.push(c)});
       save();afterData();toast((t.xf?'Virement dupliqué':'Opération dupliquée')+' à la date du jour.',s);
+    }
+    else if(e.target.closest('[data-ec]')){
+      if(t.xf){toast('Les virements entre comptes ne peuvent pas encore devenir une échéance.');return}
+      const ec=await echDlg({acc:t.acc,tier:t.tier,cat:t.cat,sub:t.sub,pay:t.pay||'',note:t.note||'',v:t.v,freq:'m',next:addPer(t.date,'m',+t.date.slice(8,10)),day:+t.date.slice(8,10),end:''},'Créer une échéance');
+      if(!ec)return;const s=snap();ec.id='e'+uid();S.ech.push(ec);save();afterData();
+      toast('Échéance créée : prochaine le '+fdate(ec.next)+'.',s);
     }
     else if(e.target.closest('[data-de]')){
       const ok=await confirmD(t.xf?'Supprimer le virement':'Supprimer l’opération',t.xf?`Supprimer ce virement de <b>${esc(eur(Math.abs(t.v)))}</b> du <b>${fdate(t.date)}</b> ? Les <b>deux écritures</b> liées seront supprimées.`:`Supprimer l’opération du <b>${fdate(t.date)}</b> de <b>${esc(sg(t.v))}</b> ?`,'Supprimer');
@@ -1394,7 +1403,73 @@ function drawSav(){
     if(!ok)return;const s=snap();S=fresh();A.acc='';A.edit=null;save();afterData();toast('Toutes les données ont été effacées.',s);
   };
 }
-const VIEWS={comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
+
+/* =====================================================================
+   ÉCHÉANCES : opérations récurrentes (S.ech), saisies à la demande
+   ===================================================================== */
+const FREQ={w:['Chaque semaine',7],m:['Chaque mois',1],b:['Tous les 2 mois',2],t:['Chaque trimestre',3],s:['Chaque semestre',6],a:['Chaque année',12]};
+function addPer(iso,f,day){
+  const[y,m,d]=iso.split('-').map(Number);
+  if(f==='w'){const x=new Date(y,m-1,d+7);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+  const n=(FREQ[f]||FREQ.m)[1],tm=m-1+n,yy=y+Math.floor(tm/12),mm=((tm%12)+12)%12,last=new Date(yy,mm+1,0).getDate(),dd=Math.min(day||d,last);
+  return yy+'-'+String(mm+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
+}
+async function echDlg(e,title){
+  const cv=e.cat?(e.cat+(e.sub?'|'+e.sub:'')):'',dep=!(e.v>0);
+  const sel=(id,l,o)=>`<label>${l}<select id="${id}">${o}</select></label>`;
+  const r=await dlg(title||'Échéance',
+   `<div class="seg" style="display:flex;gap:6px;margin-bottom:2px"><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="dep" ${dep?'checked':''}> Dépense</label><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="rev" ${dep?'':'checked'}> Revenu</label></div>`+
+   sel('eacc','Compte',S.acc.filter(a=>!a.arch||a.id===e.acc).map(a=>opt(a.id,a.name,a.id===e.acc)).join(''))+
+   sel('etier','Tiers',opt('','— aucun —',!e.tier)+S.tiers.slice().sort(byName).map(x=>opt(x.id,x.name,x.id===e.tier)).join(''))+
+   sel('ecat','Catégorie',opt('','—',!cv)+S.cats.map(c=>opt(c.id,c.name,cv===c.id)+c.subs.map(s=>opt(c.id+'|'+s.id,'   › '+s.name,cv===c.id+'|'+s.id)).join('')).join(''))+
+   sel('epay','Moyen de paiement',opt('','—',!e.pay)+PAYS.map(x=>opt(x,x,x===e.pay)).join(''))+
+   `<label>Montant (€)<input id="eamt" inputmode="decimal" autocomplete="off" value="${e.v?String(Math.abs(e.v)).replace('.',','):''}"></label>`+
+   sel('efr','Fréquence',Object.keys(FREQ).map(k=>opt(k,FREQ[k][0],k===e.freq)).join(''))+
+   `<label>Prochaine échéance<input id="enx" type="date" value="${esc(e.next||today())}"></label><label>Dernière échéance (facultatif)<input id="een" type="date" value="${esc(e.end||'')}"></label><label>Note<input id="eno" autocomplete="off" value="${esc(e.note||'')}"></label><div id="eerr" class="neg" role="alert" style="min-height:1.2em;font-size:12.5px"></div>`,
+   {ok:'Enregistrer',get:o=>{
+     const a=Math.abs(num(o.querySelector('#eamt').value)),nx=o.querySelector('#enx').value,er=o.querySelector('#eerr');
+     if(!(a>0)){er.textContent='Indiquez un montant.';o.querySelector('#eamt').focus();return false}
+     if(!nx){er.textContent='Indiquez la date de la prochaine échéance.';return false}
+     const[c,sb]=o.querySelector('#ecat').value.split('|'),dp=o.querySelector('input[name=esg]:checked').value==='dep';
+     return{acc:o.querySelector('#eacc').value,tier:o.querySelector('#etier').value,cat:c||'',sub:sb||'',pay:o.querySelector('#epay').value,note:o.querySelector('#eno').value.trim(),v:dp?-a:a,freq:o.querySelector('#efr').value,next:nx,day:+nx.slice(8,10),end:o.querySelector('#een').value}
+   }});
+  return r;
+}
+function ecTx(e,date){return{id:'t'+uid(),acc:e.acc,date,tier:e.tier||'',cat:e.cat||'',sub:e.sub||'',pay:e.pay||'',chq:'',note:e.note||'',v:e.v,p:false}}
+function ecAdvance(e){e.next=addPer(e.next,e.freq,e.day);return !(e.end&&e.next>e.end)}
+function ecEnter(id,all){
+  const s=snap();let n=0;
+  const todo=id?S.ech.filter(x=>x.id===id):S.ech.filter(x=>x.next<=today());
+  todo.forEach(e=>{let g=0;do{S.tx.push(ecTx(e,e.next));n++;const ok=ecAdvance(e);if(!ok){S.ech=S.ech.filter(x=>x!==e);break}g++}while(all&&e.next<=today()&&g<60)});
+  if(!n)return;save();afterData();toast(n+' opération(s) saisie(s) depuis les échéances.',s);
+}
+function drawEch(){
+  const L=S.ech.slice().sort((a,b)=>a.next<b.next?-1:1),td=today(),late=L.filter(e=>e.next<=td).length;
+  const rows=L.map(e=>{
+    const a=accOf(e.acc),ti=tierOf(e.tier),c=catOf(e.cat),late=e.next<=td;
+    return `<tr data-eid="${esc(e.id)}"><td>${fdate(e.next)}${late?' <span class="fb" style="color:var(--neg);border-color:var(--neg)">à saisir</span>':''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}${e.note?`<span class="nt">${esc(e.note)}</span>`:''}</td><td>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}`:'<span class="hint">—</span>'}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${sg(e.v)}</td><td class="act"><button data-eenter title="Saisir cette échéance maintenant" aria-label="Saisir">✓</button><button data-eed title="Modifier" aria-label="Modifier">✎</button><button data-edel title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`}).join('');
+  $('#view').innerHTML=`<div class="page"><div class="panel"><div class="lhead"><h3>Échéances</h3><span class="hint">${L.length} échéance(s)${late?` · <b class="neg">${late} à saisir</b>`:''}</span><span class="sp"></span>${late?'<button class="btn sm" id="eall">Saisir les échéances arrivées</button>':''}<button class="btn p sm" id="enew">Nouvelle échéance</button></div>
+   ${L.length?`<div class="tw"><table class="ot"><thead><tr><th>Prochaine</th><th>Compte</th><th>Tiers / note</th><th>Catégorie</th><th>Fréquence</th><th class="r">Montant</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="hint" style="margin:12px 0 0">Une échéance ne crée l’opération que lorsque vous cliquez sur ✓ : la prochaine date avance alors automatiquement. Vous pouvez aussi créer une échéance depuis le bouton ↻ d’une ligne du registre.</p>`:`<div class="empty"><strong>Aucune échéance</strong>Créez-en une avec « Nouvelle échéance », ou depuis le bouton ↻ d’une opération du registre.</div>`}</div></div>`;
+  $('#enew').onclick=async()=>{
+    if(!S.acc.length){toast('Créez d’abord un compte.');return}
+    const ec=await echDlg({acc:(S.acc.find(a=>!a.arch)||S.acc[0]).id,tier:'',cat:'',sub:'',pay:'',note:'',v:0,freq:'m',next:today(),end:''},'Nouvelle échéance');
+    if(!ec)return;const s=snap();ec.id='e'+uid();S.ech.push(ec);save();afterData();toast('Échéance créée.',s);
+  };
+  const al=$('#eall');if(al)al.onclick=()=>ecEnter(null,true);
+  $('#view').querySelectorAll('tr[data-eid]').forEach(tr=>{
+    const id=tr.dataset.eid;
+    tr.querySelector('[data-eenter]').onclick=()=>ecEnter(id,false);
+    tr.querySelector('[data-eed]').onclick=async()=>{
+      const e=S.ech.find(x=>x.id===id);if(!e)return;const r=await echDlg(e,'Modifier l’échéance');if(!r)return;
+      const s=snap();Object.assign(e,r);save();afterData();toast('Échéance modifiée.',s);
+    };
+    tr.querySelector('[data-edel]').onclick=async()=>{
+      const ok=await confirmD('Supprimer l’échéance','Les opérations déjà saisies sont conservées.','Supprimer');if(!ok)return;
+      const s=snap();S.ech=S.ech.filter(x=>x.id!==id);save();afterData();toast('Échéance supprimée.',s);
+    };
+  });
+}
+const VIEWS={echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
 /* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
 {const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
