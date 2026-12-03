@@ -409,6 +409,15 @@ input[type=file]{max-width:100%}
 .ot .act button[data-de]:hover{background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg)}
 .ot th[draggable=true]{cursor:grab}.ot th.dov{box-shadow:inset 3px 0 0 #fff;filter:brightness(1.25)}
 @media (max-width:1500px){.ot th,.ot td{padding-left:7px;padding-right:7px}.ot td.act{padding:0 3px}.ot th{letter-spacing:.03em}}
+.ot th{position:relative}
+.ot .rz{position:absolute;right:0;top:0;bottom:0;width:9px;cursor:col-resize;z-index:3}
+.ot .rz::after{content:"";position:absolute;right:3px;top:24%;bottom:24%;width:1px;background:rgba(255,255,255,.4)}
+.ot .rz:hover::after{background:#fff;width:2px}
+.ot thead th:last-child .rz,.ot thead th:not([data-col]) .rz{display:none}
+.ot td+td{border-left:1px solid var(--rline)}.ot td.act{border-left:0}
+.ot.fx{table-layout:fixed}
+.ot.fx td{overflow:hidden;text-overflow:ellipsis}.ot.fx td.nw{white-space:nowrap}
+body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
 </style>
 </head>
 <body>
@@ -606,7 +615,7 @@ function drawAuth(){
 const BL=[];NAV.forEach(n=>{if(n.g||!BL.length)BL.push({k:n.g||'dash',items:[]});if(!n.g)BL[BL.length-1].items.push(n)});
 let cfg={hidden:{},w:{}},custom=false,cur='dashboard',sub='general';
 try{Object.assign(cfg,JSON.parse(store.get('cfg')||'{}'))}catch(e){}
-var SYNC=null;
+var SYNC=null,SUPCLICK=0;
 const touch=()=>{store.set('mcb-ts',String(Date.now()));if(SYNC&&SYNC.push)SYNC.push()};
 const saveCfg=()=>{store.set('cfg',JSON.stringify(cfg));touch()};
 const vItems=b=>b.items.filter(i=>!cfg.hidden[i.id||'todo']);
@@ -644,7 +653,7 @@ function settingsView2(){
     p=`<div class='card pane'><h3>Blocs affichés</h3><p>Choisissez ce qui apparaît dans la barre latérale. Un bloc masqué conserve ses données.</p>${rows}</div><div class='card pane' style='margin-top:16px'><h3>Taille des blocs</h3><p>Activez la personnalisation, puis faites glisser les traits de séparation de la barre latérale. Un double-clic sur un trait rétablit la répartition d’origine.</p><button class='btn p' id='cz'>${custom?'Terminer la personnalisation':'Personnaliser'}</button> <button class='btn' id='rz'>Réinitialiser les tailles</button></div>`;
   }else if(sub==='comptes'){
     const c=cfg.acc,sw=(k,l)=>`<div class='row'><strong>${l}</strong><input type='checkbox' class='tg' data-ca='${k}' ${c[k]?'checked':''} aria-label='${l}'></div>`;
-    p=`<div class='card pane'><h3>Registre des opérations</h3><p>Affichage par défaut dans l’onglet Comptes. Ces réglages ne concernent que cet onglet.</p>${sw('showP','Afficher les opérations pointées')}${sw('showU','Afficher les opérations non pointées')}${sw('dense','Affichage compact (lignes resserrées)')}<div class='row'><strong>Ordre des colonnes</strong><button class='btn sm' id='rcols'>Rétablir l’ordre d’origine</button></div><p class='hint' style='margin:8px 0 0'>Dans le registre, faites glisser le titre d’une colonne pour la déplacer.</p></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de toute l’application. « Automatique » s’adapte à la taille de votre écran. Sur grand écran, le registre affiche aussi des colonnes supplémentaires (note complète, n° de chèque, sous-catégorie).</p><div class='seg'>${[['auto','Automatique'],['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'auto')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
+    p=`<div class='card pane'><h3>Registre des opérations</h3><p>Affichage par défaut dans l’onglet Comptes. Ces réglages ne concernent que cet onglet.</p>${sw('showP','Afficher les opérations pointées')}${sw('showU','Afficher les opérations non pointées')}${sw('dense','Affichage compact (lignes resserrées)')}<div class='row'><strong>Colonnes du registre</strong><button class='btn sm' id='rcols'>Rétablir ordre et largeurs</button></div><p class='hint' style='margin:8px 0 0'>Dans le registre, faites glisser le titre d’une colonne pour la déplacer, et le trait entre deux titres pour l’élargir ou la réduire (double-clic sur un trait : largeurs d’origine).</p></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de toute l’application. « Automatique » s’adapte à la taille de votre écran. Sur grand écran, le registre affiche aussi des colonnes supplémentaires (note complète, n° de chèque, sous-catégorie).</p><div class='seg'>${[['auto','Automatique'],['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'auto')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
   }else p=`<div class='card pane'><h3>${TITLES[sub]}</h3><p>Aucun réglage disponible pour le moment.</p></div>`;
   return `<div class='set'><div class='ssub'>${subs.map(([k,t])=>`<button class='sbtn${k===sub?' on':''}' data-sub='${k}'>${t}</button>`).join('')}</div><div class='pane-w'>${p}</div></div>`;
 }
@@ -655,7 +664,7 @@ function bindSet(){
   document.querySelectorAll('[data-h]').forEach(c=>{c.onchange=()=>{if(c.checked)delete cfg.hidden[c.dataset.h];else cfg.hidden[c.dataset.h]=1;saveCfg();renderNav();refreshSet()}});
   document.querySelectorAll('[data-ca]').forEach(c=>{c.onchange=()=>{const k=c.dataset.ca;cfg.acc[k]=c.checked;if(k==='showP')A.showP=c.checked;if(k==='showU')A.showU=c.checked;saveCfg()}});
   document.querySelectorAll('[data-ui]').forEach(b=>{b.onclick=()=>{cfg.ui=b.dataset.ui==='auto'?'auto':b.dataset.ui;saveCfg();applyZoom();lastX=null;refreshSet()}});
-  const rc=$('#rcols');if(rc)rc.onclick=()=>{delete cfg.acc.cols;saveCfg();toast('Ordre des colonnes rétabli.')};
+  const rc=$('#rcols');if(rc)rc.onclick=()=>{delete cfg.acc.cols;delete cfg.acc.cw;saveCfg();toast('Ordre et largeurs des colonnes rétablis.')};
   const cz=$('#cz');if(cz)cz.onclick=()=>{custom=!custom;renderNav();refreshSet()};
   const rz=$('#rz');if(rz)rz.onclick=()=>{cfg.w={};saveCfg();applyW()};
   applyTheme(mode);
@@ -1140,13 +1149,15 @@ function row(t,o){
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
   o.cols=colOrder(o).show;
+  const cw=cfg.acc.cw||{},fx=o.sort&&o.cols.some(k=>cw[k]),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
   const th=k=>{
     const l=o.x&&k==='tier'?'Tiers':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':'',dr=o.sort?' draggable="true" title="Glisser pour déplacer la colonne"':'';
-    if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}</th>`;
-    return `<th class="${cls}" data-col="${k}"${dr}>${l}</th>`;
+    if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}${gr}</th>`;
+    return `<th class="${cls}" data-col="${k}"${dr}>${l}${gr}</th>`;
   };
   const shown=L.slice(0,MAXR);
-  return `<table class="ot"><thead><tr>${o.cols.map(th).join('')}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
+  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||140}px">`).join('')}<col style="width:116px"></colgroup>`:'';
+  return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumLine(L){
@@ -1220,6 +1231,24 @@ function cellEdit(td,t){
 /* Clics dans un tableau d’opérations (registre et résultats) */
 function bindOps(root,vis){
   let DRC=null;
+  root.onmousedown=e=>{
+    const g=e.target.closest&&e.target.closest('.rz');if(!g)return;
+    e.preventDefault();e.stopPropagation();
+    const th=g.parentNode,k=th.dataset.col,tb=root.querySelector('table.ot');if(!tb)return;
+    if(!tb.classList.contains('fx')){
+      const cw={};tb.querySelectorAll('thead th[data-col]').forEach(t=>cw[t.dataset.col]=t.offsetWidth);
+      cfg.acc.cw=cw;
+      const cg=document.createElement('colgroup');
+      tb.querySelectorAll('thead th').forEach(t=>{const c=document.createElement('col');if(t.dataset.col){c.dataset.col=t.dataset.col;c.style.width=cw[t.dataset.col]+'px'}else c.style.width='116px';cg.append(c)});
+      tb.prepend(cg);tb.classList.add('fx');
+    }
+    const col=tb.querySelector('col[data-col="'+k+'"]'),x0=e.clientX,w0=parseFloat(col.style.width)||th.offsetWidth;
+    document.body.classList.add('rzing');
+    const mv=ev=>{const w=Math.max(44,Math.round(w0+(ev.clientX-x0)/(ZOOM||1)));col.style.width=w+'px';cfg.acc.cw[k]=w};
+    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.classList.remove('rzing');saveCfg();SUPCLICK=Date.now()};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  };
+  root.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.rz')){e.stopPropagation();delete cfg.acc.cw;saveCfg();if(cur==='recherche')drawRes();else drawOps()}},true);
   const clr=()=>root.querySelectorAll('th.dov').forEach(x=>x.classList.remove('dov'));
   root.ondragstart=e=>{const th=e.target.closest&&e.target.closest('th[data-col]');if(!th)return;DRC=th.dataset.col;try{e.dataTransfer.setData('text/plain',DRC);e.dataTransfer.effectAllowed='move'}catch(x){}};
   root.ondragover=e=>{const th=e.target.closest&&e.target.closest('th[data-col]');if(!DRC||!th)return;e.preventDefault();if(!th.classList.contains('dov')){clr();th.classList.add('dov')}};
@@ -1237,6 +1266,7 @@ function bindOps(root,vis){
     const t=S.tx.find(x=>x.id===td.parentNode.dataset.id);if(t)cellEdit(td,t);
   };
   root.onclick=async e=>{
+    if(e.target.closest('.rz')||Date.now()-SUPCLICK<300)return;
     const th=e.target.closest('th[data-sort]');
     if(th){const k=th.dataset.sort;A.sort=A.sort.k===k?{k,d:-A.sort.d}:{k,d:(k==='date'||k==='amt')?-1:1};drawOps();return}
     const tr=e.target.closest('tr[data-id]');if(!tr)return;
