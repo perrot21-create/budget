@@ -380,6 +380,20 @@ input[type=file]{max-width:100%}
  .view.fit .ac{padding:7px 14px}.view.fit .ac.add{padding:7px 16px}
  .view.fit .strip{padding:7px 14px}
 }
+
+/* Thème « Bleu doux » : fond bleu clair, en-tête de tableau bleu, lignes non pointées bleutées */
+:root{--bg:#dce7f5;--pline:#c9d8ee;--th-bg:#34507f;--th-fg:#fff;--row:#fff;--row-tn:#eaf2fc;--row-h:#dde9f9;--rline:#e1e9f6;--strip:#e6eefa;--band:#2b4470;--sel:#2f4a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pline:var(--line);--th-bg:#2a3b58;--th-fg:#e6ebf3;--row:#18202c;--row-tn:#1d2a3f;--row-h:#223250;--rline:#222d3f;--strip:#1d2838;--band:#151d2a;--sel:#2c3d5a}}
+:root[data-theme="dark"]{--pline:var(--line);--th-bg:#2a3b58;--th-fg:#e6ebf3;--row:#18202c;--row-tn:#1d2a3f;--row-h:#223250;--rline:#222d3f;--strip:#1d2838;--band:#151d2a;--sel:#2c3d5a}
+.top{background:var(--band);border-bottom:0}
+.panel{border-color:var(--pline)}
+.ot th{background:var(--th-bg)!important;color:var(--th-fg)!important;border-bottom:0}
+.ot th:first-child{border-top-left-radius:8px}.ot th:last-child{border-top-right-radius:8px}
+.ot td{border-bottom-color:var(--rline);background:var(--row)}
+.ot tr.tn td{background:var(--row-tn)}
+.ot tbody tr:hover td{background:var(--row-h)}
+.ot tr.sl td{background:color-mix(in srgb,var(--accent) 18%,var(--row))}
+.strip{background:var(--strip)}
 </style>
 </head>
 <body>
