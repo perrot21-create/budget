@@ -45,9 +45,12 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .sbox svg{color:var(--side-mute)}
 .ibtn{width:38px;height:38px;border-radius:9px;border:1px solid var(--side-line);background:var(--side-2);color:var(--side-text);display:grid;place-items:center;cursor:pointer;flex:none}
 .ibtn:hover{border-color:var(--accent);color:#fff}
-.nav{flex:1;overflow-y:auto;padding:4px 10px 10px}
-.grp{margin:16px 8px 6px;font-size:11px;font-weight:650;letter-spacing:.09em;color:var(--side-mute)}
-.item{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px;margin:1px 0;border:0;border-radius:8px;background:none;color:var(--side-text);cursor:pointer;text-align:left}
+.nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:4px 10px 10px}
+.sec{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.sec.g{border-top:1px solid var(--side-line);margin:0 4px}
+.sec.g .item,.sec.g .todo{margin-left:-4px;margin-right:-4px;width:calc(100% + 8px)}
+.grp{margin:0 8px 8px;font-size:11px;font-weight:650;letter-spacing:.09em;color:var(--side-mute)}
+.item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 10px;margin:2px 0;border:0;border-radius:8px;background:none;color:var(--side-text);cursor:pointer;text-align:left}
 .item:hover{background:var(--side-2);color:#fff}
 .item.on{background:var(--side-act);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
 .todo{margin:4px 4px 0;padding:10px 12px;border-radius:9px;background:var(--side-2);display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -204,9 +207,11 @@ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
 /* Menu */
-$('#nav').innerHTML=NAV.map(n=>n.g?`<div class="grp">${n.g}</div>`:n.todo?
- `<div class="todo"><span style="display:flex;gap:10px;align-items:center">${P.check}Opérations non pointées</span><span class="badge" id="nb">0</span></div>`:
- `<button class="item" data-go="${n.id}">${P[n.i]}<span>${n.t}</span></button>`).join('');
+$('#nav').innerHTML=NAV.reduce((h,n)=>{
+  if(n.g)return h+`</div><div class="sec g"><div class="grp">${n.g}</div>`;
+  return h+(n.todo?`<div class="todo"><span style="display:flex;gap:10px;align-items:center">${P.check}Opérations non pointées</span><span class="badge" id="nb">0</span></div>`:
+   `<button class="item" data-go="${n.id}">${P[n.i]}<span>${n.t}</span></button>`);
+},'<div class="sec">')+'</div>';
 
 /* Onglets */
 function go(id){
