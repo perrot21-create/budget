@@ -552,7 +552,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v42'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v43'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -745,7 +745,8 @@ function fitSide(){const r=document.documentElement;r.classList.remove('sbt');co
 const MQEL=[...document.querySelectorAll('style')].find(s=>s.textContent.includes('--accent')),MQ0=MQEL?MQEL.textContent:'';let MQZ=1;
 function scaleMQ(){if(!MQEL||Math.abs(MQZ-ZOOM)<.005)return;MQZ=ZOOM;MQEL.textContent=ZOOM===1?MQ0:MQ0.replace(/(\((?:max|min)-(?:width|height)\s*:\s*)(\d+(?:\.\d+)?)px/g,(m,x,n)=>x+Math.round(n*ZOOM)+'px')}
 applyZoom();
-addEventListener('resize',()=>{applyZoom();reflow();fitSide()});
+function diag(){const e=document.getElementById('bsub');if(e)e.textContent=BRAND.sub+' · z'+ZOOM.toFixed(2)+' · '+innerWidth+'×'+innerHeight+' · d'+(devicePixelRatio||1)}
+addEventListener('resize',()=>{applyZoom();reflow();fitSide();diag()});setTimeout(diag,300);
 setTimeout(fitSide,0);addEventListener('load',fitSide);
 
 const nf2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
