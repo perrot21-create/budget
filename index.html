@@ -164,6 +164,28 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .btn.p:hover{background:var(--accent-2)}
 
 /* ===== Comptes, recherche, sauvegarde ===== */
+.f-kind{grid-column:1/-1}
+.kseg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.kseg button{border:0;background:none;padding:6px 16px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--mute)}
+.kseg button.on{background:var(--accent);color:var(--on-accent)}
+.fadv input[type=date]{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-width:0}
+.achip.arch{opacity:.65}
+.achip.add.sw{border-style:solid;color:var(--text)}
+.rec{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.rec label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mute);font-weight:600;min-width:260px}
+.rec input{height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-weight:400}
+#rres{flex:1;min-width:220px;color:var(--mute);padding-bottom:9px}
+#rres.ok{color:var(--pos);font-weight:600}#rres.ko{color:var(--neg);font-weight:600}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 12px;margin-bottom:10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.bulk b{margin-right:4px}
+.ot th.sortable{cursor:pointer;user-select:none}.ot th.sortable:hover{color:var(--text)}
+.ot tr.sl td{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.ot tr.fut td{color:var(--mute)}
+.ot td[data-f]{cursor:cell}
+.fb{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;border:1px solid var(--line);font-size:11px;color:var(--mute)}
+.xft{color:var(--accent);font-weight:600}
+.cin{height:30px;width:100%;min-width:110px;padding:0 6px;border:1px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--text)}
+
 [hidden]{display:none!important}
 :root{--pos:#1d7a58;--neg:#b8432e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pos:#4cc79d;--neg:#f09580}}
@@ -176,7 +198,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .hint{color:var(--mute);font-size:12.5px}
 .btn.sm{height:32px;padding:0 12px;font-size:13px}
-.btn.danger{background:var(--neg);border-color:var(--neg);color:#fff}
+.btn.danger{background:#b8432e;border-color:#b8432e;color:#fff}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .achip{height:36px;padding:0 16px;border-radius:99px;border:1.5px solid var(--c);background:var(--panel);color:var(--text);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .achip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -522,7 +544,7 @@ const fresh=()=>norm({cats:[mk('Revenus','rev',['Salaire','Autres revenus']),mk(
 let S=null;try{S=JSON.parse(store.get(KEY)||'null')}catch(e){}
 S=S&&Array.isArray(S.acc)?norm(S):fresh();
 const save=()=>store.set(KEY,JSON.stringify(S));
-cfg.acc=Object.assign({showP:true,showU:true,dense:false},cfg.acc);
+cfg.acc=Object.assign({showP:true,showU:true,dense:false,fold:false},cfg.acc);
 
 const nf2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const eur=n=>nf2.format(Math.round(n*100)/100+0)+' €';
@@ -542,13 +564,7 @@ const catCol=c=>c.color||PAL[Math.max(0,S.cats.indexOf(c))%PAL.length];
 const opt=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
 function fillSel(el,html){if(!el)return;const v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v}
 
-function totals(accId){
-  const as=S.acc.filter(a=>!accId||a.id===accId),ids=new Set(as.map(a=>a.id));
-  let open=0,p=0,u=0,n=0,un=0;as.forEach(a=>open+=a.open);
-  S.tx.forEach(t=>{if(!ids.has(t.acc))return;n++;if(t.p)p+=t.v;else{u+=t.v;un++}});
-  return{cur:open+p+u,pt:open+p,u,n,un};
-}
-function updNb(){const b=$('#nb');if(b)b.textContent=S.tx.reduce((k,t)=>k+(t.p?0:1),0)}
+function updNb(){const b=$('#nb');if(!b)return;const td=today(),ar=new Set(S.acc.filter(a=>a.arch).map(a=>a.id));b.textContent=S.tx.reduce((k,t)=>k+(t.p||t.date>td||ar.has(t.acc)?0:1),0)}
 
 /* Notifications, annulation, fenêtres de dialogue */
 const tcont=document.createElement('div');tcont.id='toasts';document.body.append(tcont);
@@ -556,6 +572,7 @@ function toast(msg,undo){
   const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
   el.innerHTML=`<span>${esc(msg)}</span>`;
   if(undo){const u=document.createElement('button');u.textContent='Annuler';u.onclick=()=>{undoTo(undo);el.remove()};el.append(u)}
+  while(tcont.children.length>=3)tcont.firstChild.remove();
   tcont.append(el);setTimeout(()=>el.remove(),undo?7000:3000);
 }
 const snap=()=>JSON.stringify(S);
@@ -587,25 +604,50 @@ async function askName(title,label){
 /* =====================================================================
    ONGLET COMPTES
    ===================================================================== */
-const A={acc:'',q:'',cat:'',tier:'',pay:'',edit:null,lastAcc:'',showP:cfg.acc.showP,showU:cfg.acc.showU};
-let FP=false,VIS=[],LASTPT=null;const MAXR=500;
+const A={acc:'',q:'',cat:'',tier:'',pay:'',per:'all',d1:'',d2:'',sort:{k:'date',d:-1},edit:null,lastAcc:'',showArch:false,showP:cfg.acc.showP,showU:cfg.acc.showU};
+let FP=false,FK='dep',KT=false,VIS=[],LASTPT=null,LASTSEL=null;const SEL=new Set(),MAXR=500;
+const visAcc=()=>S.acc.filter(a=>!a.arch||A.showArch||A.acc===a.id);
+const formAccs=x=>S.acc.filter(a=>!a.arch||a.id===x);
+function totals(accId){
+  const as=accId?S.acc.filter(a=>a.id===accId):visAcc(),ids=new Set(as.map(a=>a.id)),td=today();
+  let open=0,p=0,cur=0,u=0,all=0,n=0,un=0,fut=0;as.forEach(a=>open+=a.open);
+  S.tx.forEach(t=>{if(!ids.has(t.acc))return;n++;all+=t.v;if(t.date<=td)cur+=t.v;else fut++;if(t.p)p+=t.v;else if(t.date<=td){u+=t.v;un++}});
+  return{cur:open+cur,pt:open+p,u,all:open+all,n,un,fut};
+}
+function perRange(){
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  switch(A.per){
+    case 'm':return[iso(new Date(y,m,1)),iso(new Date(y,m+1,0))];
+    case 'pm':return[iso(new Date(y,m-1,1)),iso(new Date(y,m,0))];
+    case 'y':return[y+'-01-01',y+'-12-31'];
+    case 'py':return[(y-1)+'-01-01',(y-1)+'-12-31'];
+    case 'c':return[A.d1||'',A.d2||''];
+    default:return['',''];
+  }
+}
+const legs=t=>t.xf?S.tx.filter(x=>x.xf===t.xf):[t];
 
 async function accDlg(a){
   const r=await dlg(a?'Modifier le compte':'Nouveau compte',
-    `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label><p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie.</p>`,
-    {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value}}});
+    `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label>${a?`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="aa" ${a.arch?'checked':''} style="width:18px;height:18px"> Compte clos (archivé)</label>`:''}<p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie. Un compte archivé est masqué mais ses données sont conservées.</p>`,
+    {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value,ar:!!(o.querySelector('#aa')&&o.querySelector('#aa').checked)}}});
   if(!r)return;
   const s=snap();
-  if(a){a.name=r.n;a.open=r.op;a.color=r.c;toast('Compte modifié.',s)}
+  if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
   else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};S.acc.push(a);A.acc=a.id;toast('Compte créé.',s)}
   save();afterData();
 }
 async function delAcc(a){
   const n=S.tx.filter(t=>t.acc===a.id).length;
-  const ok=await confirmD('Supprimer le compte',`Supprimer le compte <b>${esc(a.name)}</b>${n?` et ses <b>${n}</b> opération(s)`:''} ?`,'Supprimer');
+  const ok=await confirmD('Supprimer le compte',`Supprimer le compte <b>${esc(a.name)}</b>${n?` et ses <b>${n}</b> opération(s)`:''} ?<br><span class="hint">Pour le conserver sans l’afficher, archivez-le plutôt (Modifier le compte).</span>`,'Supprimer');
   if(!ok)return;
-  const s=snap();S.acc=S.acc.filter(x=>x!==a);S.tx=S.tx.filter(t=>t.acc!==a.id);A.acc='';
+  const s=snap(),xs=new Set(S.tx.filter(t=>t.acc===a.id&&t.xf).map(t=>t.xf));
+  S.acc=S.acc.filter(x=>x!==a);S.tx=S.tx.filter(t=>t.acc!==a.id&&!(t.xf&&xs.has(t.xf)));A.acc='';
   save();afterData();toast('Compte supprimé.',s);
+}
+function moveAcc(a,d){
+  const v=visAcc(),n=v[v.indexOf(a)+d];if(!n)return;
+  const x=S.acc.indexOf(a),y=S.acc.indexOf(n);[S.acc[x],S.acc[y]]=[S.acc[y],S.acc[x]];save();afterData();
 }
 
 function drawAcc(){
@@ -615,46 +657,55 @@ function drawAcc(){
     $('#nacc').onclick=()=>accDlg();return;
   }
   v.innerHTML=`<div class="page">
-  <div class="panel"><div class="lhead"><div class="chips" id="chips"></div><div class="chips" id="aact"></div></div><div class="bals" id="bals"></div></div>
-  <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3></div>
-   <form id="of" class="af" novalidate>
+  <div class="panel"><div class="lhead"><div class="chips" id="chips"></div><div class="chips" id="aact"></div></div><div class="bals" id="bals"></div><div class="rec" id="rec" hidden></div></div>
+  <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
+   <div id="fbody"><form id="of" class="af" novalidate>
+    <div class="f-kind"><div class="kseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div></div>
     <label class="f f-d">Date<input type="date" id="odate"></label>
-    <label class="f f-q">Compte<select id="oacc"></select></label>
-    <label class="f f-t">Tiers<select id="otier"></select></label>
-    <label class="f f-c">Catégorie<select id="ocat"></select></label>
-    <label class="f f-s">Sous-catégorie<select id="osub"></select></label>
+    <label class="f f-q" id="lacc"><span id="lacct">Compte</span><select id="oacc"></select></label>
+    <label class="f f-t" id="lto" hidden>Vers le compte<select id="oto"></select></label>
+    <label class="f f-t" id="ltier">Tiers<select id="otier"></select></label>
+    <label class="f f-c" id="lcat">Catégorie<select id="ocat"></select></label>
+    <label class="f f-s" id="lsub">Sous-catégorie<select id="osub"></select></label>
     <label class="f f-q">Montant (€)<input id="oamt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
     <label class="f f-t">Moyen de paiement<select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
     <label class="f f-q" id="lchq" hidden>N° de chèque<input id="ochq" autocomplete="off"></label>
     <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><span class="sp"></span><button type="button" class="btn" id="ocancel" hidden>Annuler la modification</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form>
-   <p class="hint fh">Revenu ou dépense : le sens du montant se déduit de la catégorie choisie.</p></div>
+   <p class="hint fh">Entrée : enregistrer · Échap : annuler la modification · touche N : nouvelle opération · double-clic dans le registre : modifier une cellule.</p></div></div>
   <div class="panel"><div class="lhead"><h3>Registre</h3><span class="hint" id="cnt"></span></div>
    <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></div>
-   <div class="fadv"><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
-   <div class="fsum" id="fsum"></div><div class="tw" id="tw"></div></div></div>`;
+   <div class="fadv"><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
+   <div class="fsum" id="fsum"></div><div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
   $('#chips').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.id==='nacc2')return accDlg();
+    if(b.id==='narch'){A.showArch=!A.showArch;if(!A.showArch&&accOf(A.acc)&&accOf(A.acc).arch)A.acc='';drawChips();drawBal();drawOps();return}
     A.acc=b.dataset.acc||'';if(!A.edit&&A.acc)$('#oacc').value=A.acc;
     drawChips();drawBal();drawOps();
   };
-  $('#aact').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=accOf(A.acc);if(!a)return;if(b.id==='eacc')accDlg(a);else delAcc(a)};
+  $('#aact').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;const a=accOf(A.acc);if(!a)return;
+    if(b.id==='eacc')accDlg(a);else if(b.id==='dacc')delAcc(a);else if(b.id==='mvl')moveAcc(a,-1);else if(b.id==='mvr')moveAcc(a,1);
+  };
+  document.querySelectorAll('.kseg button').forEach(b=>b.onclick=()=>setKind(b.dataset.k,true));
   $('#otier').onchange=async e=>{
-    if(e.target.value!=='__new')return;
-    const n=await askName('Nouveau tiers','Nom du tiers');if(!n){e.target.value='';return}
-    let t=S.tiers.find(x=>cmp(x.name)===cmp(n));if(!t){t={id:uid(),name:n};S.tiers.push(t);save()}
-    fillForm();fillFilters();$('#otier').value=t.id;
+    if(e.target.value==='__new'){
+      const n=await askName('Nouveau tiers','Nom du tiers');if(!n){e.target.value='';return}
+      let t=S.tiers.find(x=>cmp(x.name)===cmp(n));if(!t){t={id:uid(),name:n};S.tiers.push(t);save()}
+      fillForm();fillFilters();$('#otier').value=t.id;memTier(t.id);
+    }else memTier(e.target.value);
   };
   $('#ocat').onchange=async e=>{
     if(e.target.value==='__new'){
-      const r=await dlg('Nouvelle catégorie',`<label>Nom<input id="dn" autocomplete="off"></label><label>Type<select id="dk"><option value="dep">Dépense</option><option value="rev">Revenu</option></select></label>`,{ok:'Créer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return{n,k:o.querySelector('#dk').value}}});
+      const r=await dlg('Nouvelle catégorie',`<label>Nom<input id="dn" autocomplete="off"></label><label>Type<select id="dk"><option value="dep"${FK!=='rev'?' selected':''}>Dépense</option><option value="rev"${FK==='rev'?' selected':''}>Revenu</option></select></label>`,{ok:'Créer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return{n,k:o.querySelector('#dk').value}}});
       if(!r){e.target.value='';fillSubs();return}
       let c=S.cats.find(x=>cmp(x.name)===cmp(r.n));if(!c){c=mk(r.n,r.k);S.cats.push(c);save()}
       fillForm();fillFilters();$('#ocat').value=c.id;
     }
+    const c=catOf($('#ocat').value);if(c&&!KT&&FK!=='xf')setKind(c.kind==='rev'?'rev':'dep',false);
     fillSubs();
   };
   $('#osub').onchange=async e=>{
@@ -668,6 +719,8 @@ function drawAcc(){
   $('#opt').onclick=()=>setPt(!FP);
   $('#ocancel').onclick=()=>resetForm();
   $('#of').onsubmit=submitOp;
+  $('#of').onkeydown=e=>{if(e.key==='Escape'&&A.edit){e.preventDefault();resetForm()}};
+  $('#ffold').onclick=()=>{cfg.acc.fold=!cfg.acc.fold;saveCfg();applyFold()};
   $('#oq').oninput=e=>{A.q=e.target.value;drawOps()};
   $('#fp').checked=A.showP;$('#fu').checked=A.showU;
   $('#fp').onchange=e=>{A.showP=e.target.checked;drawOps()};
@@ -675,9 +728,17 @@ function drawAcc(){
   $('#fc').onchange=e=>{A.cat=e.target.value;drawOps()};
   $('#ft').onchange=e=>{A.tier=e.target.value;drawOps()};
   $('#fy').onchange=e=>{A.pay=e.target.value;drawOps()};
+  $('#fper').value=A.per;
+  const custom=()=>{$('#fd1').hidden=$('#fd2').hidden=A.per!=='c'};custom();
+  $('#fper').onchange=e=>{A.per=e.target.value;custom();drawOps()};
+  $('#fd1').value=A.d1;$('#fd2').value=A.d2;
+  $('#fd1').onchange=e=>{A.d1=e.target.value;drawOps()};
+  $('#fd2').onchange=e=>{A.d2=e.target.value;drawOps()};
+  $('#bulk').onclick=bulkAct;
   bindOps($('#tw'),()=>VIS);
-  refreshAcc();resetForm();if(A.edit)loadEdit();
+  refreshAcc();resetForm();applyFold();if(A.edit)loadEdit();
 }
+function applyFold(){const f=!!cfg.acc.fold;$('#fbody').hidden=f;$('#ffold').textContent=f?'Déplier':'Réduire';$('#ffold').setAttribute('aria-expanded',String(!f))}
 function refreshAcc(){
   if(cur!=='comptes')return;
   if(!S.acc.length||!$('#chips')){drawAcc();return}
@@ -685,23 +746,47 @@ function refreshAcc(){
   drawChips();drawBal();fillForm();fillFilters();drawOps();
 }
 function drawChips(){
+  const na=S.acc.filter(a=>a.arch).length;
   $('#chips').innerHTML=`<button class="achip${A.acc?'':' on'}" style="--c:var(--accent)" data-acc=""><i></i>Tous les comptes</button>`+
-    S.acc.map(a=>`<button class="achip${A.acc===a.id?' on':''}" style="--c:${accCol(a)}" data-acc="${esc(a.id)}"><i></i>${esc(a.name)}</button>`).join('')+
-    `<button class="achip add" id="nacc2">＋ Compte</button>`;
-  $('#aact').innerHTML=A.acc?`<button class="btn sm" id="eacc">Modifier le compte</button><button class="btn sm" id="dacc">Supprimer</button>`:'';
+    visAcc().map(a=>`<button class="achip${A.acc===a.id?' on':''}${a.arch?' arch':''}" style="--c:${accCol(a)}" data-acc="${esc(a.id)}"><i></i>${esc(a.name)}${a.arch?' (archivé)':''}</button>`).join('')+
+    `<button class="achip add" id="nacc2">＋ Compte</button>`+
+    (na?`<button class="achip add${A.showArch?' sw':''}" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
+  $('#aact').innerHTML=A.acc?`<button class="btn sm" id="mvl" title="Déplacer à gauche" aria-label="Déplacer le compte à gauche">◀</button><button class="btn sm" id="mvr" title="Déplacer à droite" aria-label="Déplacer le compte à droite">▶</button><button class="btn sm" id="eacc">Modifier le compte</button><button class="btn sm" id="dacc">Supprimer</button>`:'';
 }
+const bcard=(l,v,c,s)=>`<div class="bal"><div class="lb">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
 function drawBal(){
-  const t=totals(A.acc),a=accOf(A.acc);
+  const t=totals(A.acc);
   $('#bals').innerHTML=
-   `<div class="bal"><div class="lb">Solde actuel</div><div class="v ${t.cur<0?'neg':''}">${eur(t.cur)}</div><div class="s">Solde initial + toutes les opérations</div></div>`+
-   `<div class="bal"><div class="lb">Solde pointé</div><div class="v ${t.pt<0?'neg':''}">${eur(t.pt)}</div><div class="s">Confirmé sur le relevé</div></div>`+
-   `<div class="bal"><div class="lb">À pointer</div><div class="v ${t.u<0?'neg':t.u>0?'pos':''}">${sg(t.u)}</div><div class="s">${t.un} opération(s) non pointée(s)</div></div>`+
-   `<div class="bal"><div class="lb">Opérations</div><div class="v">${t.n}</div><div class="s">${a?esc(a.name):S.acc.length+' compte(s)'}</div></div>`;
+   bcard('Solde du jour',eur(t.cur),t.cur<0?'neg':'','Opérations jusqu’à aujourd’hui')+
+   bcard('Solde pointé',eur(t.pt),t.pt<0?'neg':'','Confirmé sur le relevé')+
+   bcard('À pointer',sg(t.u),t.u<0?'neg':t.u>0?'pos':'',t.un+' opération(s) à pointer')+
+   bcard('Solde prévisionnel',eur(t.all),t.all<0?'neg':'',t.fut?'dont '+t.fut+' opération(s) à venir':t.n+' opération(s) au total');
+  drawRec();
+}
+function drawRec(){
+  const a=accOf(A.acc),el=$('#rec');
+  if(!a){el.hidden=true;el.innerHTML='';return}
+  el.hidden=false;
+  el.innerHTML=`<label>Rapprochement bancaire : solde indiqué sur mon relevé<input id="rin" inputmode="decimal" placeholder="Ex. 1 250,00" value="${a.stmt!=null?String(a.stmt).replace('.',','):''}"></label><div id="rres" role="status"></div>`;
+  $('#rin').oninput=e=>{const x=num(e.target.value);if(isNaN(x))delete a.stmt;else a.stmt=x;save();recRes()};
+  recRes();
+}
+function recRes(){
+  const a=accOf(A.acc),r=$('#rres');if(!r||!a)return;
+  if(a.stmt==null){r.className='';r.textContent='Saisissez le solde de votre relevé pour calculer l’écart avec le solde pointé.';return}
+  const d=a.stmt-totals(a.id).pt;
+  if(Math.abs(d)<0.005){r.className='ok';r.textContent='✓ Compte rapproché : le solde pointé correspond au relevé.'}
+  else{r.className='ko';r.textContent='Écart de '+sg(d)+' avec le relevé : vérifiez les opérations à pointer ou une saisie manquante.'}
 }
 function fillForm(){
-  fillSel($('#oacc'),S.acc.map(a=>opt(a.id,a.name)).join(''));
+  fillSel($('#oacc'),formAccs($('#oacc').value).map(a=>opt(a.id,a.name)).join(''));
+  fillSel($('#oto'),formAccs($('#oto').value).map(a=>opt(a.id,a.name)).join(''));
   fillSel($('#otier'),opt('','— aucun —')+S.tiers.slice().sort(byName).map(t=>opt(t.id,t.name)).join('')+opt('__new','＋ Nouveau tiers…'));
-  fillSel($('#ocat'),opt('','Choisir…')+S.cats.map(c=>opt(c.id,c.name+(c.kind==='rev'?' (revenu)':''))).join('')+opt('__new','＋ Nouvelle catégorie…'));
+  fillCats();
+}
+function fillCats(){
+  const f=FK==='rev'?'rev':'dep',cs=[...S.cats.filter(c=>c.kind===f),...S.cats.filter(c=>c.kind!==f)];
+  fillSel($('#ocat'),opt('','Choisir…')+cs.map(c=>opt(c.id,c.name+(c.kind==='rev'?' (revenu)':''))).join('')+opt('__new','＋ Nouvelle catégorie…'));
   fillSubs();
 }
 function fillSubs(){
@@ -714,36 +799,74 @@ function fillFilters(){
   fillSel($('#fy'),opt('','Tous les moyens de paiement')+PAYS.map(p=>opt(p,p)).join(''));
   $('#fc').value=A.cat;$('#ft').value=A.tier;$('#fy').value=A.pay;
 }
+function setKind(k,touch){
+  FK=k;if(touch)KT=true;
+  document.querySelectorAll('.kseg button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  const x=k==='xf';$('#lto').hidden=!x;$('#ltier').hidden=x;$('#lcat').hidden=x;$('#lsub').hidden=x;$('#lacct').textContent=x?'Du compte':'Compte';
+  if(x&&$('#oto').value===$('#oacc').value){const o=[...$('#oto').options].find(o=>o.value!==$('#oacc').value);if(o)$('#oto').value=o.value}
+  fillCats();
+}
+/* Mémoire du tiers : reprend catégorie, paiement et sens de sa dernière opération */
+function memTier(id){
+  if(!id||A.edit)return;
+  let L=null;S.tx.forEach(t=>{if(t.tier===id&&!t.xf&&t.cat&&(!L||t.date>=L.date))L=t});
+  if(!L)return;
+  if(!KT)setKind(L.v>0?'rev':'dep',false);
+  if(!$('#ocat').value&&catOf(L.cat)){$('#ocat').value=L.cat;fillSubs();$('#osub').value=L.sub||''}
+  if(!$('#opay').value&&L.pay){$('#opay').value=L.pay;togChq()}
+}
 function togChq(){$('#lchq').hidden=$('#opay').value!=='Chèque'}
-function setPt(b){FP=!!b;const e=$('#opt');e.classList.toggle('on',FP);e.textContent=FP?'✓ Pointée':'À pointer';e.setAttribute('aria-pressed',FP)}
+function setPt(b){FP=!!b;const e=$('#opt');e.classList.toggle('on',FP);e.textContent=FP?'✓ Pointée':'À pointer';e.setAttribute('aria-pressed',String(FP))}
 function resetForm(){
-  A.edit=null;
+  A.edit=null;KT=false;
   $('#odate').value=today();
-  $('#oacc').value=A.acc||(accOf(A.lastAcc)?A.lastAcc:S.acc[0].id);
-  $('#otier').value='';$('#ocat').value='';fillSubs();$('#oamt').value='';$('#opay').value='';togChq();$('#ochq').value='';$('#onote').value='';setPt(false);
+  fillForm();
+  const fa=formAccs('');
+  $('#oacc').value=A.acc&&fa.some(a=>a.id===A.acc)?A.acc:(fa.some(a=>a.id===A.lastAcc)?A.lastAcc:(fa[0]||S.acc[0]).id);
+  $('#otier').value='';$('#ocat').value='';setKind('dep',false);$('#oamt').value='';$('#opay').value='';togChq();$('#ochq').value='';$('#onote').value='';setPt(false);
   $('#ftitle').textContent='Nouvelle opération';$('#ocancel').hidden=true;$('#osave').textContent='Ajouter l’opération';
 }
 function loadEdit(){
   const t=S.tx.find(x=>x.id===A.edit);if(!t){A.edit=null;return}
+  if(cfg.acc.fold){cfg.acc.fold=false;saveCfg();applyFold()}
+  const ls=legs(t),isX=t.xf&&ls.length===2,out=isX?(ls.find(x=>x.v<0)||ls[0]):t,inn=isX?ls.find(x=>x!==out):null;
   fillForm();
-  $('#odate').value=t.date;$('#oacc').value=t.acc;$('#otier').value=t.tier||'';$('#ocat').value=t.cat||'';fillSubs();$('#osub').value=t.sub||'';
+  $('#oacc').value=out.acc;
+  $('#odate').value=t.date;
+  KT=true;
+  if(isX){setKind('xf',true);$('#oto').value=inn.acc;$('#otier').value='';$('#ocat').value='';}
+  else{setKind(t.v>0?'rev':'dep',true);$('#otier').value=t.tier||'';$('#ocat').value=t.cat||'';fillSubs();$('#osub').value=t.sub||''}
   $('#oamt').value=String(Math.abs(t.v)).replace('.',',');$('#opay').value=t.pay||'';togChq();$('#ochq').value=t.chq||'';$('#onote').value=t.note||'';setPt(t.p);
-  $('#ftitle').textContent='Modifier l’opération';$('#ocancel').hidden=false;$('#osave').textContent='Enregistrer';
+  $('#ftitle').textContent=isX?'Modifier le virement':'Modifier l’opération';$('#ocancel').hidden=false;$('#osave').textContent='Enregistrer';
   $('#of').scrollIntoView({block:'nearest'});$('#oamt').focus();
 }
 function submitOp(e){
   e.preventDefault();
-  const amt=Math.abs(num($('#oamt').value)),d=$('#odate').value,acc=$('#oacc').value,cat=$('#ocat').value;
+  const amt=Math.abs(num($('#oamt').value)),d=$('#odate').value,acc=$('#oacc').value,pay=$('#opay').value;
+  const note=$('#onote').value.trim(),chq=pay==='Chèque'?$('#ochq').value.trim():'';
   if(!d){$('#odate').focus();return toast('Indiquez une date.')}
   if(!acc)return toast('Choisissez un compte.');
-  if(!cat||cat==='__new'){$('#ocat').focus();return toast('Choisissez une catégorie.')}
   if(!(amt>0)){$('#oamt').focus();return toast('Saisissez un montant supérieur à 0.')}
-  const pay=$('#opay').value;
-  const rec={acc,date:d,tier:$('#otier').value,cat,sub:$('#osub').value,pay,chq:pay==='Chèque'?$('#ochq').value.trim():'',note:$('#onote').value.trim(),v:kindOf(cat)==='rev'?amt:-amt,p:FP};
-  const s=snap();
-  if(A.edit){const t=S.tx.find(x=>x.id===A.edit);Object.assign(t,rec);toast('Opération modifiée.',s)}
-  else{S.tx.push({id:uid(),...rec});toast('Opération ajoutée.',s)}
-  A.lastAcc=acc;save();resetForm();afterData();$('#oamt').focus();
+  const s=snap(),cur=A.edit?S.tx.find(x=>x.id===A.edit):null;let msg;
+  if(FK==='xf'){
+    const to=$('#oto').value;
+    if(!to||to===acc){$('#oto').focus();return toast('Choisissez deux comptes différents.')}
+    const ls=cur&&cur.xf?legs(cur):[],out=ls.find(x=>x.v<0)||ls[0],inn=ls.find(x=>x!==out);
+    if(out&&inn){
+      Object.assign(out,{acc,date:d,pay,chq,note,v:-amt});Object.assign(inn,{acc:to,date:d,pay,chq,note,v:amt});msg='Virement modifié.';
+    }else{
+      if(cur)S.tx=S.tx.filter(x=>x!==cur);
+      const x=uid(),b={date:d,tier:'',cat:'',sub:'',pay,chq,note,xf:x};
+      S.tx.push({id:uid(),acc,v:-amt,p:FP,...b},{id:uid(),acc:to,v:amt,p:FP,...b});msg=cur?'Opération transformée en virement.':'Virement ajouté (deux écritures liées).';
+    }
+  }else{
+    const cat=$('#ocat').value;
+    if(!cat||cat==='__new'){$('#ocat').focus();return toast('Choisissez une catégorie.')}
+    const rec={acc,date:d,tier:$('#otier').value,cat,sub:$('#osub').value,pay,chq,note,v:FK==='rev'?amt:-amt,p:FP};
+    if(cur){if(cur.xf){const x=cur.xf;S.tx=S.tx.filter(y=>y.xf!==x||y===cur);delete cur.xf}Object.assign(cur,rec);msg='Opération modifiée.'}
+    else{S.tx.push({id:uid(),...rec});msg='Opération ajoutée.'}
+  }
+  A.lastAcc=acc;save();resetForm();afterData();toast(msg,s);$('#oamt').focus();
 }
 function matchQ(t,f){
   if(f.acc&&t.acc!==f.acc)return false;
@@ -757,35 +880,49 @@ function matchQ(t,f){
   if(f.amt!=null&&Math.abs(a-f.amt)>0.005)return false;
   if(f.min!=null&&a<f.min-0.005)return false;
   if(f.max!=null&&a>f.max+0.005)return false;
-  if(f.unp&&t.p)return false;
+  if(f.unp){const ac=accOf(t.acc);if(t.p||t.date>today()||(ac&&ac.arch))return false}
   if(f.text){
     const q=norm1(f.text.trim()),c=catOf(t.cat),s=subOf(t),ti=tierOf(t.tier),ac=accOf(t.acc);
-    const hay=norm1([ti&&ti.name,t.note,c&&c.name,s&&s.name,ac&&ac.name,t.pay,t.chq,fdate(t.date)].join(' '));
+    const hay=norm1([ti&&ti.name,t.note,c&&c.name,s&&s.name,ac&&ac.name,t.pay,t.chq,fdate(t.date),t.xf?'virement':''].join(' '));
     const qn=q.replace(',','.');
     if(!(hay.includes(q)||(/^\d+(\.\d*)?$/.test(qn)&&a.toFixed(2).includes(qn))))return false;
   }
   return true;
 }
+const SK={tier:t=>(tierOf(t.tier)||{name:''}).name,cat:t=>t.xf?'Virement':(catOf(t.cat)||{name:''}).name,pay:t=>t.pay||'',acc:t=>(accOf(t.acc)||{name:''}).name,amt:t=>t.v};
 function listOps(){
   const asc=S.tx.slice().sort(cmpT),bm={},run={};
   S.acc.forEach(a=>run[a.id]=a.open);
   asc.forEach(t=>{if(t.acc in run){run[t.acc]+=t.v;bm[t.id]=run[t.acc]}});
-  const f={text:A.q,cat:A.cat,tier:A.tier,pay:A.pay,acc:A.acc};
-  const L=asc.filter(t=>(t.p?A.showP:A.showU)&&matchQ(t,f)).reverse();
+  const[d1,d2]=perRange(),ok=new Set(visAcc().map(a=>a.id));
+  const f={text:A.q,cat:A.cat,tier:A.tier,pay:A.pay,acc:A.acc,from:d1,to:d2};
+  const L=asc.filter(t=>ok.has(t.acc)&&(t.p?A.showP:A.showU)&&matchQ(t,f)).reverse();
+  const k=A.sort.k,d=A.sort.d;
+  if(k==='date'){if(d>0)L.reverse()}
+  else if(SK[k])L.sort((x,y)=>{const a=SK[k](x),b=SK[k](y);return d*(k==='amt'?a-b:String(a).localeCompare(String(b),'fr'))});
   return{L,bm};
 }
 function row(t,o){
-  const c=catOf(t.cat),s=subOf(t),ti=tierOf(t.tier),a=accOf(t.acc);
-  return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}"><td class="c"><input type="checkbox" data-pt ${t.p?'checked':''} aria-label="Pointer l’opération"></td><td>${fdate(t.date)}</td>`+
+  const c=catOf(t.cat),s=subOf(t),ti=tierOf(t.tier),a=accOf(t.acc),fut=t.date>today(),sl=o.sel&&SEL.has(t.id);
+  let cc;
+  if(t.xf){const pr=(o.xm[t.xf]||[]).find(x=>x!==t),pa=pr&&accOf(pr.acc);cc=`<span class="xft">⇄ Virement ${t.v<0?'vers':'depuis'} ${esc(pa?pa.name:'?')}</span>`}
+  else cc=c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}${s?' › '+esc(s.name):''}`:'<span class="hint">—</span>';
+  const ed='title="Double-clic pour modifier"';
+  return `<tr data-id="${esc(t.id)}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+
+   (o.sel?`<td class="c"><input type="checkbox" data-sel ${sl?'checked':''} aria-label="Sélectionner la ligne"></td>`:'')+
+   `<td class="c"><input type="checkbox" data-pt ${t.p?'checked':''} aria-label="Pointer l’opération"></td><td data-f="date" ${ed}>${fdate(t.date)}${fut?' <span class="fb">à venir</span>':''}</td>`+
    (o.acc?`<td><span class="acc-tag" style="--c:${a?accCol(a):'var(--mute)'}"><i></i>${esc(a?a.name:'?')}</span></td>`:'')+
-   `<td>${ti?esc(ti.name):'<span class="hint">—</span>'}${t.note?`<span class="nt">${esc(t.note)}</span>`:''}</td>`+
-   `<td>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}${s?' › '+esc(s.name):''}`:'<span class="hint">—</span>'}</td>`+
-   `<td>${esc(t.pay||'')}${t.chq?' n° '+esc(t.chq):''}</td><td class="r a ${t.v<0?'neg':'pos'}">${sg(t.v)}</td>`+
+   `<td ${t.xf?'':`data-f="tier" ${ed}`}>${ti?esc(ti.name):'<span class="hint">—</span>'}${t.note?`<span class="nt">${esc(t.note)}</span>`:''}</td>`+
+   `<td ${t.xf?'':`data-f="cat" ${ed}`}>${cc}</td>`+
+   `<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq?' n° '+esc(t.chq):''}${!t.pay&&!t.chq?'<span class="hint">—</span>':''}</td><td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`+
    (o.bal&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:o.bal?'<td></td>':'')+
    `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-du title="Dupliquer" aria-label="Dupliquer">⧉</button><button data-de title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`;
 }
 function opsTable(L,o){
-  return `<table class="ot"><thead><tr><th class="c">Pointé</th><th>Date</th>${o.acc?'<th>Compte</th>':''}<th>Tiers / note</th><th>Catégorie</th><th>Paiement</th><th class="r">Montant</th>${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?L.slice(0,MAXR).map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="9">${o.empty}</td></tr>`}</tbody></table>`+
+  const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;
+  const th=(k,l,cls='')=>o.sort?`<th class="sortable ${cls}" data-sort="${k}" aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}</th>`:`<th class="${cls}">${l}</th>`;
+  const shown=L.slice(0,MAXR),allSel=o.sel&&shown.length&&shown.every(t=>SEL.has(t.id));
+  return `<table class="ot"><thead><tr>${o.sel?`<th class="c"><input type="checkbox" data-selall ${allSel?'checked':''} aria-label="Tout sélectionner"></th>`:''}<th class="c">Pointé</th>${th('date','Date')}${o.acc?th('acc','Compte'):''}${th('tier','Tiers / note')}${th('cat','Catégorie')}${th('pay','Paiement')}${th('amt','Montant','r')}${o.bal?'<th class="r">Solde</th>':''}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="10">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumLine(L){
@@ -794,16 +931,86 @@ function sumLine(L){
 }
 function drawOps(){
   const{L,bm}=listOps();VIS=L;
+  const all=new Set(S.tx.map(t=>t.id));SEL.forEach(i=>{if(!all.has(i))SEL.delete(i)});
   $('#fsum').innerHTML=sumLine(L);
   $('#tw').classList.toggle('dense',!!cfg.acc.dense);
-  $('#tw').innerHTML=opsTable(L,{acc:!A.acc,bal:!!A.acc,bm,empty:S.tx.length?'Aucune opération ne correspond aux filtres.':'Aucune opération pour le moment. Saisissez la première dans le formulaire ci-dessus.'});
+  $('#tw').innerHTML=opsTable(L,{acc:!A.acc,bal:!!A.acc,bm,sel:true,sort:true,empty:S.tx.length?'Aucune opération ne correspond aux filtres.':'Aucune opération pour le moment. Saisissez la première dans le formulaire ci-dessus.'});
   $('#cnt').textContent=S.tx.length+' opération(s) au total';
+  drawBulk();
+}
+function drawBulk(){
+  const el=$('#bulk');if(!el)return;
+  if(!SEL.size){el.hidden=true;el.innerHTML='';return}
+  el.hidden=false;
+  el.innerHTML=`<b>${SEL.size}</b> sélectionnée(s)<button class="btn sm" data-b="pt">Pointer</button><button class="btn sm" data-b="up">Dépointer</button><button class="btn sm" data-b="cat">Changer de catégorie…</button><button class="btn sm danger" data-b="del">Supprimer</button><button class="btn sm" data-b="clr">Tout désélectionner</button>`;
+}
+async function bulkAct(e){
+  const b=e.target.closest('[data-b]');if(!b||!SEL.size)return;
+  const k=b.dataset.b,ids=new Set(SEL);
+  if(k==='clr'){SEL.clear();drawOps();return}
+  if(k==='pt'||k==='up'){const s=snap(),on=k==='pt';S.tx.forEach(t=>{if(ids.has(t.id))t.p=on});save();afterData();toast(ids.size+' opération(s) '+(on?'pointée(s)':'dépointée(s)')+'.',s);return}
+  if(k==='cat'){
+    const r=await dlg('Changer de catégorie',`<label>Nouvelle catégorie<select id="bc">${S.cats.map(c=>opt(c.id,c.name)).join('')}</select></label><p class="hint" style="margin:0">Le sens (dépense ou revenu) des opérations ne change pas. Les virements sont ignorés.</p>`,{ok:'Appliquer',get:o=>o.querySelector('#bc').value||false});
+    if(!r)return;const s=snap();let n=0;S.tx.forEach(t=>{if(ids.has(t.id)&&!t.xf){t.cat=r;t.sub='';n++}});
+    save();afterData();toast(n+' opération(s) modifiée(s).',s);return;
+  }
+  if(k==='del'){
+    const xs=new Set();S.tx.forEach(t=>{if(ids.has(t.id)&&t.xf)xs.add(t.xf)});
+    const n=S.tx.filter(t=>ids.has(t.id)||(t.xf&&xs.has(t.xf))).length;
+    const ok=await confirmD('Supprimer la sélection',`Supprimer <b>${n}</b> écriture(s)${xs.size?' (les deux écritures de chaque virement sélectionné)':''} ?`,'Supprimer');
+    if(!ok)return;const s=snap();S.tx=S.tx.filter(t=>!(ids.has(t.id)||(t.xf&&xs.has(t.xf))));SEL.clear();save();afterData();toast(n+' écriture(s) supprimée(s).',s);
+  }
+}
+/* Édition directe d’une cellule (double-clic) */
+function cellEdit(td,t){
+  const f=td.dataset.f;let el;
+  if(t.xf&&(f==='tier'||f==='cat'))return;
+  if(f==='date'){el=document.createElement('input');el.type='date';el.value=t.date}
+  else if(f==='amt'){el=document.createElement('input');el.inputMode='decimal';el.value=String(Math.abs(t.v)).replace('.',',')}
+  else{
+    el=document.createElement('select');
+    if(f==='tier'){el.innerHTML=opt('','— aucun —')+S.tiers.slice().sort(byName).map(x=>opt(x.id,x.name)).join('');el.value=t.tier||''}
+    else if(f==='cat'){el.innerHTML=opt('','—')+S.cats.map(c=>opt(c.id,c.name)+c.subs.map(s=>opt(c.id+'|'+s.id,'   › '+s.name)).join('')).join('');el.value=t.cat?(t.cat+(t.sub?'|'+t.sub:'')):''}
+    else{el.innerHTML=opt('','—')+PAYS.map(p=>opt(p,p)).join('');el.value=t.pay||''}
+  }
+  el.className='cin';el.setAttribute('aria-label','Modifier');
+  td.textContent='';td.append(el);el.focus();
+  let done=false;
+  const fin=ok=>{
+    if(done)return;done=true;
+    if(!ok){afterData();return}
+    const v=el.value,s=snap(),ls=legs(t);
+    if(f==='date'){if(!v){afterData();return}ls.forEach(x=>x.date=v)}
+    else if(f==='amt'){const a=Math.abs(num(v));if(!(a>0)){afterData();return}const sgn=t.v<0?-1:1;ls.forEach(x=>{x.v=x===t?sgn*a:-sgn*a})}
+    else if(f==='tier')t.tier=v;
+    else if(f==='cat'){const[c,sb]=v.split('|');t.cat=c;t.sub=sb||''}
+    else{t.pay=v;if(v!=='Chèque')t.chq=''}
+    save();afterData();toast('Opération modifiée.',s);
+  };
+  el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}};
+  el.onblur=()=>fin(true);
+  if(el.tagName==='SELECT')el.onchange=()=>fin(true);
 }
 /* Clics dans un tableau d’opérations (registre et résultats) */
 function bindOps(root,vis){
+  root.ondblclick=e=>{
+    const td=e.target.closest('td[data-f]');if(!td||e.target.closest('input,select,button'))return;
+    const t=S.tx.find(x=>x.id===td.parentNode.dataset.id);if(t)cellEdit(td,t);
+  };
   root.onclick=async e=>{
+    const th=e.target.closest('th[data-sort]');
+    if(th){const k=th.dataset.sort;A.sort=A.sort.k===k?{k,d:-A.sort.d}:{k,d:(k==='date'||k==='amt')?-1:1};drawOps();return}
+    if(e.target.matches('[data-selall]')){const on=e.target.checked;vis().slice(0,MAXR).forEach(t=>on?SEL.add(t.id):SEL.delete(t.id));drawOps();return}
     const tr=e.target.closest('tr[data-id]');if(!tr)return;
     const id=tr.dataset.id,t=S.tx.find(x=>x.id===id);if(!t)return;
+    if(e.target.matches('[data-sel]')){
+      const on=e.target.checked;
+      if(e.shiftKey&&LASTSEL&&LASTSEL!==id){
+        const ids=vis().map(x=>x.id),i=ids.indexOf(LASTSEL),j=ids.indexOf(id);
+        if(i>=0&&j>=0)ids.slice(Math.min(i,j),Math.max(i,j)+1).forEach(x=>on?SEL.add(x):SEL.delete(x));else on?SEL.add(id):SEL.delete(id);
+      }else on?SEL.add(id):SEL.delete(id);
+      LASTSEL=id;drawOps();return;
+    }
     if(e.target.matches('[data-pt]')){
       const on=e.target.checked;
       if(e.shiftKey&&LASTPT&&LASTPT!==id){
@@ -813,13 +1020,23 @@ function bindOps(root,vis){
       LASTPT=id;save();afterData();return;
     }
     if(e.target.closest('[data-ed]')){A.edit=id;A.acc=t.acc;if(cur==='comptes'){loadEdit();drawChips();drawBal();drawOps()}else go('comptes')}
-    else if(e.target.closest('[data-du]')){const s=snap();S.tx.push({...t,id:uid(),p:false,date:today()});save();afterData();toast('Opération dupliquée à la date du jour.',s)}
+    else if(e.target.closest('[data-du]')){
+      const s=snap(),xn=uid();legs(t).forEach(x=>{const c={...x,id:uid(),p:false,date:today()};if(x.xf)c.xf=xn;S.tx.push(c)});
+      save();afterData();toast((t.xf?'Virement dupliqué':'Opération dupliquée')+' à la date du jour.',s);
+    }
     else if(e.target.closest('[data-de]')){
-      const ok=await confirmD('Supprimer l’opération',`Supprimer l’opération du <b>${fdate(t.date)}</b> de <b>${esc(sg(t.v))}</b> ?`,'Supprimer');
-      if(!ok)return;const s=snap();S.tx=S.tx.filter(x=>x.id!==id);save();afterData();toast('Opération supprimée.',s);
+      const ok=await confirmD(t.xf?'Supprimer le virement':'Supprimer l’opération',t.xf?`Supprimer ce virement de <b>${esc(eur(Math.abs(t.v)))}</b> du <b>${fdate(t.date)}</b> ? Les <b>deux écritures</b> liées seront supprimées.`:`Supprimer l’opération du <b>${fdate(t.date)}</b> de <b>${esc(sg(t.v))}</b> ?`,'Supprimer');
+      if(!ok)return;const s=snap(),xf=t.xf;S.tx=S.tx.filter(x=>x.id!==id&&!(xf&&x.xf===xf));save();afterData();toast(xf?'Virement supprimé.':'Opération supprimée.',s);
     }
   };
 }
+/* Touche N : nouvelle opération */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='n'||e.ctrlKey||e.metaKey||e.altKey||cur!=='comptes'||!$('#of')||document.querySelector('.ov.show'))return;
+  const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;
+  e.preventDefault();if(cfg.acc.fold){cfg.acc.fold=false;saveCfg();applyFold()}
+  $('#of').scrollIntoView({block:'nearest'});$('#oamt').focus();
+});
 
 /* =====================================================================
    RECHERCHE (rapide et ciblée)
