@@ -35,9 +35,14 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* Barre latérale */
 .side{position:relative;width:var(--sw);min-width:200px;max-width:520px;background:var(--side);color:var(--side-text);
   display:flex;flex-direction:column;height:100%;flex:none;z-index:20}
-.brand{display:flex;gap:10px;align-items:center;padding:20px 18px 18px}
-.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
-.brand h1{font-size:15px;line-height:1.25;margin:0;color:#fff;font-weight:650;letter-spacing:.1px}
+.brand{display:flex;gap:13px;align-items:center;padding:22px 18px;background:var(--side-2);border-bottom:1px solid var(--side-line)}
+.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.logo svg{width:22px;height:22px}
+.bt{min-width:0;line-height:1.2}
+.brand h1{margin:0;font-size:17px;color:#fff;letter-spacing:.1px}
+.brand h1 b{display:block;font-weight:700}
+.brand h1 span{display:block;font-weight:400;color:var(--side-text)}
+.bsub{display:block;margin-top:5px;font-size:12px;color:var(--side-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .search{display:flex;gap:6px;margin:0 14px;padding:16px 0 12px;border-top:1px solid var(--side-line)}
 .sbox{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--side-2);border:1px solid var(--side-line);border-radius:9px;padding:0 10px}
 .sbox:focus-within{border-color:var(--accent)}
@@ -107,7 +112,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .tg:checked::after{transform:translateX(16px)}
 .tg:disabled{opacity:.4;cursor:not-allowed}
 @media (max-width:760px){.set{flex-direction:column;gap:14px}.ssub{width:100%;flex-direction:row;overflow-x:auto}.sbtn{white-space:nowrap}}
-.dashw{margin:0 14px;padding:12px 0 14px;border-top:1px solid var(--side-line)}
+.dashw{margin:0 14px;padding:14px 0}
 .dashw .item{margin:0}
 /* Zone principale */
 .main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
@@ -164,7 +169,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
   <aside class="side" id="side">
     <div class="brand">
       <div class="logo" id="logo"></div>
-      <h1>Mes comptes<br>&amp; mon Budget</h1>
+      <div class="bt"><h1><b id="bn1"></b><span id="bn2"></span></h1><small class="bsub" id="bsub"></small></div>
     </div>
     <div class="dashw" id="dashw"></div>
     <div class="search">
@@ -255,6 +260,9 @@ const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
+/* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial'};
+$('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
 /* Menu */
