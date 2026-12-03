@@ -562,8 +562,8 @@ const setW=w=>document.documentElement.style.setProperty('--sw',Math.min(520,Mat
 const sw=parseInt(store.get('sidebarW'));if(sw)setW(sw);
 grip.addEventListener('pointerdown',e=>{
   grip.setPointerCapture(e.pointerId);grip.classList.add('drag');document.body.style.userSelect='none';
-  const mv=ev=>setW(ev.clientX-side.getBoundingClientRect().left);
-  const up=()=>{grip.classList.remove('drag');document.body.style.userSelect='';grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);store.set('sidebarW',parseInt(side.getBoundingClientRect().width))};
+  const mv=ev=>setW((ev.clientX-side.getBoundingClientRect().left)/(ZOOM||1));
+  const up=()=>{grip.classList.remove('drag');document.body.style.userSelect='';grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);store.set('sidebarW',parseInt(side.getBoundingClientRect().width/(ZOOM||1)))};
   grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up);
 });
 $('#menu').onclick=()=>side.classList.toggle('open');
@@ -637,7 +637,7 @@ $('#nav').addEventListener('pointerdown',e=>{
   const pair=ex[i-1]+ex[i],a0=ex[i-1],y0=e.clientY;
   const set=()=>{const t=ex.reduce((a,b)=>a+b,0)||1;s.forEach((x,j)=>x.style.flexGrow=ex[j]/t*1000+0.001);return t};
   set();h.setPointerCapture(e.pointerId);h.classList.add('drag');
-  const mv=ev=>{const a=Math.min(pair,Math.max(0,a0+ev.clientY-y0));ex[i-1]=a;ex[i]=pair-a;set()};
+  const mv=ev=>{const a=Math.min(pair,Math.max(0,a0+(ev.clientY-y0)/(ZOOM||1)));ex[i-1]=a;ex[i]=pair-a;set()};
   const up=()=>{h.classList.remove('drag');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);const t=set();s.forEach((x,j)=>cfg.w[x.dataset.k]=ex[j]/t);saveCfg()};
   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);
 });
@@ -840,7 +840,7 @@ function accMenu(a,x,y){
   m.innerHTML=`<div class="cm-t">${esc(a.name)}</div>`+it('edit','Modifier le compte…')+it('left','Déplacer à gauche',i<=0)+it('right','Déplacer à droite',i<0||i>=v.length-1)+it('arch',a.arch?'Réactiver le compte':'Archiver le compte')+'<div class="cm-s"></div>'+it('del','Supprimer le compte…',false,'cm-d');
   document.body.append(m);
   const r=m.getBoundingClientRect();
-  m.style.left=Math.max(8,Math.min(x,innerWidth-r.width-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-r.height-8))+'px';
+  {const z=ZOOM||1;m.style.left=Math.max(8,Math.min(x,innerWidth-r.width-8))/z+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-r.height-8))/z+'px'}
   const off=()=>{closeMenu();document.removeEventListener('mousedown',away,true);document.removeEventListener('keydown',esc2,true);removeEventListener('resize',off);removeEventListener('blur',off)};
   const away=e=>{if(!m.contains(e.target))off()},esc2=e=>{if(e.key==='Escape'){e.stopPropagation();off()}};
   document.addEventListener('mousedown',away,true);document.addEventListener('keydown',esc2,true);addEventListener('resize',off);addEventListener('blur',off);
