@@ -353,13 +353,14 @@ input[type=file]{max-width:100%}
 .ac .n{font-size:12.5px;color:var(--mute);font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .ac .s{font-size:12px;color:var(--mute);margin-top:1px}.ac .s .ok{font-style:normal;color:var(--pos);font-weight:700}
-.ac .n{display:flex;align-items:center;gap:8px;overflow:visible}.ac .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ac .lg{width:22px;height:22px;flex:none;border-radius:6px;object-fit:contain;background:#fff;border:1px solid var(--line)}
-.ac .lg.mono{display:grid;place-items:center;border:0;color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.ac .n{display:flex;align-items:center;gap:14px;overflow:visible}.ac .nm{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+.ac .lg{width:40px;height:40px;flex:none;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.ac .lg.mono{display:grid;place-items:center;border:0;color:#fff;font-style:normal;font-size:17px;font-weight:700}
 .strip .sn img.lg{width:20px;height:20px;border-radius:5px;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .lgrow{display:flex;gap:14px;align-items:center}
 .lgp{width:64px;height:64px;flex:none;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;background:#fff;overflow:hidden}
 .lgp img{max-width:100%;max-height:100%;object-fit:contain}.lgp em{font-style:normal;font-size:11px;color:#94a3b8}
+.ac .s.eom{color:var(--mute);margin-top:2px}.ac .s.eom b{color:var(--text);font-weight:650}
 .ac .od{font-style:normal;flex:none;padding:0 7px;border-radius:99px;background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg);font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
 .ac.add{flex:0 0 auto;padding-left:14px;padding-right:14px}
 .ac:hover{border-color:var(--c)}
@@ -729,9 +730,10 @@ const visAcc=()=>S.acc.filter(a=>!a.arch||A.showArch||A.acc===a.id);
 const formAccs=x=>S.acc.filter(a=>!a.arch||a.id===x);
 function totals(accId){
   const as=accId?S.acc.filter(a=>a.id===accId):visAcc(),ids=new Set(as.map(a=>a.id)),td=today();
-  let open=0,p=0,cur=0,u=0,all=0,n=0,un=0,fut=0;as.forEach(a=>open+=a.open);
-  S.tx.forEach(t=>{if(!ids.has(t.acc))return;n++;all+=t.v;if(t.date<=td)cur+=t.v;else fut++;if(t.p)p+=t.v;else if(t.date<=td){u+=t.v;un++}});
-  return{cur:open+cur,pt:open+p,u,all:open+all,n,un,fut};
+  const nw=new Date(),eo=nw.getFullYear()+'-'+String(nw.getMonth()+1).padStart(2,'0')+'-'+String(new Date(nw.getFullYear(),nw.getMonth()+1,0).getDate()).padStart(2,'0');
+  let open=0,p=0,cur=0,u=0,all=0,n=0,un=0,fut=0,em=0;as.forEach(a=>open+=a.open);
+  S.tx.forEach(t=>{if(!ids.has(t.acc))return;n++;all+=t.v;if(t.date<=eo)em+=t.v;if(t.date<=td)cur+=t.v;else fut++;if(t.p)p+=t.v;else if(t.date<=td){u+=t.v;un++}});
+  return{cur:open+cur,pt:open+p,u,all:open+all,n,un,fut,eom:open+em};
 }
 function perRange(){
   const n=new Date(),y=n.getFullYear(),m=n.getMonth(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -911,7 +913,7 @@ function refreshAcc(){
 function drawChips(){
   const na=S.acc.filter(a=>a.arch).length,tt=totals('');
   const lgo=(a,c)=>a&&a.logo?`<img class="lg" src="${esc(a.logo)}" alt="">`:(a?`<i class="lg mono" style="background:${c}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`:'');
-  const card=(id,name,t,c,cls,a)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${t.cur<-0.004?'<em class="od">Découvert</em>':''}</span><span class="v${t.cur<-0.004?' neg':''}">${eur(t.cur)}</span><span class="s">${t.un?`${t.un} à pointer · ${sg(t.u)}`:'<i class="ok">✓</i> Tout pointé'}</span></button>`;
+  const card=(id,name,t,c,cls,a)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${t.cur<-0.004?'<em class="od">Découvert</em>':''}</span><span class="v${t.cur<-0.004?' neg':''}">${eur(t.cur)}</span><span class="s eom">Fin de mois <b class="${t.eom<-0.004?'neg':''}">${eur(t.eom)}</b></span><span class="s">${t.un?`${t.un} à pointer · ${sg(t.u)}`:'<i class="ok">✓</i> Tout pointé'}</span></button>`;
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
   $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+
