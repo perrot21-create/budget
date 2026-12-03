@@ -215,8 +215,8 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .af label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mute);font-weight:600;min-width:0}
 .af input,.af select,.form1 input,.form1 select,.fadv select,.fbar input[type=search]{width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-weight:400}
 .af input:focus,.af select:focus,.form1 input:focus,.fadv select:focus,.fbar input[type=search]:focus{border-color:var(--accent);outline:0}
-.f-d,.f-m,.f-s,.f-q{grid-column:span 2}.f-t,.f-c,.f-k,.f-p{grid-column:span 3}.f-n{grid-column:span 5}
-.f-act{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.f-d,.f-m,.f-s,.f-q{grid-column:span 2}.f-t,.f-c,.f-k,.f-p{grid-column:span 3}.f-n{grid-column:span 4}
+.f-act{grid-column:span 3;display:flex;gap:8px;align-items:end;justify-content:flex-end}
 .f-act .sp{flex:1}
 .ptg{height:38px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;font-weight:600}
 .ptg.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
@@ -308,6 +308,45 @@ input[type=file]{max-width:100%}
 .cmenu .cm-d{color:var(--neg)}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.2em;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 #aact{flex:1;justify-content:flex-end}#aact .hint{text-align:right;white-space:nowrap}
+.lhead .sp{flex:1}.lhead .ptg{height:32px;padding:0 14px}.lhead .kseg{margin-left:6px}
+.lhead .hint.fk{white-space:nowrap}
+@media (max-width:1180px){.hint.fk{display:none}}
+/* Onglet Comptes : la page ne défile pas, seul le registre défile */
+@media (min-width:761px){
+ .view.fit{overflow:auto;display:flex;flex-direction:column;padding:16px 24px}
+ .view.fit>.page{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column}
+ .view.fit>.page>.panel{flex:none;padding:14px 18px;margin-bottom:12px}
+ .view.fit>.page>.panel:last-child{flex:1 1 0;min-height:300px;display:flex;flex-direction:column;margin-bottom:0}
+ .view.fit>.page>.panel:last-child>*{flex:none}
+ .view.fit>.page>.panel:last-child>#tw{flex:1 1 0;min-height:0;overflow:auto}
+ .view.fit .ot thead th{position:sticky;top:0;z-index:2}
+ .view.fit .lhead{margin-bottom:10px;flex-wrap:nowrap}
+ .view.fit .bals{gap:10px}
+ .view.fit .bal{padding:8px 14px}.view.fit .bal .v{font-size:21px;margin-top:0}.view.fit .bal .s{font-size:11.5px}
+ .view.fit .rec{margin-top:10px;padding-top:10px}.view.fit .rec input{height:34px}.view.fit #rres{padding-bottom:6px}
+ .view.fit .af{gap:8px 12px}.view.fit .af input,.view.fit .af select{height:34px}
+ .view.fit .fbar{margin-bottom:8px}.view.fit .fadv{margin-bottom:6px}.view.fit .fsum{margin:2px 0 8px}
+}
+.lhead .fsum{margin:0 0 0 14px}
+.lhead h3,.ptg,.kseg button,.lhead .btn{white-space:nowrap}.kseg{flex-wrap:nowrap}
+.fbar select,.fbar input[type=date]{flex:1 1 170px;min-width:130px;width:auto;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.fbar input[type=search]{min-width:160px}
+@media (max-width:1380px){.hint.fk{display:none}}
+@media (min-width:761px){
+ .view.fit>.page>.panel:last-child{min-height:230px}
+ .view.fit .ot td{padding-top:6px;padding-bottom:6px}
+ .view.fit .rec{flex-direction:row;align-items:center;gap:12px;flex-wrap:nowrap}
+ .view.fit .rec label{flex-direction:row;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+ .view.fit .rec input{width:150px}.view.fit #rres{padding:0;min-width:0}
+ .view.fit .fbar select,.view.fit .fbar input[type=search],.view.fit .fbar .chip{height:34px}
+}
+@media (min-width:761px) and (max-height:960px){.view.fit .bal .s{display:none}.view.fit .bal{padding:7px 14px}}
+@media (min-width:761px){
+ .view.fit>.page>.panel:last-child{min-height:160px}
+ .view.fit .achip{height:30px;padding:0 12px;font-size:13px}
+ .view.fit .chips{gap:6px}
+ .view.fit #rres{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -424,6 +463,7 @@ function go(id){
   if(id==='recherche'&&cur!=='recherche')prevTab=cur;
   cur=id;markOn();
   $('#title').textContent=TITLES[id];
+  $('#view').classList.toggle('fit',id==='comptes');
   if(id==='reglages')$('#view').innerHTML=settingsView2();
   else if(VIEWS[id])VIEWS[id]();
   else $('#view').innerHTML=`<div class="empty"><div class="ic">${P[ICON[id]||'dash']}</div><strong>Aucune donnée pour le moment</strong>Cet onglet est vide : ${TITLES[id].toLowerCase()} apparaîtra ici.</div>`;
@@ -710,9 +750,9 @@ function drawAcc(){
   }
   v.innerHTML=`<div class="page">
   <div class="panel"><div class="lhead"><div class="chips" id="chips"></div><div class="chips" id="aact"></div></div><div class="bals" id="bals"></div><div class="rec" id="rec" hidden></div></div>
-  <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
+  <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint">Entrée : enregistrer · Échap : annuler · N : nouvelle opération</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
    <div id="fbody"><form id="of" class="af" novalidate>
-    <div class="f-kind"><div class="kseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div></div>
+    
     <label class="f f-d">Date<input type="date" id="odate"></label>
     <label class="f f-q" id="lacc"><span id="lacct">Compte</span><select id="oacc"></select></label>
     <label class="f f-t" id="lto" hidden>Vers le compte<select id="oto"></select></label>
@@ -723,13 +763,11 @@ function drawAcc(){
     <label class="f f-t">Moyen de paiement<select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
     <label class="f f-q" id="lchq" hidden>N° de chèque<input id="ochq" autocomplete="off"></label>
     <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
-    <div class="f-act"><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><span class="sp"></span><button type="button" class="btn" id="ocancel" hidden>Annuler la modification</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
-   </form>
-   <p class="hint fh">Entrée : enregistrer · Échap : annuler la modification · touche N : nouvelle opération · double-clic dans le registre : modifier une cellule · Ctrl+clic : sélectionner des lignes.</p></div></div>
-  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="hint" id="cnt"></span></div>
-   <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></div>
-   <div class="fadv"><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
-   <div class="fsum" id="fsum"></div><div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
+    <div class="f-act"><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
+   </form></div></div>
+  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><span class="hint fk">Clic droit sur un compte : options · Double-clic : modifier une cellule · Ctrl+clic : sélectionner des lignes</span><span id="cnt" hidden></span></div>
+   <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
+   <div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
   $('#chips').onclick=e=>{
     if(LPD){LPD=false;return}
@@ -795,7 +833,7 @@ function drawAcc(){
   bindOps($('#tw'),()=>VIS);
   refreshAcc();resetForm();applyFold();if(A.edit)loadEdit();
 }
-function applyFold(){const f=!!cfg.acc.fold;$('#fbody').hidden=f;$('#ffold').textContent=f?'Déplier':'Réduire';$('#ffold').setAttribute('aria-expanded',String(!f))}
+function applyFold(){const f=!!cfg.acc.fold;$('#fkseg').hidden=f;$('#opt').hidden=f;$('#fhint').hidden=f;$('#fbody').hidden=f;$('#ffold').textContent=f?'Déplier':'Réduire';$('#ffold').setAttribute('aria-expanded',String(!f))}
 function refreshAcc(){
   if(cur!=='comptes')return;
   if(!S.acc.length||!$('#chips')){drawAcc();return}
@@ -808,7 +846,7 @@ function drawChips(){
     visAcc().map(a=>`<button class="achip${A.acc===a.id?' on':''}${a.arch?' arch':''}" style="--c:${accCol(a)}" title="Clic droit : options du compte" data-acc="${esc(a.id)}"><i></i>${esc(a.name)}${a.arch?' (archivé)':''}</button>`).join('')+
     `<button class="achip add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="achip add${A.showArch?' sw':''}" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
-  $('#aact').innerHTML='<span class="hint">Clic droit sur un compte : options</span>';
+  $('#aact').innerHTML='';
 }
 const bcard=(l,v,c,s)=>`<div class="bal"><div class="lb">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
 function drawBal(){
@@ -824,7 +862,7 @@ function drawRec(){
   const a=accOf(A.acc),el=$('#rec');
   if(!a){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
-  el.innerHTML=`<label>Rapprochement bancaire : solde indiqué sur mon relevé<input id="rin" inputmode="decimal" placeholder="Ex. 1 250,00" value="${a.stmt!=null?String(a.stmt).replace('.',','):''}"></label><div id="rres" role="status"></div>`;
+  el.innerHTML=`<label>Rapprochement : solde de mon relevé<input id="rin" inputmode="decimal" placeholder="Ex. 1 250,00" value="${a.stmt!=null?String(a.stmt).replace('.',','):''}"></label><div id="rres" role="status"></div>`;
   $('#rin').oninput=e=>{const x=num(e.target.value);if(isNaN(x))delete a.stmt;else a.stmt=x;save();recRes()};
   recRes();
 }
@@ -832,8 +870,8 @@ function recRes(){
   const a=accOf(A.acc),r=$('#rres');if(!r||!a)return;
   if(a.stmt==null){r.className='';r.textContent='Saisissez le solde de votre relevé pour calculer l’écart avec le solde pointé.';return}
   const d=a.stmt-totals(a.id).pt;
-  if(Math.abs(d)<0.005){r.className='ok';r.textContent='✓ Compte rapproché : le solde pointé correspond au relevé.'}
-  else{r.className='ko';r.textContent='Écart de '+sg(d)+' avec le relevé : vérifiez les opérations à pointer ou une saisie manquante.'}
+  if(Math.abs(d)<0.005){r.className='ok';r.textContent='✓ Compte rapproché';r.title='Le solde pointé correspond au relevé.'}
+  else{r.className='ko';r.textContent='Écart de '+sg(d)+' avec le relevé';r.title='Vérifiez les opérations à pointer ou une saisie manquante.'}
 }
 function fillForm(){
   fillSel($('#oacc'),formAccs($('#oacc').value).map(a=>opt(a.id,a.name)).join(''));
