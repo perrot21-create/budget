@@ -279,6 +279,26 @@ input[type=file]{max-width:100%}
   .form,.form fieldset{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Harmonisation barre latérale / contenu ===== */
+:root{--bg:#eef1f6;--text:#1b2433;--mute:#64748b;--line:#d6dde9;--sel:#2f3f5c;--shadow:0 1px 2px rgba(27,36,51,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sel:#2c3d5a;--shadow:none}}
+:root[data-theme="dark"]{--sel:#2c3d5a;--shadow:none}
+.top{height:var(--bh,64px);padding:0 28px;background:var(--side-2);border-bottom:1px solid var(--side-line)}
+.top h2{color:#fff;letter-spacing:.1px}
+.menu{background:transparent;border-color:var(--side-line);color:#fff}
+.panel,.card,.empty{box-shadow:none;border-radius:12px}
+.modal,.abox{box-shadow:0 12px 36px rgba(10,16,28,.3)}
+.panel h3,.card h3{letter-spacing:.1px}
+.ot th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;background:color-mix(in srgb,var(--side) 5%,var(--panel))}
+.ot th:first-child{border-top-left-radius:8px}.ot th:last-child{border-top-right-radius:8px}
+.bal{background:color-mix(in srgb,var(--side) 4%,var(--panel));border:1px solid var(--line);border-left:3px solid var(--accent)}
+.bal .lb{text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:600}
+.achip{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.achip.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.achip.on i{background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+.kseg button.on,.seg button.on{background:var(--sel);color:#fff}
+.lhead h3{font-size:15px}
+@media (max-width:760px){.top{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -1133,6 +1153,9 @@ function drawSav(){
 }
 const VIEWS={comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
+/* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
+{const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
+ sync();addEventListener('resize',sync);if(window.ResizeObserver)new ResizeObserver(sync).observe(br)}
 renderNav();
 renderProf();if(REQUIRE_LOGIN&&!user)showAuth('in');
 
