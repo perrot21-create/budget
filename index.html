@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -34,7 +35,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* Barre latérale */
 .side{position:relative;width:var(--sw);min-width:200px;max-width:520px;background:var(--side);color:var(--side-text);
   display:flex;flex-direction:column;height:100%;flex:none;z-index:20}
-.brand{display:flex;gap:10px;align-items:center;padding:20px 18px 26px}
+.brand{display:flex;gap:10px;align-items:center;padding:20px 18px 18px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
 .brand h1{font-size:15px;line-height:1.25;margin:0;color:#fff;font-weight:650;letter-spacing:.1px}
 .search{display:flex;gap:6px;margin:0 14px;padding:16px 0 12px;border-top:1px solid var(--side-line)}
@@ -106,6 +107,8 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .tg:checked::after{transform:translateX(16px)}
 .tg:disabled{opacity:.4;cursor:not-allowed}
 @media (max-width:760px){.set{flex-direction:column;gap:14px}.ssub{width:100%;flex-direction:row;overflow-x:auto}.sbtn{white-space:nowrap}}
+.dashw{padding:0 14px 14px}
+.dashw .item{margin:0}
 /* Zone principale */
 .main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
 .top{display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -163,6 +166,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
       <div class="logo" id="logo"></div>
       <h1>Mes comptes<br>&amp; mon Budget</h1>
     </div>
+    <div class="dashw" id="dashw"></div>
     <div class="search">
       <div class="sbox"><span data-i="search"></span><input id="q" type="search" placeholder="Montant, tiers…" aria-label="Recherche"></div>
       <button class="ibtn" id="adv" title="Recherche ciblée" aria-label="Recherche ciblée"></button>
@@ -348,11 +352,12 @@ const saveCfg=()=>store.set('cfg',JSON.stringify(cfg));
 const vItems=b=>b.items.filter(i=>!cfg.hidden[i.id||'todo']);
 const bVis=b=>b.k==='dash'||(!cfg.hidden[b.k]&&vItems(b).length>0);
 const secs=()=>[...document.querySelectorAll('#nav .sec')];
-function markOn(){document.querySelectorAll('#nav .item').forEach(b=>b.classList.toggle('on',b.dataset.go===cur))}
+function markOn(){document.querySelectorAll('.side .item').forEach(b=>b.classList.toggle('on',b.dataset.go===cur))}
 function applyW(){const s=secs(),ok=s.every(e=>cfg.w[e.dataset.k]!=null);s.forEach(e=>e.style.flexGrow=ok?cfg.w[e.dataset.k]*1000+0.001:'')}
 function renderNav(){
   $('#nav').classList.toggle('edit',custom);
-  $('#nav').innerHTML=BL.filter(bVis).map((b,ix)=>`<div class='sec${ix?' g':''}' data-k='${b.k}'>${ix&&custom?`<div class='hd' title='Glisser pour redimensionner · double-clic : réinitialiser'></div>`:''}${ix?`<div class='grp'>${b.k}</div>`:''}${vItems(b).map(n=>n.todo?`<div class='todo'><span style='display:flex;gap:10px;align-items:center'>${P.check}Opérations non pointées</span><span class='badge' id='nb'>0</span></div>`:`<button class='item' data-go='${n.id}'>${P[n.i]}<span>${n.t}</span></button>`).join('')}</div>`).join('');
+  $('#nav').innerHTML=BL.filter(b=>b.k!=='dash'&&bVis(b)).map((b,ix)=>`<div class='sec g' data-k='${b.k}'>${ix&&custom?`<div class='hd' title='Glisser pour redimensionner · double-clic : réinitialiser'></div>`:''}<div class='grp'>${b.k}</div>${vItems(b).map(n=>n.todo?`<div class='todo'><span style='display:flex;gap:10px;align-items:center'>${P.check}Opérations non pointées</span><span class='badge' id='nb'>0</span></div>`:`<button class='item' data-go='${n.id}'>${P[n.i]}<span>${n.t}</span></button>`).join('')}</div>`).join('');
+  $('#dashw').innerHTML=`<button class='item' data-go='dashboard'>${P.dash}<span>Tableau de bord</span></button>`;
   applyW();markOn();
 }
 $('#nav').addEventListener('pointerdown',e=>{
@@ -396,3 +401,5 @@ go(location.hash.slice(1)||'dashboard');applyTheme(mode);
 </script>
 </body>
 </html>
+
+</body></html>
