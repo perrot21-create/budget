@@ -413,8 +413,7 @@ input[type=file]{max-width:100%}
 .ot .rz{position:absolute;right:0;top:0;bottom:0;width:9px;cursor:col-resize;z-index:3}
 .ot .rz::after{content:"";position:absolute;right:3px;top:24%;bottom:24%;width:1px;background:rgba(255,255,255,.4)}
 .ot .rz:hover::after{background:#fff;width:2px}
-.ot thead th:last-child .rz,.ot thead th:not([data-col]) .rz{display:none}
-.ot td+td{border-left:1px solid var(--rline)}.ot td.act{border-left:0}
+.ot td+td{border-left:1px solid var(--rline)}.ot td.act{text-align:right}
 .ot.fx{table-layout:fixed}
 .ot.fx td{overflow:hidden;text-overflow:ellipsis}.ot.fx td.nw{white-space:nowrap}
 body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
@@ -1149,15 +1148,15 @@ function row(t,o){
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
   o.cols=colOrder(o).show;
-  const cw=cfg.acc.cw||{},fx=o.sort&&o.cols.some(k=>cw[k]),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
+  const cw=cfg.acc.cw||{},fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
   const th=k=>{
     const l=o.x&&k==='tier'?'Tiers':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':'',dr=o.sort?' draggable="true" title="Glisser pour déplacer la colonne"':'';
     if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}${gr}</th>`;
     return `<th class="${cls}" data-col="${k}"${dr}>${l}${gr}</th>`;
   };
   const shown=L.slice(0,MAXR);
-  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||140}px">`).join('')}<col style="width:116px"></colgroup>`:'';
-  return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th></th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
+  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||140}px">`).join('')}<col data-col="act" style="width:${cw.act||116}px"></colgroup>`:'';
+  return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th data-col="act" class="actth">${gr}</th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumLine(L){
@@ -1244,7 +1243,7 @@ function bindOps(root,vis){
     }
     const col=tb.querySelector('col[data-col="'+k+'"]'),x0=e.clientX,w0=parseFloat(col.style.width)||th.offsetWidth;
     document.body.classList.add('rzing');
-    const mv=ev=>{const w=Math.max(44,Math.round(w0+(ev.clientX-x0)/(ZOOM||1)));col.style.width=w+'px';cfg.acc.cw[k]=w};
+    const mv=ev=>{const w=Math.max(k==='act'?112:44,Math.round(w0+(ev.clientX-x0)/(ZOOM||1)));col.style.width=w+'px';cfg.acc.cw[k]=w};
     const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.classList.remove('rzing');saveCfg();SUPCLICK=Date.now()};
     document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
   };
@@ -1256,7 +1255,7 @@ function bindOps(root,vis){
   root.ondragend=()=>{DRC=null;clr()};
   root.ondrop=e=>{
     const th=e.target.closest&&e.target.closest('th[data-col]');clr();if(!DRC||!th)return;e.preventDefault();
-    const from=DRC,to=th.dataset.col;DRC=null;if(from===to)return;
+    const from=DRC,to=th.dataset.col;DRC=null;if(from===to||to==='act'||from==='act')return;
     const orig=colOrder({acc:true,x:true,bal:true}).full,fi=orig.indexOf(from),ti=orig.indexOf(to),full=orig.filter(k=>k!==from),ix=full.indexOf(to);
     full.splice(fi<ti?ix+1:ix,0,from);
     cfg.acc.cols=full;saveCfg();if(cur==='recherche')drawRes();else drawOps();
