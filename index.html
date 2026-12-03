@@ -425,6 +425,21 @@ body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
 .search input,#q{font-size:15px}.foot .sync{font-size:14px}.prof strong{font-size:15px}.prof small,.pt small{font-size:12.5px}
 .sbt .item,.sbt .todo{font-size:14px}.sbt .grp{font-size:11px}.sbt .search input,.sbt #q{font-size:14px}.sbt .prof strong{font-size:14px}.sbt .bsub,.sbt .badge{font-size:12px}
 .sbt .item{padding:3px 10px;margin:0;gap:9px;line-height:1.2}.sbt .grp{margin-top:4px;padding-top:2px;padding-bottom:2px}
+/* Formulaire de saisie compact : 2 lignes, libellés dans les champs */
+#fhint{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;display:inline-grid;place-items:center;font-size:13px;cursor:help;flex:none}
+@media (min-width:1280px){
+.af{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.af label[hidden]{display:none}
+.af label.f{grid-column:auto!important;flex:1 1 0;gap:0;padding:5px 11px 3px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:11px;line-height:1.2;justify-content:center;min-width:0}
+.af label.f:focus-within{border-color:var(--accent)}
+.af label.f input,.af label.f select{border:0;background:transparent;height:24px;padding:0;font-size:14px;border-radius:0}
+.af label.f select{margin-left:-3px;width:calc(100% + 3px)}
+.af .f-d{flex:0 0 150px}.af .f-q{flex:0 0 120px}.af #lacc{flex:1 1 170px}.af .f-t{flex:1.2 1 160px}.af .f-c{flex:1.1 1 160px}.af .f-s{flex:1 1 150px}.af .f-n{flex:1.5 1 170px}
+.af #lchq{flex:0 0 100px}
+.af label.f.f-d{min-width:150px}.af label.f.f-q{min-width:120px}.af label.f#lacc,.af label.f.f-t,.af label.f.f-c,.af label.f.f-s,.af label.f.f-n{min-width:140px}
+.af .f-act{grid-column:auto;flex:none;align-items:stretch;margin-left:auto}.af .f-act .btn{height:auto;min-height:44px;white-space:nowrap;padding:0 18px}
+.view.fit .af label.f input,.view.fit .af label.f select{height:22px}
+}
 </style>
 </head>
 <body>
@@ -874,7 +889,7 @@ function drawAcc(){
   }
   v.innerHTML=`<div class="page">
   <div class="panel"><div class="acs" id="chips"></div><div class="strip" id="bals"></div></div>
-  <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint">Entrée : enregistrer · Échap : annuler · N : nouvelle opération</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
+  <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint" title="Entrée : enregistrer · Échap : annuler · N : nouvelle opération" tabindex="0">?</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
    <div id="fbody"><form id="of" class="af" novalidate>
     
     <label class="f f-d">Date<input type="date" id="odate"></label>
