@@ -349,16 +349,20 @@ input[type=file]{max-width:100%}
  .view.fit #rres{white-space:nowrap}
 }
 .acs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.ac{flex:1 1 150px;min-width:150px;max-width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--panel);cursor:pointer;color:var(--text)}
+.ac{flex:1 1 150px;min-width:140px;max-width:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--panel);cursor:pointer;color:var(--text)}
 .ac .n{font-size:12.5px;color:var(--mute);font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ac .s{font-size:12px;color:var(--mute);margin-top:1px}.ac .s .ok{font-style:normal;color:var(--pos);font-weight:700}
+.ac .n{display:flex;align-items:center;gap:8px;overflow:visible}.ac .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac .od{font-style:normal;flex:none;padding:0 7px;border-radius:99px;background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg);font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.ac.add{flex:0 0 auto;padding-left:14px;padding-right:14px}
 .ac:hover{border-color:var(--c)}
 .ac.on{box-shadow:0 6px 18px rgba(27,36,51,.16);border-color:var(--c);transform:translateY(-2px)}
 .ac.arch{opacity:.65}
 .ac.add{flex:0 0 auto;min-width:0;max-width:none;justify-content:center;align-items:center;border:2px dashed var(--line);border-top:2px dashed var(--line);color:var(--mute);font-weight:600;padding:10px 18px}
 .ac.add:hover{border-color:var(--accent);color:var(--accent)}
 .ac.mini{font-size:12.5px;font-weight:500;padding:6px 12px;align-self:center}
-.strip{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:var(--bg);border-radius:10px;color:var(--mute)}
+.strip{display:flex;gap:6px 24px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:9px 14px;background:var(--bg);border-radius:10px;color:var(--mute)}
 .strip b{color:var(--text)}.strip em{font-style:normal;font-size:12px}.strip>span{white-space:nowrap}
 .strip .sn{display:inline-flex;align-items:center;gap:8px;font-size:14px}.strip .sn i{width:9px;height:9px;border-radius:50%}
 .strip .sp{flex:1}.strip .btn{height:32px}
@@ -878,9 +882,11 @@ function refreshAcc(){
 }
 function drawChips(){
   const na=S.acc.filter(a=>a.arch).length,tt=totals('');
-  const card=(id,name,val,c,cls)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${esc(name)}</span><span class="v${val<-0.004?' neg':''}">${eur(val)}</span></button>`;
-  $('#chips').innerHTML=card('','Tous les comptes',tt.cur,'var(--accent)','')+
-    visAcc().map(a=>card(a.id,a.name+(a.arch?' (archivé)':''),totals(a.id).cur,accCol(a),a.arch?' arch':'')).join('')+
+  const card=(id,name,t,c,cls)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n"><span class="nm">${esc(name)}</span>${t.cur<-0.004?'<em class="od">Découvert</em>':''}</span><span class="v${t.cur<-0.004?' neg':''}">${eur(t.cur)}</span><span class="s">${t.un?`${t.un} à pointer · ${sg(t.u)}`:'<i class="ok">✓</i> Tout pointé'}</span></button>`;
+  const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
+  const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
+  $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+
+    visAcc().map(a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),a.arch?' arch':'')).join('')+
     `<button class="ac add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 }
@@ -890,7 +896,7 @@ function drawBal(){
   $('#bals').innerHTML=`<b class="sn"><i style="background:${a?accCol(a):'var(--accent)'}"></i>${a?esc(a.name):'Tous les comptes'}</b>`+
    `<span>Pointé <b>${eur(t.pt)}</b></span>`+
    `<span>À pointer <b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b> <em>(${t.un})</em></span>`+
-   `<span>Prévisionnel <b>${eur(t.all)}</b>${t.fut?` <em>(dont ${t.fut} à venir)</em>`:''}</span><span class="sp"></span>${rs}${a?'<button class="btn sm" id="brec">Rapprocher</button>':''}`;
+   `<span>Prévisionnel <b>${eur(t.all)}</b>${t.fut?` <em>(dont ${t.fut} à venir)</em>`:''}</span>${rs}${a?'<button class="btn sm" id="brec">Rapprocher</button>':''}`;
   const b=$('#brec');if(b)b.onclick=()=>recDlg(a);
 }
 async function recDlg(a){
