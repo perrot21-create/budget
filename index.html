@@ -681,6 +681,14 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .db-cyc text{font-weight:400;font-family:inherit}
 .db-ac{min-width:0}.db-ac .db-v{font-size:clamp(1.05rem,1.6vw,1.5rem);max-width:100%;overflow:hidden;text-overflow:ellipsis}.db-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .db-cyc text,.chc svg text{stroke:none!important;stroke-width:0}
+/* Cartes de comptes : infos intégrées, compte sélectionné bien visible (proposition C) */
+.panel .acs .ac:not(.add){background:color-mix(in srgb,var(--mute) 11%,var(--panel));border-color:color-mix(in srgb,var(--mute) 18%,var(--panel));border-top:4px solid color-mix(in srgb,var(--mute) 18%,var(--panel));transform:none;box-shadow:none;gap:1px}
+.panel .acs .ac.on:not(.add){background:var(--panel);border:2px solid var(--c);border-top-width:4px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 10px 24px rgba(0,0,0,.18);transform:translateY(-3px) scale(1.03);z-index:2;position:relative}
+.panel .acs .ac.on .v{color:var(--c)}.panel .acs .ac.on .v.neg{color:var(--neg)}
+.ac .s.l2{display:flex;justify-content:space-between;gap:8px;width:100%;font-size:12px;color:var(--mute)}.ac .s.l2 b{color:var(--text);font-weight:600}.ac .s.l2 b.neg{color:var(--neg)}.ac .s.l2 b.pos{color:var(--pos)}.ac .s.l2 em{font-style:normal;font-weight:400;color:var(--mute)}
+.ac .s.l3{font-size:11px;color:var(--mute);text-align:right;width:100%}
+.ac .rline{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:6px}.ac .rline .btn{margin-left:auto;cursor:pointer}.ac .rline .rok{color:var(--pos);font-weight:600;font-size:12px}.ac .rline .rko{color:var(--neg);font-weight:600;font-size:12px}
+.panel .acs .ac.add{align-self:stretch;justify-content:center}
 </style>
 </head>
 <body>
@@ -780,7 +788,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v63'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v64'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1135,7 +1143,7 @@ function drawAcc(){
     $('#nacc').onclick=()=>accDlg();return;
   }
   v.innerHTML=`<div class="page">
-  <div class="panel"><div class="acs" id="chips"></div><div class="strip" id="bals"></div></div>
+  <div class="panel"><div class="acs" id="chips"></div></div>
   <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint" title="Entrée : enregistrer · Échap : annuler · N : nouvelle opération" tabindex="0">?</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
    <div id="fbody"><form id="of" class="af" novalidate>
     
@@ -1157,6 +1165,7 @@ function drawAcc(){
   /* événements */
   $('#chips').onclick=e=>{
     if(LPD){LPD=false;return}
+    const rb=e.target.closest('[data-rec]');if(rb){const a0=accOf(A.acc);if(a0)recDlg(a0);return}
     const b=e.target.closest('button');if(!b)return;
     if(b.id==='nacc2')return accDlg();
     if(b.id==='narch'){A.showArch=!A.showArch;if(!A.showArch&&accOf(A.acc)&&accOf(A.acc).arch)A.acc='';drawChips();drawBal();drawOps();return}
@@ -1227,7 +1236,14 @@ function refreshAcc(){
 function drawChips(){
   const na=S.acc.filter(a=>a.arch).length,tt=totals('');
   const lgo=(a,c)=>a&&a.logo?`<img class="lg" src="${esc(a.logo)}" alt="">`:(a?`<i class="lg mono" style="background:${c}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`:'');
-  const card=(id,name,t,c,cls,a)=>`<button class="ac${A.acc===id?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${t.cur<-0.004?'<em class="od">Découvert</em>':''}</span><span class="v${t.cur<-0.004?' neg':''}">${eur(t.cur)}</span><span class="s eom">Fin de mois <b class="${t.eom<-0.004?'neg':''}">${eur(t.eom)}</b></span><span class="s">${t.un?`${t.un} à pointer · ${sg(t.u)}`:'<i class="ok">✓</i> Tout pointé'}</span></button>`;
+  const card=(id,name,t,c,cls,a)=>{const on=A.acc===id,od=t.cur<-0.004;let rs='';
+    if(on&&a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
+    return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${od?'<em class="od">Découvert</em>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
+    `<span class="s l2">Pointé<b>${eur(t.pt)}</b></span>`+
+    `<span class="s l2"><span>${t.un?'À pointer':'<i class="ok">✓</i> Tout pointé'}</span>${t.un?`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)} <em>(${t.un})</em></b>`:''}</span>`+
+    `<span class="s l2">Prévisionnel<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b></span>`+
+    `<span class="s l3">${t.fut?`dont ${t.fut} à venir`:'&nbsp;'}</span>`+
+    (on&&a?`<span class="rline">${rs}<span class="btn sm" role="button" tabindex="0" data-rec="1">Rapprocher</span></span>`:'')+`</button>`};
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
   $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+
@@ -1235,7 +1251,7 @@ function drawChips(){
     `<button class="ac add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 }
-function drawBal(){
+function drawBal(){return;
   const a=accOf(A.acc),t=totals(A.acc);let rs='';
   if(a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
   $('#bals').innerHTML=`<b class="sn">${a&&a.logo?`<img class="lg" src="${esc(a.logo)}" alt="">`:`<i style="background:${a?accCol(a):'var(--accent)'}"></i>`}${a?esc(a.name):'Tous les comptes'}</b>`+
