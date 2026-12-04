@@ -455,6 +455,26 @@ body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
 .af label.f:hover:not(:focus-within){border-color:var(--accent)}
 /* Onglet Comptes : contenu occupe 80 % de la largeur disponible, centré ; mise en page identique, réduite de 20 % */
 @media (min-width:761px){.view.fit>.page{zoom:.8;width:80%;margin-left:auto;margin-right:auto}}
+/* Tiers et catégories */
+.lstg{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,3fr);gap:16px;align-items:start}
+.lstg .panel{margin-bottom:0}
+.cc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin-top:8px}
+.gh{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.cx{border-top:1px solid var(--line)}
+.cx>summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none}
+.cx>summary::-webkit-details-marker{display:none}
+.cx>summary::before{content:"▸";color:var(--mute);width:1em;flex:none}
+.cx[open]>summary::before{content:"▾"}
+.cx .cxn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxb{padding:4px 0 14px 22px;display:flex;flex-direction:column;gap:6px}
+.tl{display:flex;align-items:center;gap:8px;margin:0}
+.tl input:not([type=color]),.tl select{flex:1;min-width:0;height:34px}
+.tl input:not([type=color]),.tl select,.lsel select{border:1px solid var(--fld-b,var(--line));border-radius:8px;padding:0 10px;background:var(--fld,var(--panel));color:var(--text);font:inherit}.lsel select{height:34px}
+.tl input:focus,.tl select:focus,.lsel select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.tl.sb{margin-left:14px}.tl .ar{color:var(--mute)}
+.ccol{width:38px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--fld,var(--panel));cursor:pointer}
+.lsel{display:flex;flex-direction:column;gap:4px;margin:12px 0 10px}.lsel select{width:100%}
+@media (max-width:1180px){.lstg{grid-template-columns:1fr}.cc2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -554,7 +574,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v47'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v48'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1515,7 +1535,81 @@ function drawEch(){
     };
   });
 }
-const VIEWS={echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
+
+/* =====================================================================
+   TIERS ET CATÉGORIES (repris de l’ancienne application : tiers à renommer / supprimer,
+   catégories repliables avec leurs sous-catégories, couleur par catégorie)
+   ===================================================================== */
+let TSEL='';const TOPEN=new Set();
+function tcatHtml(c){
+  const n=c.subs.length;
+  return `<details class="cx" data-cx="${esc(c.id)}"${TOPEN.has(c.id)?' open':''}>
+  <summary><i class="cd" style="background:${esc(catCol(c))}"></i><span class="cxn">${esc(c.name)}</span><span class="hint">${n?n+' sous-cat.':'aucune sous-cat.'}</span></summary>
+  <div class="cxb">
+    <div class="tl"><input data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><input type="color" class="ccol" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur de la catégorie" aria-label="Couleur de la catégorie"><button class="btn sm" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
+    ${c.subs.map(s=>`<div class="tl sb"><span class="ar">→</span><input data-ren="sub:${esc(c.id)}:${esc(s.id)}" value="${esc(s.name)}" aria-label="Renommer la sous-catégorie"><button class="btn sm" data-del="sub:${esc(c.id)}:${esc(s.id)}" title="Supprimer la sous-catégorie" aria-label="Supprimer la sous-catégorie">✕</button></div>`).join('')}
+    <form class="tl sb" data-add="sub:${esc(c.id)}"><input name="n" placeholder="Nouvelle sous-catégorie" aria-label="Nouvelle sous-catégorie de ${esc(c.name)}" required><button class="btn sm" title="Ajouter la sous-catégorie" aria-label="Ajouter la sous-catégorie">＋</button></form>
+  </div></details>`;
+}
+function drawTiers(){
+  const T=S.tiers.slice().sort(byName);
+  if(!T.some(t=>t.id===TSEL))TSEL='';
+  const sel=T.find(t=>t.id===TSEL);
+  const col=(k,l)=>{const L=S.cats.filter(c=>c.kind===k).sort(byName);return `<div><h4 class="gh">${l} <span class="hint">(${L.length})</span></h4>${L.map(tcatHtml).join('')||'<p class="hint">Aucune catégorie.</p>'}</div>`};
+  $('#view').innerHTML=`<div class="page"><div class="lstg">
+  <div class="panel"><h3>Tiers <span class="hint">(${T.length})</span></h3>
+    <form class="tl" data-add="tier" style="margin-top:12px"><input name="n" placeholder="Nouveau tiers" aria-label="Nouveau tiers" required><button class="btn p sm">Ajouter</button></form>
+    ${T.length?`<label class="lsel"><span class="hint">Modifier ou supprimer un tiers</span><select id="lsel" aria-label="Choisir un tiers"><option value="">Choisir un tiers…</option>${T.map(x=>`<option value="${esc(x.id)}"${x.id===TSEL?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+    ${sel?`<div class="tl"><input data-ren="tier:${esc(sel.id)}" value="${esc(sel.name)}" aria-label="Renommer le tiers"><button class="btn sm" data-del="tier:${esc(sel.id)}" title="Supprimer le tiers" aria-label="Supprimer le tiers">✕</button></div>`:'<p class="hint">Choisissez un tiers dans la liste pour le renommer ou le supprimer.</p>'}`
+    :'<p class="hint" style="margin-top:12px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en ci-dessus pour retrouver vos opérations plus facilement.</p>'}
+  </div>
+  <div class="panel"><h3>Catégories et sous-catégories</h3>
+    <form class="tl" data-add="cat" style="margin-top:12px"><input name="n" placeholder="Nouvelle catégorie" aria-label="Nouvelle catégorie" required><select name="k" aria-label="Type"><option value="dep">Dépense</option><option value="rev">Revenu</option></select><button class="btn p sm">Ajouter</button></form>
+    <div class="cc2">${col('rev','Revenus')}${col('dep','Dépenses')}</div>
+  </div></div></div>`;
+  const v=$('#view');
+  v.querySelectorAll('details.cx').forEach(d=>d.addEventListener('toggle',()=>{
+    const id=d.dataset.cx;
+    if(d.open){TOPEN.add(id);v.querySelectorAll('details.cx[open]').forEach(o=>{if(o!==d){o.open=false;TOPEN.delete(o.dataset.cx)}})}else TOPEN.delete(id);
+  }));
+  const ls=$('#lsel');if(ls)ls.onchange=()=>{TSEL=ls.value;drawTiers()};
+  v.querySelectorAll('[data-ccol]').forEach(i=>{
+    i.oninput=()=>{const c=catOf(i.dataset.ccol);if(!c)return;c.color=i.value;const dot=i.closest('details').querySelector('summary .cd');if(dot)dot.style.background=i.value};
+    i.onchange=()=>{save()};
+  });
+  v.querySelectorAll('[data-ren]').forEach(i=>i.onchange=()=>{
+    const [k,a,b]=i.dataset.ren.split(':'),nv=i.value.trim();
+    const cur=k==='tier'?tierOf(a):k==='cat'?catOf(a):(catOf(a)||{subs:[]}).subs.find(s=>s.id===b);
+    if(!cur)return;
+    if(!nv){i.value=cur.name;return}
+    const list=k==='tier'?S.tiers:k==='cat'?S.cats.filter(c=>c.kind===catOf(a).kind):catOf(a).subs;
+    if(list.some(x=>x!==cur&&cmp(x.name)===cmp(nv))){toast('« '+nv+' » existe déjà.');i.value=cur.name;return}
+    const s=snap();cur.name=nv;save();afterData();toast('Renommé.',s);drawTiers();
+  });
+  v.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    const [k,a,bb]=b.dataset.del.split(':');
+    const lab={tier:'ce tiers',cat:'cette catégorie',sub:'cette sous-catégorie'}[k];
+    const ok=await confirmD('Supprimer '+lab,'Les opérations concernées sont conservées, mais n’auront plus '+(k==='tier'?'de tiers':k==='cat'?'de catégorie':'de sous-catégorie')+'. Vous pourrez annuler quelques secondes.','Supprimer');
+    if(!ok)return;const s=snap();
+    if(k==='tier'){S.tiers=S.tiers.filter(o=>o.id!==a);S.tx.forEach(o=>{if(o.tier===a)o.tier=''});S.ech.forEach(o=>{if(o.tier===a)o.tier=''})}
+    else if(k==='cat'){S.cats=S.cats.filter(o=>o.id!==a);S.tx.forEach(o=>{if(o.cat===a){o.cat='';o.sub=''}});S.ech.forEach(o=>{if(o.cat===a){o.cat='';o.sub=''}})}
+    else{const c=catOf(a);if(c)c.subs=c.subs.filter(x=>x.id!==bb);S.tx.forEach(o=>{if(o.sub===bb)o.sub=''});S.ech.forEach(o=>{if(o.sub===bb)o.sub=''})}
+    save();afterData();toast({tier:'Tiers supprimé.',cat:'Catégorie supprimée.',sub:'Sous-catégorie supprimée.'}[k],s);drawTiers();
+  });
+  v.querySelectorAll('form[data-add]').forEach(f=>f.onsubmit=e=>{
+    e.preventDefault();const n=f.n.value.trim(),[k,id]=f.dataset.add.split(':');if(!n)return;
+    const dup=k==='tier'?S.tiers.some(x=>cmp(x.name)===cmp(n)):k==='cat'?S.cats.some(x=>x.kind===f.k.value&&cmp(x.name)===cmp(n)):(catOf(id)||{subs:[]}).subs.some(x=>cmp(x.name)===cmp(n));
+    if(dup){toast('« '+n+' » existe déjà.');return}
+    const s=snap();
+    if(k==='tier')S.tiers.push({id:uid(),name:n});
+    else if(k==='cat'){const c={id:uid(),name:n,kind:f.k.value,subs:[]};S.cats.push(c);TOPEN.clear();TOPEN.add(c.id)}
+    else{catOf(id).subs.push({id:uid(),name:n});TOPEN.clear();TOPEN.add(id)}
+    save();afterData();toast(k==='tier'?'Tiers ajouté.':k==='cat'?'Catégorie ajoutée.':'Sous-catégorie ajoutée.',s);drawTiers();
+    const ni=$('#view').querySelector(k==='sub'?`form[data-add="sub:${id}"] input`:`form[data-add="${k}"] input`);if(ni)ni.focus();
+  });
+}
+
+const VIEWS={tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
 /* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
 {const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
