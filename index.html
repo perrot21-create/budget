@@ -974,7 +974,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v98'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v99'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1160,6 +1160,37 @@ function norm(o){
   o.budget=o.budget&&typeof o.budget==='object'?o.budget:{};
   o.cats.forEach(c=>{c.subs=Array.isArray(c.subs)?c.subs:[]});
   o.acc.forEach(a=>{a.open=Number(a.open)||0});
+  /* Robustesse : on écarte les entrées vides et on corrige les valeurs invalides (sauvegarde ancienne ou abîmée) */
+  const ok0=x=>x&&typeof x==='object';
+  o.acc=o.acc.filter(ok0);o.tiers=o.tiers.filter(ok0);o.cats=o.cats.filter(ok0);o.tx=o.tx.filter(ok0);
+  o.acc.forEach(x=>{if(!x.id)x.id='a'+uid();x.name=String(x.name||'Compte')});
+  o.tiers.forEach(x=>{if(!x.id)x.id='r'+uid();x.name=String(x.name||'—')});
+  o.cats.forEach(x=>{if(!x.id)x.id='c'+uid();x.name=String(x.name||'—');x.subs=(x.subs||[]).filter(ok0)});
+  {const ids=new Set(o.acc.map(x=>x.id)),f0=(o.acc[0]||{}).id,td0=new Date().toISOString().slice(0,10);
+   o.tx.forEach(t=>{if(!t.id)t.id='t'+uid();t.v=Number(t.v)||0;if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date||'')))t.date=td0;if(!ids.has(t.acc)&&f0)t.acc=f0;
+     ['tier','cat','sub','pay','chq','note'].forEach(k=>{if(t[k]==null)t[k]=''})})}
+  Object.keys(o.budget).forEach(k=>{if(!Array.isArray(o.budget[k]))delete o.budget[k]});
+  if(Array.isArray(o.abo)){o.abo=o.abo.filter(ok0);o.abo.forEach(x=>{if(!x.id)x.id='b'+uid();if(x.end&&!/^\d{4}-\d{2}-\d{2}$/.test(String(x.end)))x.end='';x.note=String(x.note||'')})}
+  if(o.prets&&Array.isArray(o.prets.ops)){o.prets.ops=o.prets.ops.filter(x=>ok0(x)&&['pret','recu','emp','rendu'].includes(x.k));o.prets.ops.forEach(x=>{if(!x.id)x.id='p'+uid();x.who=String(x.who||'—');x.v=Number(x.v)||0;if(!/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||'')))x.date=new Date().toISOString().slice(0,10);if(x.due&&!/^\d{4}-\d{2}-\d{2}$/.test(String(x.due)))x.due=''})}
+  if(o.actions&&Array.isArray(o.actions.hist)){o.actions.hist=o.actions.hist.filter(x=>ok0(x)&&isFinite(Number(x.q))&&isFinite(Number(x.pa))&&isFinite(Number(x.pv))&&x.at!=null&&!isNaN(new Date(x.at)));o.actions.hist.forEach(x=>{x.q=Number(x.q);x.pa=Number(x.pa);x.pv=Number(x.pv);if(!x.id)x.id='h'+uid()})}
+  /* Échéances : on complète/répare les données incomplètes (import d’une ancienne version, saisie partielle) */
+  const iso=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')),pd=n=>String(n).padStart(2,'0'),nowd=new Date();
+  o.ech=o.ech.filter(e=>e&&typeof e==='object');
+  o.ech.forEach(e=>{
+    if(!e.id)e.id='e'+uid();
+    e.v=Number(e.v)||0;
+    if(!'wmbtsa'.includes(e.freq||'?')||String(e.freq).length!==1)e.freq='m';
+    const c=o.cats.find(x=>x.id===e.cat);
+    if(c&&e.v){if(c.kind==='dep'&&e.v>0)e.v=-e.v;else if(c.kind==='rev'&&e.v<0)e.v=-e.v}
+    if(!iso(e.next)){
+      const src=[e.date,e.prochaine,e.due,e.nextDate].find(iso);
+      if(src)e.next=src;
+      else{const d=Math.min(Math.max(parseInt(e.day,10)||nowd.getDate(),1),28);let t=new Date(nowd.getFullYear(),nowd.getMonth(),d);if(t<new Date(nowd.getFullYear(),nowd.getMonth(),nowd.getDate()))t=new Date(nowd.getFullYear(),nowd.getMonth()+1,d);e.next=t.getFullYear()+'-'+pd(t.getMonth()+1)+'-'+pd(t.getDate())}
+    }
+    if(!(parseInt(e.day,10)>0))e.day=+e.next.slice(8,10);
+    if(e.end&&!iso(e.end))e.end='';
+    if(e.acc===undefined)e.acc=(o.acc[0]||{}).id||'';
+  });
   return o;
 }
 const fresh=()=>norm({cats:[mk('Revenus','rev',['Salaire','Autres revenus']),mk('Logement','dep',['Loyer','Énergie','Assurance']),mk('Courses','dep'),mk('Transport','dep',['Carburant','Transports en commun']),mk('Loisirs','dep'),mk('Santé','dep'),mk('Abonnements','dep')]});
