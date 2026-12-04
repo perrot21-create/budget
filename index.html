@@ -678,7 +678,7 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 #acw .axin{font-size:14px}.db-hc h3{font-size:15px}.pq-info{font-size:13px}.hint{font-size:13px}
 /* Fenêtre réduite : 100 % de la largeur */
 @media (min-width:0px){html.reduced .view.fit>.page,html.reduced .view.w80>*{width:100%!important}html.reduced .view,html.reduced .view.fit{padding-left:0!important;padding-right:0!important}}
-.db-cyc text{font-weight:400;font-family:inherit;opacity:.9}.db-cyc text[style*="font-weight:500"]{font-weight:500}
+.db-cyc text{font-weight:400;font-family:inherit}
 .db-ac{min-width:0}.db-ac .db-v{font-size:clamp(1.05rem,1.6vw,1.5rem);max-width:100%;overflow:hidden;text-overflow:ellipsis}.db-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .db-cyc text,.chc svg text{stroke:none!important;stroke-width:0}
 </style>
@@ -780,7 +780,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v62'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v63'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2679,15 +2679,15 @@ function paintCum(box,W){
   const pts=v.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' '),area='M'+X(0)+','+z+' L'+pts.replace(/ /g,' L')+' L'+X(n-1)+','+z+' Z';
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
   for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)
-    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':''}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?'0':(t/1000).toString().replace('.',',')+' k'}</text>`;
+    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':''}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:12px;font-weight:400;fill:var(--mute)">${t===0?'0':(t/1000).toString().replace('.',',')+' k'}</text>`;
   s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
   s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
   const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
-  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
+  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:12px;font-weight:400;fill:var(--mute)">${d.y}</text>`});
   D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?'var(--neg)':'var(--pos)'):'var(--panel)'};stroke:${d.v<0?'var(--neg)':'var(--pos)'}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?'':' (budget non renseigné)'}</title></circle>`});
   const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
   const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;
-    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:500;fill:${col}">${txt}</text>`};
+    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:12px;font-weight:400;fill:var(--text)">${txt}</text>`};
   lab(0,D[0].y+' · en cours',-12,'var(--accent)','start');
   if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+' : 1er négatif',-12,'#e9a23b');
   if(v[imin]<0)lab(imin,D[imin].y+' · '+fe(v[imin]),16,'var(--neg)');
