@@ -677,7 +677,7 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 /* Harmonisation des polices avec Comptes */
 #acw .axin{font-size:14px}.db-hc h3{font-size:15px}.pq-info{font-size:13px}.hint{font-size:13px}
 /* Fenêtre réduite : 100 % de la largeur */
-@media (min-width:0px){html.reduced .view.fit>.page,html.reduced .view.w80>*{width:100%!important}}
+@media (min-width:0px){html.reduced .view.fit>.page,html.reduced .view.w80>*{width:100%!important}html.reduced .view,html.reduced .view.fit{padding-left:0!important;padding-right:0!important}}
 </style>
 </head>
 <body>
@@ -777,7 +777,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v57'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v58'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -959,7 +959,7 @@ function autoZoom(){return Math.min(1.8,Math.max(.4,Math.min(innerWidth/1900,inn
 function applyZoom(){
   const u=cfg.ui||'auto';ZOOM=u==='auto'?autoZoom():(UIS[u]||1);
   if(innerWidth<761)ZOOM=u==='s'?.9:1;
-  document.documentElement.style.zoom=ZOOM===1?'':String(ZOOM);document.documentElement.classList.toggle('reduced',innerWidth<1300);if(typeof scaleMQ==='function')scaleMQ();if(typeof fitSide==='function')setTimeout(fitSide,0);
+  document.documentElement.style.zoom=ZOOM===1?'':String(ZOOM);document.documentElement.classList.toggle('reduced',innerWidth<1300||(outerWidth>0&&screen.availWidth>0&&outerWidth<screen.availWidth*.95));if(typeof scaleMQ==='function')scaleMQ();if(typeof fitSide==='function')setTimeout(fitSide,0);
 }
 const isX=()=>innerWidth/ZOOM>=1560;
 let lastX=null;
