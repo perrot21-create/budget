@@ -710,6 +710,13 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .ac .gj{background:color-mix(in srgb,var(--mute) 22%,var(--panel))}
 .ac .lg{padding:3px;background:#fff}.ac .lg.mono{padding:0}
 .ac.ep{align-self:flex-start}
+/* Registre : une ligne non pointée sur deux plus claire */
+:root{--row-tn2:#f1faf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--row-tn2:#2e3944}}
+:root[data-theme="dark"]{--row-tn2:#2e3944}
+.ot tbody tr.tn:nth-child(even) td{background:var(--row-tn2)}
+.ot tbody tr.tn:nth-child(even):hover td{background:var(--row-h)}
+.ot tbody tr.tn.sl:nth-child(even) td{background:color-mix(in srgb,var(--accent) 18%,var(--row))}
 </style>
 </head>
 <body>
@@ -809,7 +816,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v71'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v72'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
