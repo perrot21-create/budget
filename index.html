@@ -777,7 +777,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v59'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v60'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1827,8 +1827,8 @@ function bshowCat(id){const w=$('#bt');if(!w)return;const b=w.querySelector(`[da
   let last=tr;while(last.nextElementSibling&&last.nextElementSibling.classList.contains('sub'))last=last.nextElementSibling;
   const sc=(w.getBoundingClientRect().width/w.offsetWidth)||(ZOOM||1),hd=w.querySelector('thead'),vt=hd?hd.getBoundingClientRect().bottom:w.getBoundingClientRect().top,vb=w.getBoundingClientRect().bottom;
   const t=tr.getBoundingClientRect().top,bt=last.getBoundingClientRect().bottom;
-  if(bt>vb)w.scrollTop+=(bt-vb)/sc;
-  const t2=tr.getBoundingClientRect().top;if(t2<vt)w.scrollTop-=(vt-t2)/sc}
+  const bh=bt-t,av=vb-vt;
+  w.scrollTop+=(bh>=av?t-vt:(t+bh/2)-(vt+av/2))/sc}
 function bsize(){const w=$('#bt');if(w)w.style.maxHeight=Math.max(300,innerHeight/(ZOOM||1)-225)+'px'}
 function drawBudget(){
   if(!S.budget)S.budget={};
