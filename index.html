@@ -694,6 +694,13 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 #acw{display:flex;flex-direction:column;gap:16px}#acw>*{margin:0!important}#acw>[hidden]{display:none}
 #acw .axres{gap:16px;padding:0;margin:0}#acw .axmain{gap:16px;margin:0}#acw .axmain>*{margin:0}#acw .axmain section{margin-bottom:0}
 #acw .axleft,#acw .axright,#acw .axcol{gap:16px}
+/* Cartes de comptes : variante F (solde 24 px, jauge fine, lignes à pastilles) */
+.ac .n{width:100%;flex-wrap:wrap;gap:10px}.ac .nm{flex:1 1 60px}.ac .lg{width:34px;height:34px}.ac .n .btn{margin-left:auto;flex:none}
+.ac .v{font-size:24px;margin:6px 0 4px}
+.ac .gj{display:block;width:100%;height:6px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--neg) 20%,var(--panel));margin:0 0 6px}.ac .gj i{display:block;height:100%;background:var(--c);border-radius:9px}
+.ac .ln{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:6px;align-items:center;width:100%;padding:6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--text)}
+.ac .ln .dt{width:9px;height:9px;border-radius:50%;margin:auto}.ac .ln small{display:block;font-size:11.5px;color:var(--mute)}.ac .ln b{font-weight:650;font-variant-numeric:tabular-nums}.ac .ln b.neg{color:var(--neg)}.ac .ln b.pos{color:var(--pos)}.ac .ln em{font-style:normal;color:var(--mute)}.ac .ln .ok{color:var(--pos);font-weight:700}
+.ac .rline{margin-top:2px;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -793,7 +800,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v66'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v68'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1243,12 +1250,14 @@ function drawChips(){
   const lgo=(a,c)=>a&&a.logo?`<img class="lg" src="${esc(a.logo)}" alt="">`:(a?`<i class="lg mono" style="background:${c}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`:'');
   const card=(id,name,t,c,cls,a)=>{const on=A.acc===id,od=t.cur<-0.004;let rs='';
     if(on&&a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
-    return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${od?'<em class="od">Découvert</em>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
-    `<span class="s l2">Pointé<b>${eur(t.pt)}</b></span>`+
-    `<span class="s l2"><span>${t.un?'À pointer':'<i class="ok">✓</i> Tout pointé'}</span>${t.un?`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)} <em>(${t.un})</em></b>`:''}</span>`+
-    `<span class="s l2">Prévisionnel<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b></span>`+
-    `<span class="s l3">${t.fut?`dont ${t.fut} à venir`:'&nbsp;'}</span>`+
-    (on&&a?`<span class="rline">${rs}<span class="btn sm" role="button" tabindex="0" data-rec="1">Rapprocher</span></span>`:'')+`</button>`};
+    const L=S.tx.filter(x=>!id||x.acc===id),pc=L.length?Math.round((L.length-L.filter(x=>!x.p).length)/L.length*100):100;
+    const ln=(col,lab,val,sub)=>`<span class="ln"><i class="dt" style="background:${col}"></i><span>${lab}${sub?`<small>${sub}</small>`:''}</span>${val}</span>`;
+    return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${od?'<em class="od">Découvert</em>':''}${on&&a?'<span class="btn sm" role="button" tabindex="0" data-rec="1">Rapprocher</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
+    `<span class="gj" title="${pc} % des opérations pointées${t.un?' · '+t.un+' à pointer':''}"><i style="width:${pc}%"></i></span>`+
+    ln('var(--pos)','Pointé',`<b>${eur(t.pt)}</b>`)+
+    ln('var(--neg)',t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',t.un?`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`:'')+
+    ln('var(--mute)','Prévisionnel',`<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b>`,t.fut?`dont ${t.fut} à venir`:'')+
+    (on&&a&&rs?`<span class="rline">${rs}</span>`:'')+`</button>`};
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
   $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+
@@ -1443,7 +1452,7 @@ function row(t,o){
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
   o.cols=colOrder(o).show;
-  const cw=cfg.acc.cw||{},fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
+  let cw=cfg.acc.cw||{};if(o.sort&&!L.length&&!(o.cols.some(k=>cw[k])||cw.act)&&window.LASTW)cw=Object.assign({},window.LASTW);const fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
   const th=k=>{
     const l=o.x&&k==='tier'?'Tiers':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':'',dr=o.sort?' draggable="true" title="Glisser pour déplacer la colonne"':'';
     if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}${gr}</th>`;
@@ -1465,6 +1474,7 @@ function drawOps(){
   $('#tw').classList.toggle('dense',!!cfg.acc.dense);
   $('#tw').innerHTML=opsTable(L,{acc:!A.acc,bal:!!A.acc,bm,sel:true,sort:true,empty:S.tx.length?'Aucune opération ne correspond aux filtres.':'Aucune opération pour le moment. Saisissez la première dans le formulaire ci-dessus.'});
   $('#cnt').textContent=S.tx.length+' opération(s) au total';
+  try{const tb=$('#tw table.ot');if(tb&&L.length&&!tb.classList.contains('fx')){const w={};tb.querySelectorAll('thead th[data-col]').forEach(t=>w[t.dataset.col]=t.offsetWidth);window.LASTW=w}}catch(e){}
   drawBulk();
 }
 function drawBulk(){
