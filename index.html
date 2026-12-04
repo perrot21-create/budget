@@ -955,7 +955,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v88'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v89'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1053,6 +1053,10 @@ function drawAuth(){
 const BL=[];NAV.forEach(n=>{if(n.g||!BL.length)BL.push({k:n.g||'dash',items:[]});if(!n.g)BL[BL.length-1].items.push(n)});
 let cfg={hidden:{},w:{}},custom=false,cur='dashboard',sub='general';
 try{Object.assign(cfg,JSON.parse(store.get('cfg')||'{}'))}catch(e){}
+/* Nom affiché dans la barre latérale (modifiable dans Réglages > Général) */
+const BR0={n1:BRAND.n1,n2:BRAND.n2,sub:'Budget familial'},BRV=BRAND.sub.split(' · ').pop();
+function applyBrand(){const b=Object.assign({},BR0,cfg.brand||{});$('#bn1').textContent=b.n1;$('#bn2').textContent=b.n2;$('#bsub').textContent=(b.sub?b.sub+' · ':'')+BRV;document.title=(b.n1+' '+b.n2).trim()||'Budget'}
+applyBrand();
 var SYNC=null,SUPCLICK=0;
 const touch=()=>{store.set('mcb-ts',String(Date.now()));if(SYNC&&SYNC.push)SYNC.push()};
 const saveCfg=()=>{store.set('cfg',JSON.stringify(cfg));touch()};
@@ -1085,7 +1089,7 @@ const SW=(k,on,dis)=>`<input type='checkbox' class='tg' data-h='${k}' ${on?'chec
 function settingsView2(){
   const subs=[['general','Général'],['sidebar','Barre latérale'],...NAV.filter(n=>n.id).map(n=>[n.id,n.t])];
   let p;
-  if(sub==='general')p=`<div class='card pane'><h3>Apparence</h3><p>Thème général de l’interface.</p><div class='seg'>${MODES.map(m=>`<button data-m='${m}'>${m==='auto'?'Automatique':m==='light'?'Jour':'Nuit'}</button>`).join('')}</div></div><div class='card pane' style='margin-top:16px'><h3>Mode démonstration</h3><p>Affiche une version fictive avec des opérations d’exemple, pour montrer l’application sans vos informations personnelles. Rien n’est enregistré : vos vraies données ne sont ni affichées ni modifiées, et la démonstration s’arrête dès que vous fermez l’onglet.</p><div class='row'><strong>${DEMO?'Démonstration en cours':'Version fictive'}</strong><button class='btn sm' id='demotg'>${DEMO?'Quitter la démonstration':'Activer le mode démonstration'}</button></div></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de tous les onglets, en s’adaptant à la taille de votre écran. Le réglage par défaut est « Normal ».</p><div class='seg'>${[['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'n')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
+  if(sub==='general')p=`<div class='card pane'><h3>Apparence</h3><p>Thème général de l’interface.</p><div class='seg'>${MODES.map(m=>`<button data-m='${m}'>${m==='auto'?'Automatique':m==='light'?'Jour':'Nuit'}</button>`).join('')}</div></div><div class='card pane' style='margin-top:16px'><h3>Nom de l’application</h3><p>Texte affiché en haut de la barre latérale. Le numéro de version reste affiché après le sous-titre.</p>${[['n1','Titre (ligne 1)'],['n2','Titre (ligne 2)'],['sub','Sous-titre']].map(([k,l])=>`<div class='row'><strong>${l}</strong><input data-br='${k}' maxlength='40' value="${esc(Object.assign({},BR0,cfg.brand||{})[k])}" style='width:240px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--text);font:inherit'></div>`).join('')}<div class='row'><span class='hint' style='margin:0'>Les modifications sont enregistrées automatiquement.</span><button class='btn sm' id='brreset'>Rétablir le nom d’origine</button></div></div><div class='card pane' style='margin-top:16px'><h3>Mode démonstration</h3><p>Affiche une version fictive avec des opérations d’exemple, pour montrer l’application sans vos informations personnelles. Rien n’est enregistré : vos vraies données ne sont ni affichées ni modifiées, et la démonstration s’arrête dès que vous fermez l’onglet.</p><div class='row'><strong>${DEMO?'Démonstration en cours':'Version fictive'}</strong><button class='btn sm' id='demotg'>${DEMO?'Quitter la démonstration':'Activer le mode démonstration'}</button></div></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de tous les onglets, en s’adaptant à la taille de votre écran. Le réglage par défaut est « Normal ».</p><div class='seg'>${[['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'n')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
   else if(sub==='sidebar'){
     const rows=BL.filter(b=>b.k!=='dash').map(b=>{const on=!cfg.hidden[b.k];return `<div class='row'><strong>${b.k}</strong>${SW(b.k,on)}</div>`+(b.items[0].todo?'':b.items.map(n=>`<div class='row s'><span>${n.t}</span>${SW(n.id,!cfg.hidden[n.id],!on)}</div>`).join(''))}).join('');
     p=`<div class='card pane'><h3>Blocs affichés</h3><p>Choisissez ce qui apparaît dans la barre latérale. Un bloc masqué conserve ses données.</p>${rows}</div><div class='card pane' style='margin-top:16px'><h3>Taille des blocs</h3><p>Activez la personnalisation, puis faites glisser les traits de séparation de la barre latérale. Un double-clic sur un trait rétablit la répartition d’origine.</p><button class='btn p' id='cz'>${custom?'Terminer la personnalisation':'Personnaliser'}</button> <button class='btn' id='rz'>Réinitialiser les tailles</button></div>`;
@@ -1104,6 +1108,8 @@ function bindSet(){
   document.querySelectorAll('[data-rg]').forEach(r=>{r.onchange=()=>{cfg.acc.reg=r.dataset.rg;saveCfg()}});
   document.querySelectorAll('[data-rc]').forEach(r=>{r.onchange=()=>{cfg.acc.rchip=r.dataset.rc;saveCfg()}});
   document.querySelectorAll('[data-ui]').forEach(b=>{b.onclick=()=>{cfg.ui=b.dataset.ui;saveCfg();applyZoom();lastX=null;refreshSet()}});
+  document.querySelectorAll('[data-br]').forEach(i=>{i.oninput=()=>{cfg.brand=Object.assign({},cfg.brand||{});cfg.brand[i.dataset.br]=i.value;saveCfg();applyBrand()}});
+  const brr=$('#brreset');if(brr)brr.onclick=()=>{delete cfg.brand;saveCfg();applyBrand();refreshSet()};
   const dt=$('#demotg');if(dt)dt.onclick=()=>demoSwitch(!DEMO);
   const pb=$('#pastel');if(pb)pb.onclick=()=>{const PP=['#7aa7e0','#6cc3b3','#f2b17a','#b49be6','#f09bb0','#9ccf8a','#efcb6a','#85cfe0','#e5a392','#c3b08f'],sn=snap();S.acc.forEach((a,i)=>{a.color=PP[i%PP.length]});save();toast('Couleurs pastel attribuées à '+S.acc.length+' compte(s).',sn)};
   const rc=$('#rcols');if(rc)rc.onclick=()=>{delete cfg.acc.cols;delete cfg.acc.cw;saveCfg();toast('Ordre et largeurs des colonnes rétablis.')};
