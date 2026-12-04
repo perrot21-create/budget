@@ -800,7 +800,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v68'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v69'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1251,7 +1251,7 @@ function drawChips(){
   const card=(id,name,t,c,cls,a)=>{const on=A.acc===id,od=t.cur<-0.004;let rs='';
     if(on&&a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
     const L=S.tx.filter(x=>!id||x.acc===id),pc=L.length?Math.round((L.length-L.filter(x=>!x.p).length)/L.length*100):100;
-    const ln=(col,lab,val,sub)=>`<span class="ln"><i class="dt" style="background:${col}"></i><span>${lab}${sub?`<small>${sub}</small>`:''}</span>${val}</span>`;
+    const ln=(col,lab,val,tip)=>`<span class="ln"${tip?` title="${tip}"`:''}><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
     return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${od?'<em class="od">Découvert</em>':''}${on&&a?'<span class="btn sm" role="button" tabindex="0" data-rec="1">Rapprocher</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
     `<span class="gj" title="${pc} % des opérations pointées${t.un?' · '+t.un+' à pointer':''}"><i style="width:${pc}%"></i></span>`+
     ln('var(--pos)','Pointé',`<b>${eur(t.pt)}</b>`)+
