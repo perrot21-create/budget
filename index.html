@@ -757,6 +757,12 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 html.demo #prof,html.demo #sync{display:none!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .demobar{background:#3a3016;color:#f1d98d;border-color:#6a5a22}:root:not([data-theme="light"]) .demobar button{background:#2a2412;color:#f1d98d;border-color:#8a742c}}
 :root[data-theme="dark"] .demobar{background:#3a3016;color:#f1d98d;border-color:#6a5a22}:root[data-theme="dark"] .demobar button{background:#2a2412;color:#f1d98d;border-color:#8a742c}
+/* En-têtes de la barre latérale : point lumineux, titre coloré, filet dégradé */
+#nav .sec.g{--sc:var(--accent)}
+#nav .sec.g[data-k="GÉRER"]{--sc:#3fb6a8}#nav .sec.g[data-k="PILOTER"]{--sc:#6c9bf2}#nav .sec.g[data-k="PLACEMENTS"]{--sc:#e9b44c}#nav .sec.g[data-k="OUTILS"]{--sc:#a98bef}#nav .sec.g[data-k="À FAIRE"]{--sc:#f08a6e}
+#nav .grp{display:flex;align-items:center;gap:9px;color:color-mix(in srgb,var(--sc) 70%,#fff);font-weight:700;font-size:11.5px;letter-spacing:.12em}
+#nav .grp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 25%,transparent)}
+#nav .grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 55%,transparent),transparent)}
 </style>
 </head>
 <body>
@@ -949,7 +955,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v87'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v88'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
