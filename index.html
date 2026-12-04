@@ -636,6 +636,14 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 #acw select{height:38px;border:1px solid var(--fld-b,var(--line));background:var(--fld,var(--panel));color:var(--text);border-radius:8px;padding:0 8px}
 #acw .axdet summary{cursor:pointer;color:var(--mute)}#acw .axtop{margin-bottom:12px}
 #acw .axin{border-radius:8px}#acw .axt td button,#acw .axh td.act button{cursor:pointer}
+/* Abonnements */
+.ab-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ab-h h3{margin:0}
+.ab-f{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.ab-f label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);font-weight:600}
+.ab-f select,.ab-f input,.ab-t select,.ab-t input{height:38px;min-width:170px;padding:0 10px;border:1px solid var(--fld-b,var(--line));background:var(--fld,var(--panel));color:var(--text);border-radius:8px;font:inherit;font-size:14px}
+.ab-tw{overflow:auto}.ab-t td{vertical-align:middle}.ab-t select,.ab-t input{width:100%}.ab-t input[type=text]{min-width:220px}
+.ab-t td.x{width:1%;white-space:nowrap}.ab-t td.x button{border:0;background:transparent;color:var(--mute);cursor:pointer;padding:2px 8px;min-width:32px;min-height:32px}.ab-t td.x button:hover{color:var(--neg)}
+.ab-late{color:var(--neg)}.ab-soon{color:#b8791a}
 </style>
 </head>
 <body>
@@ -735,7 +743,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v53'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v54'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -966,7 +974,7 @@ const snap=()=>JSON.stringify(S);
 function undoTo(j){S=norm(JSON.parse(j));save();afterData();toast('Modification annulée.')}
 function afterData(){
   updNb();
-  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();else if(cur==='prets')drawPrets();else if(cur==='stats')SV.draw();
+  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();else if(cur==='prets')drawPrets();else if(cur==='stats')SV.draw();else if(cur==='abonnements')drawAbo();
 }
 function dlg(title,body,o={}){
   return new Promise(res=>{
@@ -2506,7 +2514,31 @@ document.addEventListener("click",function(e){
 return{draw:render};
 })();
 
-const VIEWS={bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>drawPrets(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
+/* =====================================================================
+   ONGLET ABONNEMENTS (suivi des fins d’engagement, données dans S.abo)
+   ===================================================================== */
+const aboList=()=>S.abo||(S.abo=[]);
+const aboDays=d=>{const[y,m,j]=d.split('-').map(Number),n=new Date();return Math.round((Date.UTC(y,m-1,j)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const aboOpts=sel=>`<option value="">— Choisir un tiers —</option>`+[...S.tiers].sort(byName).map(t=>`<option value="${esc(t.id)}"${t.id===sel?' selected':''}>${esc(t.name)}</option>`).join('');
+const aboStat=d=>{if(!d)return`<span class="hint">Sans date de fin</span>`;const n=aboDays(d);
+  return n<0?`<b class="ab-late">Terminé depuis ${-n} j</b>`:n===0?`<b class="ab-soon">Se termine aujourd’hui</b>`:n<=60?`<b class="ab-soon">Dans ${n} j</b>`:`<span class="hint">Dans ${n} j</span>`};
+function drawAbo(){
+  const td=today(),gr=a=>!a.end?2:a.end>=td?0:1,L=[...aboList()].sort((a,b)=>gr(a)-gr(b)||(gr(a)===1?b.end.localeCompare(a.end):(a.end||'').localeCompare(b.end||'')));
+  const n30=L.filter(a=>a.end&&aboDays(a.end)>=0&&aboDays(a.end)<=30).length,nEnd=L.filter(a=>a.end&&a.end<td).length;
+  const rows=L.map(a=>`<tr><td><select data-abo="${esc(a.id)}:tier" aria-label="Tiers">${aboOpts(a.tier)}</select></td><td><input type="date" data-abo="${esc(a.id)}:end" value="${esc(a.end||'')}" aria-label="Date de fin d’engagement"></td><td>${aboStat(a.end)}</td><td><input type="text" data-abo="${esc(a.id)}:note" value="${esc(a.note||'')}" placeholder="Note…" aria-label="Note"></td><td class="x"><button type="button" data-abodel="${esc(a.id)}" title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`).join('');
+  const form=S.tiers.length?`<form id="abof" class="ab-f"><label>Tiers<select name="t" required>${aboOpts('')}</select></label><label>Fin d’engagement<input type="date" name="d"></label><label>Note<input type="text" name="n" placeholder="Note…"></label><button class="btn p">Ajouter</button></form>`
+    :`<p class="hint">Ajoutez d’abord vos tiers dans l’onglet « Tiers et catégories ».</p>`;
+  $('#view').innerHTML=`<div class="page ab-root"><section class="panel"><div class="ab-h"><h3>Suivi des abonnements</h3><span class="hint">${L.length} suivi(s)${n30?` · <b class="ab-soon">${n30} se termine(nt) sous 30 jours</b>`:''}${nEnd?` · ${nEnd} terminé(s)`:''}</span></div>${form}${L.length?`<div class="ab-tw"><table class="ot ab-t"><thead><tr><th>Tiers</th><th>Fin d’engagement</th><th>Échéance</th><th>Note</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="hint">Aucun abonnement suivi pour l’instant.</p>`}</section></div>`;
+}
+document.addEventListener('submit',e=>{const fm=e.target;if(fm.id!=='abof')return;e.preventDefault();const t=fm.elements.t.value;if(!t)return;
+  const sn=snap();aboList().push({id:uid(),tier:t,end:fm.elements.d.value||'',note:fm.elements.n.value.trim()});save();drawAbo();toast('Abonnement ajouté',sn)});
+document.addEventListener('change',e=>{if(cur!=='abonnements')return;const el=e.target;if(!el.dataset||!el.dataset.abo)return;
+  const[id,k]=el.dataset.abo.split(':'),a=aboList().find(x=>x.id===id);if(a){a[k]=el.value;save();drawAbo()}});
+document.addEventListener('click',async e=>{if(cur!=='abonnements')return;const b=e.target.closest('[data-abodel]');if(!b)return;
+  if(!await confirmD('Supprimer l’abonnement','Supprimer cet abonnement du suivi ?','Supprimer'))return;
+  const sn=snap();S.abo=aboList().filter(x=>x.id!==b.dataset.abodel);save();drawAbo();toast('Abonnement supprimé',sn)});
+
+const VIEWS={abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>drawPrets(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
 /* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
 {const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
