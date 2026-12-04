@@ -777,7 +777,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v58'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v59'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1823,6 +1823,12 @@ let BY=Math.max(2026,new Date().getFullYear()),BCM={},BCL={},BCA=false,BCT=true;
 const bkind=id=>(catOf(id)||{}).kind;
 const bnum=n=>nf2.format(Math.round(n*100)/100+0);
 function bgoMonth(i){const w=$('#bt');if(!w)return;const n=new Date(),m=i??(BY===n.getFullYear()?n.getMonth():0);const th=w.querySelector(`th[data-mo="${m}"]`),nm=w.querySelector('th.nm');const sc=(w.getBoundingClientRect().width/w.offsetWidth)||(ZOOM||1);if(th&&nm)w.scrollLeft+=(th.getBoundingClientRect().left-nm.getBoundingClientRect().right)/sc}
+function bshowCat(id){const w=$('#bt');if(!w)return;const b=w.querySelector(`[data-btg="${CSS.escape(id)}"]`),tr=b&&b.closest('tr');if(!tr)return;
+  let last=tr;while(last.nextElementSibling&&last.nextElementSibling.classList.contains('sub'))last=last.nextElementSibling;
+  const sc=(w.getBoundingClientRect().width/w.offsetWidth)||(ZOOM||1),hd=w.querySelector('thead'),vt=hd?hd.getBoundingClientRect().bottom:w.getBoundingClientRect().top,vb=w.getBoundingClientRect().bottom;
+  const t=tr.getBoundingClientRect().top,bt=last.getBoundingClientRect().bottom;
+  if(bt>vb)w.scrollTop+=(bt-vb)/sc;
+  const t2=tr.getBoundingClientRect().top;if(t2<vt)w.scrollTop-=(vt-t2)/sc}
 function bsize(){const w=$('#bt');if(w)w.style.maxHeight=Math.max(300,innerHeight/(ZOOM||1)-225)+'px'}
 function drawBudget(){
   if(!S.budget)S.budget={};
@@ -1925,9 +1931,9 @@ function drawBud(first){
    +row('Total dépenses','tot tdep k-syn',m=>db[m],m=>da[m],m=>db[m]-da[m],no)
    +row('Solde du mois','tot tsol gap k-syn',m=>rb[m]-db[m],m=>ra[m]-da[m],m=>(ra[m]-da[m])-(rb[m]-db[m]),ng)
    +rowB('Report (budget)','gap k-syn',op,carry)+rowB('Solde cumulé','tot tcum k-syn',M.map(m=>op[m]+rb[m]-db[m]),run,rcum)+tiersRows+`</tbody></table>`;
-  const sl=wrap.scrollLeft;wrap.innerHTML=`<div class="in" style="padding-right:calc(100% - ${NM+30}px)"><div class="vs" style="left:${NM-3}px"><i></i></div>${h}</div>`;
+  const sl=wrap.scrollLeft,stp=wrap.scrollTop;wrap.innerHTML=`<div class="in" style="padding-right:calc(100% - ${NM+30}px)"><div class="vs" style="left:${NM-3}px"><i></i></div>${h}</div>`;
   {const t=wrap.querySelector('table'),i=wrap.querySelector('.vs i');if(t&&i)i.style.height=t.offsetHeight+'px'}
-  wrap.scrollLeft=sl;{const t1=wrap.querySelector('thead tr');if(t1)wrap.style.setProperty('--th1',t1.offsetHeight+'px')}
+  wrap.scrollLeft=sl;wrap.scrollTop=stp;{const t1=wrap.querySelector('thead tr');if(t1)wrap.style.setProperty('--th1',t1.offsetHeight+'px')}
   if(first)bgoMonth();
   const ov=lf.filter(l=>l.kd==='dep').map(l=>({l,d:M.reduce((s,m)=>s+R(l.key,m)-B(l.key,m),0),r:M.reduce((s,m)=>s+R(l.key,m),0)})).filter(x=>x.d>0&&x.r>0);
   $('#balert').innerHTML=ov.length?'⚠ <b>Dépassements '+Y+'</b> : '+ov.slice(0,8).map(x=>esc((catOf(x.l.key.split(':')[0])||{}).name||'')+(x.l.ind?' › '+esc(x.l.name):'')+' (+'+fe(x.d)+')').join(', ')+(ov.length>8?'…':''):'';
@@ -1943,11 +1949,11 @@ function drawBud(first){
     if(!e.target.closest('.bdd'))bcl();
     const g=s=>e.target.closest(s);let x;
     if(x=g('[data-bdd]')){const mn=x.nextElementSibling,op=mn.hidden;bcl();mn.hidden=!op;x.setAttribute('aria-expanded',String(op))}
-    else if(x=g('[data-btg]')){const d=x.dataset.btg;if(d==='all-open')S.cats.forEach(c=>{BCL[c.id]=false});else if(d==='all-close')S.cats.forEach(c=>{if(c.subs.length)BCL[c.id]=true});else BCL[d]=!BCL[d];drawBud()}
+    else if(x=g('[data-btg]')){const d=x.dataset.btg;if(d==='all-open')S.cats.forEach(c=>{BCL[c.id]=false});else if(d==='all-close')S.cats.forEach(c=>{if(c.subs.length)BCL[c.id]=true});else BCL[d]=!BCL[d];drawBud();if(d!=='all-open'&&d!=='all-close'&&!BCL[d])bshowCat(d)}
     else if(x=g('[data-btm]')){const d=x.dataset.btm;if(d==='all-open')for(let m=0;m<12;m++)BCM[m]=true;else if(d==='all-close')BCM={};else BCM[+d]=!BCM[+d];drawBud();if(d==='all-open'||d==='all-close'||!BCM[+d])$('#bt').scrollLeft=0;else bgoMonth(+d)}
     else if(x=g('[data-bca]')){BCA=!BCA;drawBud()}
     else if(x=g('[data-btt]')){BCT=!BCT;drawBud()}
-    else if(x=g('[data-bgo]')){const n=new Date();if(BY!==n.getFullYear()){BY=Math.max(2026,n.getFullYear());BCM[n.getMonth()]=true;drawBudget()}else bgoMonth()}
+    else if(x=g('[data-bgo]')){const n=new Date();BCM[n.getMonth()]=true;if(BY!==n.getFullYear()){BY=Math.max(2026,n.getFullYear());drawBudget()}else drawBud();requestAnimationFrame(()=>bgoMonth())}
     else if(x=g('[data-brw]')){const s=snap();S.colw={};save();drawBud();toast('Largeurs de colonnes réinitialisées.',s)}
     else if(x=g('[data-bfill]')){const k=BY+'|'+x.dataset.bfill,a=S.budget[k]||Array(12).fill(0);const s=snap();S.budget[k]=Array(12).fill(a[0]||0);save();drawBud();toast('Janvier recopié sur les 12 mois.',s)}
     else if(x=g('[data-bcp]')){
