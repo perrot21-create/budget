@@ -680,6 +680,7 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 @media (min-width:0px){html.reduced .view.fit>.page,html.reduced .view.w80>*{width:100%!important}html.reduced .view,html.reduced .view.fit{padding-left:0!important;padding-right:0!important}}
 .db-cyc text{font-weight:400;font-family:inherit;opacity:.9}.db-cyc text[style*="font-weight:500"]{font-weight:500}
 .db-ac{min-width:0}.db-ac .db-v{font-size:clamp(1.05rem,1.6vw,1.5rem);max-width:100%;overflow:hidden;text-overflow:ellipsis}.db-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db-cyc text,.chc svg text{stroke:none!important;stroke-width:0}
 </style>
 </head>
 <body>
@@ -779,7 +780,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v61'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v62'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
