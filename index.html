@@ -793,7 +793,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v65'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v66'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1450,7 +1450,7 @@ function opsTable(L,o){
     return `<th class="${cls}" data-col="${k}"${dr}>${l}${gr}</th>`;
   };
   const shown=L.slice(0,MAXR);
-  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||140}px">`).join('')}<col data-col="act" style="width:${cw.act||176}px"></colgroup>`:'';
+  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||(k==='acc'?cw.bal:k==='bal'?cw.acc:0)||140}px">`).join('')}<col data-col="act" style="width:${cw.act||176}px"></colgroup>`:'';
   return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th data-col="act" class="actth">${gr}</th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
@@ -1531,7 +1531,7 @@ function bindOps(root,vis){
     const th=g.parentNode,k=th.dataset.col,tb=root.querySelector('table.ot');if(!tb)return;
     if(!tb.classList.contains('fx')){
       const cw={};tb.querySelectorAll('thead th[data-col]').forEach(t=>cw[t.dataset.col]=t.offsetWidth);
-      cfg.acc.cw=cw;
+      if(!cw.acc&&cw.bal)cw.acc=cw.bal;if(!cw.bal&&cw.acc)cw.bal=cw.acc;COLDEF.forEach(c=>{if(!cw[c])cw[c]=140});cfg.acc.cw=cw;
       const cg=document.createElement('colgroup');
       tb.querySelectorAll('thead th').forEach(t=>{const c=document.createElement('col');if(t.dataset.col){c.dataset.col=t.dataset.col;c.style.width=cw[t.dataset.col]+'px'}else c.style.width='116px';cg.append(c)});
       tb.prepend(cg);tb.classList.add('fx');
@@ -1539,7 +1539,7 @@ function bindOps(root,vis){
     const col=tb.querySelector('col[data-col="'+k+'"]'),x0=e.clientX,w0=parseFloat(col.style.width)||th.offsetWidth;
     document.body.classList.add('rzing');
     const sc=(tb.getBoundingClientRect().width/tb.offsetWidth)||(ZOOM||1);
-    const mv=ev=>{const w=Math.max(k==='act'?170:44,Math.round(w0+(ev.clientX-x0)/sc));col.style.width=w+'px';cfg.acc.cw[k]=w};
+    const mv=ev=>{const w=Math.max(k==='act'?170:44,Math.round(w0+(ev.clientX-x0)/sc));col.style.width=w+'px';cfg.acc.cw[k]=w;if(k==='acc')cfg.acc.cw.bal=w;else if(k==='bal')cfg.acc.cw.acc=w};
     const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.classList.remove('rzing');saveCfg();SUPCLICK=Date.now()};
     document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
   };
