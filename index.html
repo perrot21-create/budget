@@ -453,6 +453,8 @@ body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
 .panel:has(#fkseg [data-k=xf].on) label.f:has(#oamt){border-left-color:var(--k-xf)}
 .af label.f:focus-within{border-color:var(--accent);border-left-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
 .af label.f:hover:not(:focus-within){border-color:var(--accent)}
+/* Onglet Comptes : contenu occupe 80 % de la largeur disponible, centré ; mise en page identique, réduite de 20 % */
+@media (min-width:761px){.view.fit>.page{zoom:.8;width:80%;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -552,7 +554,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v44'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v45'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1286,7 +1288,8 @@ function bindOps(root,vis){
     }
     const col=tb.querySelector('col[data-col="'+k+'"]'),x0=e.clientX,w0=parseFloat(col.style.width)||th.offsetWidth;
     document.body.classList.add('rzing');
-    const mv=ev=>{const w=Math.max(k==='act'?170:44,Math.round(w0+(ev.clientX-x0)/(ZOOM||1)));col.style.width=w+'px';cfg.acc.cw[k]=w};
+    const sc=(tb.getBoundingClientRect().width/tb.offsetWidth)||(ZOOM||1);
+    const mv=ev=>{const w=Math.max(k==='act'?170:44,Math.round(w0+(ev.clientX-x0)/sc));col.style.width=w+'px';cfg.acc.cw[k]=w};
     const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.classList.remove('rzing');saveCfg();SUPCLICK=Date.now()};
     document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
   };
