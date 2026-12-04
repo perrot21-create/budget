@@ -841,7 +841,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v82'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v83'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1017,7 +1017,7 @@ const save=()=>{store.set(KEY,JSON.stringify(S));touch()};
 cfg.acc=Object.assign({showP:true,showU:true,dense:false,fold:false,reg:'0',rchip:'0'},cfg.acc);
 if(!cfg.accv2){cfg.acc.showP=false;cfg.acc.showU=true;cfg.accv2=1;try{saveCfg()}catch(e){}}
 /* Taille d’interface : échelle de l’écran × niveau choisi (Normal par défaut). Appliquée par zoom CSS sur toute la page. */
-const UIS={s:.85,n:.93,l:1.04,xl:1.15};
+const UIS={s:.77,n:.85,l:.95,xl:1.05};
 let ZOOM=1;
 if(cfg.uiv!==3){cfg.ui='n';cfg.uiv=3;try{saveCfg()}catch(e){}}
 /* Adaptation auto : la mise en page est toujours celle d'un plein écran (1900 px de large) mise à l'échelle */
