@@ -644,6 +644,36 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .ab-tw{overflow:auto}.ab-t td{vertical-align:middle}.ab-t select,.ab-t input{width:100%}.ab-t input[type=text]{min-width:220px}
 .ab-t td.x{width:1%;white-space:nowrap}.ab-t td.x button{border:0;background:transparent;color:var(--mute);cursor:pointer;padding:2px 8px;min-width:32px;min-height:32px}.ab-t td.x button:hover{color:var(--neg)}
 .ab-late{color:var(--neg)}.ab-soon{color:#b8791a}
+/* Tableau de bord */
+.db-root{display:grid;gap:16px}.db-root>.panel,.db-2>.panel,.db-hero>.panel{margin:0}
+.db-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.db-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.db-hero,.db-2{grid-template-columns:1fr}}
+.db-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.db-h h3,.db-hc h3{margin:0}
+.db-hc h3{margin-bottom:8px;font-size:14px;color:var(--mute);font-weight:600}.db-hc p{margin:6px 0 0}
+.db-big{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.db-big.neg,.db-root .neg{color:var(--neg)}.db-big.pos,.db-root .pos{color:var(--pos)}
+.db-cmp{font-size:13px}
+.db-pb{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.db-pb i{display:block;height:100%;background:var(--accent)}.db-pb.ov i{background:var(--neg)}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.db-ac{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);border-left:4px solid var(--ac,var(--accent));border-radius:12px;background:var(--panel);color:var(--text);padding:12px 14px;cursor:pointer;font:inherit}
+.db-ac:hover{background:color-mix(in srgb,var(--ac,var(--accent)) 8%,var(--panel))}
+.db-lg{height:22px;max-width:90px;object-fit:contain}.db-ini{width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
+.db-nm{font-weight:600;color:var(--text)}.db-v{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.db-sx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:16px}@media(max-width:1000px){.db-sx{grid-template-columns:1fr}}
+.db-h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.db-t{display:grid;gap:10px}.db-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}.db-l b{font-variant-numeric:tabular-nums}
+.db-l .db-pb{grid-column:1/-1;margin:2px 0;height:6px}.db-gap{grid-column:1/-1;display:flex;justify-content:space-between}
+.db-a{display:grid;gap:8px}.db-sc{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,var(--panel))}
+.db-r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.db-r b{font-variant-numeric:tabular-nums}.db-sc .db-pb i{background:var(--ac)}.db-sc .db-pb{margin:4px 0}
+.db-tw{overflow:auto}
+.db-cyt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}.db-cyt div{display:flex;flex-direction:column}.db-cyt b{font-size:1.2rem;font-variant-numeric:tabular-nums}
+.db-cyb{width:max-content;height:34px;margin:0 0 8px}.db-cyb button{padding:0 14px;white-space:nowrap}
+.db-cyc{width:100%}.db-cyc svg{display:block;width:100%;height:auto}.db-cyc circle{cursor:pointer}
+.db-pl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.db-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.db-pc{padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,var(--panel))}.db-pc.p{background:color-mix(in srgb,var(--pos) 14%,var(--panel))}.db-pc.n{background:color-mix(in srgb,var(--neg) 12%,var(--panel))}
+.db-pc b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -743,7 +773,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v54'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v55'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -974,7 +1004,7 @@ const snap=()=>JSON.stringify(S);
 function undoTo(j){S=norm(JSON.parse(j));save();afterData();toast('Modification annulée.')}
 function afterData(){
   updNb();
-  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();else if(cur==='prets')drawPrets();else if(cur==='stats')SV.draw();else if(cur==='abonnements')drawAbo();
+  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();else if(cur==='prets')drawPrets();else if(cur==='stats')SV.draw();else if(cur==='abonnements')drawAbo();else if(cur==='dashboard')DB.draw();
 }
 function dlg(title,body,o={}){
   return new Promise(res=>{
@@ -2538,7 +2568,146 @@ document.addEventListener('click',async e=>{if(cur!=='abonnements')return;const 
   if(!await confirmD('Supprimer l’abonnement','Supprimer cet abonnement du suivi ?','Supprimer'))return;
   const sn=snap();S.abo=aboList().filter(x=>x.id!==b.dataset.abodel);save();drawAbo();toast('Abonnement supprimé',sn)});
 
-const VIEWS={abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>drawPrets(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
+/* =====================================================================
+   TABLEAU DE BORD
+   ===================================================================== */
+const DB=(()=>{
+const YEARS=10,H=150,DIST=22,EXCL=/transfert inter/;
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const r2=n=>Math.round(n*100)/100,cc=n=>n>0?'pos':n<0?'neg':'',sg=n=>n>0?'+':n<0?'−':'';
+const sum=L=>L.reduce((s,t)=>s+t.v,0),eu=v=>eur(Math.abs(r2(v))),fe=a=>(Math.round(a)<0?'−':'')+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.abs(Math.round(a)))+' €';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const dot=id=>id&&catOf(id)?`<i class="cd" style="background:${esc(catCol(catOf(id)))}"></i>`:'';
+const subEx=(cid,sid)=>{if(!sid)return false;const c=catOf(cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
+const isEx=t=>!!t.xf||subEx(t.cat,t.sub);
+const keyEx=k=>{const p=k.split(':');return subEx(p[0],p[1])};
+const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?'rev':'dep');
+const liveAcc=()=>S.acc.filter(a=>!a.arch),liveIds=()=>new Set(liveAcc().map(a=>a.id));
+const sel=(a,b)=>{const L=liveIds();return S.tx.filter(t=>t.date>=a&&t.date<=b&&!isEx(t)&&L.has(t.acc))};
+const agg=L=>{let r=0,d=0;L.forEach(t=>{if(kd(t)==='rev')r+=t.v;else d-=t.v});return{r:r2(r),d:r2(d)}};
+const delta=(c,p,k)=>{const d=r2(c-p);if(!d)return'<small>= vs mois dernier</small>';const good=k==='dep'?d<0:d>0,pc=p?Math.round(d/Math.abs(p)*100):null;
+  return `<small class="${good?'pos':'neg'}">${d>0?'▲':'▼'} ${pc===null?'nouveau':sg(pc)+Math.abs(pc)+' %'} · ${sg(d)}${eur(Math.abs(d))} vs mois dernier</small>`};
+function budgetDep(y,m,valid){const b={};
+  for(const key in S.budget){const[yy,k]=key.split('|');if(+yy!==y||!valid.has(k)||keyEx(k))continue;const cid=k.split(':')[0];if(kindOf(cid)!=='dep')continue;b[cid]=(b[cid]||0)+((S.budget[key]||[])[m]||0)}
+  return b}
+function cumulBudgetAnnees(){
+  const M=[...Array(12).keys()],NOW=new Date(),cy=NOW.getFullYear(),trig=(y,m)=>NOW>=new Date(y,m,1);
+  const valid=new Set();S.cats.forEach(c=>{c.subs.forEach(s=>valid.add(c.id+':'+s.id));valid.add(c.id+':')});
+  let carry=0,maxY=Math.max(cy,2045);const hasB=new Set();
+  for(const key in S.budget){const[y,k]=key.split('|'),kk=kindOf(k.split(':')[0]);if(kk&&valid.has(k)&&(S.budget[key]||[]).some(v=>+v)){hasB.add(+y);if(+y>maxY)maxY=+y}if(+y<2026&&kk&&valid.has(k))carry+=(S.budget[key]||[]).reduce((a,b)=>a+(+b||0),0)*(kk==='rev'?1:-1)}
+  const yearArr=y=>{const rb=Array(12).fill(0),db=Array(12).fill(0),ra=Array(12).fill(0),da=Array(12).fill(0);
+    valid.forEach(k=>{const kk=kindOf(k.split(':')[0]),a=S.budget[y+'|'+k]||[];M.forEach(m=>{(kk==='rev'?rb:db)[m]+=+a[m]||0})});
+    S.tx.forEach(t=>{if(!t.cat||+t.date.slice(0,4)!==y)return;const k=t.cat+':'+(t.sub||'');if(!valid.has(k))return;const m=+t.date.slice(5,7)-1;if(kindOf(t.cat)==='rev')ra[m]+=t.v;else da[m]-=t.v});
+    return{rb,db,ra,da}};
+  const chain=(y,s0,r0)=>{const d=yearArr(y),op=[],rc=[];
+    M.forEach(m=>{op[m]=m===0?(trig(y,0)?r0:s0):(trig(y,m)?rc[m-1]:op[m-1]+d.rb[m-1]-d.db[m-1]);rc[m]=(m===0?r0:rc[m-1])+d.ra[m]-d.da[m]});
+    return{endB:op[11]+d.rb[11]-d.db[11],endR:rc[11]}};
+  let bs=carry,rs=carry;const out=[];
+  for(let y=2026;y<=maxY;y++){const c=chain(y,bs,rs);bs=c.endB;rs=c.endR;if(y>=cy)out.push({y,v:c.endB,b:hasB.has(y)})}
+  return out}
+const accBal=(a,upTo)=>r2((a.open||0)+sum(S.tx.filter(t=>t.acc===a.id&&t.date<=upTo)));
+function build(){
+  const n0=new Date(),td=today(),yr=n0.getFullYear(),mo=n0.getMonth(),
+    first=iso(new Date(yr,mo,1)),lim=iso(new Date(yr,mo+1,0)),pa=iso(new Date(yr,mo-1,1)),pe=iso(new Date(yr,mo,0)),
+    mn=cap(new Date(yr,mo,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})),valid=new Set();
+  S.cats.forEach(c=>{c.subs.forEach(s=>valid.add(c.id+':'+s.id));valid.add(c.id+':')});
+  const LA=liveAcc(),L=liveIds();
+  const rows=LA.map(a=>({a,j:accBal(a,td),p:accBal(a,lim),np:S.tx.filter(t=>t.acc===a.id&&!t.p&&t.date<=td).length}));
+  const J=r2(rows.reduce((s,r)=>s+r.j,0)),P=r2(rows.reduce((s,r)=>s+r.p,0)),NP=rows.reduce((s,r)=>s+r.np,0);
+  const bud=budgetDep(yr,mo,valid),TB=Object.values(bud).reduce((a,b)=>a+b,0);
+  const dep=t=>t.cat&&kindOf(t.cat)==='dep'&&!isEx(t)&&L.has(t.acc),spend=(a,b)=>S.tx.filter(t=>t.date>=a&&t.date<=b&&dep(t)).reduce((s,t)=>s-t.v,0);
+  const TR=spend(first,lim),PR=spend(pa,pe),dif=r2(TR-PR),left=TB-TR,pct=TB>0?Math.round(TR/TB*100):0;
+  const cmp=PR>0?`<p class="db-cmp ${dif>0?'neg':dif<0?'pos':''}"><span aria-hidden="true">${dif>0?'▲':dif<0?'▼':'='}</span> ${dif===0?'Autant de dépenses':eur(Math.abs(dif))+(dif>0?' de plus':' de moins')} que le mois dernier</p>`:'';
+  const heroA=`<section class="panel db-hc"><h3>Solde total du jour</h3><div class="db-big ${cc(J)}">${eur(J)}</div><p class="hint">Prévu en fin de mois (${fdate(lim)}) : <b class="${cc(P)}">${eur(P)}</b></p><p class="hint">${NP} opération(s) non pointée(s)</p></section>`;
+  const heroB=TB>0
+    ?`<section class="panel db-hc"><h3>${left<0?'Budget dépassé en ':'Reste à dépenser en '}${esc(mn)}</h3><div class="db-big ${left<0?'neg':''}">${eur(Math.abs(left))}</div><div class="db-pb${TR>TB?' ov':''}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="hint">${eur(TR)} dépensés sur ${eur(TB)} budgétés (${pct} %) · hors transferts</p>${cmp}</section>`
+    :`<section class="panel db-hc"><h3>Dépenses de ${esc(mn)}</h3><div class="db-big">${eur(TR)}</div><p class="hint">Aucun budget défini pour ce mois. <button type="button" class="btn p sm" data-go="budget">Définir un budget</button></p>${cmp}</section>`;
+  const comptes=`<section class="panel"><div class="db-h"><h3>Mes comptes</h3><button type="button" class="btn sm" data-go="comptes">Ouvrir ›</button></div>${rows.length?`<div class="db-grid">${rows.map(r=>`<button type="button" class="db-ac" style="--ac:${esc(accCol(r.a))}" data-gacc="${esc(r.a.id)}">${r.a.logo?`<img class="db-lg" src="${esc(r.a.logo)}" alt="">`:`<i class="db-ini">${esc((r.a.name.trim()[0]||'?').toUpperCase())}</i>`}<span class="hint db-nm">${esc(r.a.name)}</span><span class="db-v ${cc(r.j)}">${eur(r.j)}</span><span class="hint">Fin de mois : <b class="${cc(r.p)}">${eur(r.p)}</b></span><span class="hint">${r.np} non pointée(s)</span></button>`).join('')}</div>`:`<p class="hint">Aucun compte pour l’instant.</p>`}</section>`;
+  const cur=sel(first,lim),prev=sel(pa,pe),c=agg(cur),p=agg(prev),net=r2(c.r-c.d),pn=r2(p.r-p.d);
+  const n1=iso(new Date(yr,mo+1,1)),n5=iso(new Date(yr,mo+1,5)),nx=S.tx.filter(t=>t.date>=n1&&t.date<=n5&&t.cat&&kindOf(t.cat)==='rev'&&!isEx(t)&&L.has(t.acc));
+  const note=nx.length?`<small>+${eur(sum(nx))} attendus le ${fdate(nx.map(t=>t.date).sort()[0])}, comptés en ${esc(new Date(yr,mo+1,1).toLocaleDateString('fr-FR',{month:'long'}))}</small>`:'';
+  const card=(lb,v,k,dl,pv,ex)=>`<div class="sv-c"><span class="hint">${lb}</span><b class="v ${k}">${eur(v)}</b>${pv!==0?dl:''}${ex||''}</div>`;
+  const kpi=`<div class="sv-k">${card('Dépenses',c.d,'neg',delta(c.d,p.d,'dep'),p.d)}${card('Revenus',c.r,'pos',delta(c.r,p.r,'rev'),p.r,note)}${card('Solde du mois',net,cc(net),delta(net,pn,'net'),pn)}</div>`;
+  const rea={},acc={};
+  cur.forEach(t=>{if(kd(t)!=='dep')return;if(t.cat)rea[t.cat]=(rea[t.cat]||0)-t.v;acc[t.acc]=(acc[t.acc]||0)-t.v});
+  const top=Object.keys(rea).map(id=>({id,r:rea[id],b:bud[id]||0})).filter(x=>x.r>0).sort((u,v)=>v.r-u.r).slice(0,7);
+  const topRow=x=>{const k=catOf(x.id),ov=x.b>0&&x.r>x.b,pc=x.b>0?x.r/x.b*100:0,d=r2(x.b-x.r);
+    return `<div class="db-l"><span>${dot(x.id)}${esc(k?k.name:'')}</span><b class="${ov?'neg':''}">${eur(x.r)}</b>`+(x.b>0
+      ?`<div class="db-pb${ov?' ov':''}" role="img" aria-label="${Math.round(pc)} % du budget"><i style="width:${Math.min(100,pc).toFixed(1)}%"></i></div><span class="hint db-gap"><span>${d>=0?`<b>${eu(d)}</b> restants sur ${eu(x.b)}`:`<b class="neg">${eu(d)}</b> au-dessus de ${eu(x.b)}`}</span><span>· ${Math.round(pc)} %</span></span>`
+      :`<span class="hint">aucun budget défini</span>`)+`</div>`};
+  const tops=top.length?top.map(topRow).join(''):`<p class="hint">Aucune dépense ce mois-ci.</p>`;
+  const tot=Object.values(acc).reduce((s,v)=>s+Math.max(0,v),0)||1;
+  const accs=LA.map(x=>{const v=Math.max(0,acc[x.id]||0);
+    return `<div class="db-sc" style="--ac:${esc(accCol(x))}"><div class="db-r"><span class="hint">${esc(x.name)}</span><b>${eur(v)}</b></div><div class="db-pb"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><span class="hint">${Math.round(v/tot*100)} % des dépenses</span></div>`}).join('');
+  const stats=`<section class="panel"><div class="db-h"><h3>Statistiques du mois <span class="hint" style="font-weight:400">· hors transferts · ${cur.length} opération(s)</span></h3><button type="button" class="btn sm" data-go="stats">Détail ›</button></div>${kpi}<div class="db-sx"><div><h4 class="db-h4">Top 7 des catégories de dépenses</h4><div class="db-t">${tops}</div></div><div><h4 class="db-h4">Dépenses par compte</h4><div class="db-a">${accs}</div></div></div></section>`;
+  let py=yr;
+  const last=[...S.tx].filter(t=>!isEx(t)&&L.has(t.acc)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(t=>{
+    const k=catOf(t.cat),s2=k&&k.subs.find(x=>x.id===t.sub),ti=tierOf(t.tier),ac=accOf(t.acc);
+    return `<tr><td>${fdate(t.date)}</td><td><i class="cd" style="background:${esc(ac?accCol(ac):'var(--mute)')}"></i>${ac?esc(ac.name):''}</td><td>${ti?esc(ti.name):''}</td><td>${k?dot(k.id)+esc(k.name):'Sans catégorie'}${s2?' · '+esc(s2.name):''}</td><td class="r ${t.v>0?'pos':'neg'}">${t.v>0?'+':'−'}${eur(Math.abs(t.v))}</td><td class="c">${t.p?'✓':'○'}</td></tr>`}).join('');
+  const ops=`<section class="panel"><div class="db-h"><h3>Dernières opérations <span class="hint" style="font-weight:400">· hors transferts</span></h3><button type="button" class="btn sm" data-go="comptes">Tout voir ›</button></div>${last?`<div class="db-tw"><table class="ot" aria-label="Dernières opérations"><thead><tr><th>Date</th><th>Compte</th><th>Tiers</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th></tr></thead><tbody>${last}</tbody></table></div>`:`<p class="hint">Aucune opération pour l’instant.</p>`}</section>`;
+  const cum=`<section class="panel"><div class="db-h"><h3>Solde cumulé budgétaire</h3></div><div class="db-cum"><div class="db-cyt"></div><div class="sv-seg db-cyb" role="group" aria-label="Années affichées"><button type="button" data-cyw="10"></button><button type="button" data-cyw="0"></button></div><div class="db-cyc"></div></div></section>`;
+  const td2=today(),AB=[...(S.abo||[])].filter(a=>!a.end||a.end>=td2).sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999')).slice(0,5);
+  const abo=`<section class="panel"><div class="db-h"><h3>Suivi des abonnements</h3><button type="button" class="btn sm" data-go="abonnements">Détail ›</button></div>${AB.length?AB.map(a=>{const t=tierOf(a.tier);return `<div class="db-pl"><span><b>${esc(t?t.name:'Abonnement')}</b>${a.note?` <span class="hint">${esc(a.note)}</span>`:''}</span><span>${aboStat(a.end)}</span></div>`}).join(''):`<p class="hint">Aucun abonnement suivi.</p>`}</section>`;
+  const G=prGroups(),dueG=G.filter(g=>g.bal>0),oweG=G.filter(g=>g.bal<0),due=dueG.reduce((a,g)=>a+g.bal,0),owe=oweG.reduce((a,g)=>a-g.bal,0),pnet=due-owe,openG=G.filter(g=>g.bal).sort((a,b)=>Math.abs(b.bal)-Math.abs(a.bal)).slice(0,4);
+  const plist=openG.length?openG.map(g=>`<div class="db-pl"><span><b>${esc(g.name)}</b> <span class="hint">${g.bal>0?'me doit':'je dois'}</span></span><span>${g.due?pqDue(g.due)+' ':''}<b class="${g.bal>0?'pos':'neg'}">${eur(Math.abs(g.bal))}</b></span></div>`).join(''):`<p class="hint">${G.length?'Tous les comptes sont soldés.':'Aucun prêt enregistré.'}</p>`;
+  const pret=`<section class="panel"><div class="db-h"><h3>Prêts entre proches</h3><button type="button" class="btn sm" data-go="prets">Détail ›</button></div><div class="db-pk"><div class="db-pc${due?' p':''}"><span class="hint">On me doit</span><b class="${due?'pos':''}">${eur(due)}</b></div><div class="db-pc${owe?' n':''}"><span class="hint">Je dois</span><b class="${owe?'neg':''}">${eur(owe)}</b></div><div class="db-pc"><span class="hint">Solde net</span><b class="${cc(pnet)}">${sg(pnet)+eur(Math.abs(pnet))}</b></div></div>${plist}</section>`;
+  return `<div class="page db-root"><div class="db-hero">${heroA}${heroB}</div>${comptes}${stats}${ops}${cum}<div class="db-2">${abo}${pret}</div></div>`;
+}
+const win=()=>S.cyw===0?0:YEARS;
+function paintCum(box,W){
+  let D=cumulBudgetAnnees();const total=D.length;
+  if(win()&&total>win())D=D.slice(0,win());
+  const n=D.length;if(n<2){box.querySelector('.db-cyc').innerHTML='';return}
+  const v=D.map(d=>d.v),L=44,R=W-14,T0=22,B=H-30;
+  let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
+  const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
+  const step=[500,1000,2000,2500,5000,10000,20000,50000].find(s=>(hi-lo)/s<=4)||100000;
+  const pts=v.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' '),area='M'+X(0)+','+z+' L'+pts.replace(/ /g,' L')+' L'+X(n-1)+','+z+' Z';
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du solde cumulé de ${D[0].y} à ${D[n-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."><defs><clipPath id="cyu"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="cyd"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>`;
+  for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)
+    s+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':''}/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${t===0?'0':(t/1000).toString().replace('.',',')+' k'}</text>`;
+  s+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#cyu)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#cyd)"/>`;
+  s+=`<polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyu)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#cyd)"/>`;
+  const k=Math.max(1,Math.ceil(46/((R-L)/(n-1))));
+  D.forEach((d,i)=>{if(i%k===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${d.y}</text>`});
+  D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?'var(--neg)':'var(--pos)'):'var(--panel)'};stroke:${d.v<0?'var(--neg)':'var(--pos)'}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?'':' (budget non renseigné)'}</title></circle>`});
+  const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
+  const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;
+    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
+  lab(0,D[0].y+' · en cours',-12,'var(--accent)','start');
+  if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+' : 1er négatif',-12,'#e9a23b');
+  if(v[imin]<0)lab(imin,D[imin].y+' · '+fe(v[imin]),16,'var(--neg)');
+  if(imax>0)lab(imax,D[imax].y+' · '+fe(v[imax]),-12,'var(--pos)');
+  box.querySelector('.db-cyc').innerHTML=s+'</svg>';
+  const neg=v.filter(a=>a<0).length,sc=a=>a<0?'neg':'pos';
+  box.querySelector('.db-cyt').innerHTML=
+   `<div><span class="hint">Fin ${D[0].y}</span><b class="${sc(v[0])}">${fe(v[0])}</b></div><div><span class="hint">Plus bas · ${D[imin].y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b></div><div><span class="hint">Plus haut · ${D[imax].y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b></div><div><span class="hint">Années négatives</span><b class="${neg?'neg':'pos'}">${neg} sur ${n}</b></div>`;
+  const bs=box.querySelectorAll('.db-cyb button');
+  if(bs.length){bs[0].textContent=YEARS+' ans';bs[0].setAttribute('aria-pressed',String(win()>0));bs[1].textContent='Toutes ('+total+')';bs[1].setAttribute('aria-pressed',String(win()===0))}
+}
+let RO=null,REDRAW=null;
+function fillCum(){
+  if(RO){RO.disconnect();RO=null}
+  const box=document.querySelector('#view .db-cum');if(!box)return;
+  let last=0;const go1=f=>{const w=Math.round(box.clientWidth/(parseFloat(getComputedStyle(document.documentElement).zoom)||1));if(w>200&&(f||w!==last)){last=w;paintCum(box,w)}};
+  REDRAW=()=>go1(true);go1();requestAnimationFrame(()=>requestAnimationFrame(()=>go1()));
+  if(window.ResizeObserver){RO=new ResizeObserver(()=>go1());RO.observe(box)}
+}
+document.addEventListener('click',e=>{if(cur!=='dashboard')return;
+  const g=e.target.closest('[data-gacc]');if(g){A.acc=g.dataset.gacc;go('comptes');return}
+  const b=e.target.closest('[data-cyw]');if(b){S.cyw=b.dataset.cyw==='0'?0:YEARS;save();REDRAW&&REDRAW();return}
+  const svg=e.target.closest('.db-cyc svg');if(!svg)return;
+  let best=null,bd=1e9;
+  svg.querySelectorAll('circle').forEach(c=>{const t=c.querySelector('title'),m=t&&t.textContent.match(/^(\d{4})\s:/);if(!m)return;
+    const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=+m[1]}});
+  if(best!==null&&bd<=DIST*(parseFloat(getComputedStyle(document.documentElement).zoom)||1)){BY=Math.max(2026,Math.min(2045,best));BCM={};if(BY===new Date().getFullYear())BCM[new Date().getMonth()]=true;go('budget')}
+});
+return{draw(){$('#view').innerHTML=build();fillCum()}}
+})();
+function drawDash(){DB.draw()}
+
+const VIEWS={dashboard:()=>DB.draw(),abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>drawPrets(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
 /* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
 {const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
