@@ -554,7 +554,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v46'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v47'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -726,6 +726,7 @@ let S=null;try{S=JSON.parse(store.get(KEY)||'null')}catch(e){}
 S=S&&Array.isArray(S.acc)?norm(S):fresh();
 const save=()=>{store.set(KEY,JSON.stringify(S));touch()};
 cfg.acc=Object.assign({showP:true,showU:true,dense:false,fold:false},cfg.acc);
+if(!cfg.accv2){cfg.acc.showP=false;cfg.acc.showU=true;cfg.accv2=1;try{saveCfg()}catch(e){}}
 /* Taille d’interface : auto (selon l’écran) ou fixe. Appliquée par zoom CSS sur toute la page. */
 const UIS={s:.9,n:1,l:1.15,xl:1.3};
 let ZOOM=1;
@@ -934,7 +935,7 @@ function drawAcc(){
     if(b.id==='nacc2')return accDlg();
     if(b.id==='narch'){A.showArch=!A.showArch;if(!A.showArch&&accOf(A.acc)&&accOf(A.acc).arch)A.acc='';drawChips();drawBal();drawOps();return}
     A.acc=b.dataset.acc||'';if(!A.edit&&A.acc)$('#oacc').value=A.acc;
-    if(A.acc){A.showP=false;A.showU=true}else{A.showP=cfg.acc.showP;A.showU=cfg.acc.showU}
+    A.showP=cfg.acc.showP;A.showU=cfg.acc.showU;
     if($('#fp'))$('#fp').checked=A.showP;if($('#fu'))$('#fu').checked=A.showU;
     drawChips();drawBal();drawOps();
   };
