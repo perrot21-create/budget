@@ -641,7 +641,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v49'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v50'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1686,7 +1686,7 @@ const MOISB=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
 let BY=Math.max(2026,new Date().getFullYear()),BCM={},BCL={},BCA=false,BCT=true;
 const bkind=id=>(catOf(id)||{}).kind;
 const bnum=n=>nf2.format(Math.round(n*100)/100+0);
-function bgoMonth(i){const w=$('#bt');if(!w)return;const n=new Date(),m=i??(BY===n.getFullYear()?n.getMonth():0);const th=w.querySelector(`th[data-mo="${m}"]`),nm=w.querySelector('th.nm');if(th&&nm)w.scrollLeft+=th.getBoundingClientRect().left-nm.getBoundingClientRect().right}
+function bgoMonth(i){const w=$('#bt');if(!w)return;const n=new Date(),m=i??(BY===n.getFullYear()?n.getMonth():0);const th=w.querySelector(`th[data-mo="${m}"]`),nm=w.querySelector('th.nm');const sc=(w.getBoundingClientRect().width/w.offsetWidth)||(ZOOM||1);if(th&&nm)w.scrollLeft+=(th.getBoundingClientRect().left-nm.getBoundingClientRect().right)/sc}
 function bsize(){const w=$('#bt');if(w)w.style.maxHeight=Math.max(300,innerHeight/(ZOOM||1)-225)+'px'}
 function drawBudget(){
   if(!S.budget)S.budget={};
