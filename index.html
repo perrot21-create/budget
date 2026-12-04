@@ -678,6 +678,8 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 #acw .axin{font-size:14px}.db-hc h3{font-size:15px}.pq-info{font-size:13px}.hint{font-size:13px}
 /* Fenêtre réduite : 100 % de la largeur */
 @media (min-width:0px){html.reduced .view.fit>.page,html.reduced .view.w80>*{width:100%!important}html.reduced .view,html.reduced .view.fit{padding-left:0!important;padding-right:0!important}}
+.db-cyc text{font-weight:400;font-family:inherit;opacity:.9}.db-cyc text[style*="font-weight:500"]{font-weight:500}
+.db-ac{min-width:0}.db-ac .db-v{font-size:clamp(1.05rem,1.6vw,1.5rem);max-width:100%;overflow:hidden;text-overflow:ellipsis}.db-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -777,7 +779,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v60'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v61'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2633,7 +2635,7 @@ function build(){
   const heroB=TB>0
     ?`<section class="panel db-hc"><h3>${left<0?'Budget dépassé en ':'Reste à dépenser en '}${esc(mn)}</h3><div class="db-big ${left<0?'neg':''}">${eur(Math.abs(left))}</div><div class="db-pb${TR>TB?' ov':''}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="hint">${eur(TR)} dépensés sur ${eur(TB)} budgétés (${pct} %) · hors transferts</p>${cmp}</section>`
     :`<section class="panel db-hc"><h3>Dépenses de ${esc(mn)}</h3><div class="db-big">${eur(TR)}</div><p class="hint">Aucun budget défini pour ce mois. <button type="button" class="btn p sm" data-go="budget">Définir un budget</button></p>${cmp}</section>`;
-  const comptes=`<section class="panel"><div class="db-h"><h3>Mes comptes</h3><button type="button" class="btn sm" data-go="comptes">Ouvrir ›</button></div>${rows.length?`<div class="db-grid">${rows.map(r=>`<button type="button" class="db-ac" style="--ac:${esc(accCol(r.a))}" data-gacc="${esc(r.a.id)}">${r.a.logo?`<img class="db-lg" src="${esc(r.a.logo)}" alt="">`:`<i class="db-ini">${esc((r.a.name.trim()[0]||'?').toUpperCase())}</i>`}<span class="hint db-nm">${esc(r.a.name)}</span><span class="db-v ${cc(r.j)}">${eur(r.j)}</span><span class="hint">Fin de mois : <b class="${cc(r.p)}">${eur(r.p)}</b></span><span class="hint">${r.np} non pointée(s)</span></button>`).join('')}</div>`:`<p class="hint">Aucun compte pour l’instant.</p>`}</section>`;
+  const comptes=`<section class="panel"><div class="db-h"><h3>Mes comptes</h3><button type="button" class="btn sm" data-go="comptes">Ouvrir ›</button></div>${rows.length?`<div class="db-grid" style="grid-template-columns:repeat(${Math.min(rows.length,8)},minmax(0,1fr))">${rows.map(r=>`<button type="button" class="db-ac" style="--ac:${esc(accCol(r.a))}" data-gacc="${esc(r.a.id)}">${r.a.logo?`<img class="db-lg" src="${esc(r.a.logo)}" alt="">`:`<i class="db-ini">${esc((r.a.name.trim()[0]||'?').toUpperCase())}</i>`}<span class="hint db-nm">${esc(r.a.name)}</span><span class="db-v ${cc(r.j)}">${eur(r.j)}</span><span class="hint">Fin de mois : <b class="${cc(r.p)}">${eur(r.p)}</b></span><span class="hint">${r.np} non pointée(s)</span></button>`).join('')}</div>`:`<p class="hint">Aucun compte pour l’instant.</p>`}</section>`;
   const cur=sel(first,lim),prev=sel(pa,pe),c=agg(cur),p=agg(prev),net=r2(c.r-c.d),pn=r2(p.r-p.d);
   const n1=iso(new Date(yr,mo+1,1)),n5=iso(new Date(yr,mo+1,5)),nx=S.tx.filter(t=>t.date>=n1&&t.date<=n5&&t.cat&&kindOf(t.cat)==='rev'&&!isEx(t)&&L.has(t.acc));
   const note=nx.length?`<small>+${eur(sum(nx))} attendus le ${fdate(nx.map(t=>t.date).sort()[0])}, comptés en ${esc(new Date(yr,mo+1,1).toLocaleDateString('fr-FR',{month:'long'}))}</small>`:'';
@@ -2684,7 +2686,7 @@ function paintCum(box,W){
   D.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" style="fill:${d.b?(d.v<0?'var(--neg)':'var(--pos)'):'var(--panel)'};stroke:${d.v<0?'var(--neg)':'var(--pos)'}" stroke-width="1.5"><title>${d.y} : ${fe(d.v)}${d.b?'':' (budget non renseigné)'}</title></circle>`});
   const imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),ineg=v.findIndex(a=>a<0);
   const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;
-    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:700;fill:${col}">${txt}</text>`};
+    s+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}" style="font-size:11px;font-weight:500;fill:${col}">${txt}</text>`};
   lab(0,D[0].y+' · en cours',-12,'var(--accent)','start');
   if(ineg>0&&ineg!==imin&&X(ineg)-X(0)>140)lab(ineg,D[ineg].y+' : 1er négatif',-12,'#e9a23b');
   if(v[imin]<0)lab(imin,D[imin].y+' · '+fe(v[imin]),16,'var(--neg)');
