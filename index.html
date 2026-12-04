@@ -454,7 +454,7 @@ body.rzing,body.rzing *{cursor:col-resize!important;user-select:none!important}
 .af label.f:focus-within{border-color:var(--accent);border-left-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
 .af label.f:hover:not(:focus-within){border-color:var(--accent)}
 /* Onglet Comptes : contenu occupe 80 % de la largeur disponible, centré ; mise en page identique, réduite de 20 % */
-@media (min-width:761px){.view.fit>.page{zoom:.8;width:80%;margin-left:auto;margin-right:auto}}
+@media (min-width:761px){.view.fit>.page{zoom:.8;width:80%;margin-left:auto;margin-right:auto}.view.w80>*{zoom:.8;width:80%;margin-left:auto;margin-right:auto}.view.w80>.page{max-width:none}}
 /* Tiers et catégories */
 .lstg{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,3fr);gap:16px;align-items:start}
 .lstg .panel{margin-bottom:0}
@@ -674,6 +674,8 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .db-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .db-pc{padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,var(--panel))}.db-pc.p{background:color-mix(in srgb,var(--pos) 14%,var(--panel))}.db-pc.n{background:color-mix(in srgb,var(--neg) 12%,var(--panel))}
 .db-pc b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Harmonisation des polices avec Comptes */
+#acw .axin{font-size:14px}.db-hc h3{font-size:15px}.pq-info{font-size:13px}.hint{font-size:13px}
 </style>
 </head>
 <body>
@@ -773,7 +775,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v55'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v56'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -790,7 +792,7 @@ function go(id){
   if(id==='recherche'&&cur!=='recherche')prevTab=cur;
   cur=id;markOn();
   $('#title').textContent=TITLES[id];
-  $('#view').classList.toggle('fit',id==='comptes');
+  $('#view').classList.toggle('fit',id==='comptes');$('#view').classList.toggle('w80',id!=='budget'&&id!=='comptes');
   if(id==='reglages')$('#view').innerHTML=settingsView2();
   else if(VIEWS[id])VIEWS[id]();
   else $('#view').innerHTML=`<div class="empty"><div class="ic">${P[ICON[id]||'dash']}</div><strong>Aucune donnée pour le moment</strong>Cet onglet est vide : ${TITLES[id].toLowerCase()} apparaîtra ici.</div>`;
