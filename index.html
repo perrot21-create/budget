@@ -954,12 +954,12 @@ function demoSeed(){
 }
 
 /* Mode démonstration : données fictives gardées en mémoire uniquement (rien n’est écrit sur l’appareil, vos vraies données restent intactes) */
-if(DEMO){try{['theme','sidebarW'].forEach(k=>{const v=localStorage.getItem(k);if(v!==null)MEM[k]=v});MEM['mcb-data-v1']=JSON.stringify(demoSeed());MEM['cfg']=JSON.stringify({hidden:{import:1},w:{}})}catch(e){}document.documentElement.classList.add('demo')}
+if(DEMO){try{['theme','sidebarW'].forEach(k=>{const v=localStorage.getItem(k);if(v!==null)MEM[k]=v});MEM['mcb-data-v1']=JSON.stringify(demoSeed());const rc=JSON.parse(localStorage.getItem('cfg')||'{}'),dc={hidden:{import:1},w:{}};['brand','sbh','sbc','ui','uiv'].forEach(k=>{if(rc[k]!==undefined)dc[k]=rc[k]});MEM['cfg']=JSON.stringify(dc)}catch(e){}document.documentElement.classList.add('demo')}
 function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else sessionStorage.removeItem('mcb-demo')}catch(e){}location.reload()}
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v92'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v94'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1656,6 +1656,9 @@ function paintReg(){
   let nm=a?a.name:'Tous les comptes';
   if(a){const same=visAcc().filter(x=>x.name===a.name);if(same.length>1)nm+=' ('+(same.indexOf(a)+1)+')'}
   pn.dataset.reg=m;pn.dataset.chip=(m==='1'||m==='2')?rc:'';pn.style.setProperty('--rc',col);
+  /* Couleurs du registre : en-tête et lignes teintés selon le compte ouvert (couleur de l’application dans « Tous les comptes ») */
+  const RV={'--th-bg':'color-mix(in srgb,var(--rc) 62%,#14202b)','--row-tn':'color-mix(in srgb,var(--rc) 13%,var(--panel))','--row-tn2':'color-mix(in srgb,var(--rc) 6%,var(--panel))','--row-h':'color-mix(in srgb,var(--rc) 24%,var(--panel))'};
+  Object.keys(RV).forEach(k=>{if(a)pn.style.setProperty(k,RV[k]);else pn.style.removeProperty(k)});
   let ch=pn.querySelector('#rgchip');
   if(m==='1'||m==='2'){
     if(!ch){ch=document.createElement('span');ch.id='rgchip';const hd=pn.querySelector('.lhead h3');hd&&hd.after(ch)}
