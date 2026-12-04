@@ -751,6 +751,12 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .lhead #fkseg button[data-k=xf]::before{background:#5b7fc2}
 .lhead #fkseg button:hover:not(.on){border-color:var(--accent)}
 .lhead #fkseg button.on{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-color:var(--accent);color:var(--text);font-weight:700}
+.demobar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:7px 14px;background:#fff4d6;color:#6a4b00;border-bottom:1px solid #ecd48a;font-size:13px}
+.demobar[hidden]{display:none}
+.demobar button{border:1px solid #c9a23a;background:#fff;color:#6a4b00;border-radius:8px;padding:4px 12px;font:inherit;font-weight:600;cursor:pointer}
+html.demo #prof,html.demo #sync{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .demobar{background:#3a3016;color:#f1d98d;border-color:#6a5a22}:root:not([data-theme="light"]) .demobar button{background:#2a2412;color:#f1d98d;border-color:#8a742c}}
+:root[data-theme="dark"] .demobar{background:#3a3016;color:#f1d98d;border-color:#6a5a22}:root[data-theme="dark"] .demobar button{background:#2a2412;color:#f1d98d;border-color:#8a742c}
 </style>
 </head>
 <body>
@@ -776,6 +782,7 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
   </aside>
 
   <section class="main">
+    <div class="demobar" id="demobar" hidden><span><b>Mode démonstration</b> – données fictives, rien n’est enregistré. Vos vraies données ne sont pas affichées.</span><button type="button" id="demoquit">Quitter la démonstration</button></div>
     <header class="top"><button class="menu" id="menu" aria-label="Menu"></button><h2 id="title"></h2></header>
     <div class="view" id="view"></div>
   </section>
@@ -846,11 +853,103 @@ const NAV=[
 const TITLES={reglages:'Réglages'};NAV.forEach(n=>n.id&&(TITLES[n.id]=n.t));
 const ICON={reglages:'gear'};NAV.forEach(n=>n.id&&(ICON[n.id]=n.i));
 const $=s=>document.querySelector(s);
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEMO=(()=>{try{return sessionStorage.getItem('mcb-demo')==='1'}catch(e){return false}})(),MEM={};
+const store={get(k){if(DEMO)return k in MEM?MEM[k]:null;try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){if(DEMO){MEM[k]=String(v);return}try{localStorage.setItem(k,v)}catch(e){}}};
+/* ===== DÉMO : jeu de données fictives (dates calculées à partir d’aujourd’hui) ===== */
+function demoSeed(){
+  let r=20260101;const rnd=()=>{r=(r*1664525+1013904223)%4294967296;return r/4294967296};
+  const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pk=a=>a[Math.floor(rnd()*a.length)],c2=v=>Math.round(v*100)/100;
+  const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  const now=new Date(),td=iso(now),ld=(y,m)=>new Date(y,m+1,0).getDate();
+  const off=n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);return iso(d)};
+  const cut=off(-12);let n=0;const id=p=>p+(++n).toString(36);
+  const acc=[
+    {id:'a1',name:'Compte Courant',open:640,color:'#4a6fc4'},
+    {id:'a2',name:'Compte Joint',open:1850,color:'#2a9084'},
+    {id:'a3',name:'Compte Camille',open:420,color:'#e08a2c'},
+    {id:'a4',name:'Livret A',open:4200,color:'#8a6bd0',ep:true},
+    {id:'a5',name:'LDDS',open:1500,color:'#7d63c4',ep:true}];
+  const tiers=[],T={};const tr=nm=>T[nm]||(T[nm]=(tiers.push({id:id('r'),name:nm}),tiers[tiers.length-1].id));
+  ['Société Dupont SA','Cabinet Moreau','CAF','Banque Horizon','Électricité Nova','FreeBox','Orange','Assurance Mutuelle du Sud','Mutuelle Santé+','Netflix','Spotify','FitClub','Crèche Les Petits Loups','Carrefour Market','Leclerc','Intermarché','Lidl','Boulangerie Martin','Restaurant Le Bistrot','Pizzeria Napoli','Sushi Zen','Station Total','Pharmacie du Centre','Dr Martin','Amazon','Decathlon','Ikea','Kiabi','Cinéma Gaumont','Garage Durand','Club de natation','Service des eaux'].forEach(tr);
+  const cats=[],C={};
+  const mc=(name,kind,subs)=>{const c={id:id('c'),name,kind,subs:subs.map(s=>({id:id('s'),name:s}))};cats.push(c);C[name]=c;return c};
+  mc('Revenus','rev',['Salaire','Allocations','Autres revenus']);
+  mc('Logement','dep',['Crédit immobilier','Énergie','Eau','Internet','Téléphone','Assurance habitation']);
+  mc('Alimentation','dep',['Supermarché','Restaurant','Boulangerie']);
+  mc('Transport','dep',['Carburant','Assurance auto','Entretien']);
+  mc('Santé','dep',['Mutuelle','Pharmacie','Médecin']);
+  mc('Loisirs','dep',['Abonnements','Sorties','Sport']);
+  mc('Shopping','dep',['Vêtements','Maison','Multimédia']);
+  mc('Enfants','dep',['Crèche','Activités']);
+  mc('Banque','dep',['Frais']);
+  const sid=(c,s)=>C[c].subs.find(x=>x.name===s).id;
+  const tx=[];
+  const add=(a,date,tier,cat,sub,pay,v,note)=>{if(date>off(75))return;tx.push({id:id('t'),acc:a,date,tier:tier?tr(tier):'',cat:cat?C[cat].id:'',sub:cat&&sub?sid(cat,sub):'',pay:pay||'',chq:'',note:note||'',v:c2(v),p:date<=cut?rnd()<.97:false})};
+  const xfer=(from,to,date,v,note)=>{if(date>off(75))return;const x=id('x'),b={date,tier:'',cat:'',sub:'',pay:'Virement',chq:'',note:note||'',xf:x,p:date<=cut};tx.push({id:id('t'),acc:from,v:-v,...b},{id:id('t'),acc:to,v:v,...b})};
+  const REC=[
+    ['a1',28,'Société Dupont SA','Revenus','Salaire','Virement',2480,0],
+    ['a3',27,'Cabinet Moreau','Revenus','Salaire','Virement',2150,0],
+    ['a2',5,'CAF','Revenus','Allocations','Virement',185,0],
+    ['a2',5,'Banque Horizon','Logement','Crédit immobilier','Prélèvement',-1045,0],
+    ['a2',8,'Électricité Nova','Logement','Énergie','Prélèvement',-85,14],
+    ['a2',18,'Service des eaux','Logement','Eau','Prélèvement',-28,4],
+    ['a2',12,'FreeBox','Logement','Internet','Prélèvement',-29.99,0],
+    ['a1',14,'Orange','Logement','Téléphone','Prélèvement',-19.99,0],
+    ['a2',20,'Assurance Mutuelle du Sud','Logement','Assurance habitation','Prélèvement',-21.4,0],
+    ['a2',10,'Assurance Mutuelle du Sud','Transport','Assurance auto','Prélèvement',-54.6,0],
+    ['a2',15,'Mutuelle Santé+','Santé','Mutuelle','Prélèvement',-86,0],
+    ['a1',3,'Netflix','Loisirs','Abonnements','Carte bancaire',-13.49,0],
+    ['a3',7,'Spotify','Loisirs','Abonnements','Carte bancaire',-10.99,0],
+    ['a3',4,'FitClub','Loisirs','Sport','Prélèvement',-34.9,0],
+    ['a2',1,'Crèche Les Petits Loups','Enfants','Crèche','Prélèvement',-320,0],
+    ['a3',10,'Club de natation','Enfants','Activités','Prélèvement',-28,0],
+    ['a1',2,'Banque Horizon','Banque','Frais','Prélèvement',-2,0]];
+  for(let k=-5;k<=0;k++){
+    const b=new Date(now.getFullYear(),now.getMonth()+k,1),y=b.getFullYear(),m=b.getMonth(),L=ld(y,m);
+    const D=d=>iso(new Date(y,m,Math.min(d,L)));
+    REC.forEach(([a,d,t,c,s,pay,v,j])=>add(a,D(d),t,c,s,pay,v+(j?-(ri(-j*10,j*10)/10):0)*(v<0?-1:1)*(v<0?-1:1)*0,''));
+    xfer('a1','a2',D(29),2000,'Participation mensuelle');xfer('a3','a2',D(28),1500,'Participation mensuelle');xfer('a2','a4',D(30),250,'Épargne mensuelle');
+    if(k%2===0)xfer('a2','a5',D(25),100,'Épargne');
+    for(let i=0,q=ri(6,8);i<q;i++)add('a2',D(ri(1,28)),pk(['Carrefour Market','Leclerc','Intermarché','Lidl']),'Alimentation','Supermarché','Carte bancaire',-ri(2200,13800)/100,'');
+    for(let i=0,q=ri(3,4);i<q;i++)add(pk(['a1','a3']),D(ri(1,28)),'Boulangerie Martin','Alimentation','Boulangerie','Carte bancaire',-ri(380,1250)/100,'');
+    for(let i=0,q=ri(2,3);i<q;i++)add(pk(['a1','a2']),D(ri(1,28)),pk(['Restaurant Le Bistrot','Pizzeria Napoli','Sushi Zen']),'Alimentation','Restaurant','Carte bancaire',-ri(2600,8500)/100,i?'':'Sortie en famille');
+    for(let i=0;i<2;i++)add('a1',D(ri(1,28)),'Station Total','Transport','Carburant','Carte bancaire',-ri(4000,7200)/100,'');
+    if(k%2)add('a1',D(ri(5,25)),'Garage Durand','Transport','Entretien','Carte bancaire',-ri(6000,22000)/100,'Révision');
+    for(let i=0,q=ri(1,2);i<q;i++)add('a3',D(ri(1,28)),'Pharmacie du Centre','Santé','Pharmacie','Carte bancaire',-ri(800,3500)/100,'');
+    add('a1',D(ri(3,26)),'Dr Martin','Santé','Médecin','Chèque',-25,'Consultation');
+    for(let i=0;i<2;i++){const s=pk(['Vêtements','Maison','Multimédia']);add('a2',D(ri(1,28)),pk(s==='Vêtements'?['Kiabi','Decathlon']:s==='Maison'?['Ikea','Amazon']:['Amazon']),'Shopping',s,'Carte bancaire',-ri(1500,14000)/100,'')}
+    for(let i=0,q=ri(1,2);i<q;i++)add('a1',D(ri(1,28)),'Cinéma Gaumont','Loisirs','Sorties','Carte bancaire',-ri(1800,3200)/100,'');
+  }
+  tx.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const ech=[];const nx=d=>{const t=new Date(now.getFullYear(),now.getMonth(),Math.min(d,ld(now.getFullYear(),now.getMonth())));if(iso(t)<td){const t2=new Date(now.getFullYear(),now.getMonth()+1,1);return iso(new Date(t2.getFullYear(),t2.getMonth(),Math.min(d,ld(t2.getFullYear(),t2.getMonth()))))}return iso(t)};
+  REC.filter(x=>x[6]<0&&[5,8,12,3,1,4,10,15,20,7,14].includes(x[1])).forEach(([a,d,t,c,s,pay,v])=>ech.push({id:id('e'),acc:a,tier:tr(t),cat:C[c].id,sub:sid(c,s),pay,note:'',v,freq:'m',next:nx(d),day:d,end:''}));
+  const bud={},Y=now.getFullYear(),yrs=[Y];if(Y-1>=2026)yrs.push(Y-1);
+  const BV=[['Revenus','Salaire',4630],['Revenus','Allocations',185],['Logement','Crédit immobilier',1045],['Logement','Énergie',90],['Logement','Eau',28],['Logement','Internet',30],['Logement','Téléphone',20],['Logement','Assurance habitation',21.4],['Transport','Assurance auto',54.6],['Transport','Carburant',110],['Transport','Entretien',40],['Santé','Mutuelle',86],['Santé','Pharmacie',30],['Santé','Médecin',25],['Loisirs','Abonnements',24.5],['Loisirs','Sport',35],['Loisirs','Sorties',50],['Alimentation','Supermarché',640],['Alimentation','Restaurant',120],['Alimentation','Boulangerie',45],['Shopping','Vêtements',60],['Shopping','Maison',60],['Shopping','Multimédia',40],['Enfants','Crèche',320],['Enfants','Activités',28],['Banque','Frais',2]];
+  yrs.forEach(y=>BV.forEach(([c,s,v])=>{bud[y+'|'+C[c].id+':'+sid(c,s)]=Array(12).fill(v)}));
+  const abo=[
+    {id:id('b'),tier:tr('FreeBox'),end:off(270),note:'Engagement 12 mois, box + TV'},
+    {id:id('b'),tier:tr('Orange'),end:off(22),note:'Forfait mobile : penser à comparer les offres'},
+    {id:id('b'),tier:tr('FitClub'),end:off(64),note:'Abonnement annuel'},
+    {id:id('b'),tier:tr('Assurance Mutuelle du Sud'),end:off(150),note:'Résiliation possible à l’échéance'},
+    {id:id('b'),tier:tr('Netflix'),end:'',note:'Sans engagement'}];
+  const prets={ops:[
+    {id:id('p'),who:'Julien',k:'pret',ac:'a1',date:off(-70),v:400,note:'Dépannage voiture',due:off(35)},
+    {id:id('p'),who:'Julien',k:'recu',ac:'a1',date:off(-20),v:150,note:'Premier remboursement',due:''},
+    {id:id('p'),who:'Marie',k:'emp',ac:'esp',date:off(-40),v:80,note:'Cadeau commun',due:off(10)}]};
+  const day=864e5,actions={hist:[
+    {id:id('h'),at:Date.now()-3*day,q:40,pa:12.5,pv:13.1,j:false,man:false,pct:5},
+    {id:id('h'),at:Date.now()-12*day,q:25,pa:48.2,pv:50.6,j:false,man:true,pct:5},
+    {id:id('h'),at:Date.now()-30*day,q:120,pa:3.84,pv:4.02,j:true,man:false,pct:5}],last:null,cfg:null};
+  return {acc,tiers,cats,tx,budget:bud,ech,prets,abo,actions};
+}
+
+/* Mode démonstration : données fictives gardées en mémoire uniquement (rien n’est écrit sur l’appareil, vos vraies données restent intactes) */
+if(DEMO){try{['theme','sidebarW'].forEach(k=>{const v=localStorage.getItem(k);if(v!==null)MEM[k]=v});MEM['mcb-data-v1']=JSON.stringify(demoSeed());MEM['cfg']=JSON.stringify({hidden:{import:1},w:{}})}catch(e){}document.documentElement.classList.add('demo')}
+function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else sessionStorage.removeItem('mcb-demo')}catch(e){}location.reload()}
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v86'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v87'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -980,7 +1079,7 @@ const SW=(k,on,dis)=>`<input type='checkbox' class='tg' data-h='${k}' ${on?'chec
 function settingsView2(){
   const subs=[['general','Général'],['sidebar','Barre latérale'],...NAV.filter(n=>n.id).map(n=>[n.id,n.t])];
   let p;
-  if(sub==='general')p=`<div class='card pane'><h3>Apparence</h3><p>Thème général de l’interface.</p><div class='seg'>${MODES.map(m=>`<button data-m='${m}'>${m==='auto'?'Automatique':m==='light'?'Jour':'Nuit'}</button>`).join('')}</div></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de tous les onglets, en s’adaptant à la taille de votre écran. Le réglage par défaut est « Normal ».</p><div class='seg'>${[['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'n')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
+  if(sub==='general')p=`<div class='card pane'><h3>Apparence</h3><p>Thème général de l’interface.</p><div class='seg'>${MODES.map(m=>`<button data-m='${m}'>${m==='auto'?'Automatique':m==='light'?'Jour':'Nuit'}</button>`).join('')}</div></div><div class='card pane' style='margin-top:16px'><h3>Mode démonstration</h3><p>Affiche une version fictive avec des opérations d’exemple, pour montrer l’application sans vos informations personnelles. Rien n’est enregistré : vos vraies données ne sont ni affichées ni modifiées, et la démonstration s’arrête dès que vous fermez l’onglet.</p><div class='row'><strong>${DEMO?'Démonstration en cours':'Version fictive'}</strong><button class='btn sm' id='demotg'>${DEMO?'Quitter la démonstration':'Activer le mode démonstration'}</button></div></div><div class='card pane' style='margin-top:16px'><h3>Taille de l’interface</h3><p>Agrandit proportionnellement textes, lignes et boutons de tous les onglets, en s’adaptant à la taille de votre écran. Le réglage par défaut est « Normal ».</p><div class='seg'>${[['s','Petit'],['n','Normal'],['l','Grand'],['xl','Très grand']].map(([k,l])=>`<button data-ui='${k}' class='${(cfg.ui||'n')===k?'on':''}'>${l}</button>`).join('')}</div></div>`;
   else if(sub==='sidebar'){
     const rows=BL.filter(b=>b.k!=='dash').map(b=>{const on=!cfg.hidden[b.k];return `<div class='row'><strong>${b.k}</strong>${SW(b.k,on)}</div>`+(b.items[0].todo?'':b.items.map(n=>`<div class='row s'><span>${n.t}</span>${SW(n.id,!cfg.hidden[n.id],!on)}</div>`).join(''))}).join('');
     p=`<div class='card pane'><h3>Blocs affichés</h3><p>Choisissez ce qui apparaît dans la barre latérale. Un bloc masqué conserve ses données.</p>${rows}</div><div class='card pane' style='margin-top:16px'><h3>Taille des blocs</h3><p>Activez la personnalisation, puis faites glisser les traits de séparation de la barre latérale. Un double-clic sur un trait rétablit la répartition d’origine.</p><button class='btn p' id='cz'>${custom?'Terminer la personnalisation':'Personnaliser'}</button> <button class='btn' id='rz'>Réinitialiser les tailles</button></div>`;
@@ -999,6 +1098,7 @@ function bindSet(){
   document.querySelectorAll('[data-rg]').forEach(r=>{r.onchange=()=>{cfg.acc.reg=r.dataset.rg;saveCfg()}});
   document.querySelectorAll('[data-rc]').forEach(r=>{r.onchange=()=>{cfg.acc.rchip=r.dataset.rc;saveCfg()}});
   document.querySelectorAll('[data-ui]').forEach(b=>{b.onclick=()=>{cfg.ui=b.dataset.ui;saveCfg();applyZoom();lastX=null;refreshSet()}});
+  const dt=$('#demotg');if(dt)dt.onclick=()=>demoSwitch(!DEMO);
   const pb=$('#pastel');if(pb)pb.onclick=()=>{const PP=['#7aa7e0','#6cc3b3','#f2b17a','#b49be6','#f09bb0','#9ccf8a','#efcb6a','#85cfe0','#e5a392','#c3b08f'],sn=snap();S.acc.forEach((a,i)=>{a.color=PP[i%PP.length]});save();toast('Couleurs pastel attribuées à '+S.acc.length+' compte(s).',sn)};
   const rc=$('#rcols');if(rc)rc.onclick=()=>{delete cfg.acc.cols;delete cfg.acc.cw;saveCfg();toast('Ordre et largeurs des colonnes rétablis.')};
   const cz=$('#cz');if(cz)cz.onclick=()=>{custom=!custom;renderNav();refreshSet()};
@@ -2849,8 +2949,9 @@ function SYNCTXT(){
     SYT.st==='off'?'Copie durable indisponible dans ce mode d’affichage : téléchargez régulièrement une sauvegarde.':'Copie durable : connexion…';
 }
 function syncUi(){const e=document.getElementById('syncst');if(e)e.textContent=SYNCTXT()}
+if(DEMO){const bn=document.getElementById('demobar');bn.hidden=false;document.getElementById('demoquit').onclick=()=>demoSwitch(false)}
 (async()=>{
-  let col=null;
+  let col=null;if(DEMO){SYT.st='off';syncUi();return}
   const CH=90000;
   try{
     const c=window.claude;if(!c||!c.use)throw 0;
