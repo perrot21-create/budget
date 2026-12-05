@@ -1028,6 +1028,30 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axctt{font-size:18.5px}
 #acw #ax_kpi .axc2 b{font-size:19px}#acw #ax_kpi .axc2 span{font-size:16px}
 #acw #ax_kpi .axc7 .axcv{font-size:26px}
+
+/* v148 : retour sur une seule rangée de six cartes, contenu réorganisé */
+@media (min-width:1101px){
+#acw #ax_kpi.axkg{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#acw #ax_kpi .axck{min-height:178px;padding:14px 16px 12px;border-radius:16px}
+#acw #ax_kpi .axcth{gap:10px;padding-right:24px}
+#acw #ax_kpi .axcic{width:34px;height:34px}#acw #ax_kpi .axcic svg{width:18px;height:18px}
+#acw #ax_kpi .axctt{font-size:15.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acw #ax_kpi .axci{right:12px;top:14px;width:17px;height:17px;font-size:11px}
+#acw #ax_kpi .axcv{font-size:30px;margin:10px 0 7px}
+#acw #ax_kpi .axcp{font-size:13px;padding:3px 11px}
+#acw #ax_kpi .axcs{font-size:13px;margin-top:8px;line-height:1.4}
+#acw #ax_kpi .axcrow{gap:8px;flex-wrap:wrap}#acw #ax_kpi .axcrow .axcv{margin:10px 0 4px}
+#acw #ax_kpi .axcsp{height:40px}
+#acw #ax_kpi .axcbr{height:40px}
+#acw #ax_kpi .axcbar{height:8px;margin:10px 0 9px}
+#acw #ax_kpi .axcal{font-size:13px;gap:7px}#acw #ax_kpi .axcal svg{width:16px;height:16px}
+#acw #ax_kpi .axcdn{width:62px;height:62px;right:12px;top:52px}
+#acw #ax_kpi .axcrc{width:30px;height:36px;right:14px;top:50px;bottom:auto}
+#acw #ax_kpi .axc2{margin-top:22px}
+#acw #ax_kpi .axc2 b{font-size:15px;margin-bottom:3px}#acw #ax_kpi .axc2 strong{font-size:24px}
+#acw #ax_kpi .axc2 span{font-size:13px;margin:3px 0 8px}#acw #ax_kpi .axc2>div{padding-right:8px}#acw #ax_kpi .axc2>div+div{padding-left:12px}
+#acw #ax_kpi .axc7{min-height:0;padding:10px 16px}#acw #ax_kpi .axc7 .axcv{font-size:22px;margin:4px 0 0}
+}
 </style>
 </head>
 <body>
@@ -1221,7 +1245,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v147'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v148'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
