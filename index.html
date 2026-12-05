@@ -1116,6 +1116,12 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 
 /* v159 : cartes un peu plus basses */
 @media (min-width:1101px){#acw #ax_kpi .axck{min-height:84px;padding:7px 14px 5px}#acw #ax_kpi .axcv{margin:4px 0 3px}#acw #ax_kpi .axcrow .axcv{margin:4px 0 2px}#acw #ax_kpi .axcs{margin-top:2px}#acw #ax_kpi .axcbar{margin:4px 0 3px}}
+
+/* v160 : flèche hausse / baisse du compte (carte Capital total) */
+#acw #ax_kpi .axcar{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;margin:-9px 0 -9px auto;flex:none}
+#acw #ax_kpi .axcar svg{width:28px;height:28px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#acw #ax_kpi .axcar.up{background:#dff3e8}#acw #ax_kpi .axcar.up svg{stroke:#1f9a5a}
+#acw #ax_kpi .axcar.dn{background:#fbe0df}#acw #ax_kpi .axcar.dn svg{stroke:#d23f3c}
 </style>
 </head>
 <body>
@@ -1309,7 +1315,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v159'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v160'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3456,7 +3462,9 @@ function kpi(){
   var srdF=0,sl=L.filter(function(l){if(l.srd)srdF+=(l.srd.com||0)+(l.srd.fees||0);return l.srd&&l.srd.liq>t0}),engg=sl.reduce(function(s,l){return s+l.pru0*l.q},0),nlq=sl.reduce(function(m,l){return!m||l.srd.liq<m?l.srd.liq:m},"");cour=Math.max(0,cour-srdF);
   var det=[];if(cour>=.005)det.push("courtage "+eur(cour));if(srdF>=.005)det.push("SRD "+eur(srdF));if(ttf>=.005)det.push("TTF "+eur(ttf));if(fr>=.005)det.push("tenue "+eur(fr));
   var K=$("ax_kpi");K.classList.add("axkg");K.classList.toggle("axk6",sl.length>0);
-  var tot=so+hold,pc=function(x){return tot>0?(Math.max(0,x)/tot*100):null},pcs=function(x){var v=pc(x);return v==null?"":v.toFixed(1).replace(".",",")+" % du capital"};
+  var tot=so+hold,dep=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.xf&&x.date<=t0}).reduce(function(m,x){return m+x.v},0),res=Math.round((tot-dep)*100)/100,
+  arw=Math.abs(res)<.005?"":'<span class="axcar '+(res>0?"up":"dn")+'" role="img" title="Résultat global : '+sg(res)+' (capital moins versements)" aria-label="'+(res>0?"Compte en hausse":"Compte en baisse")+' : '+sg(res)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(res>0?'<path d="M3 18l5-6 4 3 7-9"/><path d="M14 6h5v5"/>':'<path d="M3 6l5 6 4-3 7 9"/><path d="M14 18h5v-5"/>')+'</svg></span>',
+  pc=function(x){return tot>0?(Math.max(0,x)/tot*100):null},pcs=function(x){var v=pc(x);return v==null?"":v.toFixed(1).replace(".",",")+" % du capital"};
   var IC={
     up:'<path d="M5 20v-5M11 20v-9M17 20V8"/><path d="M5 9l5-4 3 3 6-5"/><path d="M15 3h4v4"/>',
     wal:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',
@@ -3485,7 +3493,7 @@ function kpi(){
     K.addEventListener("click",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp){topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i){e.stopPropagation();openI(i)}else if(!e.target.closest(".axcpop"))closeI()});
     K.addEventListener("keydown",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openI(i)}else if(e.key==="Escape")closeI()});
     document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#ax_kpi"))closeI()})}
-  K.innerHTML=ck("axc1","up","linear-gradient(135deg,#2fae8f,#1b8a72)","Capital total","Solde disponible + actions en portefeuille (au prix de revient).",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
+  K.innerHTML=ck("axc1","up","linear-gradient(135deg,#2fae8f,#1b8a72)","Capital total","Solde disponible + actions en portefeuille (au prix de revient). La flèche indique si le compte est en hausse (verte) ou en baisse (rouge) par rapport à ce que vous y avez versé.",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+arw+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
     +ck("axc2b axsd","wal","#3f58b0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<div class="axcrow"><strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'</div><div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div><div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
     +ck("axc3","pie","#7a62b8","Portefeuille","Actions détenues, valorisées au prix de revient (frais d’achat inclus).",'<div class="axcrow"><strong class="axcv">'+eur(hold)+'</strong>'+pill(pcs(hold),"vio")+'</div><div class="axcs">Prix de revient : '+eur(hold)+'<br>'+(nh?nh+" ligne"+(nh>1?"s":"")+" en portefeuille":"Aucune ligne")+'</div>')
     +ck("axc4","cup","#e0524f","Gains / Pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+'</div>')
@@ -3494,7 +3502,7 @@ function kpi(){
     +(sl.length?ck("axc7 axsrdt","coin","#3d3d7a","Engagé en SRD","Achats au règlement différé, à régler à la date de liquidation.",'<div class="axcrow"><strong class="axcv">'+eur(engg)+'</strong><span class="axcs">à régler le '+fd(nlq)+'</span></div>'):"");
   /* largeur minimale de chaque carte : montant + pastille sur une ligne, avec le même écart au bord */
   K.querySelectorAll(".axck").forEach(function(c,i){
-    if(i>4)return;var v=c.querySelector(".axcv"),p=c.querySelector(".axcp"),w=(v?v.offsetWidth:0)+(p?p.offsetWidth+10:0)+34;
+    if(i>4)return;var v=c.querySelector(".axcv"),p=c.querySelector(".axcp,.axcar"),w=(v?v.offsetWidth:0)+(p?p.offsetWidth+10:0)+34;
     K.style.setProperty("--axm"+(i+1),w+"px")});
 }
 function paint(){
