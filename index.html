@@ -782,6 +782,15 @@ html[data-t="M"][data-theme="dark"]:root{--accent:#34c79a;--accent-2:#5fdcb4;--o
 @media (prefers-color-scheme:dark){html[data-t="M"]:not([data-theme]):root{--accent:#34c79a;--accent-2:#5fdcb4;--on-accent:#04251c;--th-bg:#1d4a3d;--side-act:#1d3f35;--sel:#24584a}}
 html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--on-accent:#06162b;--th-bg:#1f3f66;--side-act:#1d3555;--sel:#264a78}
 @media (prefers-color-scheme:dark){html[data-t="O"]:not([data-theme]):root{--accent:#5b9cf0;--accent-2:#84b6f6;--on-accent:#06162b;--th-bg:#1f3f66;--side-act:#1d3555;--sel:#264a78}}
+/* Bourse : Achat et Revente fusionnés dans un seul bloc, opérations enregistrées en dessous */
+#acw .axmain{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+#acw .axleft{gap:16px}
+#acw .axops{min-height:0!important}
+#acw .axopi{position:static!important;max-height:none!important;overflow:visible}
+#acw .axtw2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;position:relative}
+#acw .axtw2::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:var(--line)}
+#acw .axcol2{min-width:0}
+@media (max-width:900px){#acw .axtw2{grid-template-columns:1fr;gap:20px}#acw .axtw2::before{display:none}}
 </style>
 </head>
 <body>
@@ -974,7 +983,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v99'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v100'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2634,18 +2643,18 @@ function html(){
   +'<div class="axb" id="ax_bt"><small>Taux de rentabilité</small><strong id="ax_tx">–</strong></div>'
   +'<div class="axb"><small>Prix de vente à l’équilibre</small><strong id="ax_be">–</strong></div></div>'
   +'<div class="axmain"><div class="axleft">'
-  +'<section class="panel"><h3>Achat</h3><div class="axg">'
+  +'<section class="panel axfus"><div class="axtw2"><div class="axcol2"><h3>Achat</h3><div class="axg">'
   +'<label class="axf"><span>Nombre d’actions</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label>'
   +'<label class="axf"><span>Prix d’achat brut par action (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<label class="axf"><span>Total de l’opération (€)</span><input class="axin lk" id="ax_tot" readonly tabindex="-1" aria-readonly="true"></label></div>'
   +'<dl class="axd"><div class="axr"><dt>Frais d’achat<span class="axtr" id="ax_fat"></span></dt><dd id="ax_fa">–</dd></div><div class="axr"><dt id="ax_ttl">TTF</dt><dd id="ax_tf">–</dd></div><div class="axr tt"><dt>Coût total de l’achat</dt><dd id="ax_ca">–</dd></div></dl>'
-  +'<p class="axn" id="ax_na" hidden></p></section>'
-  +'<section class="panel"><h3>Revente</h3><div class="axg">'
+  +'<p class="axn" id="ax_na" hidden></p></div>'
+  +'<div class="axcol2"><h3>Revente</h3><div class="axg">'
   +'<label class="axf"><span>Prix de vente simulé par action (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf"><span id="ax_lp">Hausse sur le prix d’achat</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
   +'<div class="axf"><span id="ax_lj">Revente le jour même (pas de TTF)</span><div class="axs" role="group" aria-labelledby="ax_lj"><button type="button" id="ax_oui" aria-pressed="false">Oui</button><button type="button" id="ax_non" aria-pressed="true">Non</button></div></div></div>'
   +'<dl class="axd"><div class="axr"><dt>Total de vente brut</dt><dd id="ax_vb">–</dd></div><div class="axr"><dt>Frais de vente<span class="axtr" id="ax_fvt"></span></dt><dd id="ax_fv">–</dd></div><div class="axr tt"><dt>Net encaissé</dt><dd id="ax_net">–</dd></div></dl>'
-  +'<p class="axn" id="ax_nv" hidden></p>'
+  +'<p class="axn" id="ax_nv" hidden></p></div></div>'
   +'<h4 class="axh4">Scénarios de revente</h4><div class="sv-tw"><table class="ot axsc" aria-label="Scénarios de revente"><thead><tr><th>Hausse</th><th class="r">Prix de vente</th><th class="r">Gain net</th><th class="r">Rentabilité</th></tr></thead><tbody id="ax_sc"></tbody></table></div></section>'
   +'</div>'
   +'<section class="panel axops"><div class="axopi"><div class="axoph"><h2>Opérations enregistrées</h3>'
