@@ -977,6 +977,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres4.axk6{grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr)) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1.1fr)}
 #acw .axres4 .axb.axsrdt{border-color:#3d3d7a!important;box-shadow:0 0 0 2px #dfe3f7!important}
 @media (min-width:1351px){#acw.axcto .axtwo>section{height:372px}}@media (min-width:1101px) and (max-width:1350px){#acw.axcto .axtwo>section:not(.axres){height:372px}}
+#acw .axdisc{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}#acw .axdisc b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -1170,7 +1171,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v141'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v142'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2913,7 +2914,8 @@ function html(){
   +'<div id="ax_hl"></div>'
   +'<p class="axnote">ⓘ <b>Prix de revient</b> = (achat + frais) ÷ nombre · <b>Net encaissé</b> = vente − frais − TTF · <b>Gain</b> = net − prix de revient × nombre. Les cumuls suivent l’ordre des dates de vente. Un <span class="axtag">solde restant</span> garde la date et le prix de l’achat d’origine.</p><div id="ax_xf"></div><div id="ax_av" hidden></div></div></section>'
   +'</div>'
-  +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div></div>'
+  +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details>'
+  +'<p class="axdisc"><b>Outil indicatif.</b> Les calculs (frais, TTF, SRD, gains, dates de liquidation) reposent sur les barèmes que vous saisissez et sont donnés à titre d’information : ils ne constituent ni un conseil financier, fiscal ou juridique, ni un relevé officiel. Seuls les documents de votre établissement font foi. Vérifiez toujours les montants auprès de votre courtier.</p></div></div>'
 }
 
 var SIM=null;
