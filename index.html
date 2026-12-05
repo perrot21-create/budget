@@ -1074,6 +1074,20 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axc2 b{font-size:13px;margin-bottom:2px}#acw #ax_kpi .axc2 strong{font-size:20px}
 #acw #ax_kpi .axc2 span{font-size:12px;margin:2px 0 6px}
 }
+
+/* v150 : montants à 20 px comme la carte Meilleure / pire, cartes encore plus basses */
+@media (min-width:1101px){
+#acw #ax_kpi .axck{min-height:112px;padding:8px 14px 7px}
+#acw #ax_kpi .axcv{font-size:20px;margin:5px 0 4px}
+#acw #ax_kpi .axcrow .axcv{margin:5px 0 3px}
+#acw #ax_kpi .axcs{margin-top:3px}
+#acw #ax_kpi .axcsp,#acw #ax_kpi .axcbr{height:22px}
+#acw #ax_kpi .axcbar{margin:5px 0 4px}
+#acw #ax_kpi .axcdn{width:44px;height:44px;top:34px}
+#acw #ax_kpi .axcrc{width:20px;height:26px;top:32px}
+#acw #ax_kpi .axc2{margin-top:8px}#acw #ax_kpi .axc2 span{margin:1px 0 4px}
+#acw #ax_kpi .axc7 .axcv{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -1267,7 +1281,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v149'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v150'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
