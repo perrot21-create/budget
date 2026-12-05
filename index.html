@@ -937,6 +937,13 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres .axhero .axpl{margin-left:auto}
 #acw .axtwo>section.axbp{gap:17px}#acw .axtwo>section.axsim{gap:22px}#acw .axtwo>section.axres{gap:16px}
 #acw .axin{padding-left:10px}#acw .axin[type=date]::-webkit-datetime-edit{padding:0}
+/* v121 : colonnes rééquilibrées, cases TTF centrées */
+#acw .axtwo{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.72fr)}
+#acw .axsim .axck{flex:1;align-self:stretch;display:grid;place-content:center;gap:10px;padding:0}
+@media (max-width:1350px){#acw .axtwo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){#acw .axtwo{grid-template-columns:1fr}}
+#acw .axtot{padding-left:16px}
+#acw .axres .axhero{justify-content:flex-start;gap:14px}#acw .axres .axhero .axpl{margin-left:6px}
 </style>
 </head>
 <body>
@@ -1130,7 +1137,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v120'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v123'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
