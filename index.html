@@ -877,7 +877,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 .modal:has(.axxw){width:min(640px,94vw);max-width:none}.axxw{min-width:0}
 /* v116 : trois blocs Achat · Simulation · Résultat */
 #acw .axtwo{grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,.9fr);gap:12px}
-#acw .axtwo>section{height:296px;gap:8px}
+#acw .axtwo>section{height:306px;gap:8px}
 #acw .axr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;align-items:start}
 #acw .axkvs{display:flex;flex-direction:column}#acw .axkv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--mute)}#acw .axkv:last-child{border-bottom:0}#acw .axkv b{color:var(--text);white-space:nowrap}
 #acw .axsim .axck{display:flex;flex-direction:column;gap:4px;font-size:12px}
@@ -899,6 +899,23 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 @media (max-width:1350px){#acw .axtwo{grid-template-columns:repeat(2,minmax(0,1fr))}#acw .axres{grid-column:1/-1}#acw .axtwo>section.axres{height:auto}}
 @media (max-width:1100px){#acw .axtwo{grid-template-columns:1fr}#acw .axtwo>section{height:auto}}
 #acw .axtwo .axf>span{display:block;min-height:0;line-height:14px;font-size:11.5px;margin:0}#acw .axtwo .axf{gap:3px}#acw .axtwo .axsh h3{white-space:nowrap}
+/* v117 : Achat allégé, Simulation remplie, dates centrées */
+#acw .axrw{display:flex;align-items:flex-end;gap:10px}
+#acw .axop{height:36px;display:grid;place-items:center;color:var(--mute);font-size:15px;align-self:flex-end}
+#acw .axtot{display:flex;align-items:center;height:36px;font-size:20px;font-weight:800;color:var(--text);white-space:nowrap}
+#acw .axband{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--panel));overflow:hidden}
+#acw .axband>div{padding:5px 10px;border-right:1px solid var(--line);min-width:0}#acw .axband>div:last-child{border-right:0}
+#acw .axband small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#acw .axband b{font-size:14.5px;font-weight:700;white-space:nowrap}
+#acw .axinf{font-size:12px;color:var(--mute);line-height:1.4}#acw .axinf b{color:var(--text)}
+#acw .axlot{border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
+#acw .axlt{font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+#acw .axlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}#acw .axlg small{display:block;font-size:11px;color:var(--mute)}#acw .axlg b{font-size:13px;font-weight:700;white-space:nowrap}
+#acw .axlh{grid-column:1/-1;margin:6px 0;font-size:12px;color:var(--mute)}
+#acw .axsim.idle .axlot{opacity:.6}
+#acw .axin[type=date]{text-align:center}#acw .axin[type=date]::-webkit-datetime-edit{padding:0}
+#acw .axck{align-self:center;padding-bottom:2px}
+#acw .axtot{margin:0!important}#acw .axtwo>section{gap:6px}#acw .axlot{padding:6px 10px}
+#acw .axlg b{margin:0}#acw .axband b{margin:0}#acw .axtwo>section>*{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -1092,7 +1109,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v116'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v117'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2795,18 +2812,21 @@ function html(){
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
   +'<div class="axtwo"><section class="panel axbp"><h3>Achat</h3>'
-  +'<div class="axr2"><label class="axf"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf"><span>Nom de l’action</span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></label>'
-  +'<label class="axf"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label>'
-  +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div>'
-  +'<div class="axkvs"><div class="axkv"><span>Total opération</span><b id="ax_tot">–</b></div><div class="axkv"><span>Frais d’achat <span id="ax_fat" hidden></span></span><b id="ax_fa">–</b></div><div class="axkv"><span>Prix de revient unit. · coût total</span><b><span id="ax_pru">–</span> · <span id="ax_ca">–</span></b></div></div>'
+  +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
+  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide" list="ax_nml"></label><datalist id="ax_nml"></datalist></div>'
+  +'<div class="axrw"><label class="axf" style="width:90px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
+  +'<label class="axf" style="width:120px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
+  +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div></div>'
+  +'<div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
+  +'<div class="axinf" id="ax_inf"></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
   +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3>Simulation</h3><span class="axchip" id="ax_chip"></span></div>'
-  +'<div class="axr2"><label class="axf"><span>Nombre à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label>'
-  +'<label class="axf"><span>Prix de vente (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
-  +'<div class="axf"><span id="ax_lp">Hausse</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
-  +'<label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
-  +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(déduite à la vente)</span></label></div>'
+  +'<div class="axrw"><label class="axf" style="width:104px"><span>Nombre à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label><span class="axop">×</span>'
+  +'<label class="axf" style="width:120px"><span>Prix de vente (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+  +'<div class="axf" style="flex:1"><span id="ax_lp">Hausse</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div></div>'
+  +'<div class="axrw"><label class="axf" style="width:150px"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label>'
+  +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(déduite à la vente)</span></label></div></div>'
+  +'<div class="axlot"><div class="axlg" id="ax_lg"></div></div>'
   +'<div class="axft"><button type="button" class="btn" id="ax_sclr">Effacer</button></div></section>'
   +'<section class="panel axres idle" id="ax_resp"><h3>Résultat de la vente</h3>'
   +'<div class="axres3" role="group" aria-label="Résultat de la simulation"><div class="axhero"><div class="axb" id="ax_bg"><small>Gain / perte</small><strong id="ax_g">–</strong></div><div class="axb axpl" id="ax_bt"><strong id="ax_tx">–</strong></div></div>'
@@ -2880,6 +2900,12 @@ function calcBuy(){
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
+  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";
+  if(nm0)myLots().forEach(function(l){if(!l.sale&&l.nm.toLowerCase()===nm0){held+=l.q;hn=l.nm}});
+  if(ok&&cfg().mode==="pct")inf.push("Frais : "+ns(cfg().pct)+" % du montant");else if(ok&&trTxt(r.tot))inf.push("Frais : "+trTxt(r.tot));
+  if(held>0)inf.push("Vous détenez déjà <b>"+held+" "+esc(hn)+"</b>");
+  $("ax_inf").innerHTML=inf.length?inf.join(" · "):(ok?"":"Renseignez le nombre et le prix pour voir les frais.");
+  var dl=$("ax_nml");if(dl&&dl.dataset.n!==String(AX().lots.length)){dl.dataset.n=String(AX().lots.length);var seen={};dl.innerHTML=AX().lots.filter(function(l){var k=l.nm.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(l){return'<option value="'+esc(l.nm)+'">'}).join("")}
   $("ax_fa").textContent=ok?eur(r.fa):"–";
   $("ax_pru").textContent=ok?eur((r.tot+r.fa)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa):"–";
   var ac=curAcc();NG=ok?msg(r.tot):"";BUYC=ok?r.tot+r.fa:0;
@@ -2898,9 +2924,11 @@ function calcSim(){
     ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
-    SDT="";NV="";NE="";sfh();return}
+    $("ax_lg").innerHTML='<p class="axlh">👆 Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';SDT="";NV="";NE="";sfh();return}
   setIdle(false);
   ch.textContent=l.nm+" · "+l.q+" action(s) · revient "+eur(l.pru0);ch.title=l.nm+" · achat du "+fd(l.d);
+  var li=function(k,v){return"<div><small>"+k+"</small><b>"+v+"</b></div>"};
+  $("ax_lg").innerHTML=li("Acheté le",fd(l.d))+li("Prix d’achat",eur(l.pa))+li("Prix de revient",eur(l.pru0))+li("Détenu depuis",dTo(l.d,today())+" j")+li("Nombre détenu",l.q)+li("Coût total",eur(l.pru0*l.q));
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
   var ok=q>0&&q<=l.q&&pv>0&&okd;
@@ -3229,7 +3257,7 @@ function inAct(e){return cur==="bourse"&&e.target&&e.target.closest&&e.target.cl
 document.addEventListener("input",function(e){
   if(!inAct(e))return;
   var id=e.target.id;
-  if(id==="ax_q"||id==="ax_pa")calcBuy();
+  if(id==="ax_q"||id==="ax_pa"||id==="ax_nm")calcBuy();
   else if(id==="ax_pv"){MAN=true;calcSim()}
   else if(id==="ax_sq")calcSim();
   else if(id==="ax_sd"){var l=lotOf();if(l)$("ax_mj").checked=$("ax_sd").value===l.d;calcSim()}
