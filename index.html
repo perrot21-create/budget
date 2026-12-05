@@ -1281,7 +1281,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v150'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v151'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3431,9 +3431,9 @@ function kpi(){
   K.innerHTML=ck("axc1","up","linear-gradient(135deg,#2fae8f,#1b8a72)","Capital total","Solde disponible + actions en portefeuille (au prix de revient).",'<strong class="axcv">'+eur(tot)+'</strong>'+(ns2?pill("↗ "+sg(gain)+" &nbsp;("+pct(cost?gain/cost*100:0)+")",gain<0?"neg":"pos"):"")+'<div class="axcs">Disponible + portefeuille</div>'+spk)
     +ck("axc2b axsd","wal","#3f58b0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'<div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div><div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
     +ck("axc3","pie","#7a62b8","Portefeuille","Actions détenues, valorisées au prix de revient (frais d’achat inclus).",'<strong class="axcv">'+eur(hold)+'</strong>'+pill(pcs(hold),"vio")+'<div class="axcs">Prix de revient : '+eur(hold)+'<br>'+(nh?nh+" ligne"+(nh>1?"s":"")+" en portefeuille":"Aucune ligne")+'</div>'+don)
-    +ck("axc4","cup","#e0524f","Gains / pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+'</div>'+bars)
+    +ck("axc4","cup","#e0524f","Gains / Pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+'</div>'+bars)
     +ck("axc5","coin","#4b6078","Frais de transaction","Courtage, TTF, frais SRD et frais de tenue de compte payés.",'<strong class="axcv">'+eur(ft)+'</strong>'+pill(ft>=.005?pcs(ft):"","blu")+'<div class="axcs">'+(det.length?"Dont "+det.join(" · "):"Aucun frais enregistré")+'</div><svg class="axcrc" viewBox="0 0 76 92" aria-hidden="true"><path d="M8 4h60v84l-8-6-8 6-7-6-7 6-7-6-8 6-7-6z" fill="#cddcf0" stroke="#b8cde8" stroke-width="2"/><g stroke="#8fa9cc" stroke-width="3" stroke-linecap="round"><path d="M20 24h36M20 38h36M20 52h26"/></g></svg>')
-    +ck("axc6","star","#25a35f","Meilleure / pire opération","Vente la plus profitable et vente la plus déficitaire.",best)
+    +ck("axc6","star","#25a35f","Meilleure / Pire opération","Vente la plus profitable et vente la plus déficitaire.",best)
     +(sl.length?ck("axc7 axsrdt","coin","#3d3d7a","Engagé en SRD","Achats au règlement différé, à régler à la date de liquidation.",'<div class="axcrow"><strong class="axcv">'+eur(engg)+'</strong><span class="axcs">à régler le '+fd(nlq)+'</span></div>'):"");
 }
 function paint(){
