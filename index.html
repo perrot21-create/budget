@@ -1159,7 +1159,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v135'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v136'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3238,7 +3238,7 @@ function kpi(){
   var tile=function(lab,val,c,sub,z,cls,x){return'<div class="axb '+(c||"")+(z?" zr":"")+(cls?" "+cls:"")+'"><small>'+lab+'</small><strong>'+val+'</strong><em class="axsb2">'+sub+'</em>'+(x||"")+'</div>'};
   var det=[];if(cour>=.005)det.push("courtage "+eur(cour));if(ttf>=.005)det.push("TTF "+eur(ttf));if(fr>=.005)det.push("tenue "+eur(fr));
   $("ax_kpi").innerHTML=tile("Total du compte",eur(so+hold),"","disponible + actions en portefeuille",0,"axkt")
-    +tile("Solde disponible",eur(so),so<0?"neg":"",last?"dernière opération le "+fd(last):"aucune opération",0,"axsd",'<span class="axop">=</span><button type="button" class="axinfo" data-ax-xinfo title="Voir les virements (ou clic droit sur le solde)" aria-label="Voir les virements">ⓘ Virements</button>')
+    +tile("Solde disponible",eur(so),so<0?"neg":"",last?"dernière opération le "+fd(last):"aucune opération",0,"axsd",'<span class="axop">=</span>')
     +tile("Solde en portefeuille",eur(hold),"",nh?nh+" ligne"+(nh>1?"s":"")+" · prix de revient":"aucune ligne",!nh,"",'<span class="axop">+</span>')
     +tile("Gain réalisé",sg(gain)+(ns2?'<i class="axpl2 '+cl(gain)+'">'+pct(cost?gain/cost*100:0)+'</i>':""),cl(gain),ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"aucune vente",!ns2)
     +tile("Frais et taxes payés",eur(ft),"",det.length?det.join(" · "):"aucun frais enregistré",ft<.005);
