@@ -1023,7 +1023,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v107'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v108'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2745,7 +2745,6 @@ function html(){
   +'<div class="axb"><small>Prix d’équilibre</small><strong id="ax_be">–</strong></div>'
   +'<div class="axb"><small>Jours en portefeuille</small><strong id="ax_jr">–</strong></div></div>'
   +'<p class="hint" id="ax_sdt" style="margin:8px 0 0"></p><p class="axn" id="ax_nv" hidden></p>'
-  +'<h4 class="axh4">Scénarios de revente</h4><div class="sv-tw"><table class="ot axsc" aria-label="Scénarios de revente"><thead><tr><th>Hausse</th><th class="r">Prix de vente</th><th class="r">Gain net</th><th class="r">Rentabilité</th></tr></thead><tbody id="ax_sc"></tbody></table></div>'
   +'<p class="axn" id="ax_ne" hidden></p>'
   +'<div class="axbar axbr"><span class="hint" style="margin-right:auto">Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».</span><button type="button" class="btn" id="ax_sclr">Effacer la simulation</button><button type="button" class="btn p" id="ax_sell">Vendre</button></div></div></section>'
   +'<section class="panel axops"><div class="axopi"><div class="axoph"><h2>Opérations enregistrées</h2>'
@@ -2832,12 +2831,6 @@ function calcSim(){
   }else{
     ["ax_net","ax_g","ax_tx","ax_be","ax_jr"].forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb";$("ax_sdt").textContent="";note("ax_nv","");
   }
-  var sc=$("ax_sc");
-  if(!(q>0&&q<=l.q)){sc.innerHTML='<tr><td colspan="4" class="hint">Indiquez un nombre à vendre valide pour voir les scénarios.</td></tr>';return}
-  sc.innerHTML=[2,5,10].map(function(p){
-    var v=pvOf(l.pa,p),x=sim1(l,q,v,noT()),c=cl(x.g);
-    return'<tr><td><button type="button" class="axtg" data-ax-pct="'+p+'" title="Utiliser ce prix de vente">+'+p+' %</button></td><td class="r">'+pe(v)+'</td><td class="r '+c+'">'+sg(x.g)+'</td><td class="r '+c+'">'+pct(x.taux)+'</td></tr>'
-  }).join("");
 }
 function calc(){calcBuy();calcSim()}
 function setPct(p){var l=lotOf();if(!l)return;PCT=p;MAN=false;$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
