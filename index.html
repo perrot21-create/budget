@@ -959,6 +959,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axmt tbody td:first-child{padding-left:14px}#acw .axmt tbody td:first-child .axd{margin:0 0 2px;line-height:1.2}#acw .axmt tbody td:first-child .axnm{margin:0}
 #acw .axmt tbody tr.axrg>td:first-child{box-shadow:inset 4px 0 0 var(--pos)}#acw .axmt tbody tr.axrp>td:first-child{box-shadow:inset 4px 0 0 var(--neg)}#acw .axmt tbody tr.axrh>td:first-child{box-shadow:inset 4px 0 0 #e0a43a}
 #acw .axmt tbody td:first-child{position:relative}#acw .axmt tbody td:first-child .axnm{grid-template-columns:minmax(0,138px)}#acw .axmt tbody td:first-child .axbd{position:absolute;left:160px;top:50%;transform:translateY(-50%)}
+#acw .axres .axhero #ax_bg small{font-size:13px}
 </style>
 </head>
 <body>
@@ -1152,7 +1153,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v132'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v134'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2788,6 +2789,7 @@ return{draw(){$('#view').innerHTML='<div class="page"><div id="sv2"></div></div>
 const BQ=(function(){
 "use strict";
 var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+"\u00a0€"};
+var CAC40=["Accor","Air Liquide","Airbus","ArcelorMittal","Axa","BNP Paribas","Bouygues","Bureau Veritas","Capgemini","Carrefour","Crédit Agricole","Danone","Dassault Systèmes","Eiffage","Engie","EssilorLuxottica","Eurofins Scientific","Euronext","Hermès","Kering","Legrand","L’Oréal","LVMH","Michelin","Orange","Pernod Ricard","Publicis","Renault","Safran","Saint-Gobain","Sanofi","Schneider Electric","Société Générale","Stellantis","STMicroelectronics","Thales","TotalEnergies","Unibail-Rodamco-Westfield","Veolia","Vinci"];
 var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all";
 var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}];
 var $=function(i){return document.getElementById(i)};
@@ -2948,7 +2950,7 @@ function calcBuy(){
   if(ok&&cfg().mode==="pct")inf.push("Frais : "+ns(cfg().pct)+" % du montant");else if(ok&&trTxt(r.tot))inf.push("Frais : "+trTxt(r.tot));
   if(held>0)inf.push("Vous détenez déjà <b>"+held+" "+esc(hn)+"</b>");
   $("ax_inf").innerHTML=inf.length?inf.join(" · "):(ok?"":"Renseignez le nombre et le prix pour voir les frais.");
-  var dl=$("ax_nml");if(dl&&dl.dataset.n!==String(AX().lots.length)){dl.dataset.n=String(AX().lots.length);var seen={};dl.innerHTML=AX().lots.filter(function(l){var k=l.nm.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(l){return'<option value="'+esc(l.nm)+'">'}).join("")}
+  var dl=$("ax_nml");if(dl&&dl.dataset.n!==String(AX().lots.length)){dl.dataset.n=String(AX().lots.length);var seen={};dl.innerHTML=AX().lots.map(function(l){return l.nm}).concat(CAC40).filter(function(n){var k=n.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(n){return'<option value="'+esc(n)+'">'}).join("")}
   $("ax_fa").textContent=ok?eur(r.fa):"–";
   $("ax_pru").textContent=ok?eur((r.tot+r.fa)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa):"–";
   var ac=curAcc();NG=ok?msg(r.tot):"";BUYC=ok?r.tot+r.fa:0;
