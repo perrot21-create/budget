@@ -958,6 +958,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_tmp button{color:var(--text,inherit)}#acw #ax_tmp button:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 #acw .axmt tbody td:first-child{padding-left:14px}#acw .axmt tbody td:first-child .axd{margin:0 0 2px;line-height:1.2}#acw .axmt tbody td:first-child .axnm{margin:0}
 #acw .axmt tbody tr.axrg>td:first-child{box-shadow:inset 4px 0 0 var(--pos)}#acw .axmt tbody tr.axrp>td:first-child{box-shadow:inset 4px 0 0 var(--neg)}#acw .axmt tbody tr.axrh>td:first-child{box-shadow:inset 4px 0 0 #e0a43a}
+#acw .axmt tbody td:first-child{position:relative}#acw .axmt tbody td:first-child .axnm{grid-template-columns:minmax(0,138px)}#acw .axmt tbody td:first-child .axbd{position:absolute;left:160px;top:50%;transform:translateY(-50%)}
 </style>
 </head>
 <body>
@@ -1151,7 +1152,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v130'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v131'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
