@@ -1160,6 +1160,8 @@ html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srg
 html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
 html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
 @media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
+/* v167 : pied de tableau, fond uniforme (Gain/perte = Cumul), tous thèmes */
+html #acw .axmt tfoot td.axl3{background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important}
 </style>
 </head>
 <body>
@@ -1353,7 +1355,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v166'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v167'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
