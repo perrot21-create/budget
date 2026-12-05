@@ -1019,6 +1019,15 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axc2 .pos{color:var(--pos)}#acw #ax_kpi .axc2 .neg{color:var(--neg)}#acw #ax_kpi .axc2 i.pos{background:var(--pos)}#acw #ax_kpi .axc2 i.neg{background:var(--neg)}
 #acw #ax_kpi .axc7{grid-column:1/-1;min-height:0;padding-top:calc(14*var(--u));padding-bottom:calc(14*var(--u))}#acw #ax_kpi .axc7 .axcv{font-size:calc(30*var(--u));margin:calc(8*var(--u)) 0 0}#acw #ax_kpi .axc7 .axcs{margin:0 0 0 calc(10*var(--u))}
 @media (max-width:1100px){#acw #ax_kpi.axkg{grid-template-columns:1fr 1fr}}
+
+/* v147 : cartes réduites, mêmes éléments et mêmes alignements */
+#acw #ax_kpi.axkg{--u:.82px;gap:13px}
+#acw #ax_kpi .axck{min-height:calc(232*var(--u))}
+#acw #ax_kpi .axcs,#acw #ax_kpi .axcal{font-size:14.5px}
+#acw #ax_kpi .axcp{font-size:15px}
+#acw #ax_kpi .axctt{font-size:18.5px}
+#acw #ax_kpi .axc2 b{font-size:19px}#acw #ax_kpi .axc2 span{font-size:16px}
+#acw #ax_kpi .axc7 .axcv{font-size:26px}
 </style>
 </head>
 <body>
@@ -1212,7 +1221,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v146'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v147'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
