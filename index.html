@@ -916,6 +916,16 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axck{align-self:center;padding-bottom:2px}
 #acw .axtot{margin:0!important}#acw .axtwo>section{gap:6px}#acw .axlot{padding:6px 10px}
 #acw .axlg b{margin:0}#acw .axband b{margin:0}#acw .axtwo>section>*{flex-shrink:0}
+/* v118 : Simulation aérée, Effacer en haut à droite */
+#acw .axsim{gap:14px;justify-content:flex-start}
+#acw .axsim .axsh{align-items:center}#acw .axsim .axclr{margin-left:auto;flex:none}
+#acw .axsim .axck{gap:8px}
+#acw .axsim .axlot{margin-top:auto;padding:10px 12px}#acw .axsim .axlg{gap:10px 12px}
+/* v119 : Résultat aéré */
+#acw .axres{gap:14px}#acw .axres3{flex:1;justify-content:space-evenly;gap:10px}
+#acw .axres .axkv{padding:9px 0;font-size:13px}
+#acw .axres .axhero{padding:2px 0 4px}
+#acw .axres .axft{padding-top:4px}
 </style>
 </head>
 <body>
@@ -1109,7 +1119,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v117'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v119'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2820,14 +2830,14 @@ function html(){
   +'<div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
   +'<div class="axinf" id="ax_inf"></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
-  +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3>Simulation</h3><span class="axchip" id="ax_chip"></span></div>'
+  +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3>Simulation</h3><span class="axchip" id="ax_chip"></span><button type="button" class="btn sm axclr" id="ax_sclr">Effacer</button></div>'
   +'<div class="axrw"><label class="axf" style="width:104px"><span>Nombre à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:120px"><span>Prix de vente (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf" style="flex:1"><span id="ax_lp">Hausse</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div></div>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label>'
   +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(déduite à la vente)</span></label></div></div>'
   +'<div class="axlot"><div class="axlg" id="ax_lg"></div></div>'
-  +'<div class="axft"><button type="button" class="btn" id="ax_sclr">Effacer</button></div></section>'
+  +'</section>'
   +'<section class="panel axres idle" id="ax_resp"><h3>Résultat de la vente</h3>'
   +'<div class="axres3" role="group" aria-label="Résultat de la simulation"><div class="axhero"><div class="axb" id="ax_bg"><small>Gain / perte</small><strong id="ax_g">–</strong></div><div class="axb axpl" id="ax_bt"><strong id="ax_tx">–</strong></div></div>'
   +'<div class="axkvs"><div class="axkv"><span>Net encaissé (− frais − TTF)</span><b id="ax_net">–</b></div><div class="axkv"><span>Prix d’équilibre</span><b id="ax_be">–</b></div><div class="axkv"><span>Durée de détention</span><b id="ax_jr">–</b></div></div></div>'
