@@ -849,6 +849,26 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axsim .axck{margin:0}
 @media (max-width:1100px){#acw .axtwo{grid-template-columns:1fr}#acw .axtwo>section{height:auto}#acw .axr4{grid-template-columns:1fr 1fr}#acw .axst,#acw .axres5{grid-template-columns:1fr 1fr}}
 #acw .axres4 .axb{background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:none!important}#acw .axres4 .axb.pos strong{color:var(--pos)}#acw .axres4 .axb.neg strong{color:var(--neg)}
+
+/* Tableau des opérations v110 */
+#acw .axoh{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}#acw .axoh h3{margin:0;font-size:16px}#acw .axsub{color:var(--mute);font-size:12px;margin-top:2px}#acw .axsp{flex:1}
+#acw .axchips{display:flex;gap:6px;flex-wrap:wrap}#acw .axch{font-size:12px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--text);cursor:pointer}#acw .axch b{opacity:.7;margin-left:3px}#acw .axch.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#acw .axmn{position:relative}#acw .axmp{position:absolute;right:0;top:100%;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:5;min-width:140px}#acw .axmp button{display:block;width:100%;text-align:left;padding:8px 12px;border:0;background:transparent;color:var(--neg);cursor:pointer;font-size:13px}#acw .axmp button:hover{background:color-mix(in srgb,var(--neg) 10%,transparent)}
+#acw .axtl{margin:0 0 12px}#acw .axtl .axb{background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:none!important;padding:6px 12px}#acw .axtl .axb small{font-size:11px}#acw .axtl .axb strong{font-size:16px}#acw .axtl .axb.pos strong{color:var(--pos)}#acw .axtl .axb.neg strong{color:var(--neg)}
+#acw .axmt{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0}
+#acw .axmt th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1f6f69;padding:7px 10px;text-align:left;font-weight:700}#acw .axmt th.r{text-align:right}
+#acw .axmt .axgr th{text-align:center;letter-spacing:.16em;font-size:10.5px;padding:4px;border-bottom:1px solid rgba(255,255,255,.3)}#acw .axmt .axgv{background:#2a4f8f}#acw .axmt .axgr3{background:#3d3d7a}
+#acw .axmt td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}#acw .axmt td.r{text-align:right}
+#acw .axmt .axl2{border-left:2px solid var(--line)}#acw .axmt th.axl2{border-left:2px solid rgba(255,255,255,.5)}#acw .axmt .axl3{border-left:2px solid var(--line);background:color-mix(in srgb,var(--accent) 5%,transparent)}#acw .axmt th.axl3{background:#3d3d7a;border-left:2px solid rgba(255,255,255,.5)}
+#acw .axmt thead .axgr th.axga{background:#1d6f69}
+#acw .axmt .axd{font-size:11.5px;color:var(--mute)}#acw .axmt .axnm{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#acw .axmt .axsb{font-size:11px;color:var(--mute);font-weight:400}
+#acw .axmt .axbd{font-style:normal;font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:99px}#acw .axbd.c1{background:color-mix(in srgb,var(--pos) 16%,transparent);color:var(--pos)}#acw .axbd.c3{background:color-mix(in srgb,#d99a1c 20%,transparent);color:#a86f00}
+:root[data-theme="dark"] #acw .axbd.c3{color:#e8b24a}
+#acw .axpill{display:inline-block;font-size:11px;font-weight:700;padding:0 8px;border-radius:99px;margin-left:4px}#acw .axpill.pos{background:color-mix(in srgb,var(--pos) 16%,transparent)}#acw .axpill.neg{background:color-mix(in srgb,var(--neg) 16%,transparent)}
+#acw .axmt .pos{color:var(--pos)}#acw .axmt .neg{color:var(--neg)}#acw .axmt tr.axso td{background:color-mix(in srgb,var(--accent) 6%,var(--panel))}#acw .axtr{color:var(--mute);margin-right:2px}
+#acw .axmt tfoot td{background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-weight:600;padding:8px 10px}#acw .axmt td.act{white-space:nowrap;text-align:right}
+#acw .axnote{margin:10px 0 0;font-size:11.5px;color:var(--mute)}
+#acw .axtwo>section{height:274px}#acw .axft .btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1042,7 +1062,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v109'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v110'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2674,7 +2694,7 @@ return{draw(){$('#view').innerHTML='<div class="page"><div id="sv2"></div></div>
 const BQ=(function(){
 "use strict";
 var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+"\u00a0€"};
-var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="old";
+var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="old",FILT="all";
 var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}];
 var $=function(i){return document.getElementById(i)};
 function isoOf(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -2760,12 +2780,13 @@ function html(){
   +'<div class="axb"><small>Prix d’équilibre</small><strong id="ax_be">–</strong></div>'
   +'<div class="axb"><small>Jours</small><strong id="ax_jr">–</strong></div></div>'
   +'<div class="axft"><span class="hint axfh" id="ax_sdt"></span><button type="button" class="btn" id="ax_sclr">Effacer</button><button type="button" class="btn p" id="ax_sell">Vendre</button></div></section></div>'
-  +'<section class="panel axops"><div class="axopi"><div class="axoph"><h2>Opérations enregistrées</h2>'
-  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><option value="old">Plus anciennes d’abord</option><option value="new">Plus récentes d’abord</option><option value="hold">En portefeuille</option><option value="sold">Vendues</option><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></select></div>'
-  +'<p class="hint axtot" id="ax_sum"></p>'
-  +'<div class="axopb"><div id="ax_hl"></div>'
-  +'<div class="axbar axfoot" id="ax_foot" hidden><button type="button" class="btn sm" id="ax_clear">Tout effacer</button></div>'
-  +'<p class="hint" style="margin:12px 0 0"><span class="axtag">solde restant</span> : ligne créée automatiquement quand le nombre vendu est inférieur au nombre acheté ; elle garde la date, le prix et le prix de revient de l’achat d’origine. <b>Prix de revient unitaire</b> = (achat + frais d’achat) ÷ nombre. <b>Total − frais</b> = nombre × prix de vente − frais de revente − TTF. Gain = (total − frais) − prix de revient × nombre. La TTF est calculée sur le montant d’achat des actions vendues. Les cumuls suivent l’ordre des dates de revente. Les opérations font partie de vos données : elles sont incluses dans la sauvegarde et dans le fichier partagé.</p></div></div></section>'
+  +'<section class="panel axops"><div class="axopi"><div class="axoh"><div><h3>Opérations enregistrées</h3><div class="axsub" id="ax_sum"></div></div>'
+  +'<div class="axchips" id="ax_chips" role="group" aria-label="Filtrer les lignes"></div><span class="axsp"></span>'
+  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><option value="old">Plus anciennes d’abord</option><option value="new">Plus récentes d’abord</option><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></select>'
+  +'<div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_clear">Tout effacer</button></div></div></div>'
+  +'<div class="axres4 axtl" id="ax_tiles"></div>'
+  +'<div id="ax_hl"></div>'
+  +'<p class="axnote">ⓘ <b>Prix de revient</b> = (achat + frais) ÷ nombre · <b>Net encaissé</b> = vente − frais − TTF · <b>Gain</b> = net − prix de revient × nombre. Les cumuls suivent l’ordre des dates de vente. Un <span class="axtag">solde restant</span> garde la date et le prix de l’achat d’origine.</p></div></section>'
   +'</div>'
   +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div></div>'
 }
@@ -2804,6 +2825,7 @@ function cl(n){return n>0?"pos":n<0?"neg":""}
 function ttfTxt(){return ns(cfg().ttf*100)+" %"}
 function msg(m){
   if(m<=0||cfg().mode==="pct"||fee(m)!==null)return"";
+  return"Hors barème : frais comptés à 0 €.";
   var T=cfg().tiers;if(!T.length)return"Aucune tranche de frais définie : frais comptés à 0 €.";
   var lo=Math.min.apply(null,T.map(function(x){return x.min})),hi=Math.max.apply(null,T.map(function(x){return x.max}));
   return"Aucun barème de frais défini pour "+eur(m)+" (tranches de "+eurS(lo)+" à "+eurS(hi)+") : frais comptés à 0 €."
@@ -2813,9 +2835,10 @@ function hint(){
   var T=sorted(cfg()),tr=T.length?T.map(function(t){return"de "+eurS(t.min)+" à "+eurS(t.max)+" : "+(t.u==="p"?ns(t.fee)+" %":eur(t.fee))}).join(" · "):"aucune tranche définie";
   return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
 }
-var NA="",NH="",NV="",NE="",SDT="";
-function fh(){var e=$("ax_fh");if(!e)return;var a=curAcc(),t=NH||NA;e.textContent=t||(a?"Solde disponible : "+eur(solde(a)):"");e.className="hint axfh"+(t?" warn":"")}
-function sfh(){var e=$("ax_sdt");if(!e)return;var t=NE||NV;e.textContent=t||SDT||"Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».";e.className="hint axfh"+(t?" warn":"")}
+var NA="",NH="",NV="",NE="",SDT="",NG="",BUYC=0;
+function fh(){var e=$("ax_fh");if(!e)return;var a=curAcc(),t=NH||NA;
+  e.textContent=t||NG||(a?(BUYC>0?"Après cet achat, solde du compte : "+eur(solde(a)-BUYC):"Solde disponible : "+eur(solde(a))):"");e.className="hint axfh"+(t?" warn":"")}
+function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||NV||SDT||"Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».";e.className="hint axfh"+(NE?" warn":"")}
 function note(id,t){
   if(id==="ax_na"){NA=t||"";fh();return}if(id==="ax_nh"){NH=t||"";fh();return}
   if(id==="ax_nv"){NV=t||"";sfh();return}if(id==="ax_ne"){NE=t||"";sfh();return}
@@ -2827,9 +2850,8 @@ function calcBuy(){
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
   $("ax_fa").textContent=ok?eur(r.fa):"–";
   $("ax_pru").textContent=ok?eur((r.tot+r.fa)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa):"–";
-  var ac=curAcc(),w=ok?msg(r.tot):"";
-  if(ok&&ac&&r.tot+r.fa>solde(ac)+0.004)w=(w?w+" ":"")+"Attention : cet achat ("+eur(r.tot+r.fa)+") dépasse le solde disponible du compte ("+eur(solde(ac))+").";
-  note("ax_na",w);fh();
+  var ac=curAcc();NG=ok?msg(r.tot):"";BUYC=ok?r.tot+r.fa:0;
+  note("ax_na",ok&&ac&&r.tot+r.fa>solde(ac)+0.004?"Attention : cet achat dépasse le solde disponible ("+eur(solde(ac))+").":"");fh();
 }
 function setIdle(on){
   ["ax_sq","ax_pv","ax_sd","ax_mj","ax_tt","ax_sell","ax_sclr"].forEach(function(i){$(i).disabled=on});
@@ -2874,38 +2896,48 @@ function startSim(id){
 function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function dys(l){return Math.max(0,Math.round((Date.parse(l.sale.d)-Date.parse(l.d))/864e5))}
 function sg(n){return(n>0?"+":"")+eur(n)}
+function dTo(a,b){return Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5))}
 function hist(){
-  kpi();var Lt=myLots(),hl=$("ax_hl");if(SIM&&!lotOf())calcSim();
-  $("ax_foot").hidden=!Lt.length;
-  if(!Lt.length){$("ax_sum").textContent="";hl.innerHTML='<p class="hint">Aucune opération enregistrée pour l’instant.</p>';return}
+  kpi();if(SIM&&!lotOf())calcSim();
+  var Lt=myLots(),hl=$("ax_hl");
+  $("ax_mnb").hidden=!Lt.length;$("ax_mnp").hidden=true;
   /* cumuls : dans l'ordre des dates de revente */
-  var cum={},cg=0,cc=0;
+  var cum={},cg=0,cc=0,nS=0,nH=0,hold=0,tg=0,tc=0,dj=0;
   Lt.map(function(l,i){return{l:l,i:i}}).filter(function(x){return x.l.sale}).sort(function(a,b){return a.l.sale.d<b.l.sale.d?-1:a.l.sale.d>b.l.sale.d?1:a.i-b.i}).forEach(function(x){
     cg+=x.l.sale.g;cc+=x.l.sale.cost;cum[x.l.id]={g:cg,t:cc?cg/cc*100:0}});
-  var hold=0;Lt.forEach(function(l){if(!l.sale)hold+=l.pru0*l.q});
+  Lt.forEach(function(l){if(l.sale){nS++;tg+=l.sale.g;tc+=l.sale.cost;dj+=dTo(l.d,l.sale.d)}else{nH++;hold+=l.pru0*l.q}});
+  $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){return'<button type="button" class="axch'+(FILT===c[0]?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+(FILT===c[0])+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("");
+  $("ax_sum").textContent=Lt.length+" ligne"+(Lt.length>1?"s":"")+" · "+nH+" en portefeuille · "+nS+" vendue"+(nS>1?"s":"");
+  var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
+  $("ax_tiles").innerHTML=Lt.length?tile("Investi (en portefeuille)",eur(hold))+tile("Gain réalisé",sg(tg),cl(tg))+tile("Rentabilité réalisée",nS?pct(tc?tg/tc*100:0):"–",nS?cl(tg):"")+tile("Durée moyenne de détention",nS?Math.round(dj/nS)+" j":"–"):"";
+  $("ax_tiles").hidden=!Lt.length;
+  if(!Lt.length){hl.innerHTML='<p class="hint">Aucune opération enregistrée pour l’instant.</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
   L.sort(function(a,b){return a.l.d<b.l.d?-1:a.l.d>b.l.d?1:a.i-b.i});
   if(SORT==="new")L.reverse();
-  else if(SORT==="hold")L=L.filter(function(x){return!x.l.sale});
-  else if(SORT==="sold")L=L.filter(function(x){return x.l.sale});
-  else if(SORT==="pos")L=L.filter(function(x){return x.l.sale&&x.l.sale.g>0});
-  else if(SORT==="neg")L=L.filter(function(x){return x.l.sale&&x.l.sale.g<0});
-  $("ax_sum").innerHTML='<b>'+L.length+'</b>'+(L.length<Lt.length?' sur '+Lt.length:'')+' ligne(s) · en portefeuille (prix de revient) <b>'+eur(hold)+'</b> · gain réalisé <b class="'+cl(cg)+'">'+sg(cg)+'</b>';
+  if(FILT==="hold")L=L.filter(function(x){return!x.l.sale});else if(FILT==="sold")L=L.filter(function(x){return x.l.sale});
+  if(SORT==="pos")L=L.filter(function(x){return x.l.sale&&x.l.sale.g>0});else if(SORT==="neg")L=L.filter(function(x){return x.l.sale&&x.l.sale.g<0});
   if(!L.length){hl.innerHTML='<p class="hint">Aucune ligne ne correspond à ce filtre.</p>';return}
-  hl.innerHTML='<div class="sv-tw"><table class="ot axh axlt" aria-label="Opérations enregistrées"><thead>'
-   +'<tr class="axgr"><th colspan="5" class="axga">ACHAT</th><th colspan="8" class="axgv">REVENTE</th><th></th></tr>'
-   +'<tr><th>Date</th><th>Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Prix de revient unit.</th>'
-   +'<th class="r axv0">Nombre</th><th class="r">Prix unitaire</th><th class="r">Total − frais</th><th class="r">Jours</th><th class="r">Gain / perte</th><th class="r">%</th><th class="r axcu">Cumul gain/perte</th><th class="r axcu">Cumul rentab.</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
-   +L.map(function(x){
-     var l=x.l,s=l.sale,c=s?cl(s.g):"",k=s&&cum[l.id];
-     var q=l.qo&&l.qo>l.q?l.qo+' <small class="hint">('+l.q+' vendus)</small>':String(l.q);
-     var left='<td>'+fd(l.d)+'</td><td><b>'+esc(l.nm)+'</b>'+(l.solde?' <span class="axtag">solde restant</span>':'')+'</td><td class="r">'+q+'</td><td class="r">'+eur(l.pa)+'</td><td class="r">'+eur(l.pru)+'</td>';
-     if(!s)return'<tr class="'+(l.solde?'axso':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td colspan="8" class="r">'+(SIM===l.id?'<span class="hint">simulée ci-dessus</span> ':'')+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">Simuler</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
-     return'<tr>'+left+'<td class="r axv0">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td><td class="r">'+dys(l)+' j</td>'
-       +'<td class="r '+c+'"><b>'+sg(s.g)+'</b></td><td class="r '+c+'">'+pct(s.taux)+'</td>'
-       +'<td class="r axcu '+cl(k.g)+'"><b>'+sg(k.g)+'</b></td><td class="r axcu '+cl(k.g)+'">'+pct(k.t)+'</td>'
-       +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente">↺</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>'
-   }).join("")+'</tbody></table></div>';
+  var td=isoOf(Date.now()),rg=0,rc=0;
+  var rows=L.map(function(x){
+    var l=x.l,s=l.sale,k=s&&cum[l.id],st,cls;
+    if(s){rg+=s.g;rc+=s.cost;var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+dys(l)+" j";cls="c1"}
+    else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+dTo(l.d,td)+" j";cls="c3"}
+    var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm">'+esc(l.nm)+' <i class="axbd '+cls+'">'+st+'</i></div></td>'
+      +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
+      +'<td class="r">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td>';
+    if(!s)return'<tr'+(l.solde?' class="axso"':'')+'>'+left+'<td colspan="5" class="r axl2"><button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
+    var c=cl(s.g);
+    return'<tr>'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
+      +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b> <span class="axpill '+c+'">'+pct(s.taux)+'</span></td>'
+      +'<td class="r axcu"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
+      +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente">↺</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>'
+  }).join("");
+  var foot=rc?'<tfoot><tr><td colspan="6" class="r">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
+  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:23%"><col style="width:7%"><col style="width:11%"><col style="width:7%"><col style="width:11%"><col style="width:11%"><col style="width:13%"><col style="width:10%"><col style="width:7%"></colgroup><thead>'
+   +'<tr class="axgr"><th colspan="3" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="2" class="axgr3">RÉSULTAT</th><th></th></tr>'
+   +'<tr><th>Date · Action</th><th class="r">Nombre</th><th class="r">Prix · revient</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
+   +rows+'</tbody>'+foot+'</table></div>';
 }
 function applySale(l,v){
   var r=sim1(l,v.q,v.pv,v.nt),net=r.net,cost=r.cost,g=r.g;
@@ -3066,6 +3098,8 @@ document.addEventListener("click",function(e){
   else if(t.hasAttribute("data-ax-sim")){startSim(t.getAttribute("data-ax-sim"))}
   else if(t.id==="ax_sclr"){SIM=null;calcSim();hist()}
   else if(t.id==="ax_sell"){sellNow()}
+  else if(t.hasAttribute("data-ax-filt")){FILT=t.getAttribute("data-ax-filt");hist()}
+  else if(t.id==="ax_mnb"){var mp=$("ax_mnp");mp.hidden=!mp.hidden}
   else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
   else if(t.id==="ax_acce"){var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
@@ -3100,6 +3134,7 @@ document.addEventListener("click",function(e){
     });
   }
 });
+document.addEventListener("click",function(e){var m=$("ax_mnp");if(m&&!m.hidden&&!(e.target.closest&&e.target.closest(".axmn")))m.hidden=true});
 return{draw:render};
 })();
 
