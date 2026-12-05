@@ -956,6 +956,8 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres4 .axb.zr strong,#acw .axres4 .axb.zr small{opacity:.5}
 #acw .axinfo{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))!important;border-radius:99px;padding:1px 10px!important;top:8px;right:10px;background:var(--panel)!important}
 #acw #ax_tmp button{color:var(--text,inherit)}#acw #ax_tmp button:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#acw .axmt tbody td:first-child{padding-left:14px}#acw .axmt tbody td:first-child .axd{margin:0 0 2px;line-height:1.2}#acw .axmt tbody td:first-child .axnm{margin:0}
+#acw .axmt tbody tr.axrg>td:first-child{box-shadow:inset 4px 0 0 var(--pos)}#acw .axmt tbody tr.axrp>td:first-child{box-shadow:inset 4px 0 0 var(--neg)}#acw .axmt tbody tr.axrh>td:first-child{box-shadow:inset 4px 0 0 #e0a43a}
 </style>
 </head>
 <body>
@@ -1149,7 +1151,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v128'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v130'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2785,7 +2787,7 @@ return{draw(){$('#view').innerHTML='<div class="page"><div id="sv2"></div></div>
 const BQ=(function(){
 "use strict";
 var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+"\u00a0€"};
-var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="old",FILT="all";
+var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all";
 var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}];
 var $=function(i){return document.getElementById(i)};
 function isoOf(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -2874,7 +2876,7 @@ function html(){
   +'<div class="axft"><span class="hint axfh axsd" id="ax_sdt"></span><button type="button" class="btn p" id="ax_sell">Vendre</button></div></section></div>'
   +'<section class="panel axops"><div class="axopi"><div class="axoh"><div><h3>Opérations enregistrées</h3><div class="axsub" id="ax_sum"></div></div>'
   +'<div class="axchips" id="ax_chips" role="group" aria-label="Filtrer les lignes"></div><span class="axsp"></span>'
-  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><option value="old">Plus anciennes d’abord</option><option value="new">Plus récentes d’abord</option><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></select>'
+  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><optgroup label="Date de vente"><option value="sn">Vente · plus récentes d’abord</option><option value="so">Vente · plus anciennes d’abord</option></optgroup><optgroup label="Date d’achat"><option value="bn">Achat · plus récents d’abord</option><option value="bo">Achat · plus anciens d’abord</option></optgroup><optgroup label="Filtrer"><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></optgroup></select>'
   +'<button type="button" class="btn sm" id="ax_arb" hidden></button><div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_arch">🗄 Archiver les lignes vendues…</button></div></div></div>'
   +'<div class="axres4 axtl" id="ax_tiles"></div>'
   +'<div id="ax_hl"></div>'
@@ -3152,8 +3154,12 @@ function hist(){
   $("ax_tiles").hidden=!Lt.length;
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
-  L.sort(function(a,b){return a.l.d<b.l.d?-1:a.l.d>b.l.d?1:a.i-b.i});
-  if(SORT==="new")L.reverse();
+  var bySale=SORT==="sn"||SORT==="so"||SORT==="pos"||SORT==="neg",desc=SORT!=="so"&&SORT!=="bo";
+  L.sort(function(a,b){
+    var x,y;
+    if(bySale){var sa=a.l.sale,sb=b.l.sale;if(!sa!==!sb)return sa?-1:1;if(sa){x=sa.d;y=sb.d;if(x!==y)return(x<y?-1:1)*(desc?-1:1)}}
+    x=a.l.d;y=b.l.d;if(x!==y)return(x<y?-1:1)*(desc?-1:1);
+    return(a.i-b.i)*(desc?-1:1)});
   if(FILT==="hold")L=L.filter(function(x){return!x.l.sale});else if(FILT==="sold")L=L.filter(function(x){return x.l.sale});
   if(SORT==="pos")L=L.filter(function(x){return x.l.sale&&x.l.sale.g>0});else if(SORT==="neg")L=L.filter(function(x){return x.l.sale&&x.l.sale.g<0});
   if(!L.length){hl.innerHTML='<p class="hint">Aucune ligne ne correspond à ce filtre.</p>';return}
@@ -3165,9 +3171,9 @@ function hist(){
     var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm"><span>'+esc(l.nm)+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
       +'<td class="r">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
-    if(!s)return'<tr'+(l.solde?' class="axso"':'')+'>'+left+'<td colspan="5" class="r axl2"><button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
+    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+'">'+left+'<td colspan="5" class="r axl2"><button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
     var c=cl(s.g);
-    return'<tr>'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
+    return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
       +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b> <span class="axpill '+c+'">'+pct(s.taux)+'</span></td>'
       +'<td class="r axcu"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente">↺</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>'
