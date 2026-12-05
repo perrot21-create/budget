@@ -1130,6 +1130,14 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axmt td.act button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #acw .axmt td.act button:hover,#acw .axmt td.act button:focus-visible{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);outline:none}
 #acw .axmt td.act button[data-ax-del]:hover,#acw .axmt td.act button[data-ax-del]:focus-visible{background:color-mix(in srgb,var(--neg) 11%,var(--panel));border-color:color-mix(in srgb,var(--neg) 45%,var(--line));color:var(--neg)}
+
+/* v163 : seconde ligne d'en-tête en teintes pâles, une par groupe */
+#acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,#1f6f69 13%,var(--panel));color:color-mix(in srgb,#1f6f69 55%,var(--text));border-left:0}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(8),#acw .axmt thead tr:not(.axgr) th:nth-child(9){background:color-mix(in srgb,#3d3d7a 13%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(10){background:var(--panel)}
+#acw .axmt thead tr:not(.axgr) th.axl2,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:2px solid var(--line)}
+#acw .axmt thead .axgr th:last-child{background:var(--panel);border-bottom-color:transparent}
 </style>
 </head>
 <body>
@@ -1323,7 +1331,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v162'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v163'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
