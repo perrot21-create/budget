@@ -861,7 +861,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axmt td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}#acw .axmt td.r{text-align:right}
 #acw .axmt .axl2{border-left:2px solid var(--line)}#acw .axmt th.axl2{border-left:2px solid rgba(255,255,255,.5)}#acw .axmt .axl3{border-left:2px solid var(--line);background:color-mix(in srgb,var(--accent) 5%,transparent)}#acw .axmt th.axl3{background:#3d3d7a;border-left:2px solid rgba(255,255,255,.5)}
 #acw .axmt thead .axgr th.axga{background:#1d6f69}
-#acw .axmt .axd{font-size:11.5px;color:var(--mute)}#acw .axmt .axnm{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#acw .axmt .axsb{font-size:11px;color:var(--mute);font-weight:400}
+#acw .axmt .axd{font-size:11.5px;color:var(--mute)}#acw .axmt .axnm{font-weight:700;display:grid;grid-template-columns:minmax(0,138px) auto;align-items:center;gap:8px;justify-content:start}#acw .axmt .axnm>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#acw .axmt .axbd{white-space:nowrap;justify-self:start}#acw .axmt .axsb{font-size:11px;color:var(--mute);font-weight:400}
 #acw .axmt .axbd{font-style:normal;font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:99px}#acw .axbd.c1{background:color-mix(in srgb,var(--pos) 16%,transparent);color:var(--pos)}#acw .axbd.c3{background:color-mix(in srgb,#d99a1c 20%,transparent);color:#a86f00}
 :root[data-theme="dark"] #acw .axbd.c3{color:#e8b24a}
 #acw .axpill{display:inline-block;font-size:11px;font-weight:700;padding:0 8px;border-radius:99px;margin-left:4px}#acw .axpill.pos{background:color-mix(in srgb,var(--pos) 16%,transparent)}#acw .axpill.neg{background:color-mix(in srgb,var(--neg) 16%,transparent)}
@@ -1062,7 +1062,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v110'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v111'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2923,9 +2923,9 @@ function hist(){
     var l=x.l,s=l.sale,k=s&&cum[l.id],st,cls;
     if(s){rg+=s.g;rc+=s.cost;var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+dys(l)+" j";cls="c1"}
     else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+dTo(l.d,td)+" j";cls="c3"}
-    var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm">'+esc(l.nm)+' <i class="axbd '+cls+'">'+st+'</i></div></td>'
+    var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm"><span>'+esc(l.nm)+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
-      +'<td class="r">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td>';
+      +'<td class="r">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
     if(!s)return'<tr'+(l.solde?' class="axso"':'')+'>'+left+'<td colspan="5" class="r axl2"><button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
     var c=cl(s.g);
     return'<tr>'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
@@ -2933,10 +2933,10 @@ function hist(){
       +'<td class="r axcu"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente">↺</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>'
   }).join("");
-  var foot=rc?'<tfoot><tr><td colspan="6" class="r">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
-  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:23%"><col style="width:7%"><col style="width:11%"><col style="width:7%"><col style="width:11%"><col style="width:11%"><col style="width:13%"><col style="width:10%"><col style="width:7%"></colgroup><thead>'
-   +'<tr class="axgr"><th colspan="3" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="2" class="axgr3">RÉSULTAT</th><th></th></tr>'
-   +'<tr><th>Date · Action</th><th class="r">Nombre</th><th class="r">Prix · revient</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
+  var foot=rc?'<tfoot><tr><td colspan="7" class="r">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
+  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:21%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:10%"><col style="width:7%"></colgroup><thead>'
+   +'<tr class="axgr"><th colspan="4" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="2" class="axgr3">RÉSULTAT</th><th></th></tr>'
+   +'<tr><th>Date · Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody>'+foot+'</table></div>';
 }
 function applySale(l,v){
