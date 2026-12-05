@@ -1160,7 +1160,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v137'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v138'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3160,8 +3160,8 @@ function hist(){
   $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){return'<button type="button" class="axch'+(FILT===c[0]?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+(FILT===c[0])+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("");
   $("ax_sum").textContent=Lt.length+" ligne"+(Lt.length>1?"s":"")+" · "+nH+" en portefeuille · "+nS+" vendue"+(nS>1?"s":"");
   var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
-  $("ax_tiles").innerHTML=Lt.length?tile("Investi (en portefeuille)",eur(hold))+tile("Gain réalisé",sg(tg),cl(tg))+tile("Rentabilité réalisée",nS?pct(tc?tg/tc*100:0):"–",nS?cl(tg):"")+tile("Durée moyenne de détention",nS?Math.round(dj/nS)+" j":"–"):"";
-  $("ax_tiles").hidden=!Lt.length;
+  $("ax_tiles").innerHTML="";
+  $("ax_tiles").hidden=true;
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
   var bySale=SORT==="sn"||SORT==="so"||SORT==="pos"||SORT==="neg",desc=SORT!=="so"&&SORT!=="bo";
