@@ -1052,6 +1052,28 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axc2 span{font-size:13px;margin:3px 0 8px}#acw #ax_kpi .axc2>div{padding-right:8px}#acw #ax_kpi .axc2>div+div{padding-left:12px}
 #acw #ax_kpi .axc7{min-height:0;padding:10px 16px}#acw #ax_kpi .axc7 .axcv{font-size:22px;margin:4px 0 0}
 }
+
+/* v149 : cartes plus basses, polices réduites */
+@media (min-width:1101px){
+#acw #ax_kpi .axck{min-height:140px;padding:10px 14px 9px;border-radius:14px}
+#acw #ax_kpi.axkg{gap:10px}
+#acw #ax_kpi .axcth{gap:8px;padding-right:20px}
+#acw #ax_kpi .axcic{width:28px;height:28px}#acw #ax_kpi .axcic svg{width:15px;height:15px}
+#acw #ax_kpi .axctt{font-size:13.5px}
+#acw #ax_kpi .axci{right:10px;top:10px;width:15px;height:15px;font-size:10px}
+#acw #ax_kpi .axcv{font-size:25px;margin:7px 0 5px}
+#acw #ax_kpi .axcp{font-size:12px;padding:2px 9px}
+#acw #ax_kpi .axcs,#acw #ax_kpi .axcal{font-size:12px}#acw #ax_kpi .axcs{margin-top:5px;line-height:1.3}
+#acw #ax_kpi .axcrow .axcv{margin:7px 0 3px}
+#acw #ax_kpi .axcsp,#acw #ax_kpi .axcbr{height:28px}
+#acw #ax_kpi .axcbar{height:6px;margin:7px 0 6px}
+#acw #ax_kpi .axcal svg{width:14px;height:14px}
+#acw #ax_kpi .axcdn{width:50px;height:50px;top:40px;right:10px}
+#acw #ax_kpi .axcrc{width:24px;height:30px;top:38px;right:12px}
+#acw #ax_kpi .axc2{margin-top:12px}
+#acw #ax_kpi .axc2 b{font-size:13px;margin-bottom:2px}#acw #ax_kpi .axc2 strong{font-size:20px}
+#acw #ax_kpi .axc2 span{font-size:12px;margin:2px 0 6px}
+}
 </style>
 </head>
 <body>
@@ -1245,7 +1267,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v148'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v149'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
