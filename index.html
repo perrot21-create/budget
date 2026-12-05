@@ -877,7 +877,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 .modal:has(.axxw){width:min(640px,94vw);max-width:none}.axxw{min-width:0}
 /* v116 : trois blocs Achat · Simulation · Résultat */
 #acw .axtwo{grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,.9fr);gap:12px}
-#acw .axtwo>section{height:306px;gap:8px}
+#acw .axtwo>section{height:338px;gap:8px}
 #acw .axr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;align-items:start}
 #acw .axkvs{display:flex;flex-direction:column}#acw .axkv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--mute)}#acw .axkv:last-child{border-bottom:0}#acw .axkv b{color:var(--text);white-space:nowrap}
 #acw .axsim .axck{display:flex;flex-direction:column;gap:4px;font-size:12px}
@@ -926,6 +926,17 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres .axkv{padding:9px 0;font-size:13px}
 #acw .axres .axhero{padding:2px 0 4px}
 #acw .axres .axft{padding-top:4px}
+/* v120 : sans cadre de focus, textes à gauche, blocs plus aérés */
+#acw .axin:focus,#acw .axin:focus-visible{outline:none!important;box-shadow:none!important;border-color:var(--ainb)!important}
+#acw #ax_nm,#acw #ax_dt,#acw #ax_sd{text-align:left}
+#acw .axin[type=date]{text-align:left}
+#acw .axin[type=date]::-webkit-datetime-edit{padding:0;text-align:left}
+#acw .axbp{gap:13px}
+#acw .axsim{gap:19px}
+#acw .axres .axhero{align-items:flex-end;padding:12px 0 6px}
+#acw .axres .axhero .axpl{margin-left:auto}
+#acw .axtwo>section.axbp{gap:17px}#acw .axtwo>section.axsim{gap:22px}#acw .axtwo>section.axres{gap:16px}
+#acw .axin{padding-left:10px}#acw .axin[type=date]::-webkit-datetime-edit{padding:0}
 </style>
 </head>
 <body>
@@ -1119,7 +1130,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v119'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v120'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
