@@ -1109,6 +1109,10 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 
 /* v155 : deux premières cartes plus larges, trois suivantes plus étroites, dernière inchangée */
 @media (min-width:1101px){#acw #ax_kpi.axkg{grid-template-columns:minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,.92fr) minmax(0,.92fr) minmax(0,.92fr) minmax(0,1fr)}}
+
+/* v156 : Meilleure / Pire cliquables */
+#acw #ax_kpi .axc2>div[data-top]{cursor:pointer;border-radius:8px;transition:background .12s}#acw #ax_kpi .axc2>div[data-top]:hover,#acw #ax_kpi .axc2>div[data-top]:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:none}
+.axtp{width:100%;border-collapse:collapse;font-size:14px}.axtp th{text-align:left;font-weight:600;font-size:12px;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}.axtp td{padding:9px 8px;border-bottom:1px solid var(--line)}.axtp .r{text-align:right;white-space:nowrap}.axtp th.r{text-align:right}.axtp .axtpn{color:var(--mute);width:22px}.axtp .pos{color:var(--pos)}.axtp .neg{color:var(--neg)}
 </style>
 </head>
 <body>
@@ -1302,7 +1306,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v155'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v156'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3416,6 +3420,19 @@ function fillSet(){
   tierRows();recRows();
 }
 function solde(a){var t=isoOf(Date.now());return Math.round((a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=t}).reduce(function(s,x){return s+x.v},0))*100)/100}
+function topDlg(kind){
+  var best=kind==="best",A=myLots().filter(function(l){return l.sale}).sort(function(x,y){return best?y.sale.g-x.sale.g:x.sale.g-y.sale.g}).slice(0,6);if(!A.length)return;
+  var rows=A.map(function(l,i){var s=l.sale,r=s.cost?s.g/s.cost*100:0;return'<tr><td class="axtpn">'+(i+1)+'</td><td><b>'+esc(l.nm||"—")+'</b></td><td>'+fd(s.d)+'</td><td class="r">'+l.q+'</td><td class="r '+cl(s.g)+'"><b>'+sg(s.g)+'</b></td><td class="r '+cl(s.g)+'">'+pct(r)+'</td></tr>'}).join("");
+  var ti=(A.length>1?A.length+" ":"")+(best?(A.length>1?"meilleures opérations":"meilleure opération"):(A.length>1?"pires opérations":"pire opération"))+" réalisées";
+  var el=document.createElement("div");el.className="ov show";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+  el.innerHTML='<div class="modal" style="max-width:640px;width:92vw"><div class="mh"><h3>'+esc(ti.charAt(0).toUpperCase()+ti.slice(1))+'</h3><button class="x" type="button" aria-label="Fermer">✕</button></div><div style="padding:4px 20px 6px"><table class="axtp"><thead><tr><th></th><th>Action</th><th>Vente</th><th class="r">Quantité</th><th class="r">Gain / perte</th><th class="r">Rentabilité</th></tr></thead><tbody>'+rows+'</tbody></table><p class="hint" style="margin:8px 0 0">Gains et pertes nets de frais et de TTF, classés du plus '+(best?"élevé":"faible")+'.</p></div><div class="mf" style="padding:10px 20px 16px;border:0"><button type="button" class="btn p" data-c>Fermer</button></div></div>';
+  var back=document.activeElement,done=function(){el.remove();document.removeEventListener("keydown",kd,true);if(back&&back.focus&&document.contains(back))back.focus()},
+  kd=function(e){if(e.key==="Escape"){e.stopPropagation();done()}};
+  document.addEventListener("keydown",kd,true);
+  el.querySelector(".x").onclick=el.querySelector("[data-c]").onclick=done;
+  el.addEventListener("mousedown",function(e){if(e.target===el)done()});
+  document.body.append(el);el.querySelector("[data-c]").focus();
+}
 function kpi(){
   var a=curAcc();if(!a)return;
   var L=myLots(),hold=0,gain=0,cost=0,dj=0,ns2=0,nh=0,cour=0,ttf=0,bst=null,wst=null;
@@ -3448,12 +3465,12 @@ function kpi(){
   don='<svg class="axcdn" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#e4def2" stroke-width="6.2"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#7a62b8" stroke-width="6.2" stroke-dasharray="'+dn.toFixed(1)+' '+(100-dn).toFixed(1)+'" transform="rotate(-90 21 21)"/><text x="21" y="23.4" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">'+dn.toFixed(1).replace(".",",")+' %</text></svg>';
   var sales=L.filter(function(l){return l.sale}).sort(function(x,y){return x.sale.d<y.sale.d?-1:x.sale.d>y.sale.d?1:0}).slice(-12),mxg=sales.reduce(function(m,l){return Math.max(m,Math.abs(l.sale.g))},0)||1,
   bars=sales.length?'<svg class="axcbr" viewBox="0 0 380 64" preserveAspectRatio="none" aria-hidden="true"><line x1="10" x2="370" y1="32" y2="32" stroke="#e1e6ec"/>'+sales.map(function(l,i){var g=l.sale.g,w=Math.min(26,300/sales.length),hh=Math.max(3,Math.abs(g)/mxg*28),x=14+i*(352/sales.length);return'<rect x="'+x.toFixed(1)+'" y="'+(g>=0?32-hh:32).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(g>=0?"#27a266":"#dd4b4b")+'"/>'}).join("")+'</svg>':"";
-  var best=!bst?'<div class="axcs">aucune vente</div>':bst===wst?'<div class="axc2"><div><b class="pos">Seule vente</b><strong class="'+cl(bst.sale.g)+'">'+sg(bst.sale.g)+'</strong><span>'+esc(bst.nm||"")+'</span><i class="'+cl(bst.sale.g)+'"></i></div></div>':'<div class="axc2"><div><b class="pos">Meilleure</b><strong class="pos">'+sg(bst.sale.g)+'</strong><span>'+esc(bst.nm||"?")+'</span><i class="pos"></i></div><div><b class="neg">Pire</b><strong class="neg">'+sg(wst.sale.g)+'</strong><span>'+esc(wst.nm||"?")+'</span><i class="neg"></i></div></div>';
+  var best=!bst?'<div class="axcs">aucune vente</div>':bst===wst?'<div class="axc2"><div data-top="best" tabindex="0" role="button" title="Voir le détail"><b class="pos">Seule vente</b><strong class="'+cl(bst.sale.g)+'">'+sg(bst.sale.g)+'</strong><span>'+esc(bst.nm||"")+'</span><i class="'+cl(bst.sale.g)+'"></i></div></div>':'<div class="axc2"><div data-top="best" tabindex="0" role="button" title="Voir les 6 meilleures opérations"><b class="pos">Meilleure</b><strong class="pos">'+sg(bst.sale.g)+'</strong><span>'+esc(bst.nm||"?")+'</span><i class="pos"></i></div><div data-top="worst" tabindex="0" role="button" title="Voir les 6 pires opérations"><b class="neg">Pire</b><strong class="neg">'+sg(wst.sale.g)+'</strong><span>'+esc(wst.nm||"?")+'</span><i class="neg"></i></div></div>';
   if(!K._ib){K._ib=1;
     var closeI=function(){K.querySelectorAll(".axcpop").forEach(function(x){x.remove()})},
     openI=function(i){var c=i.closest(".axck"),was=c&&c.querySelector(".axcpop");closeI();if(was||!c)return;var d=document.createElement("div");d.className="axcpop";d.setAttribute("role","tooltip");d.textContent=i.getAttribute("aria-label")||"";c.appendChild(d)};
-    K.addEventListener("click",function(e){var i=e.target.closest&&e.target.closest(".axci");if(i){e.stopPropagation();openI(i)}else if(!e.target.closest(".axcpop"))closeI()});
-    K.addEventListener("keydown",function(e){var i=e.target.closest&&e.target.closest(".axci");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openI(i)}else if(e.key==="Escape")closeI()});
+    K.addEventListener("click",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp){topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i){e.stopPropagation();openI(i)}else if(!e.target.closest(".axcpop"))closeI()});
+    K.addEventListener("keydown",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openI(i)}else if(e.key==="Escape")closeI()});
     document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#ax_kpi"))closeI()})}
   K.innerHTML=ck("axc1","up","linear-gradient(135deg,#2fae8f,#1b8a72)","Capital total","Solde disponible + actions en portefeuille (au prix de revient).",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+(ns2?pill("↗ "+sg(gain)+" &nbsp;("+pct(cost?gain/cost*100:0)+")",gain<0?"neg":"pos"):"")+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
     +ck("axc2b axsd","wal","#3f58b0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<div class="axcrow"><strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'</div><div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div><div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
