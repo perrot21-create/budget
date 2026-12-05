@@ -946,6 +946,8 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres .axhero{justify-content:flex-start;gap:14px}#acw .axres .axhero .axpl{margin-left:6px}
 #acw .axres .axhero{justify-content:center}
 #acw .axttf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut,#5d6f6d)}#acw .axttf b{font-size:13px;color:#8a5a00;background:#fdecc8;border-radius:99px;padding:1px 10px;margin:0!important;font-weight:700}#acw .axttf b.zr{background:#e6ecea;color:#5d6f6d}
+#acw .axsim .axck{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;align-self:stretch;flex:1;gap:0;padding:0}#acw .axsim .axck .axttf{gap:8px;white-space:nowrap;padding-right:14px}#acw .axsim .axck label{white-space:nowrap;padding-left:14px;border-left:1px solid #cddcd9;min-height:22px}
+#acw .axres .axhero{justify-content:flex-end;align-items:center;gap:14px}#acw .axres .axhero #ax_bg{display:contents}#acw .axres .axhero #ax_bg small{margin-right:auto;align-self:center}
 </style>
 </head>
 <body>
@@ -1139,7 +1141,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v125'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v127'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
