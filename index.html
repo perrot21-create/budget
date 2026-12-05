@@ -869,6 +869,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axmt tfoot td{background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-weight:600;padding:8px 10px}#acw .axmt td.act{white-space:nowrap;text-align:right}
 #acw .axnote{margin:10px 0 0;font-size:11.5px;color:var(--mute)}
 #acw .axtwo>section{height:274px}#acw .axft .btn{white-space:nowrap}
+#acw .axtb{display:flex;gap:8px;align-items:center}#acw .axxh{margin:16px 0 8px;font-size:14px}#acw .axxt td.axxm{color:var(--accent);font-weight:600}#acw .axxt th{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -1062,7 +1063,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v111'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v112'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1669,6 +1670,8 @@ function setKind(k,touch){
   FK=k;if(touch)KT=true;
   document.querySelectorAll('.kseg button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   const x=k==='xf';$('#lto').hidden=!x;$('#ltier').hidden=x;$('#lcat').hidden=x;$('#lsub').hidden=x;$('#lacct').textContent=x?'Du compte':'Compte';
+  [...$('#oacc').options].forEach(o=>{if(o.dataset.n===undefined)o.dataset.n=o.textContent;const bq=x&&(accOf(o.value)||{}).bourse;o.disabled=!!bq;o.textContent=o.dataset.n+(bq?' — retrait à saisir dans Bourse':'')});
+  if(x&&(accOf($('#oacc').value)||{}).bourse){const o=[...$('#oacc').options].find(o=>!o.disabled);if(o)$('#oacc').value=o.value}
   if(x&&$('#oto').value===$('#oacc').value){const o=[...$('#oto').options].find(o=>o.value!==$('#oacc').value);if(o)$('#oto').value=o.value}
   fillCats();
 }
@@ -1701,6 +1704,7 @@ function loadEdit(){
   $('#oacc').value=out.acc;
   $('#odate').value=t.date;
   KT=true;
+  if(isX&&(accOf(out.acc)||{}).bourse){A.edit=null;if(S.actions)S.actions.cur=out.acc;toast('Un retrait depuis un compte-titres se modifie dans l’onglet Bourse.');go('bourse');return}
   if(isX){setKind('xf',true);$('#oto').value=inn.acc;$('#otier').value='';$('#ocat').value='';}
   else{setKind(t.v>0?'rev':'dep',true);$('#otier').value=t.tier||'';$('#ocat').value=t.cat||'';fillSubs();$('#osub').value=t.sub||''}
   $('#oamt').value=String(Math.abs(t.v)).replace('.',',');$('#opay').value=t.pay||'';togChq();$('#ochq').value=t.chq||'';$('#onote').value=t.note||'';setPt(t.p);
@@ -1718,6 +1722,7 @@ function submitOp(e){
   if(FK==='xf'){
     const to=$('#oto').value;
     if(!to||to===acc){$('#oto').focus();return toast('Choisissez deux comptes différents.')}
+    if((accOf(acc)||{}).bourse){toast('Un retrait depuis un compte-titres se saisit dans l’onglet Bourse.');if(typeof go==='function'){const a0=accOf(acc);if(a0&&S.actions)S.actions.cur=a0.id;go('bourse')}return}
     const ls=cur&&cur.xf?legs(cur):[],out=ls.find(x=>x.v<0)||ls[0],inn=ls.find(x=>x!==out);
     if(out&&inn){
       Object.assign(out,{acc,date:d,pay,chq,note,v:-amt});Object.assign(inn,{acc:to,date:d,pay,chq,note,v:amt});msg='Virement modifié.';
@@ -2745,7 +2750,7 @@ function res(o,c){
 function html(){
   return '<div id="acw">'
   +'<div class="axtop2"><div class="axacc"><label class="axf"><span>Compte-titres</span><select class="axin" id="ax_acc" aria-label="Compte-titres"></select></label><button type="button" class="btn sm" id="ax_accn">＋ Nouveau compte-titres</button><button type="button" class="btn sm" id="ax_acce">Modifier le compte</button></div>'
-  +'<button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Frais de la banque</button></div>'
+  +'<span class="axtb"><button type="button" class="btn sm p" id="ax_xfb">⇄ Virement</button><button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Frais de la banque</button></span></div>'
   +'<section class="panel" id="ax_empty" hidden><h3>Aucun compte-titres</h3><p class="hint" style="margin:6px 0 12px">Créez un compte-titres (nom, banque, solde de départ) pour enregistrer vos achats et vos reventes. Il apparaîtra aussi dans l’onglet Comptes, avec son solde.</p><button type="button" class="btn p" id="ax_accn2">Créer mon compte-titres</button></section>'
   +'<div id="ax_all"><div class="axres4" id="ax_kpi" role="group" aria-label="Situation du compte"></div>'
   +'<section id="ax_set" class="panel" hidden><h3 id="ax_sett">Frais de la banque</h3>'
@@ -2786,7 +2791,7 @@ function html(){
   +'<div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_clear">Tout effacer</button></div></div></div>'
   +'<div class="axres4 axtl" id="ax_tiles"></div>'
   +'<div id="ax_hl"></div>'
-  +'<p class="axnote">ⓘ <b>Prix de revient</b> = (achat + frais) ÷ nombre · <b>Net encaissé</b> = vente − frais − TTF · <b>Gain</b> = net − prix de revient × nombre. Les cumuls suivent l’ordre des dates de vente. Un <span class="axtag">solde restant</span> garde la date et le prix de l’achat d’origine.</p></div></section>'
+  +'<p class="axnote">ⓘ <b>Prix de revient</b> = (achat + frais) ÷ nombre · <b>Net encaissé</b> = vente − frais − TTF · <b>Gain</b> = net − prix de revient × nombre. Les cumuls suivent l’ordre des dates de vente. Un <span class="axtag">solde restant</span> garde la date et le prix de l’achat d’origine.</p><div id="ax_xf"></div></div></section>'
   +'</div>'
   +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div></div>'
 }
@@ -2897,7 +2902,39 @@ function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function dys(l){return Math.max(0,Math.round((Date.parse(l.sale.d)-Date.parse(l.d))/864e5))}
 function sg(n){return(n>0?"+":"")+eur(n)}
 function dTo(a,b){return Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5))}
+function xfList(){
+  var a=curAcc(),box=$("ax_xf");if(!box)return;
+  var L=a?S.tx.filter(function(t){return t.acc===a.id&&t.xf}).sort(function(x,y){return y.date<x.date?-1:y.date>x.date?1:0}):[];
+  if(!L.length){box.innerHTML="";return}
+  box.innerHTML='<h3 class="axxh">Virements du compte</h3><div class="sv-tw"><table class="axmt axxt" aria-label="Virements"><thead><tr><th>Date</th><th>Mouvement</th><th>Note</th><th class="r">Montant</th><th></th></tr></thead><tbody>'+L.map(function(t){
+    var pr=S.tx.filter(function(y){return y.xf===t.xf&&y!==t})[0],o=pr&&S.acc.filter(function(z){return z.id===pr.acc})[0],nm=o?o.name:"?";
+    return'<tr><td>'+fd(t.date)+'</td><td class="axxm">⇄ '+(t.v<0?'Retrait vers ':'Versement depuis ')+esc(nm)+'</td><td>'+esc(t.note||"")+'</td><td class="r"><b class="'+(t.v<0?'neg':'pos')+'">'+sg(t.v)+'</b></td><td class="act"><button type="button" data-ax-xdel="'+t.xf+'" aria-label="Supprimer le virement" title="Supprimer le virement">✕</button></td></tr>'
+  }).join("")+'</tbody></table></div>';
+}
+async function xfDlg(){
+  var a=curAcc();if(!a)return;
+  var others=S.acc.filter(function(x){return x.id!==a.id&&!x.arch});
+  if(!others.length){toast("Créez d’abord un autre compte pour faire un virement.");return}
+  var r=await dlg("Virement depuis / vers "+a.name,
+   '<label>Sens<select id="xs"><option value="in">Versement (vers '+esc(a.name)+')</option><option value="out">Retrait (depuis '+esc(a.name)+')</option></select></label>'
+   +'<label>Autre compte<select id="xo">'+others.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join("")+'</select></label>'
+   +'<label>Date<input type="date" id="xd" value="'+today()+'"></label>'
+   +'<label>Montant (€)<input id="xa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+   +'<label>Note<input id="xn" autocomplete="off" placeholder="Ex. Versement PEA"></label>'
+   +'<p class="hint" id="xh" style="margin:0">Solde du compte-titres : '+eur(solde(a))+'</p>',
+   {ok:"Enregistrer le virement",get:function(o){
+     var am=Math.abs(parse(o.querySelector("#xa").value)),d=o.querySelector("#xd").value,dir=o.querySelector("#xs").value;
+     if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){o.querySelector("#xd").focus();return false}
+     if(!(am>0)){o.querySelector("#xa").focus();toast("Saisissez un montant supérieur à 0.");return false}
+     if(dir==="out"&&am>solde(a)+0.005){o.querySelector("#xa").focus();toast("Retrait refusé : il dépasse le solde disponible ("+eur(solde(a))+").");return false}
+     return{dir:dir,o:o.querySelector("#xo").value,d:d,am:am,n:o.querySelector("#xn").value.trim()}}});
+  if(!r)return;
+  var sn=snap(),x=uid(),b={date:r.d,tier:"",cat:"",sub:"",pay:"Virement",chq:"",note:r.n,xf:x};
+  S.tx.push({id:uid(),acc:a.id,v:r.dir==="out"?-r.am:r.am,p:false,...b},{id:uid(),acc:r.o,v:r.dir==="out"?r.am:-r.am,p:false,...b});
+  bqSave();paint();updNb();toast(r.dir==="out"?"Retrait enregistré":"Versement enregistré",sn);
+}
 function hist(){
+  xfList();
   kpi();if(SIM&&!lotOf())calcSim();
   var Lt=myLots(),hl=$("ax_hl");
   $("ax_mnb").hidden=!Lt.length;$("ax_mnp").hidden=true;
@@ -2984,7 +3021,7 @@ function kpi(){
 }
 function paint(){
   var L=accs(),has=!!L.length,a=curAcc();
-  $("ax_all").hidden=!has;$("ax_empty").hidden=has;$("ax_setb").hidden=!has;$("ax_acce").hidden=!has;$("ax_acc").parentNode.hidden=!has;
+  $("ax_all").hidden=!has;$("ax_empty").hidden=has;$("ax_setb").hidden=!has;$("ax_xfb").hidden=!has;$("ax_acce").hidden=!has;$("ax_acc").parentNode.hidden=!has;
   $("ax_acc").innerHTML=L.map(function(x){return'<option value="'+x.id+'">'+esc(x.name+(x.bank?" · "+x.bank:""))+(x.arch?" (archivé)":"")+'</option>'}).join("");
   if(!has)return;
   $("ax_acc").value=a.id;fillSet();SIM=null;calc();hist();kpi();
@@ -3100,6 +3137,8 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_sell"){sellNow()}
   else if(t.hasAttribute("data-ax-filt")){FILT=t.getAttribute("data-ax-filt");hist()}
   else if(t.id==="ax_mnb"){var mp=$("ax_mnp");mp.hidden=!mp.hidden}
+  else if(t.id==="ax_xfb"){xfDlg()}
+  else if(t.hasAttribute("data-ax-xdel")){var xk=t.getAttribute("data-ax-xdel"),sn6=snap();S.tx=S.tx.filter(function(y){return y.xf!==xk});bqSave();paint();updNb();toast("Virement supprimé",sn6)}
   else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
   else if(t.id==="ax_acce"){var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
