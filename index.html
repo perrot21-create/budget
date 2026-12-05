@@ -1137,6 +1137,11 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
 #acw .axmt thead tr:not(.axgr) th.axl2,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:2px solid var(--line)}
 #acw .axmt thead .axgr th:last-child,#acw .axmt thead .axgr th.axgr3{border-top-right-radius:10px}
+
+/* v165 : séparateurs en pointillé fin sur toute la hauteur, bleu pâle plus net */
+#acw .axmt td.axl2,#acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,#2a4f8f 38%,var(--line))}
+#acw .axmt td.axl3,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,#3d3d7a 38%,var(--line))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
 </style>
 </head>
 <body>
@@ -1330,7 +1335,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v164'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v165'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3411,7 +3416,7 @@ function hist(){
       +'<td class="r axcu"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
   }).join("");
-  var foot=rc?'<tfoot><tr><td colspan="7" class="r">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
+  var foot=rc?'<tfoot><tr><td colspan="4"></td><td colspan="3" class="r axl2">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
   hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:21%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:10%"><col style="width:7%"></colgroup><thead>'
    +'<tr class="axgr"><th colspan="4" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
    +'<tr><th>Date · Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
