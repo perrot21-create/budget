@@ -1106,6 +1106,9 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axcsp{border-radius:0 0 13px 13px}
 #acw #ax_kpi .axci{cursor:pointer;opacity:1}#acw #ax_kpi .axci:hover,#acw #ax_kpi .axci:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
 #acw #ax_kpi .axcpop{position:absolute;right:8px;top:32px;width:min(240px,86%);z-index:40;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(30,50,80,.22);padding:9px 12px;font-size:13px;line-height:1.4;font-weight:400}
+
+/* v155 : deux premières cartes plus larges, trois suivantes plus étroites, dernière inchangée */
+@media (min-width:1101px){#acw #ax_kpi.axkg{grid-template-columns:minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,.92fr) minmax(0,.92fr) minmax(0,.92fr) minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1299,7 +1302,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v154'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v155'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
