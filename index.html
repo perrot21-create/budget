@@ -1152,7 +1152,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v131'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v132'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3145,7 +3145,7 @@ function hist(){
   $("ax_mnb").hidden=!Lt.some(function(l){return l.sale});$("ax_mnp").hidden=true;
   /* cumuls : dans l'ordre des dates de revente */
   var cum={},cg=0,cc=0,nS=0,nH=0,hold=0,tg=0,tc=0,dj=0;
-  Lt.map(function(l,i){return{l:l,i:i}}).filter(function(x){return x.l.sale}).sort(function(a,b){return a.l.sale.d<b.l.sale.d?-1:a.l.sale.d>b.l.sale.d?1:a.i-b.i}).forEach(function(x){
+  Lt.map(function(l,i){return{l:l,i:i}}).filter(function(x){return x.l.sale}).sort(function(a,b){return a.l.sale.d<b.l.sale.d?-1:a.l.sale.d>b.l.sale.d?1:a.l.d<b.l.d?-1:a.l.d>b.l.d?1:a.i-b.i}).forEach(function(x){
     cg+=x.l.sale.g;cc+=x.l.sale.cost;cum[x.l.id]={g:cg,t:cc?cg/cc*100:0}});
   Lt.forEach(function(l){if(l.sale){nS++;tg+=l.sale.g;tc+=l.sale.cost;dj+=dTo(l.d,l.sale.d)}else{nH++;hold+=l.pru0*l.q}});
   $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){return'<button type="button" class="axch'+(FILT===c[0]?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+(FILT===c[0])+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("");
