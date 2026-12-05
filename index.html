@@ -948,6 +948,14 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axttf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut,#5d6f6d)}#acw .axttf b{font-size:13px;color:#8a5a00;background:#fdecc8;border-radius:99px;padding:1px 10px;margin:0!important;font-weight:700}#acw .axttf b.zr{background:#e6ecea;color:#5d6f6d}
 #acw .axsim .axck{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;align-self:stretch;flex:1;gap:0;padding:0}#acw .axsim .axck .axttf{gap:8px;white-space:nowrap;padding-right:14px}#acw .axsim .axck label{white-space:nowrap;padding-left:14px;border-left:1px solid #cddcd9;min-height:22px}
 #acw .axres .axhero{justify-content:flex-end;align-items:center;gap:14px}#acw .axres .axhero #ax_bg{display:contents}#acw .axres .axhero #ax_bg small{margin-right:auto;align-self:center}
+#acw .axres4{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}@media (max-width:900px){#acw .axres4{grid-template-columns:1fr 1fr}}
+#acw #ax_acc{text-align:left;text-align-last:left;background:var(--panel);border:1px solid var(--line);font-weight:700}#acw #ax_acc:focus,#acw #ax_acc:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:1px;border-color:var(--accent)}
+#acw .axlnk{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--accent);font-weight:600}#acw .axlnk:hover{text-decoration:underline}
+#acw .axtb{display:flex;align-items:center;gap:8px}#acw #ax_tmp{min-width:190px}#acw #ax_tmp button{white-space:nowrap}
+#acw .axres4 .axsb2{display:block;font-style:normal;font-size:11.5px;color:var(--mute);margin-top:2px}
+#acw .axres4 .axb.zr strong,#acw .axres4 .axb.zr small{opacity:.5}
+#acw .axinfo{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))!important;border-radius:99px;padding:1px 10px!important;top:8px;right:10px;background:var(--panel)!important}
+#acw #ax_tmp button{color:var(--text,inherit)}#acw #ax_tmp button:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 </style>
 </head>
 <body>
@@ -1141,7 +1149,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v127'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v128'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2827,8 +2835,8 @@ function res(o,c){
 }
 function html(){
   return '<div id="acw">'
-  +'<div class="axtop2"><div class="axacc"><label class="axf"><span>Compte-titres</span><select class="axin" id="ax_acc" aria-label="Compte-titres"></select></label><button type="button" class="btn sm" id="ax_accn">＋ Nouveau compte-titres</button><button type="button" class="btn sm" id="ax_acce">Modifier le compte</button></div>'
-  +'<span class="axtb"><button type="button" class="btn sm p" id="ax_xfb">⇄ Virement</button><button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Frais de la banque</button></span></div>'
+  +'<div class="axtop2"><div class="axacc"><label class="axf"><span>Compte-titres</span><select class="axin" id="ax_acc" aria-label="Compte-titres"></select></label><button type="button" class="btn sm axlnk" id="ax_accn">＋ Nouveau compte</button></div>'
+  +'<span class="axtb"><button type="button" class="btn sm p" id="ax_xfb">⇄ Virement</button><span class="axmn" id="ax_tmn"><button type="button" class="btn sm" id="ax_tmb" aria-label="Réglages du compte" aria-haspopup="true">⋯</button><div class="axmp" id="ax_tmp" hidden><button type="button" id="ax_acce">Modifier le compte</button><button type="button" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Frais de la banque</button></div></span></span></div>'
   +'<section class="panel" id="ax_empty" hidden><h3>Aucun compte-titres</h3><p class="hint" style="margin:6px 0 12px">Créez un compte-titres (nom, banque, solde de départ) pour enregistrer vos achats et vos reventes. Il apparaîtra aussi dans l’onglet Comptes, avec son solde.</p><button type="button" class="btn p" id="ax_accn2">Créer mon compte-titres</button></section>'
   +'<div id="ax_all"><div class="axres4" id="ax_kpi" role="group" aria-label="Situation du compte"></div>'
   +'<section id="ax_set" class="panel" hidden><h3 id="ax_sett">Frais de la banque</h3>'
@@ -3210,12 +3218,17 @@ function kpi(){
   var a=curAcc();if(!a)return;
   var L=myLots(),hold=0,gain=0;L.forEach(function(l){if(!l.sale)hold+=l.pru0*l.q;else gain+=l.sale.g});
   var fr=-S.tx.filter(function(x){return x.acc===a.id&&x.bq&&x.bq.charAt(0)==="f"}).reduce(function(s,x){return s+x.v},0),so=solde(a);
-  var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
-  $("ax_kpi").innerHTML=tile("Solde du compte",eur(so),so<0?"neg":"").replace("</div>","<button type=\"button\" class=\"axinfo\" data-ax-xinfo title=\"Voir les virements (ou clic droit sur le solde)\" aria-label=\"Voir les virements\">ⓘ Virements</button></div>")+tile("Actions en portefeuille (prix de revient)",eur(hold))+tile("Gain réalisé",sg(gain),cl(gain))+tile("Frais de tenue payés",eur(fr));
+  var nh=L.filter(function(l){return!l.sale}).length,ns2=L.filter(function(l){return l.sale}).length,nf=S.tx.filter(function(x){return x.acc===a.id&&x.bq&&x.bq.charAt(0)==="f"}).length,t0=isoOf(Date.now());
+  var last=S.tx.filter(function(x){return x.acc===a.id&&x.date<=t0}).reduce(function(m,x){return x.date>m?x.date:m},"");
+  var tile=function(lab,val,c,sub,z){return'<div class="axb '+(c||"")+(z?" zr":"")+'"><small>'+lab+'</small><strong>'+val+'</strong><em class="axsb2">'+sub+'</em></div>'};
+  $("ax_kpi").innerHTML=tile("Solde du compte",eur(so),so<0?"neg":"",last?"dernière opération le "+fd(last):"aucune opération").replace("</div>","<button type=\"button\" class=\"axinfo\" data-ax-xinfo title=\"Voir les virements (ou clic droit sur le solde)\" aria-label=\"Voir les virements\">ⓘ Virements</button></div>")
+    +tile("Actions en portefeuille",eur(hold),"",nh?nh+" ligne"+(nh>1?"s":"")+" · prix de revient":"aucune ligne",!nh)
+    +tile("Gain réalisé",sg(gain),cl(gain),ns2?ns2+" vente"+(ns2>1?"s":""):"aucune vente",!ns2)
+    +tile("Frais de tenue payés",eur(fr),"",nf?nf+" prélèvement"+(nf>1?"s":""):"aucun frais enregistré",!nf);
 }
 function paint(){
   var L=accs(),has=!!L.length,a=curAcc();
-  $("ax_all").hidden=!has;$("ax_empty").hidden=has;$("ax_setb").hidden=!has;$("ax_xfb").hidden=!has;$("ax_acce").hidden=!has;$("ax_acc").parentNode.hidden=!has;
+  $("ax_all").hidden=!has;$("ax_empty").hidden=has;$("ax_setb").hidden=!has;$("ax_xfb").hidden=!has;$("ax_tmn").hidden=!has;$("ax_acc").parentNode.hidden=!has;
   $("ax_acc").innerHTML=L.map(function(x){return'<option value="'+x.id+'">'+esc(x.name+(x.bank?" · "+x.bank:""))+(x.arch?" (archivé)":"")+'</option>'}).join("");
   if(!has)return;
   $("ax_acc").value=a.id;fillSet();SIM=null;calc();hist();kpi();
@@ -3332,10 +3345,11 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_mnb"){var mp=$("ax_mnp");mp.hidden=!mp.hidden}
   else if(t.id==="ax_xfb"){xfDlg()}
   else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
-  else if(t.id==="ax_acce"){var ca3=curAcc();if(ca3)accDlg(ca3)}
+  else if(t.id==="ax_acce"){$("ax_tmp").hidden=true;var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
   else if(t.hasAttribute("data-ax-rdel")){var ri=+t.getAttribute("data-ax-rdel"),rf=cfg().rec[ri];confirmD("Supprimer le frais","Supprimer le frais récurrent « "+esc(rf?rf.name:"")+" » ? Les prélèvements déjà générés pour ce frais disparaissent du registre.","Supprimer").then(function(ok){if(!ok)return;cfg().rec.splice(ri,1);bqSave();recRows();kpi()})}
-  else if(t.id==="ax_setb"){SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
+  else if(t.id==="ax_tmb"){var tp=$("ax_tmp");tp.hidden=!tp.hidden}
+  else if(t.id==="ax_setb"){$("ax_tmp").hidden=true;SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
   else if(t.id==="ax_tadd"){var T2=cfg().tiers,hi=T2.length?Math.max.apply(null,T2.map(function(x){return x.max})):0;T2.push({min:hi,max:hi+1000,fee:0,u:"e"});bqSave();tierRows();calc();note("ax_ns","")}
   else if(t.hasAttribute("data-ax-tdel")){var ti9=+t.getAttribute("data-ax-tdel");confirmD("Supprimer la tranche","Supprimer cette tranche de frais ?","Supprimer").then(function(ok){if(!ok)return;cfg().tiers.splice(ti9,1);bqSave();tierRows();calc();note("ax_ns","")})}
   else if(t.id==="ax_tdef"){
@@ -3383,6 +3397,7 @@ document.addEventListener("click",function(e){
   };
   if(ov){var c=ov.querySelector("[data-c]");if(c)c.click();setTimeout(run,60)}else run();
 },true);
+document.addEventListener("click",function(e){var m2=$("ax_tmp");if(m2&&!m2.hidden&&!(e.target.closest&&e.target.closest("#ax_tmn")))m2.hidden=true});
 document.addEventListener("click",function(e){var m=$("ax_mnp");if(m&&!m.hidden&&!(e.target.closest&&e.target.closest(".axmn")))m.hidden=true});
 return{draw:render};
 })();
