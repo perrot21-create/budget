@@ -1113,6 +1113,9 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 /* v156 : Meilleure / Pire cliquables */
 #acw #ax_kpi .axc2>div[data-top]{cursor:pointer;border-radius:8px;transition:background .12s}#acw #ax_kpi .axc2>div[data-top]:hover,#acw #ax_kpi .axc2>div[data-top]:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:none}
 .axtp{width:100%;border-collapse:collapse;font-size:14px}.axtp th{text-align:left;font-weight:600;font-size:12px;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}.axtp td{padding:9px 8px;border-bottom:1px solid var(--line)}.axtp .r{text-align:right;white-space:nowrap}.axtp th.r{text-align:right}.axtp .axtpn{color:var(--mute);width:22px}.axtp .pos{color:var(--pos)}.axtp .neg{color:var(--neg)}
+
+/* v159 : cartes un peu plus basses */
+@media (min-width:1101px){#acw #ax_kpi .axck{min-height:84px;padding:7px 14px 5px}#acw #ax_kpi .axcv{margin:4px 0 3px}#acw #ax_kpi .axcrow .axcv{margin:4px 0 2px}#acw #ax_kpi .axcs{margin-top:2px}#acw #ax_kpi .axcbar{margin:4px 0 3px}}
 </style>
 </head>
 <body>
@@ -1306,7 +1309,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v158'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v159'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3466,7 +3469,7 @@ function kpi(){
   /* courbe : valeur du compte (solde + lignes au prix de revient) aux dates des opérations */
   var spk="";(function(){
     var ds=[],seen={};S.tx.forEach(function(x){if(x.acc===a.id&&x.date<=t0&&!seen[x.date]){seen[x.date]=1;ds.push(x.date)}});L.forEach(function(l){[l.d,l.sale&&l.sale.d].forEach(function(d){if(d&&d<=t0&&!seen[d]){seen[d]=1;ds.push(d)}})});
-    ds.sort();if(ds.length>14)ds=ds.slice(-14);if(ds.length<2)return;
+    ds.sort();if(ds.length>14)ds=ds.slice(-14);if(ds.length<4)return;
     var vs=ds.map(function(d){var s=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=d}).reduce(function(m,x){return m+x.v},0),hh=0;L.forEach(function(l){if(l.d<=d&&!(l.sale&&l.sale.d<=d))hh+=l.pru0*l.q});return s+hh});
     var mn=Math.min.apply(0,vs),mx=Math.max.apply(0,vs),rg=mx-mn||1,pts=vs.map(function(v,i){return[Math.round(i/(vs.length-1)*380),Math.round(66-(v-mn)/rg*50)]});
     var d="M"+pts.map(function(q){return q[0]+" "+q[1]}).join(" L");
@@ -3482,7 +3485,7 @@ function kpi(){
     K.addEventListener("click",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp){topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i){e.stopPropagation();openI(i)}else if(!e.target.closest(".axcpop"))closeI()});
     K.addEventListener("keydown",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openI(i)}else if(e.key==="Escape")closeI()});
     document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#ax_kpi"))closeI()})}
-  K.innerHTML=ck("axc1","up","linear-gradient(135deg,#2fae8f,#1b8a72)","Capital total","Solde disponible + actions en portefeuille (au prix de revient).",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+(ns2?pill("↗ "+sg(gain)+" &nbsp;("+pct(cost?gain/cost*100:0)+")",gain<0?"neg":"pos"):"")+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
+  K.innerHTML=ck("axc1","up","linear-gradient(135deg,#2fae8f,#1b8a72)","Capital total","Solde disponible + actions en portefeuille (au prix de revient).",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
     +ck("axc2b axsd","wal","#3f58b0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<div class="axcrow"><strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'</div><div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div><div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
     +ck("axc3","pie","#7a62b8","Portefeuille","Actions détenues, valorisées au prix de revient (frais d’achat inclus).",'<div class="axcrow"><strong class="axcv">'+eur(hold)+'</strong>'+pill(pcs(hold),"vio")+'</div><div class="axcs">Prix de revient : '+eur(hold)+'<br>'+(nh?nh+" ligne"+(nh>1?"s":"")+" en portefeuille":"Aucune ligne")+'</div>')
     +ck("axc4","cup","#e0524f","Gains / Pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+'</div>')
