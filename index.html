@@ -702,7 +702,7 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .ac .ln .dt{width:9px;height:9px;border-radius:50%;margin:auto}.ac .ln small{display:block;font-size:11.5px;color:var(--mute)}.ac .ln b{font-weight:650;font-variant-numeric:tabular-nums}.ac .ln b.neg{color:var(--neg)}.ac .ln b.pos{color:var(--pos)}.ac .ln em{font-style:normal;color:var(--mute)}.ac .ln .ok{color:var(--pos);font-weight:700}
 .ac .rline{margin-top:2px;justify-content:flex-start}
 /* Épargne */
-.ac.ep{background:color-mix(in srgb,#8a6bd0 7%,var(--panel));border-top-color:#8a6bd0!important;flex:0 1 215px}.ac.ep .bdg{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6bd0;background:color-mix(in srgb,#8a6bd0 14%,transparent);border-radius:99px;padding:1px 8px;margin-top:4px}
+.ac.ep{background:color-mix(in srgb,#8a6bd0 7%,var(--panel));border-top-color:#8a6bd0!important;flex:0 1 165px}.ac.ep .bdg{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6bd0;background:color-mix(in srgb,#8a6bd0 14%,transparent);border-radius:99px;padding:1px 8px;margin-top:4px}
 .ac.ep .v{color:color-mix(in srgb,#8a6bd0 70%,var(--text))}.ac .sub2{font-size:12px;color:var(--mute)}
 .ac.tot .v{color:var(--accent)}.ac .hint2{font-size:12px;color:var(--mute);margin:-4px 0 6px}.ac .ln2{display:flex;justify-content:space-between;width:100%;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.ac .ln2 span{color:var(--mute)}.ac .ln2 b{font-variant-numeric:tabular-nums}.ac .ln2 b.epc{color:color-mix(in srgb,#8a6bd0 70%,var(--text))}
 /* Retouches cartes : icône rapprocher, fond de jauge neutre, logos, épargne compacte */
@@ -1171,7 +1171,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v142'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v143'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1719,7 +1719,7 @@ function drawChips(){
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
   $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+(visAcc().length?'<span class="acsep" aria-hidden="true"></span>':'')+
-    (()=>{const cd=a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),a.arch?' arch':'',a),V=visAcc(),n1=V.filter(a=>!a.ep),n2=V.filter(a=>a.ep);return n1.map(cd).join('')+(n2.length?(n1.length?'<span class="acsep" aria-hidden="true"></span>':'')+n2.map(cd).join(''):'')})()+
+    (()=>{const cd=a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),a.arch?' arch':'',a),V=visAcc(),n1=V.filter(a=>!a.ep&&!a.bourse),nb=V.filter(a=>!a.ep&&a.bourse),n2=V.filter(a=>a.ep),sp='<span class="acsep" aria-hidden="true"></span>';return n1.map(cd).join('')+(nb.length?(n1.length?sp:'')+nb.map(cd).join(''):'')+(n2.length?(n1.length||nb.length?sp:'')+n2.map(cd).join(''):'')})()+
     `<button class="ac add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 }
