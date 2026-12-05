@@ -1306,7 +1306,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v156'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v157'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3117,7 +3117,7 @@ function calcBuy(){
   if(sx&&ok)inf.push("Commission SRD <b>"+eur(com)+"</b> · "+dTo(dB,lq)+" j · liquidation le "+fd(lq));
   if(held>0)inf.push("Vous détenez déjà <b>"+held+" "+esc(hn)+"</b>");
   $("ax_inf").innerHTML=inf.length?inf.join(" · "):(ok?"":"Renseignez le nombre et le prix pour voir les frais.");
-  var dl=$("ax_nml"),sig=AX().lots.length+"|"+(AX().names||[]).join("|");if(dl&&dl.dataset.n!==sig){dl.dataset.n=sig;var seen={};dl.innerHTML=(AX().names||[]).concat(AX().lots.map(function(l){return l.nm}),CAC40).filter(function(n){var k=n.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(n){return'<option value="'+esc(n)+'">'}).join("")}
+  var dl=$("ax_nml"),sig=AX().lots.length+"|"+(AX().names||[]).join("|")+"|"+(AX().hid||[]).join("|");if(dl&&dl.dataset.n!==sig){dl.dataset.n=sig;var seen={};dl.innerHTML=myNames().concat(CAC40).filter(function(n){var k=n.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(n){return'<option value="'+esc(n)+'">'}).join("")}
   $("ax_fa").textContent=ok?eur(r.fa+com):"–";
   $("ax_pru").textContent=ok?eur((r.tot+r.fa+com)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa+com):"–";
   NG=ok?msg(r.tot):"";BUYC=ok&&!sx?r.tot+r.fa:0;
@@ -3309,9 +3309,18 @@ function archCsv(){
     t.push([q(b?b.name:""),l.d,q(l.nm),l.q,l.pa,l.pru0,s?s.d:"",s?s.pv:"",s?s.net:"",s?s.g:"",s?Math.round(s.taux*100)/100:""].join(";"))});
   try{var u=URL.createObjectURL(new Blob(["﻿"+t.join("\n")],{type:"text/csv;charset=utf-8"})),e=document.createElement("a");e.href=u;e.download="archives-bourse-"+today()+".csv";document.body.appendChild(e);e.click();e.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000);toast("Export CSV téléchargé")}catch(x){toast("Export impossible ici")}
 }
+/* Entreprises ajoutées à la main : liste personnelle + noms déjà saisis dans les achats, hors CAC 40 et hors noms masqués */
+function myNames(){
+  var hid=(AX().hid||[]),seen={},out=[];
+  (AX().names||[]).concat(AX().lots.map(function(l){return l.nm})).forEach(function(n){
+    if(!n)return;var k=String(n).toLowerCase();
+    if(seen[k]||hid.indexOf(k)>=0||CAC40.some(function(c){return c.toLowerCase()===k}))return;
+    seen[k]=true;out.push(n)});
+  return out.sort(function(a,b){return a.localeCompare(b,"fr")})
+}
 function nmList(){
-  var cur=(AX().names||[]).slice(),lc=function(s){return s.toLowerCase()};
-  var P=dlg("Ma liste d’entreprises",'<div id="ax_cn"><p class="hint" style="margin:0 0 8px">Ajoutez vos propres entreprises au menu déroulant « Nom de l’action ». Les 40 valeurs du CAC 40 sont déjà dans la liste et ne peuvent pas être modifiées ; les actions déjà achetées y figurent automatiquement.</p><div id="ax_cnl" class="axcnl"></div><div class="axcna"><input class="axin" id="ax_cni" maxlength="40" autocomplete="off" placeholder="Nom de l’entreprise à ajouter"><button type="button" class="btn sm" id="ax_cna">Ajouter</button></div><p class="hint" id="ax_cnm" style="margin:6px 0 0;min-height:1.2em"></p></div>',{ok:"Enregistrer",get:function(){return cur}});
+  var old=myNames(),cur=old.slice(),lc=function(s){return s.toLowerCase()};
+  var P=dlg("Ma liste d’entreprises",'<div id="ax_cn"><p class="hint" style="margin:0 0 8px">Vos entreprises, ajoutées ici ou saisies lors d’un achat, apparaissent dans le menu déroulant « Nom de l’action ». Retirer une entreprise la masque du menu, sans modifier vos opérations passées. Les 40 valeurs du CAC 40 sont fixes.</p><div id="ax_cnl" class="axcnl"></div><div class="axcna"><input class="axin" id="ax_cni" maxlength="40" autocomplete="off" placeholder="Nom de l’entreprise à ajouter"><button type="button" class="btn sm" id="ax_cna">Ajouter</button></div><p class="hint" id="ax_cnm" style="margin:6px 0 0;min-height:1.2em"></p></div>',{ok:"Enregistrer",get:function(){return cur}});
   var draw=function(){$("ax_cnl").innerHTML=cur.length?cur.map(function(n,i){return'<div class="axcnr"><span>'+esc(n)+'</span><button type="button" data-cn-del="'+i+'" aria-label="Retirer '+esc(n)+'" title="Retirer">✕</button></div>'}).join(""):'<p class="hint" style="margin:0">Aucune entreprise ajoutée pour l’instant.</p>'};
   var msg=function(t){$("ax_cnm").textContent=t||""};
   var add=function(){var i=$("ax_cni"),v=i.value.trim().replace(/\s+/g," ");if(!v){msg("Saisissez un nom.");return}
@@ -3324,7 +3333,8 @@ function nmList(){
   var key=function(e){if(e.key==="Enter"&&e.target.id==="ax_cni"){e.preventDefault();e.stopPropagation();add()}};
   document.addEventListener("click",click,true);document.addEventListener("keydown",key,true);draw();
   P.then(function(v){document.removeEventListener("click",click,true);document.removeEventListener("keydown",key,true);
-    if(v){AX().names=v;bqSave();var dl=$("ax_nml");if(dl)dl.dataset.n="";calcBuy();toast("Liste mise à jour")}});
+    if(v){var vk=v.map(lc),gone=old.filter(function(n){return vk.indexOf(lc(n))<0}).map(lc);
+      AX().names=v;AX().hid=(AX().hid||[]).concat(gone).filter(function(k,i,a){return a.indexOf(k)===i&&vk.indexOf(k)<0});bqSave();var dl=$("ax_nml");if(dl)dl.dataset.n="";calcBuy();toast("Liste mise à jour")}});
 }
 function durj(n,cap){return n===0?(cap?"Intraday":"intraday"):n+" j"}
 async function repSrd(id){
@@ -3555,7 +3565,7 @@ function saveOp(){
   var sx=isCTO(ac)&&$("ax_srd").checked,lq=sx?liqFor(d):"",com=sx?srdCom(r.tot,d,lq):0;
   if(!sx&&!isCTO(ac)&&r.tot+r.fa>solde(ac)+0.004){note("ax_nh","Dans un "+KL[kindOf(ac)]+", l’achat ne peut pas dépasser le solde disponible ("+eur(solde(ac))+").");return}
   var lot={id:"l"+uid(),acc:ac.id,d:d,nm:nm,q:q,pa:pa,pru:(r.tot+r.fa+com)/q,pru0:(r.tot+r.fa+com)/q,sale:null};if(sx)lot.srd={liq:lq,com:com,rep:0,fees:0};
-  AX().lots.push(lot);$("ax_srd").checked=false;
+  AX().lots.push(lot);if(AX().hid)AX().hid=AX().hid.filter(function(k){return k!==String(lot.nm).toLowerCase()});$("ax_srd").checked=false;
   $("ax_nm").value="";$("ax_q").value="";$("ax_pa").value="";calcBuy();bqSave();hist();toast("Achat enregistré",sn);
 }
 
