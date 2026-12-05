@@ -806,6 +806,20 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axtag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-2);font-weight:600;margin-left:4px}
 #acw .axlt .pos{color:var(--pos)}#acw .axlt .neg{color:var(--neg)}
 #acw .axlt td.act{white-space:nowrap;text-align:right}
+
+/* Bourse v102 : blocs Achat / Simulation */
+#acw .axg6{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.9fr) minmax(0,.9fr);gap:12px;margin:10px 0}
+#acw .axg4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:end;margin:10px 0}
+#acw .axd3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+#acw .axd3 .axr{display:flex;flex-direction:column;gap:2px;border:0;padding:0}
+#acw .axbr{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:12px}
+#acw .axsh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#acw .axchip{font-size:12px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-2);font-weight:600}
+#acw .axsim{border-left:4px solid var(--accent)}
+#acw .axres5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 0}
+#acw .axres5 .axb{margin:0}
+#acw .axlt tr.axsel td{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+@media (max-width:900px){#acw .axg6,#acw .axg4{grid-template-columns:1fr 1fr}#acw .axres5{grid-template-columns:1fr 1fr}#acw .axd3{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -998,7 +1012,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v101'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v102'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2628,12 +2642,75 @@ function res(o,c){
   }
   return{tot:tot,fa:fa,ta:ta,t:ta,ca:ca,vb:vb,fv:fv,net:net,g:g,taux:ca?g/ca*100:0,be:be}
 }
-/* Nombre de décimales saisies dans « Prix d'achat brut » (2 au minimum) */
-function dec(){var s=String($("ax_pa").value).replace(/\s/g,"").replace(",","."),i=s.indexOf(".");return i<0?2:Math.min(8,Math.max(2,s.length-i-1))}
-/* Prix affiché avec ce même nombre de décimales */
-function pe(v){var d=dec();return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)+"\u00a0€"}
+function html(){
+  return '<div id="acw">'
+  +'<div class="axtop"><button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Réglages</button></div>'
+  +'<section id="ax_set" class="panel" hidden><h3>Réglages des frais</h3>'
+  +'<div class="sv-tw"><table class="ot axt"><thead><tr><th>Total de l’opération : de (€)</th><th>à (€)</th><th>Frais (€)</th><th></th></tr></thead><tbody id="ax_tb"></tbody></table></div>'
+  +'<div class="axbar" style="margin-top:10px"><button type="button" class="btn sm" id="ax_tadd">Ajouter une tranche</button><button type="button" class="btn sm" id="ax_tdef">Valeurs d’origine</button></div>'
+  +'<p class="axn" id="ax_ns" hidden></p></section>'
+  +'<div class="axmain">'
+  +'<section class="panel axbp"><h3>Achat</h3><div class="axg6">'
+  +'<label class="axf"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
+  +'<label class="axf"><span>Nom de l’action</span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></label>'
+  +'<label class="axf"><span>Nombre d’actions</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label>'
+  +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+  +'<label class="axf"><span>Total de l’opération (€)</span><input class="axin lk" id="ax_tot" readonly tabindex="-1" aria-readonly="true"></label></div>'
+  +'<dl class="axd axd3"><div class="axr"><dt>Frais d’achat<span class="axtr" id="ax_fat"></span></dt><dd id="ax_fa">–</dd></div><div class="axr"><dt id="ax_ttl">TTF</dt><dd id="ax_tf">–</dd></div><div class="axr"><dt>Prix de revient unitaire</dt><dd id="ax_pru">–</dd></div><div class="axr tt"><dt>Coût total de l’achat</dt><dd id="ax_ca">–</dd></div></dl>'
+  +'<p class="axn" id="ax_na" hidden></p><p class="axn" id="ax_nh" hidden></p>'
+  +'<div class="axbar axbr"><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
+  +'<section class="panel axsim" id="ax_simp"><div class="axsh"><h3>Simulation de revente</h3><span class="axchip" id="ax_chip" hidden></span></div>'
+  +'<p class="hint" id="ax_sime" style="margin:6px 0 0">Cliquez sur « Simuler » sur une ligne d’achat du tableau ci-dessous pour voir ce que vous pourriez gagner ou perdre.</p>'
+  +'<div id="ax_simb" hidden><div class="axg4">'
+  +'<label class="axf"><span>Nombre à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label>'
+  +'<label class="axf"><span>Prix de vente unitaire (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+  +'<div class="axf"><span id="ax_lp">Hausse sur le prix d’achat</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
+  +'<label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
+  +'<div class="axres5" role="group" aria-label="Résultat de la simulation">'
+  +'<div class="axb"><small>Total − frais</small><strong id="ax_net">–</strong></div>'
+  +'<div class="axb" id="ax_bg"><small>Gain ou perte</small><strong id="ax_g">–</strong></div>'
+  +'<div class="axb" id="ax_bt"><small>Rentabilité</small><strong id="ax_tx">–</strong></div>'
+  +'<div class="axb"><small>Prix d’équilibre</small><strong id="ax_be">–</strong></div>'
+  +'<div class="axb"><small>Jours en portefeuille</small><strong id="ax_jr">–</strong></div></div>'
+  +'<p class="hint" id="ax_sdt" style="margin:8px 0 0"></p><p class="axn" id="ax_nv" hidden></p>'
+  +'<h4 class="axh4">Scénarios de revente</h4><div class="sv-tw"><table class="ot axsc" aria-label="Scénarios de revente"><thead><tr><th>Hausse</th><th class="r">Prix de vente</th><th class="r">Gain net</th><th class="r">Rentabilité</th></tr></thead><tbody id="ax_sc"></tbody></table></div>'
+  +'<p class="axn" id="ax_ne" hidden></p>'
+  +'<div class="axbar axbr"><span class="hint" style="margin-right:auto">Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».</span><button type="button" class="btn" id="ax_sclr">Effacer la simulation</button><button type="button" class="btn p" id="ax_sell">Vendre</button></div></div></section>'
+  +'<section class="panel axops"><div class="axopi"><div class="axoph"><h2>Opérations enregistrées</h2>'
+  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><option value="old">Plus anciennes d’abord</option><option value="new">Plus récentes d’abord</option><option value="hold">En portefeuille</option><option value="sold">Vendues</option><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></select></div>'
+  +'<p class="hint axtot" id="ax_sum"></p>'
+  +'<div class="axopb"><div id="ax_hl"></div>'
+  +'<div class="axbar axfoot" id="ax_foot" hidden><button type="button" class="btn sm" id="ax_clear">Tout effacer</button></div>'
+  +'<p class="hint" style="margin:12px 0 0"><span class="axtag">solde restant</span> : ligne créée automatiquement quand le nombre vendu est inférieur au nombre acheté ; elle garde la date, le prix et le prix de revient de l’achat d’origine. <b>Prix de revient unitaire</b> = (achat + frais + TTF) ÷ nombre. <b>Total − frais</b> = nombre × prix de vente − frais de revente. Gain = (total − frais) − prix de revient × nombre. Les cumuls suivent l’ordre des dates de revente. Les opérations font partie de vos données : elles sont incluses dans la sauvegarde et dans le fichier partagé.</p></div></div></section>'
+  +'</div>'
+  +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div>'
+}
+
+var SIM=null;
+function lotOf(){return SIM?AX().lots.filter(function(x){return x.id===SIM&&!x.sale})[0]||null:null}
+function simVals(l){
+  var d=$("ax_sd").value,q=parse($("ax_sq").value),p=parse($("ax_pv").value);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return{err:"Indiquez la date de la vente."};
+  if(d<l.d)return{err:"La vente ne peut pas précéder l’achat (le "+fd(l.d)+")."};
+  if(!(q>0)||q>l.q)return{err:"Le nombre vendu doit être compris entre 0 et "+l.q+"."};
+  if(!(p>0))return{err:"Indiquez le prix de vente unitaire."};
+  return{d:d,q:q,pv:p}
+}
+function sim1(l,q,pv,d){
+  var pru=d===l.d?l.pru0:l.pru,vb=q*pv,fv=fee(vb)||0,net=vb-fv,cost=pru*q,g=net-cost;
+  return{pru:pru,vb:vb,fv:fv,net:net,cost:cost,g:g,taux:cost?g/cost*100:0}
+}
+function beOf(l,q,d){
+  var c=cfg(),cost=(d===l.d?l.pru0:l.pru)*q,be=null,cand=[0];
+  c.tiers.forEach(function(x){if(cand.indexOf(x.fee)<0)cand.push(x.fee)});
+  cand.forEach(function(fx){var p=(cost+fx)/q,m=p*q,fm=fee(m,c),ok=fx===0?(fm===null||fm===0):fm===fx;if(ok&&(be===null||p<be))be=p});
+  return be
+}
+function dec(){
+  var l=lotOf(),s=l?String(l.pa):"",i=s.indexOf(".");return i<0?2:Math.min(8,Math.max(2,s.length-i-1))
+}
+function pe(v){var d=dec();return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)+" €"}
 function pvOf(pa,p){var k=Math.pow(10,dec());return Math.round(pa*(1+p/100)*k)/k}
-function curOp(){return{q:pn("ax_q"),pa:pn("ax_pa"),pv:pn("ax_pv"),j:J,man:MAN,pct:PCT}}
 function pct(t){return(t>0?"+":"")+t.toFixed(2).replace(".",",")+" %"}
 function cl(n){return n>0?"pos":n<0?"neg":""}
 function ttfTxt(){return ns(cfg().ttf*100)+" %"}
@@ -2645,93 +2722,58 @@ function msg(m){
 }
 function hint(){
   var T=sorted(cfg()),tr=T.length?T.map(function(t){return"de "+eurS(t.min)+" à "+eurS(t.max)+" : "+eur(t.fee)}).join(" · "):"aucune tranche définie";
-  return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" calculée à l’achat sur le montant total de l’achat, hors frais, et ajoutée au coût de l’achat si la vente n’a pas lieu le même jour. Taux de rentabilité = gain net ÷ coût total de l’achat. Les opérations déjà enregistrées conservent leurs montants d’origine."
+  return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" calculée à l’achat sur le montant total de l’achat, hors frais, et ajoutée au prix de revient ; elle n’est pas comptée si la vente a lieu le jour même de l’achat. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
 }
 function note(id,t){var e=$(id);e.hidden=!t;e.textContent=t||""}
-
-
-
-function html(){
-  return '<div id="acw">'
-  +'<div class="axtop"><button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Réglages</button></div>'
-  +'<section id="ax_set" class="panel" hidden><h3>Réglages des frais</h3>'
-  +'<div class="sv-tw"><table class="ot axt"><thead><tr><th>Total de l’opération : de (€)</th><th>à (€)</th><th>Frais (€)</th><th></th></tr></thead><tbody id="ax_tb"></tbody></table></div>'
-  +'<div class="axbar" style="margin-top:10px"><button type="button" class="btn sm" id="ax_tadd">Ajouter une tranche</button><button type="button" class="btn sm" id="ax_tdef">Valeurs d’origine</button></div>'
-  +'<p class="axn" id="ax_ns" hidden></p></section>'
-  +'<div class="axres" id="ax_res" role="group" aria-label="Résultat de la simulation">'
-  +'<div class="axb" id="ax_bg"><small>Gain ou perte net</small><strong id="ax_g">–</strong></div>'
-  +'<div class="axb" id="ax_bt"><small>Taux de rentabilité</small><strong id="ax_tx">–</strong></div>'
-  +'<div class="axb"><small>Prix de vente à l’équilibre</small><strong id="ax_be">–</strong></div></div>'
-  +'<div class="axmain"><div class="axleft">'
-  +'<section class="panel axfus"><div class="axtw2"><div class="axcol2"><h3>Achat</h3><div class="axg">'
-  +'<label class="axf"><span>Nombre d’actions</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label>'
-  +'<label class="axf"><span>Prix d’achat brut par action (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
-  +'<label class="axf"><span>Total de l’opération (€)</span><input class="axin lk" id="ax_tot" readonly tabindex="-1" aria-readonly="true"></label></div>'
-  +'<dl class="axd"><div class="axr"><dt>Frais d’achat<span class="axtr" id="ax_fat"></span></dt><dd id="ax_fa">–</dd></div><div class="axr"><dt id="ax_ttl">TTF</dt><dd id="ax_tf">–</dd></div><div class="axr tt"><dt>Coût total de l’achat</dt><dd id="ax_ca">–</dd></div></dl>'
-  +'<p class="axn" id="ax_na" hidden></p></div>'
-  +'<div class="axcol2"><h3>Revente</h3><div class="axg">'
-  +'<label class="axf"><span>Prix de vente simulé par action (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
-  +'<div class="axf"><span id="ax_lp">Hausse sur le prix d’achat</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
-  +'<div class="axf"><span id="ax_lj">Revente le jour même (pas de TTF)</span><div class="axs" role="group" aria-labelledby="ax_lj"><button type="button" id="ax_oui" aria-pressed="false">Oui</button><button type="button" id="ax_non" aria-pressed="true">Non</button></div></div></div>'
-  +'<dl class="axd"><div class="axr"><dt>Total de vente brut</dt><dd id="ax_vb">–</dd></div><div class="axr"><dt>Frais de vente<span class="axtr" id="ax_fvt"></span></dt><dd id="ax_fv">–</dd></div><div class="axr tt"><dt>Net encaissé</dt><dd id="ax_net">–</dd></div></dl>'
-  +'<p class="axn" id="ax_nv" hidden></p></div></div>'
-  +'<h4 class="axh4">Scénarios de revente</h4><div class="sv-tw"><table class="ot axsc" aria-label="Scénarios de revente"><thead><tr><th>Hausse</th><th class="r">Prix de vente</th><th class="r">Gain net</th><th class="r">Rentabilité</th></tr></thead><tbody id="ax_sc"></tbody></table></div></section>'
-  +'</div>'
-  +'<section class="panel axops"><div class="axopi"><div class="axoph"><h2>Opérations enregistrées</h2>'
-  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><option value="old">Plus anciennes d’abord</option><option value="new">Plus récentes d’abord</option><option value="hold">En portefeuille</option><option value="sold">Vendues</option><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></select></div>'
-  +'<div class="axbuy"><label>Date d’achat<input type="date" id="ax_dt"></label><label>Nom de l’action<input id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></label><button type="button" class="btn p" id="ax_save">Enregistrer cet achat</button></div>'
-  +'<p class="hint" style="margin:6px 0 0">L’achat reprend le nombre d’actions et le prix d’achat saisis dans le bloc « Achat » ci-dessus. La revente se saisit ensuite depuis la ligne, avec le bouton « Vendre ».</p>'
-  +'<p class="axn" id="ax_nh" hidden></p><p class="hint axtot" id="ax_sum"></p>'
-  +'<div class="axopb"><div id="ax_hl"></div>'
-  +'<div class="axbar axfoot" id="ax_foot" hidden><button type="button" class="btn sm" id="ax_clear">Tout effacer</button></div>'
-  +'<p class="hint" style="margin:12px 0 0"><span class="axtag">solde restant</span> : ligne créée automatiquement quand le nombre vendu est inférieur au nombre acheté ; elle garde la date, le prix et le prix de revient de l’achat d’origine. <b>Prix de revient unitaire</b> = (achat + frais + TTF) ÷ nombre. <b>Total − frais</b> = nombre × prix de vente − frais de revente. Gain = (total − frais) − prix de revient × nombre. Les cumuls suivent l’ordre des dates de revente. Les opérations font partie de vos données : elles sont incluses dans la sauvegarde et dans le fichier partagé.</p></div></div></section>'
-  +'</div>'
-  +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div>'
+function calcBuy(){
+  var q=pn("ax_q"),pa=pn("ax_pa"),r=res({q:q,pa:pa,pv:0,j:false}),ok=q>0&&pa>0;
+  $("ax_tot").value=r.tot?r.tot.toFixed(2).replace(".",","):"";
+  $("ax_ttl").textContent="TTF "+ttfTxt();$("ax_hint").textContent=hint();
+  $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
+  $("ax_fa").textContent=ok?eur(r.fa):"–";$("ax_tf").textContent=ok?eur(r.ta):"–";
+  $("ax_pru").textContent=ok?eur(r.ca/q):"–";$("ax_ca").textContent=ok?eur(r.ca):"–";
+  note("ax_na",ok?msg(r.tot):"");
 }
-
-function scen(o){
+function calcSim(){
+  var l=lotOf();
+  if(!l){SIM=null;$("ax_simb").hidden=true;$("ax_sime").hidden=false;$("ax_chip").hidden=true;return}
+  $("ax_simb").hidden=false;$("ax_sime").hidden=true;
+  var ch=$("ax_chip");ch.hidden=false;ch.textContent="Lot simulé : "+l.nm+" · "+fd(l.d)+" · "+l.q+" action(s) · revient "+eur(l.pru);
+  var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
+  document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
+  var ok=q>0&&q<=l.q&&pv>0&&okd;
+  if(ok){
+    var r=sim1(l,q,pv,d),c=cl(r.g),be=beOf(l,q,d);
+    $("ax_net").textContent=eur(r.net);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
+    $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
+    $("ax_jr").textContent=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5))+" j";
+    $("ax_bg").className="axb "+c;$("ax_bt").className="axb "+c;
+    $("ax_sdt").textContent="Total brut "+eur(r.vb)+" − frais de revente "+eur(r.fv)+" = "+eur(r.net)+" · prix de revient "+eur(r.cost)+(d===l.d?" (sans TTF : vente le jour même)":"");
+    note("ax_nv",msg(r.vb));
+  }else{
+    ["ax_net","ax_g","ax_tx","ax_be","ax_jr"].forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb";$("ax_sdt").textContent="";note("ax_nv","");
+  }
   var sc=$("ax_sc");
-  if(!(o.q>0&&o.pa>0)){sc.innerHTML='<tr><td colspan="4" class="hint">Renseignez le nombre d’actions et le prix d’achat pour voir les scénarios.</td></tr>';return}
-  sc.innerHTML=[1,2,3].map(function(i){var p=[2,5,10][i-1];
-    var pv=pvOf(o.pa,p),x=res({q:o.q,pa:o.pa,pv:pv,j:o.j}),c=cl(x.g);
-    return'<tr><td><button type="button" class="axtg" data-ax-pct="'+p+'" title="Utiliser ce prix de vente">+'+p+' %</button></td><td class="r">'+pe(pv)+'</td><td class="r '+c+'">'+(x.g>0?"+":"")+eur(x.g)+'</td><td class="r '+c+'">'+pct(x.taux)+'</td></tr>'
+  if(!(q>0&&q<=l.q)){sc.innerHTML='<tr><td colspan="4" class="hint">Indiquez un nombre à vendre valide pour voir les scénarios.</td></tr>';return}
+  sc.innerHTML=[2,5,10].map(function(p){
+    var v=pvOf(l.pa,p),x=sim1(l,q,v,okd?d:l.d),c=cl(x.g);
+    return'<tr><td><button type="button" class="axtg" data-ax-pct="'+p+'" title="Utiliser ce prix de vente">+'+p+' %</button></td><td class="r">'+pe(v)+'</td><td class="r '+c+'">'+sg(x.g)+'</td><td class="r '+c+'">'+pct(x.taux)+'</td></tr>'
   }).join("");
 }
-function calc(){
-  var o=curOp(),r=res(o),ta=trTxt(r.tot),tv=trTxt(r.vb);
-  $("ax_ttl").textContent="TTF "+ttfTxt();$("ax_hint").textContent=hint();
-  $("ax_fat").textContent=r.tot>0&&ta?"· "+ta:"";
-  $("ax_fa").textContent=r.tot>0?eur(r.fa):"–";
-  $("ax_tf").textContent=r.tot>0?(J?"Non applicable (même jour)":eur(r.ta)):"–";
-  $("ax_ca").textContent=r.tot>0?eur(r.ca):"–";
-  note("ax_na",msg(r.tot));
-  $("ax_vb").textContent=r.vb>0?eur(r.vb):"–";
-  $("ax_fvt").textContent=r.vb>0&&tv?"· "+tv:"";
-  $("ax_fv").textContent=r.vb>0?eur(r.fv):"–";
-  $("ax_net").textContent=r.vb>0?eur(r.net):"–";
-  note("ax_nv",msg(r.vb));
-  var ok=r.tot>0&&r.vb>0,c=ok?cl(r.g):"";
-  $("ax_tx").textContent=ok?pct(r.taux):"–";
-  $("ax_g").textContent=ok?(r.g>0?"+":"")+eur(r.g):"–";
-  $("ax_be").textContent=r.be!==null?pe(Math.ceil(r.be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
-  $("ax_bg").className="axb "+c;$("ax_bt").className="axb "+c;
-  document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
-  scen(o);
+function calc(){calcBuy();calcSim()}
+function setPct(p){var l=lotOf();if(!l)return;PCT=p;MAN=false;$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
+function startSim(id){
+  var l=AX().lots.filter(function(x){return x.id===id&&!x.sale})[0];if(!l)return;
+  SIM=id;PCT=5;MAN=false;
+  $("ax_sq").value=ns(l.q);$("ax_sd").value=today();$("ax_pv").value=ns(pvOf(l.pa,PCT));
+  note("ax_ne","");calcSim();hist();
+  $("ax_simp").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function majTotal(){
-  var t=pn("ax_q")*pn("ax_pa");$("ax_tot").value=t?t.toFixed(2).replace(".",","):"";
-  if(!MAN){var d=pvOf(pn("ax_pa"),PCT);$("ax_pv").value=d?d.toFixed(dec()).replace(".",","):""}
-  calc();
-}
-function setJ(v){J=v;$("ax_oui").setAttribute("aria-pressed",String(v));$("ax_non").setAttribute("aria-pressed",String(!v));calc()}
-function setPct(p){PCT=p;MAN=false;majTotal();saveLast()}
-function saveLast(){AX().last=curOp();save()}
-function setTop(){}
 function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function dys(l){return Math.max(0,Math.round((Date.parse(l.sale.d)-Date.parse(l.d))/864e5))}
 function sg(n){return(n>0?"+":"")+eur(n)}
 function hist(){
-  var Lt=AX().lots,hl=$("ax_hl");
+  var Lt=AX().lots,hl=$("ax_hl");if(SIM&&!lotOf())calcSim();
   $("ax_foot").hidden=!Lt.length;
   if(!Lt.length){$("ax_sum").textContent="";hl.innerHTML='<p class="hint">Aucune opération enregistrée pour l’instant.</p>';return}
   /* cumuls : dans l'ordre des dates de revente */
@@ -2756,29 +2798,12 @@ function hist(){
      var l=x.l,s=l.sale,c=s?cl(s.g):"",k=s&&cum[l.id];
      var q=l.qo&&l.qo>l.q?l.qo+' <small class="hint">('+l.q+' vendus)</small>':String(l.q);
      var left='<td>'+fd(l.d)+'</td><td><b>'+esc(l.nm)+'</b>'+(l.solde?' <span class="axtag">solde restant</span>':'')+'</td><td class="r">'+q+'</td><td class="r">'+eur(l.pa)+'</td><td class="r">'+eur(l.pru)+'</td>';
-     if(!s)return'<tr'+(l.solde?' class="axso"':'')+'>'+left+'<td colspan="8" class="r"><button type="button" class="btn sm p" data-ax-sell="'+l.id+'">Vendre</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
+     if(!s)return'<tr class="'+(l.solde?'axso':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td colspan="8" class="r">'+(SIM===l.id?'<span class="hint">simulée ci-dessus</span> ':'')+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">Simuler</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
      return'<tr>'+left+'<td class="r axv0">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td><td class="r">'+dys(l)+' j</td>'
        +'<td class="r '+c+'"><b>'+sg(s.g)+'</b></td><td class="r '+c+'">'+pct(s.taux)+'</td>'
        +'<td class="r axcu '+cl(k.g)+'"><b>'+sg(k.g)+'</b></td><td class="r axcu '+cl(k.g)+'">'+pct(k.t)+'</td>'
        +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente">↺</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>'
    }).join("")+'</tbody></table></div>';
-}
-function sellDlg(l){
-  var body='<p style="margin:0 0 8px;color:var(--text)"><b>'+esc(l.nm)+'</b> · '+l.q+' action(s) achetée(s) le '+fd(l.d)+' · prix de revient '+eur(l.pru)+'</p>'
-   +'<label>Date de la vente<input type="date" id="vd_d" value="'+today()+'"></label>'
-   +'<label>Nombre vendu<input id="vd_q" inputmode="decimal" autocomplete="off" value="'+ns(l.q)+'"></label>'
-   +'<label>Prix unitaire de vente<input id="vd_p" inputmode="decimal" autocomplete="off" value="'+(pn("ax_pv")>0?ns(pn("ax_pv")):"")+'"></label>'
-   +'<p class="hint" id="vd_i" style="margin:6px 0 0"></p><p class="axn" id="vd_e" hidden></p>';
-  return dlg("Vendre · "+l.nm,'<div id="vd_f" data-lq="'+l.q+'" data-lid="'+l.id+'">'+body+'</div>',{ok:"Enregistrer la vente",get:function(el){
-    var v=vals(el,l);if(v.err){var e=el.querySelector("#vd_e");e.hidden=false;e.textContent=v.err;return false}return v}});
-}
-function vals(el,l){
-  var d=el.querySelector("#vd_d").value,q=parse(el.querySelector("#vd_q").value),p=parse(el.querySelector("#vd_p").value);
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return{err:"Indiquez la date de la vente."};
-  if(d<l.d)return{err:"La vente ne peut pas précéder l’achat (le "+fd(l.d)+")."};
-  if(!(q>0)||q>l.q)return{err:"Le nombre vendu doit être compris entre 0 et "+l.q+"."};
-  if(!(p>0))return{err:"Indiquez le prix unitaire de vente."};
-  return{d:d,q:q,pv:p}
 }
 function applySale(l,v){
   var pru=v.d===l.d?l.pru0:l.pru,vb=v.q*v.pv,fv=fee(vb)||0,net=vb-fv,cost=pru*v.q,g=net-cost;
@@ -2827,15 +2852,17 @@ function tiersChanged(){
 }
 function render(){
   if(!$("axsty")){var s=document.createElement("style");s.id="axsty";s.textContent=CSS;document.head.appendChild(s)}
-  document.getElementById("view").innerHTML="<div class=\"page\">"+html()+"</div>";setTop();
+  document.getElementById("view").innerHTML="<div class=\"page\">"+html()+"</div>";
   $("ax_set").hidden=!SETO;$("ax_setb").setAttribute("aria-expanded",String(SETO));tierRows();
-  $("ax_sort").value=SORT;$("ax_dt").value=today();
-  var L=AX().last;J=false;MAN=false;PCT=5;
-  if(L){$("ax_q").value=L.q?ns(L.q):"";$("ax_pa").value=L.pa?ns(L.pa):"";MAN=!!L.man;if(L.pct>0)PCT=L.pct;if(MAN)$("ax_pv").value=L.pv?ns(L.pv):"";J=!!L.j}
-  $("ax_oui").setAttribute("aria-pressed",String(J));$("ax_non").setAttribute("aria-pressed",String(!J));
-  majTotal();hist();
-  /* curseur dans « Nombre d’actions » sur ordinateur (pas sur téléphone : le clavier s’ouvrirait) */
-  if(matchMedia("(pointer:fine)").matches)setTimeout(function(){var q=$("ax_q");if(q&&cur==="bourse")q.focus()},0);
+  $("ax_sort").value=SORT;$("ax_dt").value=today();SIM=null;MAN=false;PCT=5;
+  calc();hist();
+  /* curseur dans « Date » sur ordinateur (pas sur téléphone : le clavier s’ouvrirait) */
+  if(matchMedia("(pointer:fine)").matches)setTimeout(function(){var q=$("ax_nm");if(q&&cur==="bourse")q.focus()},0);
+}
+function sellNow(){
+  var l=lotOf();if(!l)return;var v=simVals(l);
+  if(v.err){note("ax_ne",v.err);return}
+  note("ax_ne","");var sn=snap();applySale(l,v);SIM=null;save();calcSim();hist();toast("Vente enregistrée",sn);
 }
 function saveOp(){
   var q=pn("ax_q"),pa=pn("ax_pa"),nm=$("ax_nm").value.trim(),d=$("ax_dt").value;
@@ -2844,15 +2871,16 @@ function saveOp(){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){note("ax_nh","Indiquez la date d’achat.");return}
   note("ax_nh","");var sn=snap(),r=res({q:q,pa:pa,pv:pa,j:false});
   AX().lots.push({id:"l"+uid(),d:d,nm:nm,q:q,pa:pa,pru:r.ca/q,pru0:(r.tot+r.fa)/q,sale:null});
-  $("ax_nm").value="";save();hist();toast("Achat enregistré",sn);
+  $("ax_nm").value="";$("ax_q").value="";$("ax_pa").value="";calcBuy();save();hist();toast("Achat enregistré",sn);
 }
 
 function inAct(e){return cur==="bourse"&&e.target&&e.target.closest&&e.target.closest("#acw")}
 document.addEventListener("input",function(e){
   if(!inAct(e))return;
   var id=e.target.id;
-  if(id==="ax_pv"){MAN=true;calc()}else if(id==="ax_q"||id==="ax_pa")majTotal();else return;
-  saveLast();
+  if(id==="ax_q"||id==="ax_pa")calcBuy();
+  else if(id==="ax_pv"){MAN=true;calcSim()}
+  else if(id==="ax_sq"||id==="ax_sd")calcSim();
 });
 document.addEventListener("change",function(e){
   if(!inAct(e))return;
@@ -2868,9 +2896,10 @@ document.addEventListener("change",function(e){
 document.addEventListener("click",function(e){
   if(!inAct(e))return;
   var t=e.target.closest("button");if(!t)return;
-  if(t.id==="ax_oui"){setJ(true);saveLast()}
-  else if(t.id==="ax_non"){setJ(false);saveLast()}
-  else if(t.hasAttribute("data-ax-pct")){setPct(+t.getAttribute("data-ax-pct"))}
+  if(t.hasAttribute("data-ax-pct")){setPct(+t.getAttribute("data-ax-pct"))}
+  else if(t.hasAttribute("data-ax-sim")){startSim(t.getAttribute("data-ax-sim"))}
+  else if(t.id==="ax_sclr"){SIM=null;calcSim();hist()}
+  else if(t.id==="ax_sell"){sellNow()}
   else if(t.id==="ax_setb"){SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
   else if(t.id==="ax_tadd"){var T2=cfg().tiers,hi=T2.length?Math.max.apply(null,T2.map(function(x){return x.max})):0;T2.push({min:hi,max:hi+1000,fee:0});save();tierRows();calc();note("ax_ns","")}
   else if(t.hasAttribute("data-ax-tdel")){cfg().tiers.splice(+t.getAttribute("data-ax-tdel"),1);save();tierRows();calc();note("ax_ns","")}
@@ -2880,10 +2909,6 @@ document.addEventListener("click",function(e){
     });
   }
   else if(t.id==="ax_save"){saveOp()}
-  else if(t.hasAttribute("data-ax-sell")){
-    var l=AX().lots.filter(function(x){return x.id===t.getAttribute("data-ax-sell")})[0];if(!l)return;
-    sellDlg(l).then(function(v){if(!v)return;var sn4=snap();applySale(l,v);save();hist();toast("Vente enregistrée",sn4)});
-  }
   else if(t.hasAttribute("data-ax-undo")){
     var A=AX().lots,l2=A.filter(function(x){return x.id===t.getAttribute("data-ax-undo")})[0];if(!l2)return;
     var sn5=snap(),i2=A.indexOf(l2),nx=A[i2+1];
@@ -2904,14 +2929,6 @@ document.addEventListener("click",function(e){
       if(!ok)return;var sn3=snap();AX().lots=[];save();hist();toast("Opérations effacées",sn3);
     });
   }
-});
-document.addEventListener("input",function(e){
-  var f=e.target&&e.target.closest&&e.target.closest("#vd_f");if(!f)return;
-  var l=AX().lots.filter(function(x){return x.id===f.getAttribute("data-lid")})[0],i=document.getElementById("vd_i");if(!l||!i)return;
-  var v=vals(f,l);
-  if(v.err){i.textContent="";return}
-  var vb=v.q*v.pv,fv=fee(vb)||0,net=vb-fv,cost=(v.d===l.d?l.pru0:l.pru)*v.q,g=net-cost;
-  i.innerHTML='Total − frais <b>'+eur(net)+'</b> (frais '+eur(fv)+') · gain/perte <b class="'+cl(g)+'">'+sg(g)+'</b> ('+pct(cost?g/cost*100:0)+')';
 });
 return{draw:render};
 })();
