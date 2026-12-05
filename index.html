@@ -821,6 +821,15 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axlt tr.axsel td{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
 @media (max-width:900px){#acw .axg6,#acw .axg4{grid-template-columns:1fr 1fr}#acw .axres5{grid-template-columns:1fr 1fr}#acw .axd3{grid-template-columns:1fr 1fr}}
 #acw .axck{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 2px}#acw .axck label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}#acw .axck input{width:auto}
+
+/* Compte-titres */
+#acw .axtop2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#acw .axacc{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}#acw .axacc .axf{min-width:230px}
+#acw .axres4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+#acw .axg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+#acw #ax_set .axt input,#acw #ax_set .axt select{width:100%}
+.ac .nm+.bq{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:99px;margin-left:6px;background:color-mix(in srgb,var(--c,var(--accent)) 18%,transparent);color:var(--c,var(--accent));vertical-align:middle}
+@media (max-width:900px){#acw .axres4{grid-template-columns:1fr 1fr}#acw .axg3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -932,7 +941,8 @@ function demoSeed(){
     {id:'a2',name:'Compte Joint',open:1850,color:'#2a9084'},
     {id:'a3',name:'Compte Camille',open:420,color:'#e08a2c'},
     {id:'a4',name:'Livret A',open:4200,color:'#8a6bd0',ep:true},
-    {id:'a5',name:'LDDS',open:1500,color:'#7d63c4',ep:true}];
+    {id:'a5',name:'LDDS',open:1500,color:'#7d63c4',ep:true},
+    {id:'a6',name:'PEA',bank:'Boursorama',bourse:true,open:12000,since:off(-100),color:'#c0587a',bf:{mode:'tiers',tiers:[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}],ttf:0.004,pct:0.5,min:0,max:0,rec:[{id:'f1',name:'Droits de garde',amt:12,per:'a',d:off(-60)},{id:'f2',name:'Tenue de compte',amt:1.5,per:'m',d:off(-75)}]}}];
   const tiers=[],T={};const tr=nm=>T[nm]||(T[nm]=(tiers.push({id:id('r'),name:nm}),tiers[tiers.length-1].id));
   ['Société Dupont SA','Cabinet Moreau','CAF','Banque Horizon','Électricité Nova','FreeBox','Orange','Assurance Mutuelle du Sud','Mutuelle Santé+','Netflix','Spotify','FitClub','Crèche Les Petits Loups','Carrefour Market','Leclerc','Intermarché','Lidl','Boulangerie Martin','Restaurant Le Bistrot','Pizzeria Napoli','Sushi Zen','Station Total','Pharmacie du Centre','Dr Martin','Amazon','Decathlon','Ikea','Kiabi','Cinéma Gaumont','Garage Durand','Club de natation','Service des eaux'].forEach(tr);
   const cats=[],C={};
@@ -1000,10 +1010,10 @@ function demoSeed(){
     {id:id('p'),who:'Julien',k:'pret',ac:'a1',date:off(-70),v:400,note:'Dépannage voiture',due:off(35)},
     {id:id('p'),who:'Julien',k:'recu',ac:'a1',date:off(-20),v:150,note:'Premier remboursement',due:''},
     {id:id('p'),who:'Marie',k:'emp',ac:'esp',date:off(-40),v:80,note:'Cadeau commun',due:off(10)}]};
-  const day=864e5,actions={hist:[
-    {id:id('h'),nm:'Air Liquide',at:Date.now()-3*day,q:40,pa:12.5,pv:13.1,j:false,man:false,pct:5},
-    {id:id('h'),nm:'TotalEnergies',at:Date.now()-12*day,q:25,pa:48.2,pv:50.6,j:false,man:true,pct:5},
-    {id:id('h'),nm:'Schneider Electric',at:Date.now()-30*day,q:120,pa:3.84,pv:4.02,j:true,man:false,pct:5}],last:null,cfg:null};
+  const bfee=m=>m>=500&&m<=1000?1.9:m>1000&&m<=2000?2.9:m>2000&&m<=4000?3.8:0;
+  const lot=(d,nm,q,pa,sd,pv)=>{const tot=q*pa,pru=(tot+bfee(tot))/q,L={id:id('l'),acc:'a6',d,nm,q,pa,pru,pru0:pru,sale:null};
+    if(sd){const vb=q*pv,net=vb-bfee(vb)-tot*0.004,cost=pru*q;L.sale={d:sd,pv,net,g:net-cost,taux:(net-cost)/cost*100,cost,ttf:tot*0.004}}return L};
+  const actions={hist:[],lots:[lot(off(-95),'Air Liquide',30,168.4,off(-20),179.9),lot(off(-70),'TotalEnergies',40,58.1,off(-33),55.6),lot(off(-50),'Schneider Electric',15,212.5,off(-9),226.4),lot(off(-25),'Sanofi',20,92.3,null,0)],last:null,cfg:null,ttfV:2,accV:1,cur:'a6',mig:false};
   return {acc,tiers,cats,tx,budget:bud,ech,prets,abo,actions};
 }
 
@@ -1013,7 +1023,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v103'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v105'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1194,6 +1204,30 @@ const KEY='mcb-data-v1',uid=()=>Math.random().toString(36).slice(2,9);
 const PAYS=['Carte bancaire','Virement','Prélèvement','Chèque','Espèces'];
 const PAL=['#2a9d8f','#e76f51','#6c8ebf','#e9a23b','#9b6bcb','#d6567a','#5aa469','#4f86c6','#c9803a','#8c9a3d','#3fa7b8','#b5655c'];
 const mk=(n,k,subs=[])=>({id:uid(),name:n,kind:k,subs:subs.map(s=>({id:uid(),name:s}))});
+/* Comptes-titres (onglet Bourse) : les mouvements d'achat, de vente et les frais récurrents sont écrits dans le registre du compte (opérations marquées « bq »), recalculés à chaque changement. Fonction pure (utilisée par norm) : pas de référence à today/FREQ. */
+function bqSync(o){
+  if(!o||!Array.isArray(o.tx)||!Array.isArray(o.acc))return;
+  const old={};o.tx.forEach(t=>{if(t&&t.bq)old[t.bq]=t});
+  o.tx=o.tx.filter(t=>!(t&&t.bq));
+  const A=o.actions,accs={};o.acc.forEach(a=>{if(a&&a.bourse)accs[a.id]=a});
+  if(!Object.keys(accs).length)return;
+  const L=new Date(),pd=n=>String(n).padStart(2,'0'),td=L.getFullYear()+'-'+pd(L.getMonth()+1)+'-'+pd(L.getDate()),rd=n=>Math.round(n*100)/100;
+  const out=[],add=(key,acc,date,v,note)=>{if(!v||!isFinite(v))return;const p=old[key];out.push({id:p?p.id:'q'+uid(),acc,date,v:rd(v),tier:'',cat:'',sub:'',pay:'',chq:'',note,bq:key,p:p?!!p.p:true})};
+  if(A&&Array.isArray(A.lots))A.lots.forEach(l=>{
+    if(!l||l.nb||!accs[l.acc])return;
+    add('b:'+l.id,l.acc,l.d,-(l.pru0*l.q),'Achat '+l.q+' '+l.nm+' · Bourse');
+    if(l.sale)add('s:'+l.id,l.acc,l.sale.d,l.sale.net,'Vente '+l.q+' '+l.nm+' · Bourse');
+  });
+  const stepD=(d,per,k)=>{const[y,m,j]=d.split('-').map(Number),n=per==='m'?1:per==='t'?3:12,t=new Date(y,m-1+n*k,1),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getFullYear()+'-'+pd(t.getMonth()+1)+'-'+pd(Math.min(j,last))};
+  Object.keys(accs).forEach(id=>{const a=accs[id],R=a.bf&&Array.isArray(a.bf.rec)?a.bf.rec:[];
+    R.forEach(f=>{if(!f||!(Number(f.amt)>0)||!/^\d{4}-\d{2}-\d{2}$/.test(String(f.d||'')))return;
+      const lab=String(f.name||'Frais')+' · '+String(a.bank||a.name);
+      if(f.per==='u'){if(f.d<=td)add('f:'+id+':'+f.id+':'+f.d,id,f.d,-Number(f.amt),lab);return}
+      for(let k=0;k<600;k++){const d=stepD(f.d,f.per,k);if(d>td)break;add('f:'+id+':'+f.id+':'+d,id,d,-Number(f.amt),lab)}
+    })});
+  o.tx.push(...out);
+}
+const bqSave=()=>{bqSync(S);save()};
 function norm(o){
   o.acc=Array.isArray(o.acc)?o.acc:[];o.tiers=Array.isArray(o.tiers)?o.tiers:[];o.cats=Array.isArray(o.cats)?o.cats:[];o.tx=Array.isArray(o.tx)?o.tx:[];o.ech=Array.isArray(o.ech)?o.ech:[];
   o.budget=o.budget&&typeof o.budget==='object'?o.budget:{};
@@ -1231,6 +1265,7 @@ function norm(o){
     if(e.end&&!iso(e.end))e.end='';
     if(e.acc===undefined)e.acc=(o.acc[0]||{}).id||'';
   });
+  bqSync(o);
   return o;
 }
 const fresh=()=>norm({cats:[mk('Revenus','rev',['Salaire','Autres revenus']),mk('Logement','dep',['Loyer','Énergie','Assurance']),mk('Courses','dep'),mk('Transport','dep',['Carburant','Transports en commun']),mk('Loisirs','dep'),mk('Santé','dep'),mk('Abonnements','dep')]});
@@ -1387,6 +1422,7 @@ async function delAcc(a){
   if(!ok)return;
   const s=snap(),xs=new Set(S.tx.filter(t=>t.acc===a.id&&t.xf).map(t=>t.xf));
   S.acc=S.acc.filter(x=>x!==a);S.tx=S.tx.filter(t=>t.acc!==a.id&&!(t.xf&&xs.has(t.xf)));A.acc='';
+  if(a.bourse&&S.actions&&Array.isArray(S.actions.lots))S.actions.lots=S.actions.lots.filter(l=>l.acc!==a.id);
   save();afterData();toast('Compte supprimé.',s);
 }
 /* Menu contextuel d’un compte (clic droit ou appui long) */
@@ -1525,7 +1561,7 @@ function drawChips(){
     if(a&&a.ep){return `<button class="ac ep${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>'}</span><span class="bdg">Épargne</span><span class="v">${eur(t.cur)}</span><span class="sub2">${!t.n?'aucun mouvement':t.un?t.un+' opération(s) à pointer':'✓ Tout pointé'}</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
     const L=S.tx.filter(x=>!id||x.acc===id),pc=L.length?Math.round((L.length-L.filter(x=>!x.p).length)/L.length*100):100;
     const ln=(col,lab,val,tip)=>`<span class="ln"${tip?` title="${tip}"`:''}><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
-    return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${od?'<em class="od">Découvert</em>':''}${a?'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
+    return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${a&&a.bourse?'<em class="bq">Bourse</em>':''}${od?'<em class="od">Découvert</em>':''}${a?'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
     `<span class="gj" title="${pc} % des opérations pointées${t.un?' · '+t.un+' à pointer':''}"><i style="width:${pc}%"></i></span>`+
     `<span class="fg" title="${t.fut?'Prévisionnel : dont '+t.fut+' opération(s) à venir':''}">`+fi('Pointé',`<b>${eur(t.pt)}</b>`)+
     fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`)+
@@ -1599,7 +1635,7 @@ function setKind(k,touch){
 /* Mémoire du tiers : reprend catégorie, paiement et sens de sa dernière opération */
 function memTier(id){
   if(!id||A.edit)return;
-  let L=null;S.tx.forEach(t=>{if(t.tier===id&&!t.xf&&t.cat&&(!L||t.date>=L.date))L=t});
+  let L=null;S.tx.forEach(t=>{if(t.tier===id&&!t.xf&&!t.bq&&t.cat&&(!L||t.date>=L.date))L=t});
   if(!L)return;
   if(!KT)setKind(L.v>0?'rev':'dep',false);
   if(!$('#ocat').value&&catOf(L.cat)){$('#ocat').value=L.cat;fillSubs();$('#osub').value=L.sub||''}
@@ -1618,6 +1654,7 @@ function resetForm(){
 }
 function loadEdit(){
   const t=S.tx.find(x=>x.id===A.edit);if(!t){A.edit=null;return}
+  if(t.bq){A.edit=null;toast('Cette opération est générée par l’onglet Bourse : modifiez-la depuis Bourse.');return}
   if(cfg.acc.fold){cfg.acc.fold=false;saveCfg();applyFold()}
   const ls=legs(t),isX=t.xf&&ls.length===2,out=isX?(ls.find(x=>x.v<0)||ls[0]):t,inn=isX?ls.find(x=>x!==out):null;
   fillForm();
@@ -1796,6 +1833,7 @@ async function bulkAct(e){
 /* Édition directe d’une cellule (double-clic) */
 function cellEdit(td,t){
   const f=td.dataset.f;let el;
+  if(t.bq){toast('Cette opération est générée par l’onglet Bourse : modifiez-la depuis Bourse.');return}
   if(t.xf&&(f==='tier'||f==='cat'))return;
   if(f==='date'){el=document.createElement('input');el.type='date';el.value=t.date}
   else if(f==='amt'){el=document.createElement('input');el.inputMode='decimal';el.value=String(Math.abs(t.v)).replace('.',',')}
@@ -1892,6 +1930,7 @@ function bindOps(root,vis){
       toast('Échéance créée : prochaine le '+fdate(ec.next)+'.',s);
     }
     else if(e.target.closest('[data-de]')){
+      if(t.bq){toast('Cette opération est générée par l’onglet Bourse : modifiez-la depuis Bourse.');return}
       const ok=await confirmD(t.xf?'Supprimer le virement':'Supprimer l’opération',t.xf?`Supprimer ce virement de <b>${esc(eur(Math.abs(t.v)))}</b> du <b>${fdate(t.date)}</b> ? Les <b>deux écritures</b> liées seront supprimées.`:`Supprimer l’opération du <b>${fdate(t.date)}</b> de <b>${esc(sg(t.v))}</b> ?`,'Supprimer');
       if(!ok)return;const s=snap(),xf=t.xf;S.tx=S.tx.filter(x=>x.id!==id&&!(xf&&x.xf===xf));save();afterData();toast(xf?'Virement supprimé.':'Opération supprimée.',s);
     }
@@ -2486,7 +2525,7 @@ function period(s){const n=new Date(),y=n.getFullYear(),m=n.getMonth();let a,b;
     default:a=s.d1;b=s.d2;if(a&&b&&a>b)[a,b]=[b,a]}
   return{a,b}}
 function filt(s,a,b){const A=new Set(s.accs),C=new Set(s.cats),T2=new Set(s.tiers),arch=new Set(S.acc.filter(x=>x.arch).map(x=>x.id));
-  return S.tx.filter(t=>!t.xf&&(!A.size?!arch.has(t.acc):A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||'_')))
+  return S.tx.filter(t=>!t.xf&&!t.bq&&(!A.size?!arch.has(t.acc):A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||'_')))
     .sort((x,y)=>y.date.localeCompare(x.date))}
 function groups(ops,by){const M=new Map(),key=t=>by==='cat'?(t.cat||'_'):(t.tier||'_');
   ops.forEach(t=>{const k=kd(t)+'|'+key(t);(M.get(k)||M.set(k,[]).get(k)).push(t)});
@@ -2620,20 +2659,40 @@ var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:40
 var $=function(i){return document.getElementById(i)};
 function isoOf(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function mig(x){var r=x.r||res(x),d=isoOf(x.at);return{id:"l"+(x.id||uid()),d:d,nm:x.nm||"Action",q:x.q,pa:x.pa,pru:r.ca/x.q,pru0:(r.tot+r.fa)/x.q,sale:{d:d,pv:x.pv,net:r.net,g:r.g,taux:r.taux,cost:r.ca}}}
+var MIGR=false;
+function defBf(){return{mode:"tiers",tiers:DEF.map(function(t){return{min:t.min,max:t.max,fee:t.fee}}),ttf:0.004,pct:0.5,min:0,max:0,rec:[]}}
 function AX(){if(!S.actions||!Array.isArray(S.actions.hist))S.actions={hist:[],last:null,cfg:null};var a=S.actions;
-  if(!Array.isArray(a.lots)){var old=a.hist.slice().reverse();a.lots=[];a.lots=old.map(mig);a.hist=[]}
+  if(MIGR)return a;
+  if(!Array.isArray(a.lots)){MIGR=true;try{var old=a.hist.slice().reverse();a.lots=[];a.lots=old.map(mig);a.hist=[]}finally{MIGR=false}}
+  if(a.ttfV!==2){a.lots.forEach(function(l){if(!l.sale)l.pru=l.pru0});a.ttfV=2}
+  if(a.accV!==1){
+    a.accV=1;
+    if(a.lots.length){
+      var bf=defBf();if(a.cfg&&Array.isArray(a.cfg.tiers)){bf.tiers=a.cfg.tiers;if(a.cfg.ttf>=0)bf.ttf=a.cfg.ttf}
+      var d0=a.lots.map(function(l){return l.d}).sort()[0],id="a"+uid();
+      S.acc.push({id:id,name:"Compte-titres",bank:"",bourse:true,open:0,since:d0,color:PAL[S.acc.length%PAL.length],bf:bf});
+      a.lots.forEach(function(l){if(!l.acc){l.acc=id;l.nb=true}});a.cur=id;a.mig=true;
+    }
+  }
   return a}
-function cfg(){var a=AX();if(!a.cfg||!Array.isArray(a.cfg.tiers)||!(a.cfg.ttf>=0))a.cfg={tiers:DEF.map(function(t){return{min:t.min,max:t.max,fee:t.fee}}),ttf:0.004};return a.cfg}
+function accs(){return S.acc.filter(function(a){return a.bourse})}
+function curAcc(){var a=AX(),L=accs();if(!L.length)return null;var x=L.filter(function(y){return y.id===a.cur})[0];if(!x){x=L.filter(function(y){return!y.arch})[0]||L[0];a.cur=x.id}return x}
+function myLots(){var a=curAcc();return a?AX().lots.filter(function(l){return l.acc===a.id}):[]}
+var NOCFG=null;
+function cfg(){
+  var a=curAcc();if(!a){var lg=S.actions&&S.actions.cfg;if(lg&&Array.isArray(lg.tiers)){var d=defBf();d.tiers=lg.tiers;if(lg.ttf>=0)d.ttf=lg.ttf;return d}return NOCFG||(NOCFG=defBf())}
+  if(!a.bf||typeof a.bf!=="object")a.bf=defBf();var b=a.bf;
+  if(!Array.isArray(b.tiers))b.tiers=defBf().tiers;if(!(b.ttf>=0))b.ttf=0.004;if(b.mode!=="pct")b.mode="tiers";
+  ["pct","min","max"].forEach(function(k){if(!(b[k]>=0))b[k]=k==="pct"?0.5:0});if(!Array.isArray(b.rec))b.rec=[];return b}
 function parse(s){s=String(s).replace(/\s/g,"").replace(",",".");return s===""?NaN:parseFloat(s)}
 function pn(id){var v=parse($(id).value);return isFinite(v)&&v>=0?v:0}
 function ns(v){return String(Math.round(v*10000)/10000).replace(".",",")}
 function sorted(c){return c.tiers.slice().sort(function(a,b){return a.min-b.min})}
-function fee(m,c){c=c||cfg();var T=sorted(c);for(var i=0;i<T.length;i++){if(m>=T[i].min&&m<=T[i].max)return T[i].fee}return null}
+function fee(m,c){c=c||cfg();if(c.mode==="pct"){if(!(m>0))return null;var f=m*c.pct/100;if(c.min>0&&f<c.min)f=c.min;if(c.max>0&&f>c.max)f=c.max;return f}var T=sorted(c);for(var i=0;i<T.length;i++){if(m>=T[i].min&&m<=T[i].max)return T[i].fee}return null}
 /* Texte de la tranche de frais appliquée à un montant */
-function trTxt(m){var T=sorted(cfg());for(var i=0;i<T.length;i++){if(m>=T[i].min&&m<=T[i].max)return"tranche "+eurS(T[i].min)+" à "+eurS(T[i].max)}return""}
-/* TTF : calculée à l'achat, uniquement sur le montant total de l'achat (hors frais).
-   Elle s'ajoute au coût de l'achat, sauf si la vente a lieu le même jour. Aucune TTF sur la vente.
-   Les calculs gardent la valeur exacte ; l'affichage est arrondi à 2 décimales (eur2). */
+function trTxt(m){if(cfg().mode==="pct")return"";var T=sorted(cfg());for(var i=0;i<T.length;i++){if(m>=T[i].min&&m<=T[i].max)return"tranche "+eurS(T[i].min)+" à "+eurS(T[i].max)}return""}
+/* TTF : ajoutée à la vente (pas à l'achat), calculée sur le montant d'achat des actions vendues (hors frais), nulle si sortie le jour même. */
+/* Les calculs gardent la valeur exacte ; l'affichage est arrondi à 2 décimales (eur2). */
 function res(o,c){
   c=c||cfg();
   var tot=o.q*o.pa,fa=fee(tot,c)||0,ta=o.j?0:tot*c.ttf,ca=tot+fa+ta,vb=o.q*o.pv,fv=fee(vb,c)||0,net=vb-fv,g=net-ca,be=null;
@@ -2645,10 +2704,20 @@ function res(o,c){
 }
 function html(){
   return '<div id="acw">'
-  +'<div class="axtop"><button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Réglages</button></div>'
-  +'<section id="ax_set" class="panel" hidden><h3>Réglages des frais</h3>'
-  +'<div class="sv-tw"><table class="ot axt"><thead><tr><th>Total de l’opération : de (€)</th><th>à (€)</th><th>Frais (€)</th><th></th></tr></thead><tbody id="ax_tb"></tbody></table></div>'
-  +'<div class="axbar" style="margin-top:10px"><button type="button" class="btn sm" id="ax_tadd">Ajouter une tranche</button><button type="button" class="btn sm" id="ax_tdef">Valeurs d’origine</button></div>'
+  +'<div class="axtop2"><div class="axacc"><label class="axf"><span>Compte-titres</span><select class="axin" id="ax_acc" aria-label="Compte-titres"></select></label><button type="button" class="btn sm" id="ax_accn">＋ Nouveau compte-titres</button><button type="button" class="btn sm" id="ax_acce">Modifier le compte</button></div>'
+  +'<button type="button" class="btn sm" id="ax_setb" aria-expanded="false" aria-controls="ax_set">⚙ Frais de la banque</button></div>'
+  +'<section class="panel" id="ax_empty" hidden><h3>Aucun compte-titres</h3><p class="hint" style="margin:6px 0 12px">Créez un compte-titres (nom, banque, solde de départ) pour enregistrer vos achats et vos reventes. Il apparaîtra aussi dans l’onglet Comptes, avec son solde.</p><button type="button" class="btn p" id="ax_accn2">Créer mon compte-titres</button></section>'
+  +'<div id="ax_all"><div class="axres4" id="ax_kpi" role="group" aria-label="Situation du compte"></div>'
+  +'<section id="ax_set" class="panel" hidden><h3 id="ax_sett">Frais de la banque</h3>'
+  +'<div class="axg3"><label class="axf"><span>Calcul du courtage</span><select class="axin" id="ax_mode"><option value="tiers">Par tranches</option><option value="pct">Pourcentage (minimum / maximum)</option></select></label>'
+  +'<label class="axf"><span>TTF à la vente (%), sauf sortie le jour même</span><input class="axin" id="ax_ttf" inputmode="decimal" autocomplete="off" aria-label="TTF en pourcentage"></label></div>'
+  +'<div id="ax_tiersw"><div class="sv-tw"><table class="ot axt"><thead><tr><th>Total de l’opération : de (€)</th><th>à (€)</th><th>Frais (€)</th><th></th></tr></thead><tbody id="ax_tb"></tbody></table></div>'
+  +'<div class="axbar" style="margin-top:10px"><button type="button" class="btn sm" id="ax_tadd">Ajouter une tranche</button><button type="button" class="btn sm" id="ax_tdef">Valeurs d’origine</button></div></div>'
+  +'<div id="ax_pctw" class="axg3" hidden><label class="axf"><span>Courtage (% du montant)</span><input class="axin" id="ax_pc" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Minimum (€, 0 = aucun)</span><input class="axin" id="ax_pmin" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Maximum (€, 0 = aucun)</span><input class="axin" id="ax_pmax" inputmode="decimal" autocomplete="off"></label></div>'
+  +'<h4 class="axh4">Autres frais : tenue de compte, droits de garde, transferts…</h4>'
+  +'<div class="sv-tw"><table class="ot axt"><thead><tr><th>Libellé</th><th>Montant (€)</th><th>Périodicité</th><th>Premier prélèvement</th><th></th></tr></thead><tbody id="ax_rb"></tbody></table></div>'
+  +'<div class="axbar" style="margin-top:10px"><button type="button" class="btn sm" id="ax_radd">Ajouter un frais</button></div>'
+  +'<p class="hint" style="margin:8px 0 0">Ces frais sont déduits automatiquement du solde du compte à chaque échéance, depuis la date du premier prélèvement. Ils apparaissent dans le registre du compte.</p>'
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
   +'<section class="panel axbp"><h3>Achat</h3><div class="axg6">'
@@ -2657,7 +2726,7 @@ function html(){
   +'<label class="axf"><span>Nombre d’actions</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label>'
   +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<label class="axf"><span>Total de l’opération (€)</span><input class="axin lk" id="ax_tot" readonly tabindex="-1" aria-readonly="true"></label></div>'
-  +'<dl class="axd axd3"><div class="axr"><dt>Frais d’achat<span class="axtr" id="ax_fat"></span></dt><dd id="ax_fa">–</dd></div><div class="axr"><dt id="ax_ttl">TTF</dt><dd id="ax_tf">–</dd></div><div class="axr"><dt>Prix de revient unitaire</dt><dd id="ax_pru">–</dd></div><div class="axr tt"><dt>Coût total de l’achat</dt><dd id="ax_ca">–</dd></div></dl>'
+  +'<dl class="axd axd3"><div class="axr"><dt>Frais d’achat<span class="axtr" id="ax_fat"></span></dt><dd id="ax_fa">–</dd></div><div class="axr"><dt>Prix de revient unitaire</dt><dd id="ax_pru">–</dd></div><div class="axr tt"><dt>Coût total de l’achat</dt><dd id="ax_ca">–</dd></div></dl>'
   +'<p class="axn" id="ax_na" hidden></p><p class="axn" id="ax_nh" hidden></p>'
   +'<div class="axbar axbr"><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
   +'<section class="panel axsim" id="ax_simp"><div class="axsh"><h3>Simulation de revente</h3><span class="axchip" id="ax_chip" hidden></span></div>'
@@ -2667,7 +2736,7 @@ function html(){
   +'<label class="axf"><span>Prix de vente unitaire (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf"><span id="ax_lp">Hausse sur le prix d’achat</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
   +'<label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
-  +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(coût de revient avec TTF si la sortie n’est pas le jour même)</span></label></div>'
+  +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(TTF déduite à la vente si la sortie n’est pas le jour même)</span></label></div>'
   +'<div class="axres5" role="group" aria-label="Résultat de la simulation">'
   +'<div class="axb"><small>Total − frais</small><strong id="ax_net">–</strong></div>'
   +'<div class="axb" id="ax_bg"><small>Gain ou perte</small><strong id="ax_g">–</strong></div>'
@@ -2683,9 +2752,9 @@ function html(){
   +'<p class="hint axtot" id="ax_sum"></p>'
   +'<div class="axopb"><div id="ax_hl"></div>'
   +'<div class="axbar axfoot" id="ax_foot" hidden><button type="button" class="btn sm" id="ax_clear">Tout effacer</button></div>'
-  +'<p class="hint" style="margin:12px 0 0"><span class="axtag">solde restant</span> : ligne créée automatiquement quand le nombre vendu est inférieur au nombre acheté ; elle garde la date, le prix et le prix de revient de l’achat d’origine. <b>Prix de revient unitaire</b> = (achat + frais + TTF) ÷ nombre. <b>Total − frais</b> = nombre × prix de vente − frais de revente. Gain = (total − frais) − prix de revient × nombre. Les cumuls suivent l’ordre des dates de revente. Les opérations font partie de vos données : elles sont incluses dans la sauvegarde et dans le fichier partagé.</p></div></div></section>'
+  +'<p class="hint" style="margin:12px 0 0"><span class="axtag">solde restant</span> : ligne créée automatiquement quand le nombre vendu est inférieur au nombre acheté ; elle garde la date, le prix et le prix de revient de l’achat d’origine. <b>Prix de revient unitaire</b> = (achat + frais d’achat) ÷ nombre. <b>Total − frais</b> = nombre × prix de vente − frais de revente − TTF. Gain = (total − frais) − prix de revient × nombre. La TTF est calculée sur le montant d’achat des actions vendues. Les cumuls suivent l’ordre des dates de revente. Les opérations font partie de vos données : elles sont incluses dans la sauvegarde et dans le fichier partagé.</p></div></div></section>'
   +'</div>'
-  +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div>'
+  +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details></div></div>'
 }
 
 var SIM=null;
@@ -2699,12 +2768,15 @@ function simVals(l){
   return{d:d,q:q,pv:p,nt:noT()}
 }
 function noT(){return $("ax_mj").checked||!$("ax_tt").checked}
-function sim1(l,q,pv,d){
-  var pru=noT()?l.pru0:l.pru,vb=q*pv,fv=fee(vb)||0,net=vb-fv,cost=pru*q,g=net-cost;
-  return{pru:pru,vb:vb,fv:fv,net:net,cost:cost,g:g,taux:cost?g/cost*100:0}
+/* TTF : ajoutée à la vente (pas à l'achat), calculée sur le montant d'achat des actions vendues ; nulle si sortie le jour même ou action non soumise */
+function ttfOf(l,q,nt){return nt?0:q*l.pa*cfg().ttf}
+function sim1(l,q,pv,nt){
+  var vb=q*pv,fv=fee(vb)||0,tf=ttfOf(l,q,nt),net=vb-fv-tf,cost=l.pru0*q,g=net-cost;
+  return{vb:vb,fv:fv,tf:tf,net:net,cost:cost,g:g,taux:cost?g/cost*100:0}
 }
 function beOf(l,q,d){
-  var c=cfg(),cost=(noT()?l.pru0:l.pru)*q,be=null,cand=[0];
+  var c=cfg(),cost=l.pru0*q+ttfOf(l,q,noT()),be=null,cand=[0];
+  if(c.mode==="pct"){var lo=cost/q,hi=lo*3+1,it=0;while(it++<80){var mid=(lo+hi)/2,m=mid*q;if(m-(fee(m,c)||0)>=cost)hi=mid;else lo=mid}return hi}
   c.tiers.forEach(function(x){if(cand.indexOf(x.fee)<0)cand.push(x.fee)});
   cand.forEach(function(fx){var p=(cost+fx)/q,m=p*q,fm=fee(m,c),ok=fx===0?(fm===null||fm===0):fm===fx;if(ok&&(be===null||p<be))be=p});
   return be
@@ -2718,24 +2790,27 @@ function pct(t){return(t>0?"+":"")+t.toFixed(2).replace(".",",")+" %"}
 function cl(n){return n>0?"pos":n<0?"neg":""}
 function ttfTxt(){return ns(cfg().ttf*100)+" %"}
 function msg(m){
-  if(m<=0||fee(m)!==null)return"";
+  if(m<=0||cfg().mode==="pct"||fee(m)!==null)return"";
   var T=cfg().tiers;if(!T.length)return"Aucune tranche de frais définie : frais comptés à 0 €.";
   var lo=Math.min.apply(null,T.map(function(x){return x.min})),hi=Math.max.apply(null,T.map(function(x){return x.max}));
   return"Aucun barème de frais défini pour "+eur(m)+" (tranches de "+eurS(lo)+" à "+eurS(hi)+") : frais comptés à 0 €."
 }
 function hint(){
+  if(cfg().mode==="pct")return"Courtage : "+ns(cfg().pct)+" % du montant"+(cfg().min>0?", minimum "+eur(cfg().min):"")+(cfg().max>0?", maximum "+eur(cfg().max):"")+", identique à l’achat et à la revente. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues.";
   var T=sorted(cfg()),tr=T.length?T.map(function(t){return"de "+eurS(t.min)+" à "+eurS(t.max)+" : "+eur(t.fee)}).join(" · "):"aucune tranche définie";
-  return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" calculée à l’achat sur le montant total de l’achat, hors frais, et ajoutée au prix de revient ; elle n’est pas comptée si la vente a lieu le jour même de l’achat. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
+  return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
 }
 function note(id,t){var e=$(id);e.hidden=!t;e.textContent=t||""}
 function calcBuy(){
   var q=pn("ax_q"),pa=pn("ax_pa"),r=res({q:q,pa:pa,pv:0,j:false}),ok=q>0&&pa>0;
   $("ax_tot").value=r.tot?r.tot.toFixed(2).replace(".",","):"";
-  $("ax_ttl").textContent="TTF "+ttfTxt();$("ax_hint").textContent=hint();
+  $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
-  $("ax_fa").textContent=ok?eur(r.fa):"–";$("ax_tf").textContent=ok?eur(r.ta):"–";
-  $("ax_pru").textContent=ok?eur(r.ca/q):"–";$("ax_ca").textContent=ok?eur(r.ca):"–";
-  note("ax_na",ok?msg(r.tot):"");
+  $("ax_fa").textContent=ok?eur(r.fa):"–";
+  $("ax_pru").textContent=ok?eur((r.tot+r.fa)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa):"–";
+  var ac=curAcc(),w=ok?msg(r.tot):"";
+  if(ok&&ac&&r.tot+r.fa>solde(ac)+0.004)w=(w?w+" ":"")+"Attention : cet achat ("+eur(r.tot+r.fa)+") dépasse le solde disponible du compte ("+eur(solde(ac))+").";
+  note("ax_na",w);
 }
 function calcSim(){
   var l=lotOf();
@@ -2746,12 +2821,12 @@ function calcSim(){
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
   var ok=q>0&&q<=l.q&&pv>0&&okd;
   if(ok){
-    var r=sim1(l,q,pv,d),c=cl(r.g),be=beOf(l,q,d);
+    var r=sim1(l,q,pv,noT()),c=cl(r.g),be=beOf(l,q,d);
     $("ax_net").textContent=eur(r.net);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
     $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
     $("ax_jr").textContent=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5))+" j";
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb "+c;
-    $("ax_sdt").textContent="Total brut "+eur(r.vb)+" − frais de revente "+eur(r.fv)+" = "+eur(r.net)+" · prix de revient "+eur(r.cost)+(noT()?" (sans TTF : "+($("ax_mj").checked?"sortie le jour même":"action non soumise à la TTF")+")":" (TTF incluse)");
+    $("ax_sdt").textContent="Total brut "+eur(r.vb)+" − frais de revente "+eur(r.fv)+" − TTF "+eur(r.tf)+(noT()?" ("+($("ax_mj").checked?"sortie le jour même":"action non soumise à la TTF")+")":"")+" = "+eur(r.net)+" · prix de revient "+eur(r.cost);
     note("ax_nv",msg(r.vb));
   }else{
     ["ax_net","ax_g","ax_tx","ax_be","ax_jr"].forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb";$("ax_sdt").textContent="";note("ax_nv","");
@@ -2759,7 +2834,7 @@ function calcSim(){
   var sc=$("ax_sc");
   if(!(q>0&&q<=l.q)){sc.innerHTML='<tr><td colspan="4" class="hint">Indiquez un nombre à vendre valide pour voir les scénarios.</td></tr>';return}
   sc.innerHTML=[2,5,10].map(function(p){
-    var v=pvOf(l.pa,p),x=sim1(l,q,v,okd?d:l.d),c=cl(x.g);
+    var v=pvOf(l.pa,p),x=sim1(l,q,v,noT()),c=cl(x.g);
     return'<tr><td><button type="button" class="axtg" data-ax-pct="'+p+'" title="Utiliser ce prix de vente">+'+p+' %</button></td><td class="r">'+pe(v)+'</td><td class="r '+c+'">'+sg(x.g)+'</td><td class="r '+c+'">'+pct(x.taux)+'</td></tr>'
   }).join("");
 }
@@ -2776,14 +2851,14 @@ function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function dys(l){return Math.max(0,Math.round((Date.parse(l.sale.d)-Date.parse(l.d))/864e5))}
 function sg(n){return(n>0?"+":"")+eur(n)}
 function hist(){
-  var Lt=AX().lots,hl=$("ax_hl");if(SIM&&!lotOf())calcSim();
+  kpi();var Lt=myLots(),hl=$("ax_hl");if(SIM&&!lotOf())calcSim();
   $("ax_foot").hidden=!Lt.length;
   if(!Lt.length){$("ax_sum").textContent="";hl.innerHTML='<p class="hint">Aucune opération enregistrée pour l’instant.</p>';return}
   /* cumuls : dans l'ordre des dates de revente */
   var cum={},cg=0,cc=0;
   Lt.map(function(l,i){return{l:l,i:i}}).filter(function(x){return x.l.sale}).sort(function(a,b){return a.l.sale.d<b.l.sale.d?-1:a.l.sale.d>b.l.sale.d?1:a.i-b.i}).forEach(function(x){
     cg+=x.l.sale.g;cc+=x.l.sale.cost;cum[x.l.id]={g:cg,t:cc?cg/cc*100:0}});
-  var hold=0;Lt.forEach(function(l){if(!l.sale)hold+=l.pru*l.q});
+  var hold=0;Lt.forEach(function(l){if(!l.sale)hold+=l.pru0*l.q});
   var L=Lt.map(function(l,i){return{l:l,i:i}});
   L.sort(function(a,b){return a.l.d<b.l.d?-1:a.l.d>b.l.d?1:a.i-b.i});
   if(SORT==="new")L.reverse();
@@ -2809,13 +2884,13 @@ function hist(){
    }).join("")+'</tbody></table></div>';
 }
 function applySale(l,v){
-  var pru=v.nt?l.pru0:l.pru,vb=v.q*v.pv,fv=fee(vb)||0,net=vb-fv,cost=pru*v.q,g=net-cost;
+  var r=sim1(l,v.q,v.pv,v.nt),net=r.net,cost=r.cost,g=r.g;
   var A=AX().lots,i=A.indexOf(l);
   if(v.q<l.q){
     l.gid=l.gid||uid();l.qo=l.qo&&l.qo>l.q?l.qo:l.q;
-    A.splice(i+1,0,{id:"l"+uid(),gid:l.gid,d:l.d,nm:l.nm,q:l.q-v.q,pa:l.pa,pru:l.pru,pru0:l.pru0,solde:true,sale:null});
+    A.splice(i+1,0,{id:"l"+uid(),acc:l.acc,nb:l.nb,gid:l.gid,d:l.d,nm:l.nm,q:l.q-v.q,pa:l.pa,pru:l.pru,pru0:l.pru0,solde:true,sale:null});
   }
-  l.q=v.q;l.sale={d:v.d,pv:v.pv,net:net,g:g,taux:cost?g/cost*100:0,cost:cost};
+  l.q=v.q;l.sale={d:v.d,pv:v.pv,net:net,g:g,taux:cost?g/cost*100:0,cost:cost,ttf:r.tf};
 }
 function tierRows(){
   var rows=cfg().tiers.map(function(t,i){
@@ -2823,9 +2898,56 @@ function tierRows(){
     return'<tr data-ax-r="'+i+'">'+inp("min",t.min,"de (€)")+inp("max",t.max,"à (€)")+inp("fee",t.fee,"frais (€)")+'<td><button type="button" data-ax-tdel="'+i+'" aria-label="Supprimer la tranche '+(i+1)+'">✕</button></td></tr>'
       +'<tr class="axerr" data-ax-e="'+i+'" hidden><td colspan="4" class="axn" role="alert"></td></tr>'
   }).join("")||'<tr><td colspan="4" class="hint">Aucune tranche : aucun frais n’est appliqué.</td></tr>';
-  /* la TTF fait partie du tableau des frais */
-  rows+='<tr class="axttf"><td colspan="2">TTF sur l’achat (en %), sauf revente le jour même</td><td><input class="axin" id="ax_ttf" inputmode="decimal" autocomplete="off" value="'+ns(cfg().ttf*100)+'" aria-label="TTF en pourcentage"></td><td></td></tr>';
   $("ax_tb").innerHTML=rows;
+}
+var PERL={m:"Mensuel",t:"Trimestriel",a:"Annuel",u:"Une seule fois"};
+function recRows(){
+  var R=cfg().rec;
+  $("ax_rb").innerHTML=R.map(function(f,i){
+    var inp=function(k,v,t,l){return'<td><input class="axin" data-ax-f="'+i+':'+k+'"'+(t?' type="'+t+'"':'')+' autocomplete="off" value="'+String(v).replace(/"/g,"&quot;")+'" aria-label="'+l+'"></td>'};
+    return'<tr>'+inp("name",f.name,"","Libellé du frais")+inp("amt",ns(f.amt),"","Montant")
+     +'<td><select class="axin" data-ax-f="'+i+':per" aria-label="Périodicité">'+Object.keys(PERL).map(function(k){return'<option value="'+k+'"'+(f.per===k?" selected":"")+'>'+PERL[k]+'</option>'}).join("")+'</select></td>'
+     +inp("d",f.d,"date","Date du premier prélèvement")+'<td><button type="button" data-ax-rdel="'+i+'" aria-label="Supprimer ce frais">✕</button></td></tr>'
+  }).join("")||'<tr><td colspan="5" class="hint">Aucun autre frais.</td></tr>';
+}
+function fillSet(){
+  var a=curAcc(),c=cfg();
+  $("ax_sett").textContent="Frais de la banque"+(a&&a.bank?" · "+a.bank:"");
+  $("ax_mode").value=c.mode;$("ax_ttf").value=ns(c.ttf*100);
+  $("ax_pc").value=ns(c.pct);$("ax_pmin").value=ns(c.min);$("ax_pmax").value=ns(c.max);
+  $("ax_tiersw").hidden=c.mode==="pct";$("ax_pctw").hidden=c.mode!=="pct";
+  tierRows();recRows();
+}
+function solde(a){var t=isoOf(Date.now());return Math.round((a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=t}).reduce(function(s,x){return s+x.v},0))*100)/100}
+function kpi(){
+  var a=curAcc();if(!a)return;
+  var L=myLots(),hold=0,gain=0;L.forEach(function(l){if(!l.sale)hold+=l.pru0*l.q;else gain+=l.sale.g});
+  var fr=-S.tx.filter(function(x){return x.acc===a.id&&x.bq&&x.bq.charAt(0)==="f"}).reduce(function(s,x){return s+x.v},0),so=solde(a);
+  var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
+  $("ax_kpi").innerHTML=tile("Solde du compte",eur(so),so<0?"neg":"")+tile("Actions en portefeuille (prix de revient)",eur(hold))+tile("Gain réalisé",sg(gain),cl(gain))+tile("Frais de tenue payés",eur(fr));
+}
+function paint(){
+  var L=accs(),has=!!L.length,a=curAcc();
+  $("ax_all").hidden=!has;$("ax_empty").hidden=has;$("ax_setb").hidden=!has;$("ax_acce").hidden=!has;$("ax_acc").parentNode.hidden=!has;
+  $("ax_acc").innerHTML=L.map(function(x){return'<option value="'+x.id+'">'+esc(x.name+(x.bank?" · "+x.bank:""))+(x.arch?" (archivé)":"")+'</option>'}).join("");
+  if(!has)return;
+  $("ax_acc").value=a.id;fillSet();SIM=null;calc();hist();kpi();
+}
+async function accDlg(a){
+  var r=await dlg(a?"Modifier le compte-titres":"Nouveau compte-titres",
+   '<label>Nom du compte<input id="bn" autocomplete="off" placeholder="Ex. PEA" value="'+esc(a?a.name:"")+'"></label>'
+   +'<label>Nom de la banque<input id="bb" autocomplete="off" placeholder="Ex. Boursorama" value="'+esc(a?a.bank||"":"")+'"></label>'
+   +'<label>Solde de départ (€)<input id="bo" inputmode="decimal" autocomplete="off" value="'+(a?ns(a.open):"0")+'"></label>'
+   +'<label>Date d’ouverture<input type="date" id="bd" value="'+(a&&a.since?a.since:today())+'"></label>',
+   {ok:a?"Enregistrer":"Créer le compte",get:function(o){
+     var n=o.querySelector("#bn").value.trim();if(!n){o.querySelector("#bn").focus();return false}
+     var op=parse(o.querySelector("#bo").value),d=o.querySelector("#bd").value;
+     return{n:n,b:o.querySelector("#bb").value.trim(),op:isFinite(op)?op:0,d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:today()}}});
+  if(!r)return;
+  var sn=snap();
+  if(a){a.name=r.n;a.bank=r.b;a.open=r.op;a.since=r.d}
+  else{a={id:"a"+uid(),name:r.n,bank:r.b,bourse:true,open:r.op,since:r.d,color:PAL[S.acc.length%PAL.length],bf:defBf()};S.acc.push(a);AX().cur=a.id}
+  bqSave();paint();updNb();toast(a?"Compte enregistré":"Compte-titres créé",sn);
 }
 /* Lecture des tranches saisies, avec le message d'erreur de chaque ligne fautive */
 function collect(){
@@ -2849,32 +2971,33 @@ function tiersChanged(){
   var c=collect();showErrs(c.errs);
   if(c.n){note("ax_ns","Les changements ne sont pas enregistrés tant que les lignes en rouge ne sont pas corrigées.");return}
   var s=c.out.slice().sort(function(a,b){return a.min-b.min}),reord=JSON.stringify(s)!==JSON.stringify(c.out);
-  cfg().tiers=s;save();calc();if(reord)tierRows();
+  cfg().tiers=s;bqSave();calc();if(reord)tierRows();
   var ov=false;for(var i=1;i<s.length;i++)if(s[i].min<s[i-1].max)ov=true;
   note("ax_ns",ov?"Attention : certaines tranches se chevauchent. La tranche la plus basse correspondante s’applique.":"")
 }
 function render(){
   if(!$("axsty")){var s=document.createElement("style");s.id="axsty";s.textContent=CSS;document.head.appendChild(s)}
-  document.getElementById("view").innerHTML="<div class=\"page\">"+html()+"</div>";
-  $("ax_set").hidden=!SETO;$("ax_setb").setAttribute("aria-expanded",String(SETO));tierRows();
-  $("ax_sort").value=SORT;$("ax_dt").value=today();SIM=null;MAN=false;PCT=5;
-  calc();hist();
-  /* curseur dans « Date » sur ordinateur (pas sur téléphone : le clavier s’ouvrirait) */
-  if(matchMedia("(pointer:fine)").matches)setTimeout(function(){var q=$("ax_nm");if(q&&cur==="bourse")q.focus()},0);
+  AX();document.getElementById("view").innerHTML="<div class=\"page\">"+html()+"</div>";
+  $("ax_set").hidden=!SETO;$("ax_setb").setAttribute("aria-expanded",String(SETO));
+  $("ax_sort").value=SORT;$("ax_dt").value=today();MAN=false;PCT=5;
+  paint();
+  if(AX().mig){AX().mig=false;bqSave()}
+  if(matchMedia("(pointer:fine)").matches)setTimeout(function(){var q=$("ax_nm");if(q&&cur==="bourse"&&!$("ax_all").hidden)q.focus()},0);
 }
 function sellNow(){
   var l=lotOf();if(!l)return;var v=simVals(l);
   if(v.err){note("ax_ne",v.err);return}
-  note("ax_ne","");var sn=snap();applySale(l,v);SIM=null;save();calcSim();hist();toast("Vente enregistrée",sn);
+  note("ax_ne","");var sn=snap();applySale(l,v);SIM=null;bqSave();calcSim();hist();toast("Vente enregistrée",sn);
 }
 function saveOp(){
   var q=pn("ax_q"),pa=pn("ax_pa"),nm=$("ax_nm").value.trim(),d=$("ax_dt").value;
   if(!(q>0&&pa>0)){note("ax_nh","Renseignez le nombre d’actions et le prix d’achat dans le bloc « Achat » avant d’enregistrer.");return}
   if(!nm){note("ax_nh","Indiquez le nom de l’action.");$("ax_nm").focus();return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){note("ax_nh","Indiquez la date d’achat.");return}
+  var ac=curAcc();if(!ac){note("ax_nh","Créez d’abord un compte-titres.");return}
   note("ax_nh","");var sn=snap(),r=res({q:q,pa:pa,pv:pa,j:false});
-  AX().lots.push({id:"l"+uid(),d:d,nm:nm,q:q,pa:pa,pru:r.ca/q,pru0:(r.tot+r.fa)/q,sale:null});
-  $("ax_nm").value="";$("ax_q").value="";$("ax_pa").value="";calcBuy();save();hist();toast("Achat enregistré",sn);
+  AX().lots.push({id:"l"+uid(),acc:ac.id,d:d,nm:nm,q:q,pa:pa,pru:(r.tot+r.fa)/q,pru0:(r.tot+r.fa)/q,sale:null});
+  $("ax_nm").value="";$("ax_q").value="";$("ax_pa").value="";calcBuy();bqSave();hist();toast("Achat enregistré",sn);
 }
 
 function inAct(e){return cur==="bourse"&&e.target&&e.target.closest&&e.target.closest("#acw")}
@@ -2892,11 +3015,23 @@ document.addEventListener("change",function(e){
   if(t.id==="ax_sort"){SORT=t.value;hist()}
   else if(t.id==="ax_mj"){var l3=lotOf();if(l3){if(t.checked)$("ax_sd").value=l3.d;calcSim()}}
   else if(t.id==="ax_tt")calcSim();
+  else if(t.id==="ax_acc"){AX().cur=t.value;SIM=null;paint();bqSave()}
+  else if(t.id==="ax_mode"){cfg().mode=t.value;bqSave();fillSet();calc()}
+  else if(t.id==="ax_pc"||t.id==="ax_pmin"||t.id==="ax_pmax"){
+    var v2=parse(t.value),k2=t.id==="ax_pc"?"pct":t.id==="ax_pmin"?"min":"max";
+    if(!isFinite(v2)||v2<0||(k2==="pct"&&v2>100)){note("ax_ns","Saisissez un nombre positif (le pourcentage ne peut pas dépasser 100).");return}
+    cfg()[k2]=v2;bqSave();note("ax_ns","");calc()}
+  else if(t.hasAttribute&&t.hasAttribute("data-ax-f")){
+    var q2=t.getAttribute("data-ax-f").split(":"),f=cfg().rec[+q2[0]],k3=q2[1];if(!f)return;
+    if(k3==="amt"){var v3=parse(t.value);if(!isFinite(v3)||v3<0){note("ax_ns","Le montant du frais doit être un nombre positif.");return}f.amt=v3}
+    else if(k3==="d"){if(!/^\d{4}-\d{2}-\d{2}$/.test(t.value)){note("ax_ns","Indiquez la date du premier prélèvement.");return}f.d=t.value}
+    else f[k3]=t.value;
+    note("ax_ns","");bqSave();kpi();calcBuy()}
   else if(t.hasAttribute&&t.hasAttribute("data-ax-t"))tiersChanged();
   else if(t.id==="ax_ttf"){
     var v=parse(t.value);
     if(!isFinite(v)||v<0||v>100){note("ax_ns","La TTF doit être un pourcentage entre 0 et 100.");return}
-    cfg().ttf=v/100;save();calc();note("ax_ns","");
+    cfg().ttf=v/100;bqSave();calc();note("ax_ns","");
   }
 });
 document.addEventListener("click",function(e){
@@ -2906,12 +3041,16 @@ document.addEventListener("click",function(e){
   else if(t.hasAttribute("data-ax-sim")){startSim(t.getAttribute("data-ax-sim"))}
   else if(t.id==="ax_sclr"){SIM=null;calcSim();hist()}
   else if(t.id==="ax_sell"){sellNow()}
+  else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
+  else if(t.id==="ax_acce"){var ca3=curAcc();if(ca3)accDlg(ca3)}
+  else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
+  else if(t.hasAttribute("data-ax-rdel")){cfg().rec.splice(+t.getAttribute("data-ax-rdel"),1);bqSave();recRows();kpi()}
   else if(t.id==="ax_setb"){SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
-  else if(t.id==="ax_tadd"){var T2=cfg().tiers,hi=T2.length?Math.max.apply(null,T2.map(function(x){return x.max})):0;T2.push({min:hi,max:hi+1000,fee:0});save();tierRows();calc();note("ax_ns","")}
-  else if(t.hasAttribute("data-ax-tdel")){cfg().tiers.splice(+t.getAttribute("data-ax-tdel"),1);save();tierRows();calc();note("ax_ns","")}
+  else if(t.id==="ax_tadd"){var T2=cfg().tiers,hi=T2.length?Math.max.apply(null,T2.map(function(x){return x.max})):0;T2.push({min:hi,max:hi+1000,fee:0});bqSave();tierRows();calc();note("ax_ns","")}
+  else if(t.hasAttribute("data-ax-tdel")){cfg().tiers.splice(+t.getAttribute("data-ax-tdel"),1);bqSave();tierRows();calc();note("ax_ns","")}
   else if(t.id==="ax_tdef"){
     confirmD("Valeurs d’origine","Rétablir les tranches de frais et la TTF d’origine (500–1 000 € : 1,90 € · 1 000–2 000 € : 2,90 € · 2 000–4 000 € : 3,80 € · TTF 0,40 %) ?","Remplacer",false).then(function(ok){
-      if(!ok)return;S.actions.cfg=null;cfg();save();tierRows();calc();note("ax_ns","")
+      if(!ok)return;var ca2=curAcc(),rr=cfg().rec;if(ca2){ca2.bf=defBf();ca2.bf.rec=rr}bqSave();fillSet();calc();note("ax_ns","")
     });
   }
   else if(t.id==="ax_save"){saveOp()}
@@ -2923,16 +3062,16 @@ document.addEventListener("click",function(e){
       else{toast("Annulation impossible : le solde restant a déjà été modifié ou vendu.");return}
     }
     var tmp=l2.sale;l2.sale=null;l2.qo=undefined;
-    save();hist();toast("Vente annulée",sn5);
+    bqSave();hist();toast("Vente annulée",sn5);
   }
   else if(t.hasAttribute("data-ax-del")){
-    var sn2=snap(),id2=t.getAttribute("data-ax-del");AX().lots=AX().lots.filter(function(x){return x.id!==id2});save();hist();
+    var sn2=snap(),id2=t.getAttribute("data-ax-del");AX().lots=AX().lots.filter(function(x){return x.id!==id2});bqSave();hist();
     toast("Ligne supprimée",sn2);
   }
   else if(t.id==="ax_clear"){
-    if(!AX().lots.length)return;
-    confirmD("Tout effacer","Effacer toutes les opérations enregistrées dans l’onglet Bourse ?","Effacer").then(function(ok){
-      if(!ok)return;var sn3=snap();AX().lots=[];save();hist();toast("Opérations effacées",sn3);
+    var ca=curAcc();if(!ca||!myLots().length)return;
+    confirmD("Tout effacer","Effacer toutes les opérations du compte « "+esc(ca.name)+" » ? Les mouvements correspondants disparaissent aussi de son registre.","Effacer").then(function(ok){
+      if(!ok)return;var sn3=snap();AX().lots=AX().lots.filter(function(l){return l.acc!==ca.id});bqSave();hist();toast("Opérations effacées",sn3);
     });
   }
 });
@@ -2975,7 +3114,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const dot=id=>id&&catOf(id)?`<i class="cd" style="background:${esc(catCol(catOf(id)))}"></i>`:'';
 const subEx=(cid,sid)=>{if(!sid)return false;const c=catOf(cid),s=c&&c.subs.find(x=>x.id===sid);return !!s&&EXCL.test(nrm(s.name))};
-const isEx=t=>!!t.xf||subEx(t.cat,t.sub);
+const isEx=t=>!!t.xf||!!t.bq||subEx(t.cat,t.sub);
 const keyEx=k=>{const p=k.split(':');return subEx(p[0],p[1])};
 const kd=t=>(t.cat&&kindOf(t.cat))||(t.v>0?'rev':'dep');
 const liveAcc=()=>S.acc.filter(a=>!a.arch),liveIds=()=>new Set(liveAcc().map(a=>a.id));
