@@ -944,6 +944,8 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 @media (max-width:1100px){#acw .axtwo{grid-template-columns:1fr}}
 #acw .axtot{padding-left:16px}
 #acw .axres .axhero{justify-content:flex-start;gap:14px}#acw .axres .axhero .axpl{margin-left:6px}
+#acw .axres .axhero{justify-content:center}
+#acw .axttf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut,#5d6f6d)}#acw .axttf b{font-size:13px;color:#8a5a00;background:#fdecc8;border-radius:99px;padding:1px 10px;margin:0!important;font-weight:700}#acw .axttf b.zr{background:#e6ecea;color:#5d6f6d}
 </style>
 </head>
 <body>
@@ -1137,7 +1139,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v123'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v125'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2853,7 +2855,7 @@ function html(){
   +'<label class="axf" style="width:120px"><span>Prix de vente (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf" style="flex:1"><span id="ax_lp">Hausse</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div></div>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label>'
-  +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(déduite à la vente)</span></label></div></div>'
+  +'<div class="axck"><div class="axttf"><span>Coût de la TTF</span><b id="ax_ttv">–</b></div><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF</label><input type="checkbox" id="ax_mj" hidden></div></div>'
   +'<div class="axlot"><div class="axlg" id="ax_lg"></div></div>'
   +'</section>'
   +'<section class="panel axres idle" id="ax_resp"><h3>Résultat de la vente</h3>'
@@ -2949,7 +2951,7 @@ function calcSim(){
   var l=lotOf(),ch=$("ax_chip"),R=["ax_net","ax_g","ax_tx","ax_be","ax_jr"];
   if(!l){
     SIM=null;setIdle(true);ch.textContent="";
-    ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;
+    ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_ttv").textContent="–";
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
     $("ax_lg").innerHTML='<p class="axlh">👆 Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';SDT="";NV="";NE="";sfh();return}
@@ -2959,9 +2961,12 @@ function calcSim(){
   $("ax_lg").innerHTML=li("Acheté le",fd(l.d))+li("Prix d’achat",eur(l.pa))+li("Prix de revient",eur(l.pru0))+li("Détenu depuis",dTo(l.d,today())+" j")+li("Nombre détenu",l.q)+li("Coût total",eur(l.pru0*l.q));
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
+  $("ax_mj").checked=okd&&d===l.d;
   var ok=q>0&&q<=l.q&&pv>0&&okd;
+  if(!ok)$("ax_ttv").textContent="–";
   if(ok){
     var r=sim1(l,q,pv,noT()),c=cl(r.g),be=beOf(l,q,d);
+    $("ax_ttv").textContent=eur(r.tf)+(noT()?($("ax_mj").checked?" · sortie le jour même":" · non soumise"):"");$("ax_ttv").className=noT()?"zr":"";
     $("ax_net").textContent=eur(r.net);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
     $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
     $("ax_jr").textContent=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5))+" j";
@@ -3294,7 +3299,6 @@ document.addEventListener("change",function(e){
   if(!inAct(e))return;
   var t=e.target;
   if(t.id==="ax_sort"){SORT=t.value;hist()}
-  else if(t.id==="ax_mj"){var l3=lotOf();if(l3){if(t.checked)$("ax_sd").value=l3.d;calcSim()}}
   else if(t.id==="ax_tt")calcSim();
   else if(t.id==="ax_acc"){AX().cur=t.value;SIM=null;paint();bqSave()}
   else if(t.id==="ax_mode"){cfg().mode=t.value;bqSave();fillSet();calc()}
