@@ -1163,7 +1163,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v139'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v140'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2983,7 +2983,7 @@ function calcSim(){
   setIdle(false);
   ch.textContent=l.nm+" · "+l.q+" action(s) · revient "+eur(l.pru0);ch.title=l.nm+" · achat du "+fd(l.d);
   var li=function(k,v){return"<div><small>"+k+"</small><b>"+v+"</b></div>"};
-  $("ax_lg").innerHTML=li("Acheté le",fd(l.d))+li("Prix d’achat",eur(l.pa))+li("Prix de revient",eur(l.pru0))+li("Détenu depuis",dTo(l.d,today())+" j")+li("Nombre détenu",l.q)+li("Coût total",eur(l.pru0*l.q));
+  $("ax_lg").innerHTML=li("Acheté le",fd(l.d))+li("Prix d’achat",eur(l.pa))+li("Prix de revient",eur(l.pru0))+li("Détenu depuis",durj(dTo(l.d,today()),1))+li("Nombre détenu",l.q)+li("Coût total",eur(l.pru0*l.q));
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
   $("ax_mj").checked=okd&&d===l.d;
@@ -2994,7 +2994,7 @@ function calcSim(){
     $("ax_ttv").textContent=eur(r.tf)+(noT()?($("ax_mj").checked?" · sortie le jour même":" · non soumise"):"");$("ax_ttv").className=noT()?"zr":"";
     $("ax_net").textContent=eur(r.net);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
     $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
-    $("ax_jr").textContent=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5))+" j";
+    $("ax_jr").textContent=durj(Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5)),1);
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb axpl "+c;
     SDT=eur(r.vb)+" − frais "+eur(r.fv)+" − TTF "+eur(r.tf)+" · prix de revient "+eur(r.cost)+(noT()?" · sans TTF ("+($("ax_mj").checked?"sortie le jour même":"action non soumise")+")":"");
     note("ax_nv",msg(r.vb));
@@ -3166,6 +3166,7 @@ function nmList(){
   P.then(function(v){document.removeEventListener("click",click,true);document.removeEventListener("keydown",key,true);
     if(v){AX().names=v;bqSave();var dl=$("ax_nml");if(dl)dl.dataset.n="";calcBuy();toast("Liste mise à jour")}});
 }
+function durj(n,cap){return n===0?(cap?"Intraday":"intraday"):n+" j"}
 function hist(){
   xfList();
   kpi();if(SIM&&!lotOf())calcSim();
@@ -3196,8 +3197,8 @@ function hist(){
   var td=isoOf(Date.now()),rg=0,rc=0;
   var rows=L.map(function(x){
     var l=x.l,s=l.sale,k=s&&cum[l.id],st,cls;
-    if(s){rg+=s.g;rc+=s.cost;var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+dys(l)+" j";cls="c1"}
-    else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+dTo(l.d,td)+" j";cls="c3"}
+    if(s){rg+=s.g;rc+=s.cost;var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+durj(dys(l));cls="c1"}
+    else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+durj(dTo(l.d,td));cls="c3"}
     var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm"><span>'+esc(l.nm)+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
       +'<td class="r">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
