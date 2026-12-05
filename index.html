@@ -1142,6 +1142,24 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axmt td.axl2,#acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,#2a4f8f 38%,var(--line))}
 #acw .axmt td.axl3,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,#3d3d7a 38%,var(--line))}
 #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
+
+/* v166 : couleurs du tableau des opérations selon le thème (Origine / Menthe / Océan) */
+html{--tga:#1d6f69;--tgv:#27688c;--tgr:#2f4a7a}
+html[data-t="M"]{--tga:#0e6b55;--tgv:#12818a;--tgr:#2e5f94}
+html[data-t="O"]{--tga:#0b3a6b;--tgv:#2b8fd6;--tgr:#d9742c}
+html #acw .axmt .axga,html #acw .axmt thead .axgr th.axga{background:var(--tga)!important}
+html #acw .axmt .axgv{background:var(--tgv)!important}
+html #acw .axmt .axgr3{background:var(--tgr)!important}
+html #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 14%,var(--panel))!important;color:color-mix(in srgb,var(--tga) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
+html #acw .axmt td.axl2,html #acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,var(--tgv) 45%,var(--line))!important}
+html #acw .axmt td.axl3,html #acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,var(--tgr) 45%,var(--line))!important}
+html #acw .axmt td.axl3{background:color-mix(in srgb,var(--tgr) 5%,transparent)!important}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
+@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
 </style>
 </head>
 <body>
@@ -1335,7 +1353,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v165'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v166'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
