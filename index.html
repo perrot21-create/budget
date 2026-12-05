@@ -871,6 +871,10 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axtwo>section{height:274px}#acw .axft .btn{white-space:nowrap}
 #acw .axtb{display:flex;gap:8px;align-items:center}#acw .axxh{margin:16px 0 8px;font-size:14px}#acw .axxt td.axxm{color:var(--accent);font-weight:600}#acw .axxt th{background:var(--accent);color:#fff}
 #acw .axat td.act{text-align:right}#acw .axat .axbt td{background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-weight:700;border-top:2px solid var(--line)}#acw #ax_arb{margin-left:auto}#acw #ax_av{margin-top:16px}
+#acw #ax_kpi .axb:first-child{position:relative}#acw .axinfo{position:absolute;right:8px;top:6px;border:0;background:transparent;color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;padding:2px 4px}#acw .axinfo:hover{text-decoration:underline}.axxw{max-height:46vh;overflow:auto}
+#acw .axxt td.act button,.axxw td.act button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:6px;width:24px;height:24px;margin-left:3px;cursor:pointer}
+.axxw{min-width:480px}.axxw table{width:100%;border-collapse:collapse;font-size:12.5px}.axxw th{background:var(--accent);color:#fff;padding:6px 8px;text-align:left;font-size:11px}.axxw td{padding:6px 8px;border-bottom:1px solid var(--line)}.axxw .r{text-align:right}.axxw td.act{white-space:nowrap;text-align:right}
+.modal:has(.axxw){width:min(640px,94vw);max-width:none}.axxw{min-width:0}
 </style>
 </head>
 <body>
@@ -1064,7 +1068,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v113'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v114'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2903,36 +2907,48 @@ function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function dys(l){return Math.max(0,Math.round((Date.parse(l.sale.d)-Date.parse(l.d))/864e5))}
 function sg(n){return(n>0?"+":"")+eur(n)}
 function dTo(a,b){return Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5))}
+function xAct(k){return'<button type="button" data-ax-xed="'+k+'" aria-label="Modifier le virement" title="Modifier">✎</button><button type="button" data-ax-xdup="'+k+'" aria-label="Dupliquer le virement" title="Dupliquer">⧉</button><button type="button" data-ax-xdel="'+k+'" aria-label="Supprimer le virement" title="Supprimer">✕</button>'}
+function xfWin(){
+  var a=curAcc();if(!a)return;
+  var L=S.tx.filter(function(x){return x.acc===a.id&&x.xf}).sort(function(x,y){return y.date<x.date?-1:y.date>x.date?1:0}),tin=0,tout=0;
+  var rows=L.map(function(x){var pr=S.tx.filter(function(y){return y.xf===x.xf&&y!==x})[0],o=pr&&S.acc.filter(function(z){return z.id===pr.acc})[0];if(x.v>0)tin+=x.v;else tout-=x.v;
+    return'<tr><td>'+fd(x.date)+'</td><td>⇄ '+(x.v<0?'Retrait vers ':'Versement depuis ')+esc(o?o.name:"?")+(x.note?' <span class="hint">· '+esc(x.note)+'</span>':'')+'</td><td class="r"><b class="'+(x.v<0?"neg":"pos")+'">'+sg(x.v)+'</b></td><td class="act">'+xAct(x.xf)+'</td></tr>'}).join("");
+  dlg("Virements · "+a.name,L.length?'<div class="sv-tw axxw"><table class="axmt axat" style="width:100%"><thead><tr><th>Date</th><th>Mouvement</th><th class="r">Montant</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint" style="margin:0">Total versé : <b class="pos">'+eur(tin)+'</b> · Total retiré : <b class="neg">'+eur(tout)+'</b></p>':'<p class="hint" style="margin:0">Aucun virement entre ce compte-titres et vos autres comptes.</p>',{ok:"Nouveau virement"}).then(function(r){if(r)xfDlg()});
+}
 function xfList(){
   var a=curAcc(),box=$("ax_xf");if(!box)return;
   var L=a?S.tx.filter(function(t){return t.acc===a.id&&t.xf}).sort(function(x,y){return y.date<x.date?-1:y.date>x.date?1:0}):[];
   if(!L.length){box.innerHTML="";return}
   box.innerHTML='<h3 class="axxh">Virements du compte</h3><div class="sv-tw"><table class="axmt axxt" aria-label="Virements"><thead><tr><th>Date</th><th>Mouvement</th><th>Note</th><th class="r">Montant</th><th></th></tr></thead><tbody>'+L.map(function(t){
     var pr=S.tx.filter(function(y){return y.xf===t.xf&&y!==t})[0],o=pr&&S.acc.filter(function(z){return z.id===pr.acc})[0],nm=o?o.name:"?";
-    return'<tr><td>'+fd(t.date)+'</td><td class="axxm">⇄ '+(t.v<0?'Retrait vers ':'Versement depuis ')+esc(nm)+'</td><td>'+esc(t.note||"")+'</td><td class="r"><b class="'+(t.v<0?'neg':'pos')+'">'+sg(t.v)+'</b></td><td class="act"><button type="button" data-ax-xdel="'+t.xf+'" aria-label="Supprimer le virement" title="Supprimer le virement">✕</button></td></tr>'
+    return'<tr><td>'+fd(t.date)+'</td><td class="axxm">⇄ '+(t.v<0?'Retrait vers ':'Versement depuis ')+esc(nm)+'</td><td>'+esc(t.note||"")+'</td><td class="r"><b class="'+(t.v<0?'neg':'pos')+'">'+sg(t.v)+'</b></td><td class="act">'+xAct(t.xf)+'</td></tr>'
   }).join("")+'</tbody></table></div>';
 }
-async function xfDlg(){
+async function xfDlg(key,dup){
   var a=curAcc();if(!a)return;
+  var lg=key?S.tx.filter(function(x){return x.xf===key&&x.acc===a.id})[0]:null,pe=lg?S.tx.filter(function(x){return x.xf===key&&x!==lg})[0]:null;if(key&&(!lg||!pe)){toast("Virement introuvable.");return}
+  var edit=!!lg&&!dup,avail=solde(a)-(edit?lg.v:0);
   var others=S.acc.filter(function(x){return x.id!==a.id&&!x.arch});
   if(!others.length){toast("Créez d’abord un autre compte pour faire un virement.");return}
-  var r=await dlg("Virement depuis / vers "+a.name,
-   '<label>Sens<select id="xs"><option value="in">Versement (vers '+esc(a.name)+')</option><option value="out">Retrait (depuis '+esc(a.name)+')</option></select></label>'
-   +'<label>Autre compte<select id="xo">'+others.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join("")+'</select></label>'
-   +'<label>Date<input type="date" id="xd" value="'+today()+'"></label>'
-   +'<label>Montant (€)<input id="xa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
-   +'<label>Note<input id="xn" autocomplete="off" placeholder="Ex. Versement PEA"></label>'
+  var r=await dlg((edit?"Modifier le virement · ":dup?"Dupliquer le virement · ":"Virement depuis / vers ")+a.name,
+   '<label>Sens<select id="xs"><option value="in"'+(lg&&lg.v>0||!lg?' selected':'')+'>Versement (vers '+esc(a.name)+')</option><option value="out"'+(lg&&lg.v<0?' selected':'')+'>Retrait (depuis '+esc(a.name)+')</option></select></label>'
+   +'<label>Autre compte<select id="xo">'+others.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join("").replace('value="'+(pe?pe.acc:'')+'"','value="'+(pe?pe.acc:'')+'" selected')+'</select></label>'
+   +'<label>Date<input type="date" id="xd" value="'+(lg&&!dup?lg.date:today())+'"></label>'
+   +'<label>Montant (€)<input id="xa" inputmode="decimal" autocomplete="off" placeholder="0,00" value="'+(lg?String(Math.abs(lg.v)).replace('.',','):'')+'"></label>'
+   +'<label>Note<input id="xn" autocomplete="off" placeholder="Ex. Versement PEA" value="'+esc(lg?lg.note||'':'')+'"></label>'
    +'<p class="hint" id="xh" style="margin:0">Solde du compte-titres : '+eur(solde(a))+'</p>',
-   {ok:"Enregistrer le virement",get:function(o){
+   {ok:edit?"Enregistrer":"Enregistrer le virement",get:function(o){
      var am=Math.abs(parse(o.querySelector("#xa").value)),d=o.querySelector("#xd").value,dir=o.querySelector("#xs").value;
      if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){o.querySelector("#xd").focus();return false}
      if(!(am>0)){o.querySelector("#xa").focus();toast("Saisissez un montant supérieur à 0.");return false}
-     if(dir==="out"&&am>solde(a)+0.005){o.querySelector("#xa").focus();toast("Retrait refusé : il dépasse le solde disponible ("+eur(solde(a))+").");return false}
+     if(dir==="out"&&am>avail+0.005){o.querySelector("#xa").focus();toast("Retrait refusé : il dépasse le solde disponible ("+eur(avail)+").");return false}
      return{dir:dir,o:o.querySelector("#xo").value,d:d,am:am,n:o.querySelector("#xn").value.trim()}}});
   if(!r)return;
-  var sn=snap(),x=uid(),b={date:r.d,tier:"",cat:"",sub:"",pay:"Virement",chq:"",note:r.n,xf:x};
+  var sn=snap();
+  if(edit){lg.date=pe.date=r.d;lg.note=pe.note=r.n;lg.v=r.dir==="out"?-r.am:r.am;pe.v=-lg.v;pe.acc=r.o;bqSave();paint();updNb();toast("Virement modifié",sn);return}
+  var x=uid(),b={date:r.d,tier:"",cat:"",sub:"",pay:"Virement",chq:"",note:r.n,xf:x};
   S.tx.push({id:uid(),acc:a.id,v:r.dir==="out"?-r.am:r.am,p:false,...b},{id:uid(),acc:r.o,v:r.dir==="out"?r.am:-r.am,p:false,...b});
-  bqSave();paint();updNb();toast(r.dir==="out"?"Retrait enregistré":"Versement enregistré",sn);
+  bqSave();paint();updNb();toast(dup?"Virement dupliqué":r.dir==="out"?"Retrait enregistré":"Versement enregistré",sn);
 }
 
 /* ===== Archives protégées par code ===== */
@@ -3109,7 +3125,7 @@ function kpi(){
   var L=myLots(),hold=0,gain=0;L.forEach(function(l){if(!l.sale)hold+=l.pru0*l.q;else gain+=l.sale.g});
   var fr=-S.tx.filter(function(x){return x.acc===a.id&&x.bq&&x.bq.charAt(0)==="f"}).reduce(function(s,x){return s+x.v},0),so=solde(a);
   var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
-  $("ax_kpi").innerHTML=tile("Solde du compte",eur(so),so<0?"neg":"").replace("<div class=\"axb","<div title=\"Clic droit : voir les virements\" class=\"axb")+tile("Actions en portefeuille (prix de revient)",eur(hold))+tile("Gain réalisé",sg(gain),cl(gain))+tile("Frais de tenue payés",eur(fr));
+  $("ax_kpi").innerHTML=tile("Solde du compte",eur(so),so<0?"neg":"").replace("</div>","<button type=\"button\" class=\"axinfo\" data-ax-xinfo title=\"Voir les virements (ou clic droit sur le solde)\" aria-label=\"Voir les virements\">ⓘ Virements</button></div>")+tile("Actions en portefeuille (prix de revient)",eur(hold))+tile("Gain réalisé",sg(gain),cl(gain))+tile("Frais de tenue payés",eur(fr));
 }
 function paint(){
   var L=accs(),has=!!L.length,a=curAcc();
@@ -3230,7 +3246,6 @@ document.addEventListener("click",function(e){
   else if(t.hasAttribute("data-ax-filt")){FILT=t.getAttribute("data-ax-filt");hist()}
   else if(t.id==="ax_mnb"){var mp=$("ax_mnp");mp.hidden=!mp.hidden}
   else if(t.id==="ax_xfb"){xfDlg()}
-  else if(t.hasAttribute("data-ax-xdel")){var xk=t.getAttribute("data-ax-xdel"),sn6=snap();S.tx=S.tx.filter(function(y){return y.xf!==xk});bqSave();paint();updNb();toast("Virement supprimé",sn6)}
   else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
   else if(t.id==="ax_acce"){var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
@@ -3270,12 +3285,18 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("contextmenu",function(e){
   var t=e.target.closest&&e.target.closest("#ax_kpi .axb:first-child");if(!t)return;
-  var a=curAcc();if(!a)return;e.preventDefault();
-  var L=S.tx.filter(function(x){return x.acc===a.id&&x.xf}).sort(function(x,y){return y.date<x.date?-1:y.date>x.date?1:0}),tin=0,tout=0;
-  var rows=L.map(function(x){var pr=S.tx.filter(function(y){return y.xf===x.xf&&y!==x})[0],o=pr&&S.acc.filter(function(z){return z.id===pr.acc})[0];if(x.v>0)tin+=x.v;else tout-=x.v;
-    return'<tr><td>'+fd(x.date)+'</td><td>⇄ '+(x.v<0?'Retrait vers ':'Versement depuis ')+esc(o?o.name:"?")+'</td><td class="r"><b class="'+(x.v<0?"neg":"pos")+'">'+sg(x.v)+'</b></td></tr>'}).join("");
-  dlg("Virements · "+a.name,L.length?'<div class="sv-tw"><table class="axmt axat" style="width:100%"><thead><tr><th>Date</th><th>Mouvement</th><th class="r">Montant</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint" style="margin:0">Total versé : <b class="pos">'+eur(tin)+'</b> · Total retiré : <b class="neg">'+eur(tout)+'</b></p>':'<p class="hint" style="margin:0">Aucun virement entre ce compte-titres et vos autres comptes.</p>',{ok:"Fermer"});
+  e.preventDefault();xfWin();
 });
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-ax-xed],[data-ax-xdup],[data-ax-xdel],[data-ax-xinfo]");if(!t)return;
+  var ov=t.closest(".ov.show"),run=function(){
+    if(t.hasAttribute("data-ax-xinfo")){xfWin();return}
+    var k=t.getAttribute("data-ax-xed")||t.getAttribute("data-ax-xdup")||t.getAttribute("data-ax-xdel");
+    if(t.hasAttribute("data-ax-xed"))xfDlg(k,false);else if(t.hasAttribute("data-ax-xdup"))xfDlg(k,true);
+    else{var sn6=snap();S.tx=S.tx.filter(function(y){return y.xf!==k});bqSave();paint();updNb();toast("Virement supprimé",sn6)}
+  };
+  if(ov){var c=ov.querySelector("[data-c]");if(c)c.click();setTimeout(run,60)}else run();
+},true);
 document.addEventListener("click",function(e){var m=$("ax_mnp");if(m&&!m.hidden&&!(e.target.closest&&e.target.closest(".axmn")))m.hidden=true});
 return{draw:render};
 })();
