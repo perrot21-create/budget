@@ -1108,7 +1108,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axcpop{position:absolute;right:8px;top:32px;width:min(240px,86%);z-index:40;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(30,50,80,.22);padding:9px 12px;font-size:13px;line-height:1.4;font-weight:400}
 
 /* v155 : deux premières cartes plus larges, trois suivantes plus étroites, dernière inchangée */
-@media (min-width:1101px){#acw #ax_kpi.axkg{grid-template-columns:minmax(var(--axm1,0px),1.12fr) minmax(var(--axm2,0px),1.12fr) minmax(var(--axm3,0px),.92fr) minmax(var(--axm4,0px),.92fr) minmax(var(--axm5,0px),.92fr) minmax(0,1fr)}}
+@media (min-width:1101px){#acw #ax_kpi.axkg{grid-template-columns:minmax(var(--axm1,0px),1.02fr) minmax(var(--axm2,0px),1.02fr) minmax(var(--axm3,0px),.92fr) minmax(var(--axm4,0px),.92fr) minmax(var(--axm5,0px),.92fr) minmax(0,1.2fr)}}
 
 /* v156 : Meilleure / Pire cliquables */
 #acw #ax_kpi .axc2>div[data-top]{cursor:pointer;border-radius:8px;transition:background .12s}#acw #ax_kpi .axc2>div[data-top]:hover,#acw #ax_kpi .axc2>div[data-top]:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:none}
@@ -1118,7 +1118,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 @media (min-width:1101px){#acw #ax_kpi .axck{min-height:84px;padding:7px 14px 5px}#acw #ax_kpi .axcv{margin:4px 0 3px}#acw #ax_kpi .axcrow .axcv{margin:4px 0 2px}#acw #ax_kpi .axcs{margin-top:2px}#acw #ax_kpi .axcbar{margin:4px 0 3px}}
 
 /* v160 : flèche hausse / baisse du compte (carte Capital total) */
-#acw #ax_kpi .axcar{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;margin:-9px 0 -9px auto;flex:none}
+#acw #ax_kpi .axcar{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;align-self:flex-start;margin:4px 0 -20px auto;flex:none}
 #acw #ax_kpi .axcar svg{width:28px;height:28px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #acw #ax_kpi .axcar.up{background:#dff3e8}#acw #ax_kpi .axcar.up svg{stroke:#1f9a5a}
 #acw #ax_kpi .axcar.dn{background:#fbe0df}#acw #ax_kpi .axcar.dn svg{stroke:#d23f3c}
@@ -1315,7 +1315,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v160'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v161'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
