@@ -978,6 +978,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres4 .axb.axsrdt{border-color:#3d3d7a!important;box-shadow:0 0 0 2px #dfe3f7!important}
 @media (min-width:1351px){#acw.axcto .axtwo>section{height:372px}}@media (min-width:1101px) and (max-width:1350px){#acw.axcto .axtwo>section:not(.axres){height:372px}}
 #acw .axdisc{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}#acw .axdisc b{color:var(--text)}
+.acxh{display:flex;justify-content:flex-end;margin:-4px 0 2px}.acxadd{background:none;border:0;padding:2px 4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;border-radius:6px}.acxadd:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1171,7 +1172,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v143'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v144'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1605,7 +1606,7 @@ function drawAcc(){
     $('#nacc').onclick=()=>accDlg();return;
   }
   v.innerHTML=`<div class="page">
-  <div class="panel"><div class="acs" id="chips"></div></div>
+  <div class="panel"><div class="acxh"><button type="button" class="acxadd" id="nacc2" title="Ajouter ou créer un compte">＋ Compte</button></div><div class="acs" id="chips"></div></div>
   <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint" title="Entrée : enregistrer · Échap : annuler · N : nouvelle opération" tabindex="0">?</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
    <div id="fbody"><form id="of" class="af" novalidate>
     
@@ -1625,11 +1626,11 @@ function drawAcc(){
    <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
    <div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
+  $('#nacc2').onclick=()=>accDlg();
   $('#chips').onclick=e=>{
     if(LPD){LPD=false;return}
     const rb=e.target.closest('[data-rec]');if(rb){const ca=rb.closest('.ac'),a0=accOf(ca&&ca.dataset.acc||A.acc);if(a0)recDlg(a0);return}
     const b=e.target.closest('button');if(!b)return;
-    if(b.id==='nacc2')return accDlg();
     if(b.id==='narch'){A.showArch=!A.showArch;if(!A.showArch&&accOf(A.acc)&&accOf(A.acc).arch)A.acc='';drawChips();drawBal();drawOps();return}
     const ba=b.dataset.acc&&accOf(b.dataset.acc);if(ba&&ba.bourse){if(!S.actions)S.actions={hist:[],last:null,cfg:null};S.actions.cur=ba.id;save();go('bourse');return}
     A.acc=b.dataset.acc||'';if(!A.edit&&A.acc)$('#oacc').value=A.acc;
@@ -1720,7 +1721,6 @@ function drawChips(){
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
   $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+(visAcc().length?'<span class="acsep" aria-hidden="true"></span>':'')+
     (()=>{const cd=a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),a.arch?' arch':'',a),V=visAcc(),n1=V.filter(a=>!a.ep&&!a.bourse),nb=V.filter(a=>!a.ep&&a.bourse),n2=V.filter(a=>a.ep),sp='<span class="acsep" aria-hidden="true"></span>';return n1.map(cd).join('')+(nb.length?(n1.length?sp:'')+nb.map(cd).join(''):'')+(n2.length?(n1.length||nb.length?sp:'')+n2.map(cd).join(''):'')})()+
-    `<button class="ac add" id="nacc2">＋ Compte</button>`+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 }
 function drawBal(){return;
