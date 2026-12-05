@@ -820,6 +820,7 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw .axres5 .axb{margin:0}
 #acw .axlt tr.axsel td{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
 @media (max-width:900px){#acw .axg6,#acw .axg4{grid-template-columns:1fr 1fr}#acw .axres5{grid-template-columns:1fr 1fr}#acw .axd3{grid-template-columns:1fr 1fr}}
+#acw .axck{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 2px}#acw .axck label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}#acw .axck input{width:auto}
 </style>
 </head>
 <body>
@@ -1012,7 +1013,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v102'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v103'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2666,6 +2667,7 @@ function html(){
   +'<label class="axf"><span>Prix de vente unitaire (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf"><span id="ax_lp">Hausse sur le prix d’achat</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
   +'<label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
+  +'<div class="axck"><label><input type="checkbox" id="ax_mj"> Sorti le même jour <span class="hint">(pas de TTF)</span></label><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF <span class="hint">(coût de revient avec TTF si la sortie n’est pas le jour même)</span></label></div>'
   +'<div class="axres5" role="group" aria-label="Résultat de la simulation">'
   +'<div class="axb"><small>Total − frais</small><strong id="ax_net">–</strong></div>'
   +'<div class="axb" id="ax_bg"><small>Gain ou perte</small><strong id="ax_g">–</strong></div>'
@@ -2694,14 +2696,15 @@ function simVals(l){
   if(d<l.d)return{err:"La vente ne peut pas précéder l’achat (le "+fd(l.d)+")."};
   if(!(q>0)||q>l.q)return{err:"Le nombre vendu doit être compris entre 0 et "+l.q+"."};
   if(!(p>0))return{err:"Indiquez le prix de vente unitaire."};
-  return{d:d,q:q,pv:p}
+  return{d:d,q:q,pv:p,nt:noT()}
 }
+function noT(){return $("ax_mj").checked||!$("ax_tt").checked}
 function sim1(l,q,pv,d){
-  var pru=d===l.d?l.pru0:l.pru,vb=q*pv,fv=fee(vb)||0,net=vb-fv,cost=pru*q,g=net-cost;
+  var pru=noT()?l.pru0:l.pru,vb=q*pv,fv=fee(vb)||0,net=vb-fv,cost=pru*q,g=net-cost;
   return{pru:pru,vb:vb,fv:fv,net:net,cost:cost,g:g,taux:cost?g/cost*100:0}
 }
 function beOf(l,q,d){
-  var c=cfg(),cost=(d===l.d?l.pru0:l.pru)*q,be=null,cand=[0];
+  var c=cfg(),cost=(noT()?l.pru0:l.pru)*q,be=null,cand=[0];
   c.tiers.forEach(function(x){if(cand.indexOf(x.fee)<0)cand.push(x.fee)});
   cand.forEach(function(fx){var p=(cost+fx)/q,m=p*q,fm=fee(m,c),ok=fx===0?(fm===null||fm===0):fm===fx;if(ok&&(be===null||p<be))be=p});
   return be
@@ -2748,7 +2751,7 @@ function calcSim(){
     $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
     $("ax_jr").textContent=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5))+" j";
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb "+c;
-    $("ax_sdt").textContent="Total brut "+eur(r.vb)+" − frais de revente "+eur(r.fv)+" = "+eur(r.net)+" · prix de revient "+eur(r.cost)+(d===l.d?" (sans TTF : vente le jour même)":"");
+    $("ax_sdt").textContent="Total brut "+eur(r.vb)+" − frais de revente "+eur(r.fv)+" = "+eur(r.net)+" · prix de revient "+eur(r.cost)+(noT()?" (sans TTF : "+($("ax_mj").checked?"sortie le jour même":"action non soumise à la TTF")+")":" (TTF incluse)");
     note("ax_nv",msg(r.vb));
   }else{
     ["ax_net","ax_g","ax_tx","ax_be","ax_jr"].forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb";$("ax_sdt").textContent="";note("ax_nv","");
@@ -2764,7 +2767,7 @@ function calc(){calcBuy();calcSim()}
 function setPct(p){var l=lotOf();if(!l)return;PCT=p;MAN=false;$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
 function startSim(id){
   var l=AX().lots.filter(function(x){return x.id===id&&!x.sale})[0];if(!l)return;
-  SIM=id;PCT=5;MAN=false;
+  SIM=id;PCT=5;MAN=false;$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_sd").disabled=false;
   $("ax_sq").value=ns(l.q);$("ax_sd").value=today();$("ax_pv").value=ns(pvOf(l.pa,PCT));
   note("ax_ne","");calcSim();hist();
   $("ax_simp").scrollIntoView({behavior:"smooth",block:"start"});
@@ -2806,7 +2809,7 @@ function hist(){
    }).join("")+'</tbody></table></div>';
 }
 function applySale(l,v){
-  var pru=v.d===l.d?l.pru0:l.pru,vb=v.q*v.pv,fv=fee(vb)||0,net=vb-fv,cost=pru*v.q,g=net-cost;
+  var pru=v.nt?l.pru0:l.pru,vb=v.q*v.pv,fv=fee(vb)||0,net=vb-fv,cost=pru*v.q,g=net-cost;
   var A=AX().lots,i=A.indexOf(l);
   if(v.q<l.q){
     l.gid=l.gid||uid();l.qo=l.qo&&l.qo>l.q?l.qo:l.q;
@@ -2880,12 +2883,15 @@ document.addEventListener("input",function(e){
   var id=e.target.id;
   if(id==="ax_q"||id==="ax_pa")calcBuy();
   else if(id==="ax_pv"){MAN=true;calcSim()}
-  else if(id==="ax_sq"||id==="ax_sd")calcSim();
+  else if(id==="ax_sq")calcSim();
+  else if(id==="ax_sd"){var l=lotOf();if(l)$("ax_mj").checked=$("ax_sd").value===l.d;calcSim()}
 });
 document.addEventListener("change",function(e){
   if(!inAct(e))return;
   var t=e.target;
   if(t.id==="ax_sort"){SORT=t.value;hist()}
+  else if(t.id==="ax_mj"){var l3=lotOf();if(l3){if(t.checked)$("ax_sd").value=l3.d;calcSim()}}
+  else if(t.id==="ax_tt")calcSim();
   else if(t.hasAttribute&&t.hasAttribute("data-ax-t"))tiersChanged();
   else if(t.id==="ax_ttf"){
     var v=parse(t.value);
