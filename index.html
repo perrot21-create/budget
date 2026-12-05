@@ -1068,7 +1068,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v114'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v115'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2522,7 +2522,7 @@ document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e
   else if(x=g('[data-pq-add]')){const v=x.dataset.pqAdd,key=v.split(':').slice(0,-1).join(':'),mode=v.split(':').pop(),gr=prGroups().find(z=>z.key===key);if(!gr)return;
     PQE=null;PQO=true;PQP={who:gr.name,k:mode==='pret'?'pret':(gr.bal<0?'rendu':'recu'),ac:'',date:today(),v:'',note:'',due:''};drawPrets();const fm=$('#pqf');fm&&(fm.scrollIntoView({block:'center'}),fm.elements.a.focus())}
   else if(x=g('[data-pq-e]')){PQE=x.dataset.pqE;PQP=null;drawPrets();const fm=$('#pqf');fm&&fm.scrollIntoView({block:'center'})}
-  else if(x=g('[data-pq-del]')){const sn=snap(),P=PR();S.prets=P;P.ops=P.ops.filter(o=>o.id!==x.dataset.pqDel);if(PQE===x.dataset.pqDel)PQE=null;save();drawPrets();toast('Opération supprimée',sn)}
+  else if(x=g('[data-pq-del]')){const did=x.dataset.pqDel;confirmD('Supprimer l’opération','Supprimer cette opération du suivi des prêts ?','Supprimer').then(ok=>{if(!ok)return;const sn=snap(),P=PR();S.prets=P;P.ops=P.ops.filter(o=>o.id!==did);if(PQE===did)PQE=null;save();drawPrets();toast('Opération supprimée',sn)})}
   else if(x=g('[data-pq-hist]')){pqFilter(x.dataset.pqHist)}
   else if(x=g('[data-pq-csv]')){pqCsv()}
   else if(x=g('[data-pq-recap]')){const gr=prGroups().find(z=>z.key===x.dataset.pqRecap);if(!gr)return;
@@ -3249,10 +3249,10 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
   else if(t.id==="ax_acce"){var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
-  else if(t.hasAttribute("data-ax-rdel")){cfg().rec.splice(+t.getAttribute("data-ax-rdel"),1);bqSave();recRows();kpi()}
+  else if(t.hasAttribute("data-ax-rdel")){var ri=+t.getAttribute("data-ax-rdel"),rf=cfg().rec[ri];confirmD("Supprimer le frais","Supprimer le frais récurrent « "+esc(rf?rf.name:"")+" » ? Les prélèvements déjà générés pour ce frais disparaissent du registre.","Supprimer").then(function(ok){if(!ok)return;cfg().rec.splice(ri,1);bqSave();recRows();kpi()})}
   else if(t.id==="ax_setb"){SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
   else if(t.id==="ax_tadd"){var T2=cfg().tiers,hi=T2.length?Math.max.apply(null,T2.map(function(x){return x.max})):0;T2.push({min:hi,max:hi+1000,fee:0,u:"e"});bqSave();tierRows();calc();note("ax_ns","")}
-  else if(t.hasAttribute("data-ax-tdel")){cfg().tiers.splice(+t.getAttribute("data-ax-tdel"),1);bqSave();tierRows();calc();note("ax_ns","")}
+  else if(t.hasAttribute("data-ax-tdel")){var ti9=+t.getAttribute("data-ax-tdel");confirmD("Supprimer la tranche","Supprimer cette tranche de frais ?","Supprimer").then(function(ok){if(!ok)return;cfg().tiers.splice(ti9,1);bqSave();tierRows();calc();note("ax_ns","")})}
   else if(t.id==="ax_tdef"){
     confirmD("Valeurs d’origine","Rétablir les tranches de frais et la TTF d’origine (500–1 000 € : 1,90 € · 1 000–2 000 € : 2,90 € · 2 000–4 000 € : 3,80 € · TTF 0,40 %) ?","Remplacer",false).then(function(ok){
       if(!ok)return;var ca2=curAcc(),rr=cfg().rec;if(ca2){ca2.bf=defBf();ca2.bf.rec=rr}bqSave();fillSet();calc();note("ax_ns","")
@@ -3270,8 +3270,9 @@ document.addEventListener("click",function(e){
     bqSave();hist();toast("Vente annulée",sn5);
   }
   else if(t.hasAttribute("data-ax-del")){
-    var sn2=snap(),id2=t.getAttribute("data-ax-del");AX().lots=AX().lots.filter(function(x){return x.id!==id2});bqSave();hist();
-    toast("Ligne supprimée",sn2);
+    var id2=t.getAttribute("data-ax-del"),l9=AX().lots.filter(function(x){return x.id===id2})[0];if(!l9)return;
+    confirmD("Supprimer la ligne","Supprimer la ligne « "+esc(l9.nm)+" » du "+fd(l9.d)+" ? Les mouvements correspondants disparaissent aussi du registre du compte.","Supprimer").then(function(ok){
+      if(!ok)return;var sn2=snap();AX().lots=AX().lots.filter(function(x){return x.id!==id2});bqSave();hist();toast("Ligne supprimée",sn2)});
   }
   else if(t.id==="ax_arch"){archiveFlow()}
   else if(t.id==="ax_arb"){if(ARCV){ARCV=false;archView()}else unlock().then(function(ok){if(ok){ARCV=true;archView();var b=$("ax_av");b&&b.scrollIntoView({block:"nearest"})}})}
@@ -3293,7 +3294,7 @@ document.addEventListener("click",function(e){
     if(t.hasAttribute("data-ax-xinfo")){xfWin();return}
     var k=t.getAttribute("data-ax-xed")||t.getAttribute("data-ax-xdup")||t.getAttribute("data-ax-xdel");
     if(t.hasAttribute("data-ax-xed"))xfDlg(k,false);else if(t.hasAttribute("data-ax-xdup"))xfDlg(k,true);
-    else{var sn6=snap();S.tx=S.tx.filter(function(y){return y.xf!==k});bqSave();paint();updNb();toast("Virement supprimé",sn6)}
+    else{confirmD("Supprimer le virement","Supprimer ce virement ? Les deux écritures liées (de chaque compte) seront supprimées.","Supprimer").then(function(ok){if(!ok)return;var sn6=snap();S.tx=S.tx.filter(function(y){return y.xf!==k});bqSave();paint();updNb();toast("Virement supprimé",sn6)})}
   };
   if(ov){var c=ov.querySelector("[data-c]");if(c)c.click();setTimeout(run,60)}else run();
 },true);
