@@ -1122,6 +1122,14 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 #acw #ax_kpi .axcar svg{width:28px;height:28px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #acw #ax_kpi .axcar.up{background:#dff3e8}#acw #ax_kpi .axcar.up svg{stroke:#1f9a5a}
 #acw #ax_kpi .axcar.dn{background:#fbe0df}#acw #ax_kpi .axcar.dn svg{stroke:#d23f3c}
+
+/* v162 : boutons ↺ et ✕ du tableau, contour fin et espacés */
+#acw .axmt td.act{white-space:nowrap;text-align:right}
+#acw .axmt td.act button{width:28px;height:28px;padding:0;margin:0 0 0 6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:8px;background:var(--panel);color:#4a6f6a;cursor:pointer;vertical-align:middle;transition:background .12s,border-color .12s}
+#acw .axmt td.act button:first-child{margin-left:0}
+#acw .axmt td.act button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#acw .axmt td.act button:hover,#acw .axmt td.act button:focus-visible{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);outline:none}
+#acw .axmt td.act button[data-ax-del]:hover,#acw .axmt td.act button[data-ax-del]:focus-visible{background:color-mix(in srgb,var(--neg) 11%,var(--panel));border-color:color-mix(in srgb,var(--neg) 45%,var(--line));color:var(--neg)}
 </style>
 </head>
 <body>
@@ -1315,7 +1323,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v161'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v162'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3389,12 +3397,12 @@ function hist(){
     var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm"><span>'+esc(l.nm)+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
       +'<td class="r">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
-    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+'">'+left+'<td colspan="5" class="r axl2">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>';
+    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+'">'+left+'<td colspan="5" class="r axl2">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
     var c=cl(s.g);
     return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
       +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b> <span class="axpill '+c+'">'+pct(s.taux)+'</span></td>'
       +'<td class="r axcu"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
-      +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente">↺</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer">✕</button></td></tr>'
+      +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
   }).join("");
   var foot=rc?'<tfoot><tr><td colspan="7" class="r">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
   hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:21%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:10%"><col style="width:7%"></colgroup><thead>'
