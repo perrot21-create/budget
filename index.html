@@ -979,6 +979,18 @@ html[data-t="O"][data-theme="dark"]:root{--accent:#5b9cf0;--accent-2:#84b6f6;--o
 @media (min-width:1351px){#acw.axcto .axtwo>section{height:372px}}@media (min-width:1101px) and (max-width:1350px){#acw.axcto .axtwo>section:not(.axres){height:372px}}
 #acw .axdisc{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}#acw .axdisc b{color:var(--text)}
 .acxh{display:flex;justify-content:flex-end;margin:-4px 0 2px}.acxadd{background:none;border:0;padding:2px 4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;border-radius:6px}.acxadd:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);text-decoration:underline}
+
+/* v145 : six tuiles plus basses, Total du compte allégé */
+#acw .axres4 .axb{padding:9px 14px!important;min-height:0!important}
+#acw .axres4 .axb strong{font-size:20px!important;line-height:1.15}
+#acw .axres4 .axb small{font-size:12px!important}
+#acw .axres4 .axb .axsb2{font-size:11.5px!important;margin-top:1px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acw .axres4 .axb.axkt{background:var(--panel)!important;border:1px solid var(--line)!important;border-left:5px solid var(--accent)!important}
+#acw .axres4 .axb.axkt small{color:var(--mute)!important}#acw .axres4 .axb.axkt .axsb2{color:var(--mute)!important}#acw .axres4 .axb.axkt strong{color:var(--accent)!important}
+#acw .axres4 .axb.axbw strong{font-size:17px!important;white-space:nowrap}#acw .axres4 .axb.axbw .pos{color:var(--pos)}#acw .axres4 .axb.axbw .neg{color:var(--neg)}#acw .axres4 .axb .axsl{color:var(--mute);font-weight:400;font-size:15px}
+#acw .axpl2{font-size:12px;margin-left:6px;vertical-align:2px}
+@media (min-width:1101px){#acw .axres4{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr)}#acw .axres4.axk6{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr)}}
+@media (max-width:1100px){#acw .axres4{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1172,7 +1184,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v144'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v145'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3288,20 +3300,25 @@ function fillSet(){
 function solde(a){var t=isoOf(Date.now());return Math.round((a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=t}).reduce(function(s,x){return s+x.v},0))*100)/100}
 function kpi(){
   var a=curAcc();if(!a)return;
-  var L=myLots(),hold=0,gain=0,cost=0,dj=0,ns2=0,nh=0,cour=0,ttf=0;
-  L.forEach(function(l){cour+=Math.max(0,(l.pru0-l.pa)*l.q);if(!l.sale){hold+=l.pru0*l.q;nh++}else{var s=l.sale;gain+=s.g;cost+=s.cost;ns2++;dj+=dTo(l.d,s.d);var t=s.ttf||0;ttf+=t;cour+=Math.max(0,s.pv*l.q-s.net-t)}});
+  var L=myLots(),hold=0,gain=0,cost=0,dj=0,ns2=0,nh=0,cour=0,ttf=0,bst=null,wst=null;
+  L.forEach(function(l){if(l.sale){if(!bst||l.sale.g>bst.sale.g)bst=l;if(!wst||l.sale.g<wst.sale.g)wst=l}cour+=Math.max(0,(l.pru0-l.pa)*l.q);if(!l.sale){hold+=l.pru0*l.q;nh++}else{var s=l.sale;gain+=s.g;cost+=s.cost;ns2++;dj+=dTo(l.d,s.d);var t=s.ttf||0;ttf+=t;cour+=Math.max(0,s.pv*l.q-s.net-t)}});
   var tf=S.tx.filter(function(x){return x.acc===a.id&&x.bq&&x.bq.charAt(0)==="f"}),fr=-tf.reduce(function(s,x){return s+x.v},0),so=solde(a),t0=isoOf(Date.now()),ft=cour+ttf+fr;
   var last=S.tx.filter(function(x){return x.acc===a.id&&x.date<=t0}).reduce(function(m,x){return x.date>m?x.date:m},"");
   var tile=function(lab,val,c,sub,z,cls,x){return'<div class="axb '+(c||"")+(z?" zr":"")+(cls?" "+cls:"")+'"><small>'+lab+'</small><strong>'+val+'</strong><em class="axsb2">'+sub+'</em>'+(x||"")+'</div>'};
   var srdF=0,sl=L.filter(function(l){if(l.srd)srdF+=(l.srd.com||0)+(l.srd.fees||0);return l.srd&&l.srd.liq>t0}),engg=sl.reduce(function(s,l){return s+l.pru0*l.q},0),nlq=sl.reduce(function(m,l){return!m||l.srd.liq<m?l.srd.liq:m},"");cour=Math.max(0,cour-srdF);
   var det=[];if(cour>=.005)det.push("courtage "+eur(cour));if(srdF>=.005)det.push("SRD "+eur(srdF));if(ttf>=.005)det.push("TTF "+eur(ttf));if(fr>=.005)det.push("tenue "+eur(fr));
   $("ax_kpi").classList.toggle("axk6",sl.length>0);
-  $("ax_kpi").innerHTML=tile("Total du compte",eur(so+hold),"","disponible + actions en portefeuille",0,"axkt")
+  $("ax_kpi").innerHTML=tile("Total du compte",eur(so+hold),"","disponible + portefeuille",0,"axkt")
     +tile("Solde disponible",eur(so),so<0?"neg":"",last?"dernière opération le "+fd(last):"aucune opération",0,"axsd",'<span class="axop">=</span>')
     +tile("Solde en portefeuille",eur(hold),"",nh?nh+" ligne"+(nh>1?"s":"")+" · prix de revient":"aucune ligne",!nh,"",'<span class="axop">+</span>')
     +(sl.length?tile("Engagé en SRD",eur(engg),"","à régler le "+fd(nlq),0,"axsrdt"):"")
     +tile("Gain réalisé",sg(gain)+(ns2?'<i class="axpl2 '+cl(gain)+'">'+pct(cost?gain/cost*100:0)+'</i>':""),cl(gain),ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"aucune vente",!ns2)
-    +tile("Frais et taxes payés",eur(ft),"",det.length?det.join(" · "):"aucun frais enregistré",ft<.005);
+    +tile("Frais et taxes payés",eur(ft),"",det.length?det.join(" · "):"aucun frais enregistré",ft<.005)
+    +(function(){
+      var sp=function(v){return'<span class="'+cl(v)+'">'+sg(v)+'</span>'};
+      if(!bst)return tile("Meilleure / pire opération","—","","aucune vente",1,"axbw");
+      if(bst===wst)return tile("Meilleure / pire opération",sp(bst.sale.g),"",esc(bst.nm||"")||"une seule vente",0,"axbw");
+      return tile("Meilleure / pire opération",sp(bst.sale.g)+'<span class="axsl"> / </span>'+sp(wst.sale.g),"",esc(bst.nm||"?")+" · "+esc(wst.nm||"?"),0,"axbw")})();
 }
 function paint(){
   var L=accs(),has=!!L.length,a=curAcc();
