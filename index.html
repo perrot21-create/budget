@@ -1397,6 +1397,11 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 .fbar{margin-bottom:12px!important;gap:10px!important}
 .panel:has(.af) .lhead{margin-bottom:16px!important}
 .af{row-gap:14px!important;padding-top:2px}
+/* v228 cartes : libellés un cran plus gros et plus foncés, prévisionnel plus lisible, solde +1 px */
+#chips .ac:not(.bq2):not(.ep) .fi small,#chips .ac.tot .fi small,#chips .ac.tot .ln2 span:first-child{font-size:12px!important;color:color-mix(in srgb,var(--mute) 70%,var(--text))!important}
+#chips .ac:not(.bq2):not(.ep) .fg>.fi:nth-child(3) small{font-size:12.5px!important}
+#chips .ac:not(.bq2):not(.ep) .fg>.fi:nth-child(3) b{font-size:13.5px!important}
+#chips .ac:not(.add) .v{font-size:23px!important}
 </style>
 </head>
 <body>
@@ -1590,7 +1595,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v227'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v228'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
