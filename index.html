@@ -1162,6 +1162,7 @@ html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:c
 @media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
 /* v167 : pied de tableau, fond uniforme (Gain/perte = Cumul), tous thèmes */
 html #acw .axmt tfoot td.axl3{background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important}
+#chips .ac.bq2 .vl{font-size:10.5px;color:var(--mute);font-weight:600;margin-bottom:-2px}
 </style>
 </head>
 <body>
@@ -1355,7 +1356,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v167'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v168'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1892,6 +1893,8 @@ function drawChips(){
       `<span class="fg">`+fi('Disponible',`<b>${eur(dp)}</b>`)+fi('Épargne',`<b>${eur(ep)}</b>`)+
       fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`)+`</span></button>`}
     if(a&&a.ep){return `<button class="ac ep${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>'}</span><span class="bdg">Épargne</span><span class="v">${eur(t.cur)}</span><span class="sub2">${!t.n?'aucun mouvement':t.un?t.un+' opération(s) à pointer':'✓ Tout pointé'}</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
+    if(a&&a.bourse){const liq=t.cur,pf=((S.actions&&S.actions.lots)||[]).filter(l=>l.acc===a.id&&!l.sale).reduce((s,l)=>s+l.pru0*l.q,0),cap=liq+pf,pp=cap>0?Math.max(0,Math.min(100,pf/cap*100)):0;
+      return `<button class="ac bq2${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span><em class="bq">Bourse</em><span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span></span><span class="vl">Capital total</span><span class="v${cap<-0.004?' neg':''}" title="Capital total = liquidités + portefeuille (au prix de revient)">${eur(cap)}</span><span class="gj" title="${Math.round(pp)} % du capital investi en portefeuille"><i style="width:${pp}%"></i></span><span class="fg">`+fi('Liquidité',`<b class="${liq<-0.004?'neg':''}">${eur(liq)}</b>`)+fi('Portefeuille',`<b>${eur(pf)}</b>`)+fi('Investi',`<b>${Math.round(pp)} %</b>`)+`</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
     const L=S.tx.filter(x=>!id||x.acc===id),pc=L.length?Math.round((L.length-L.filter(x=>!x.p).length)/L.length*100):100;
     const ln=(col,lab,val,tip)=>`<span class="ln"${tip?` title="${tip}"`:''}><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
     return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${a&&a.bourse?'<em class="bq">Bourse</em>':''}${od?'<em class="od">Découvert</em>':''}${a?'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
