@@ -1465,7 +1465,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v193'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v194'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3280,7 +3280,7 @@ function calcBuy(){
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
-  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;if(ok&&sd0>0&&$("ax_addlw").hidden){var pp0=tt0/sd0*100;pcs.hidden=false;pcs.innerHTML="<b>"+pp0.toFixed(pp0<10?1:0).replace(".",",")+" %</b><br>du solde disponible";pcs.classList.toggle("warn",tt0>sd0+0.004)}else pcs.hidden=true;
+  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;if($("ax_addlw").hidden){if(ok&&sd0>0){var pp0=tt0/sd0*100;pcs.hidden=false;pcs.innerHTML="<b>"+pp0.toFixed(pp0<10?1:0).replace(".",",")+" %</b><br>du solde disponible";pcs.classList.toggle("warn",tt0>sd0+0.004)}else{pcs.hidden=false;pcs.innerHTML="<b>–</b><br>du solde disponible";pcs.classList.remove("warn")}}else pcs.hidden=true;
   if(nm0)myLots().forEach(function(l){if(!l.sale&&l.nm.toLowerCase()===nm0){held+=l.q;hn=l.nm}});
   if(ok&&cfg().mode==="pct")inf.push("Frais : "+ns(cfg().pct)+" % du montant");else if(ok&&trTxt(r.tot))inf.push("Frais : "+trTxt(r.tot));
   if(sx&&ok)inf.push("Commission SRD <b>"+eur(com)+"</b> · "+dTo(dB,lq)+" j · liquidation le "+fd(lq));
