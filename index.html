@@ -1185,6 +1185,10 @@ html #acw .axmt tfoot td.axl3{background:color-mix(in srgb,var(--accent) 9%,var(
 /* v174 : séparation Cumul / boutons, pas de fond dans Gain/perte des lignes */
 html #acw .axmt tbody td.axl3{background:transparent!important}
 html #acw .axmt td.act,html #acw .axmt thead tr:not(.axgr) th:last-child,html #acw .axmt tfoot td:last-child{border-left:1px dashed color-mix(in srgb,var(--tgr) 45%,var(--line))!important}
+#acw #ax_addlw{margin:0 0 6px auto;align-self:flex-end;display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+#acw #ax_addlw[hidden]{display:none!important}
+#acw #ax_addlw input{width:auto;flex:none;margin:0}
+#acw #ax_addlw b{font-weight:600;font-size:13px}
 </style>
 </head>
 <body>
@@ -1378,7 +1382,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v176'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v177'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3099,8 +3103,8 @@ function html(){
   +'<label class="axf" style="flex:1"><span>Nom de l’action</span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide" list="ax_nml"></label><datalist id="ax_nml"></datalist></div>'
   +'<div class="axrw"><label class="axf" style="width:90px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:120px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
-  +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div></div>'
-  +'<label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à ma liste</b></label><label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
+  +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à ma liste</b></label></div>'
+  +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
   +'<div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
   +'<div class="axinf" id="ax_inf"></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
