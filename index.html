@@ -1314,6 +1314,11 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.bq2 .v{margin-top:0!important}
 /* v202 montant Capital total */
 #ax_kpi .axc1 .axcv{font-size:28px!important;letter-spacing:-.01em}
+
+/* v203 cadres des comptes : inclus / ouvert / hors total */
+#chips .ac:not(.tot):not(.add){border:1px solid var(--accent)!important;box-shadow:none!important}
+#chips .ac.on:not(.tot){border:2px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)!important}
+#chips .ac.xt{border:1.5px dashed color-mix(in srgb,var(--mute) 85%,transparent)!important;box-shadow:none!important;opacity:.72}
 </style>
 </head>
 <body>
@@ -1507,7 +1512,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v202'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v203'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
