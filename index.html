@@ -1364,6 +1364,10 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.tot.on{border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--panel))!important;border-top:3px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)!important}
 /* v214 bloc Nouvelle opération : même filet coloré que le registre (couleur du compte ouvert) */
 .panel.fbar{border-top:6px solid var(--rc)!important}
+/* v215 carte sélectionnée : même taille que non sélectionnée (bordure 1 px), contour très légèrement plus teinté */
+#chips .ac.on:not(.tot):not(.xt){border:1px solid color-mix(in srgb,var(--c) 55%,var(--panel))!important;border-top:3px solid var(--c)!important}
+#chips .ac.xt.on:not(.tot){border:1px solid color-mix(in srgb,var(--c) 75%,var(--panel))!important;border-top:3px solid var(--c)!important}
+#chips .ac.tot.on{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--panel))!important;border-top:3px solid var(--accent)!important}
 </style>
 </head>
 <body>
@@ -1557,7 +1561,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v214'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v215'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
