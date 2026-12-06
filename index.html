@@ -1392,7 +1392,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v179'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v180'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3111,8 +3111,8 @@ function html(){
   +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span><span class="axlsb" id="ax_lsb"><span class="axlbl">Liste</span><span id="ax_lcs"></span><button type="button" class="axlnew" id="ax_lnew" title="Créer une nouvelle liste" aria-label="Créer une nouvelle liste">+</button></span></h3>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
   +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"><button type="button" class="axnmb" id="ax_nmb" tabindex="-1" aria-label="Afficher la liste des entreprises" title="Afficher la liste">▾</button></span></label><datalist id="ax_nml"></datalist></div>'
-  +'<div class="axrw"><label class="axf" style="width:90px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
-  +'<label class="axf" style="width:120px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
+  +'<div class="axrw"><label class="axf" style="width:76px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
+  +'<label class="axf" style="width:100px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
   +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à ma liste</b></label></div>'
   +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
   +'<div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
