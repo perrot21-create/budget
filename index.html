@@ -1402,6 +1402,14 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac:not(.bq2):not(.ep) .fg>.fi:nth-child(3) small{font-size:12.5px!important}
 #chips .ac:not(.bq2):not(.ep) .fg>.fi:nth-child(3) b{font-size:13.5px!important}
 #chips .ac:not(.add) .v{font-size:23px!important}
+/* v229 registre : repère discret du type d'opération (dépense, revenu, virement) */
+.ot tr.kd{--kc:color-mix(in srgb,var(--k-dep) 55%,var(--panel))}
+.ot tr.kr{--kc:color-mix(in srgb,var(--k-rev) 55%,var(--panel))}
+.ot tr.kx{--kc:color-mix(in srgb,var(--k-xf) 55%,var(--panel))}
+.panel:not([data-reg="2"]) .ot tbody tr td:first-child{box-shadow:inset 3px 0 0 var(--kc)}
+.panel[data-reg="2"] .ot tbody tr td.c::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kc);margin-left:8px;vertical-align:middle;transform:translateY(-3px)}
+.ot .xft{color:var(--k-xf)!important}
+.ot tr.kx td.a{color:color-mix(in srgb,var(--k-xf) 60%,var(--text))!important}
 </style>
 </head>
 <body>
@@ -1595,7 +1603,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v228'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v229'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2360,7 +2368,7 @@ function row(t,o){
    chq:`<td data-f="chq" ${ed}>${t.chq?esc(t.chq):dash}</td>`,
    amt:`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`,
    bal:o.bm&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:'<td></td>'};
-  return `<tr data-id="${esc(t.id)}" style="--ra:${a?accCol(a):'var(--accent)'}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''}">`+o.cols.map(k=>C[k]).join('')+
+  return `<tr data-id="${esc(t.id)}" style="--ra:${a?accCol(a):'var(--accent)'}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''} ${t.xf?'kx':t.v<0?'kd':'kr'}">`+o.cols.map(k=>C[k]).join('')+
    `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-du title="Dupliquer" aria-label="Dupliquer">⧉</button><button data-ec title="Créer une échéance à partir de cette opération" aria-label="Créer une échéance">↻</button><button data-de title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`;
 }
 function opsTable(L,o){
