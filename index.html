@@ -1262,6 +1262,16 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #acw .axmt tbody td:first-child .axnm{grid-template-columns:minmax(0,190px)}#acw .axmt tbody td:first-child .axbd{left:208px}
 #acw .axlt{text-transform:none!important;letter-spacing:0!important}
 #acw .axadl:focus,#acw .axadl:focus-visible,#acw .axadl:active{outline:none!important;box-shadow:none!important;border-color:var(--line)!important}
+
+#acw .axlmw{position:relative;align-self:flex-end;flex:none;margin-left:auto}
+#acw .axlmb{height:var(--axih,38px);padding:0 14px;white-space:nowrap}
+#acw .axlmw .axlm{right:0;top:calc(100% + 4px)}
+#acw .axbp .axf:has(#ax_nm){flex:0 1 300px!important;max-width:300px}
+
+#acw .axlmw{align-self:flex-end;flex:none;margin-left:auto;width:auto}
+#acw .axlmb{width:auto;text-align:center;font-weight:600;padding:0 16px;background:var(--panel);border-color:var(--line);cursor:pointer;white-space:nowrap}
+#acw .axlmb{box-sizing:border-box;line-height:1}
+#acw .axbp .axlmb{height:36px!important;min-height:36px!important}
 </style>
 </head>
 <body>
@@ -1455,7 +1465,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v192'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v193'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3175,9 +3185,9 @@ function html(){
   +'<p class="hint" style="margin:8px 0 0">Ces frais sont déduits automatiquement du solde du compte à chaque échéance, depuis la date du premier prélèvement. Ils apparaissent dans le registre du compte.</p>'
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
-  +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span><span class="axlsb" id="ax_lsb"><button type="button" class="btn sm" id="ax_lmg" aria-haspopup="true">Mes listes</button></span></h3>'
+  +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span></h3>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist></div>'
+  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist><span class="axf axlmw"><span aria-hidden="true" style="visibility:hidden">.</span><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true">Mes listes</button></span></div>'
   +'<div class="axrw"><label class="axf" style="width:76px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:100px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
   +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label><span class="axpcs" id="ax_pcs" hidden></span></div>'
@@ -3485,7 +3495,7 @@ function listLabel(n){var o=listLabels(n);return o.length?o[0]:""}
 function listLabels(n){var k=normS(n),o=[],f=function(a){return a.some(function(x){return normS(x)===k})};if(!k)return o;if(f(CAC40))o.push("CAC 40");if(f(SBF120))o.push("SBF 120");if(f(ETFPEA))o.push("ETF PEA");(AX().lists||[]).forEach(function(l){if(f(l.items||[]))o.push(l.n)});return o}
 function fillAdl(){var s=$("ax_adl");if(!s)return;var ns=(AX().lists||[]).map(function(l){return l.n});if(!ns.length)ns=["Mes entreprises"];var sg=ns.join("\u0001");if(s.dataset.s===sg)return;var cur=s.value;s.dataset.s=sg;s.innerHTML=ns.map(function(n){return'<option>'+esc(n)+'</option>'}).join("");if(ns.indexOf(cur)>-1)s.value=cur}
 function lmClose(){var m=$("ax_lm");if(m)m.remove()}
-function lmToggle(){if($("ax_lm")){lmClose();return}var sec=document.querySelector(".axbp");if(!sec)return;var ls=AX().lists||[],m=document.createElement("div");m.id="ax_lm";m.className="axlm";
+function lmToggle(){if($("ax_lm")){lmClose();return}var sec=$("ax_lmg")&&$("ax_lmg").parentNode;if(!sec)return;var ls=AX().lists||[],m=document.createElement("div");m.id="ax_lm";m.className="axlm";
   m.innerHTML='<p class="axlmh">Listes officielles (consultation)</p>'+[["cac","CAC 40",CAC40.length],["sbf","SBF 120",SBF120.length],["etf","ETF PEA",ETFPEA.length]].map(function(x){return'<button type="button" class="axlmi" data-lm="f:'+x[0]+'">'+x[1]+' <small>'+x[2]+'</small></button>'}).join("")+'<p class="axlmh">Mes listes</p>'+(ls.length?ls.map(function(l,i){return'<button type="button" class="axlmi" data-lm="c:'+i+'">'+esc(l.n)+' <small>'+l.items.length+'</small></button>'}).join(""):'<p class="hint" style="margin:2px 10px 6px">Aucune liste personnelle.</p>')+'<button type="button" class="axlmi axlmn" data-lm="new">+ Nouvelle liste</button>';
   sec.appendChild(m)}
 function lmPick(v){lmClose();if(v==="new"){listDlg(-1);return}var p=v.split(":");if(p[0]==="c"){listDlg(+p[1]);return}var nm={cac:["CAC 40",CAC40],sbf:["SBF 120",SBF120],etf:["ETF PEA",ETFPEA]}[p[1]];if(!nm)return;dlg(nm[0]+" (liste officielle)",'<p class="hint" style="margin:0 0 6px">Liste figée : '+nm[1].length+' entreprises, non modifiable.</p><div style="max-height:320px;overflow:auto;columns:2;font-size:13px;line-height:1.7">'+nm[1].map(function(n){return'<div>'+esc(n)+'</div>'}).join("")+'</div>',{ok:"Fermer",cancel:"Annuler",get:function(){return true}})}
