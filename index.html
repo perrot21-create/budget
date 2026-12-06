@@ -1375,7 +1375,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v172'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v173'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3390,13 +3390,13 @@ function myNames(){
     seen[k]=true;out.push(n)});
   return out.sort(function(a,b){return a.localeCompare(b,"fr")})
 }
-function migLists(){var ls=AX().lists;if(!ls)return;var ix=-1;ls.forEach(function(l,i){if(l.n==="SRD")ix=i});if(ix>=0){AX().names=(AX().names||[]).concat(ls[ix].items||[]);ls.splice(ix,1);if(AX().alist==="SRD")AX().alist="sbf";bqSave()}}
+function migLists(){var a0=AX(),ls=a0.lists;if(ls){var ix=-1;ls.forEach(function(l,i){if(l.n==="SRD")ix=i});if(ix>=0){a0.names=(a0.names||[]).concat(ls[ix].items||[]);ls.splice(ix,1);if(a0.alist==="SRD")a0.alist="sbf";a0.migN=0;bqSave()}}if(!a0.migN){a0.migN=1;var mn=myNames();if(mn.length){a0.lists=a0.lists||[];if(!a0.lists.some(function(l){return l.n==="Mes entreprises"}))a0.lists.push({n:"Mes entreprises",items:mn.slice().sort(function(a,b){return a.localeCompare(b,"fr")})});bqSave()}}}
 function listKey(){migLists();var k=AX().alist;if(k==="cac"||k==="sbf")return k;var ls=AX().lists||[];if(ls.some(function(l){return l.n===k}))return k;return"cac"}
-function activeNames(){var k=listKey();if(k==="sbf")return SBF120.concat(AX().xsbf||[]);if(k==="cac")return myNames().concat(CAC40);var l=(AX().lists||[]).filter(function(x){return x.n===k})[0];return l?l.items.slice():[]}
+function activeNames(){var k=listKey();if(k==="sbf")return SBF120.slice();if(k==="cac")return CAC40.slice();var l=(AX().lists||[]).filter(function(x){return x.n===k})[0];return l?l.items.slice():[]}
 function drawLists(){var c=$("ax_lcs");if(!c)return;var ls=AX().lists||[],k=listKey(),sg2=k+"|"+JSON.stringify(ls.map(function(l){return l.n}));if(c.dataset.s===sg2)return;c.dataset.s=sg2;
-  var chip=function(key,lab){return'<span class="axlch'+(k===key?" on":"")+'"><button type="button" class="axlsel" data-lsel="'+esc(key)+'" aria-pressed="'+(k===key)+'" title="Clic : afficher cette liste · Clic droit : réglages">'+esc(lab)+'</button></span>'};
+  var chip=function(key,lab){return'<span class="axlch'+(k===key?" on":"")+'"><button type="button" class="axlsel" data-lsel="'+esc(key)+'" aria-pressed="'+(k===key)+'" title="'+(key==="cac"||key==="sbf"?"Liste fixe":"Clic : afficher cette liste · Clic droit : réglages")+'">'+esc(lab)+'</button></span>'};
   c.innerHTML=chip("cac","CAC 40")+chip("sbf","SBF 120")+ls.map(function(l){return chip(l.n,l.n)}).join("")}
-document.addEventListener("contextmenu",function(e){var t=e.target.closest&&e.target.closest("#ax_lcs [data-lsel]");if(!t)return;e.preventDefault();var k=t.getAttribute("data-lsel");if(k==="cac")nmList("cac");else if(k==="sbf")nmList("sbf");else{var ls=AX().lists||[],ix=-1;ls.forEach(function(l,i){if(l.n===k)ix=i});if(ix>=0)listDlg(ix)}});
+document.addEventListener("contextmenu",function(e){var t=e.target.closest&&e.target.closest("#ax_lcs [data-lsel]");if(!t)return;e.preventDefault();var k=t.getAttribute("data-lsel");if(k==="cac"||k==="sbf")return;{var ls=AX().lists||[],ix=-1;ls.forEach(function(l,i){if(l.n===k)ix=i});if(ix>=0)listDlg(ix)}});
 function listDlg(i){
   var ls=AX().lists=AX().lists||[],ex=i>=0?ls[i]:null;
   dlg(ex?"Liste « "+ex.n+" »":"Nouvelle liste",'<label>Nom de la liste<input id="ax_ln" maxlength="30" autocomplete="off" placeholder="Ex. Ma sélection" value="'+(ex?esc(ex.n):"")+'"></label><label style="margin-top:8px">Entreprises (une par ligne)<textarea id="ax_li" rows="8" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)" placeholder="Air Liquide&#10;Sanofi">'+(ex?esc(ex.items.join("\n")):"")+'</textarea></label><p class="hint" style="margin:6px 0 0">Ces entreprises s’ajoutent au menu déroulant « Nom de l’action ».</p>'+(ex?'<label style="display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--neg)"><input type="checkbox" id="ax_ld" style="width:auto"> Supprimer cette liste</label>':""),
