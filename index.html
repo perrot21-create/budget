@@ -1374,6 +1374,9 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.tot.on{border-color:color-mix(in srgb,var(--accent) 70%,var(--panel))!important}
 /* v218 compte hors total : pas de liseré coloré en haut (retrouvé quand il est ouvert) */
 #chips .ac.xt:not(.tot):not(.on):not(.add){border-top:1px dashed color-mix(in srgb,var(--c) 40%,var(--panel))!important;padding-top:12px!important}
+/* v220 carte sélectionnée : même liseré coloré en bas qu'en haut, sans changer la hauteur */
+#chips .ac.on:not(.tot):not(.add){border-bottom:3px solid var(--c)!important;padding-bottom:3px!important}
+#chips .ac.tot.on{border-bottom:3px solid var(--accent)!important;padding-bottom:3px!important}
 </style>
 </head>
 <body>
@@ -1567,7 +1570,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v219'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v220'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
