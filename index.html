@@ -1272,6 +1272,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #acw .axlmb{width:auto;text-align:center;font-weight:600;padding:0 16px;background:var(--panel);border-color:var(--line);cursor:pointer;white-space:nowrap}
 #acw .axlmb{box-sizing:border-box;line-height:1}
 #acw .axbp .axlmb{height:36px!important;min-height:36px!important}
+#acw .axlmb{display:inline-flex;align-items:center;justify-content:center;gap:8px}#acw .axlmb svg{flex:none;width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -1465,7 +1466,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v194'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v195'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3187,7 +3188,7 @@ function html(){
   +'<div class="axmain">'
   +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span></h3>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist><span class="axf axlmw"><span aria-hidden="true" style="visibility:hidden">.</span><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true">Mes listes</button></span></div>'
+  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist><span class="axf axlmw"><span aria-hidden="true" style="visibility:hidden">.</span><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
   +'<div class="axrw"><label class="axf" style="width:76px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:100px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
   +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label><span class="axpcs" id="ax_pcs" hidden></span></div>'
