@@ -1384,6 +1384,11 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 .af .f-n{flex:.8 1 140px!important}.af .f-c{flex:1.3 1 160px!important}.af .f-s{flex:1.25 1 150px!important}
 .af label.f.f-n{min-width:120px!important}
 .fbar{margin-bottom:8px!important}
+/* v226 carte épargne aérée : éléments répartis sur la hauteur */
+#chips .ac.ep{justify-content:space-between!important;gap:0!important}
+#chips .ac.ep .bdg{margin:0!important}
+#chips .ac.ep .v{margin:0!important}
+#chips .ac.ep .sub2{margin:0!important}
 </style>
 </head>
 <body>
@@ -1577,7 +1582,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v225'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v226'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
