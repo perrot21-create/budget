@@ -1485,7 +1485,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v198'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v199'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2040,9 +2040,9 @@ function drawChips(){
     const fi=(lab,val)=>`<span class="fi"><small>${lab}</small>${val}</span>`;
     if(!id&&HEP){const dp=totAcc().filter(x=>!x.ep).reduce((s,x)=>s+totals(x.id).cur,0),ep=totAcc().filter(x=>x.ep).reduce((s,x)=>s+totals(x.id).cur,0);
       const pc0=S.tx.length?Math.round((S.tx.length-t.un)/S.tx.length*100):100,ln0=(col,lab,val)=>`<span class="ln"><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
-      return `<button class="ac tot${on?' on':''}" style="--c:${c}" data-acc=""><span class="n"><span class="nm">Tous les comptes</span><span class="pv" title="Solde prévisionnel, opérations à venir comprises"><small>Prév.</small> <b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b></span></span><span class="v${dp+ep<-0.004?' neg':''}">${eur(dp+ep)}</span><span class="gj" title="${pc0} % des opérations pointées"><i style="width:${pc0}%"></i></span>`+
-      `<span class="fg">`+fi('Disponible',`<b>${eur(dp)}</b>`)+fi('Épargne',`<b>${eur(ep)}</b>`)+
-      fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`)+`</span></button>`}
+      return `<button class="ac tot${on?' on':''}" style="--c:${c}" data-acc=""><span class="n"><span class="nm">Tous les comptes</span></span><span class="v${dp+ep<-0.004?' neg':''}">${eur(dp+ep)}</span><span class="gj" title="${pc0} % des opérations pointées"><i style="width:${pc0}%"></i></span>`+
+      `<span class="fg" title="Prévisionnel : opérations à venir comprises">`+fi('Pointé',`<b>${eur(t.pt)}</b>`)+
+      fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`)+fi('Prévisionnel',`<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b>`)+`</span></button>`}
     if(a&&a.ep){return `<button class="ac ep${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>'}</span><span class="bdg">Épargne</span><span class="v">${eur(t.cur)}</span><span class="sub2">${!t.n?'aucun mouvement':t.un?t.un+' opération(s) à pointer':'✓ Tout pointé'}</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
     if(a&&a.bourse){const liq=t.cur,pf=((S.actions&&S.actions.lots)||[]).filter(l=>l.acc===a.id&&!l.sale).reduce((s,l)=>s+l.pru0*l.q,0),cap=liq+pf,pp=cap>0?Math.max(0,Math.min(100,pf/cap*100)):0;
       return `<button class="ac bq2${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span><em class="bq">Bourse</em><span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span></span><span class="vl">Capital total</span><span class="v${cap<-0.004?' neg':''}" title="Capital total = liquidités + portefeuille (au prix de revient)">${eur(cap)}</span><span class="gj" title="${Math.round(pp)} % du capital investi en portefeuille"><i style="width:${pp}%"></i></span><span class="fg">`+fi('Liquidité',`<b class="${liq<-0.004?'neg':''}">${eur(liq)}</b>`)+fi('Portefeuille',`<b>${eur(pf)}</b>`)+fi('Investi',`<b>${Math.round(pp)} %</b>`)+`</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
