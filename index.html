@@ -1199,6 +1199,10 @@ html #acw .axmt td.act,html #acw .axmt thead tr:not(.axgr) th:last-child,html #a
 #acw .axnmb{position:absolute;right:1px;top:1px;bottom:1px;width:32px;border:0;background:transparent;color:var(--text);font-size:14px;cursor:pointer;border-radius:0 8px 8px 0;padding:0}
 #acw .axnmb:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 #acw #ax_nm::-webkit-calendar-picker-indicator{display:none!important}
+#acw .axpcs{margin:0 0 6px auto;align-self:flex-end;text-align:right;font-size:12.5px;line-height:1.25;color:var(--mute);white-space:nowrap}
+#acw .axpcs[hidden]{display:none!important}
+#acw .axpcs b{font-size:15px;color:var(--text)}
+#acw .axpcs.warn,#acw .axpcs.warn b{color:var(--neg)}
 </style>
 </head>
 <body>
@@ -1392,7 +1396,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v180'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v181'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3113,7 +3117,7 @@ function html(){
   +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"><button type="button" class="axnmb" id="ax_nmb" tabindex="-1" aria-label="Afficher la liste des entreprises" title="Afficher la liste">▾</button></span></label><datalist id="ax_nml"></datalist></div>'
   +'<div class="axrw"><label class="axf" style="width:76px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:100px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
-  +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à ma liste</b></label></div>'
+  +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à ma liste</b></label><span class="axpcs" id="ax_pcs" hidden></span></div>'
   +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
   +'<div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
   +'<div class="axinf" id="ax_inf"></div><span id="ax_fat" hidden></span>'
@@ -3203,7 +3207,7 @@ function calcBuy(){
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
-  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));
+  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;if(ok&&sd0>0&&$("ax_addlw").hidden){var pp0=tt0/sd0*100;pcs.hidden=false;pcs.innerHTML="<b>"+pp0.toFixed(pp0<10?1:0).replace(".",",")+" %</b><br>du solde disponible";pcs.classList.toggle("warn",tt0>sd0+0.004)}else pcs.hidden=true;
   if(nm0)myLots().forEach(function(l){if(!l.sale&&l.nm.toLowerCase()===nm0){held+=l.q;hn=l.nm}});
   if(ok&&cfg().mode==="pct")inf.push("Frais : "+ns(cfg().pct)+" % du montant");else if(ok&&trTxt(r.tot))inf.push("Frais : "+trTxt(r.tot));
   if(sx&&ok)inf.push("Commission SRD <b>"+eur(com)+"</b> · "+dTo(dB,lq)+" j · liquidation le "+fd(lq));
