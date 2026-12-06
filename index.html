@@ -1378,7 +1378,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v174'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v175'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3402,7 +3402,7 @@ function drawLists(){var c=$("ax_lcs");if(!c)return;var ls=AX().lists||[],k=list
 document.addEventListener("contextmenu",function(e){var t=e.target.closest&&e.target.closest("#ax_lcs [data-lsel]");if(!t)return;e.preventDefault();var k=t.getAttribute("data-lsel");if(k==="cac"||k==="sbf")return;{var ls=AX().lists||[],ix=-1;ls.forEach(function(l,i){if(l.n===k)ix=i});if(ix>=0)listDlg(ix)}});
 function listDlg(i){
   var ls=AX().lists=AX().lists||[],ex=i>=0?ls[i]:null;
-  dlg(ex?"Liste « "+ex.n+" »":"Nouvelle liste",'<label>Nom de la liste<input id="ax_ln" maxlength="30" autocomplete="off" placeholder="Ex. Ma sélection" value="'+(ex?esc(ex.n):"")+'"></label><label style="margin-top:8px">Entreprises (une par ligne)<textarea id="ax_li" rows="8" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)" placeholder="Air Liquide&#10;Sanofi">'+(ex?esc(ex.items.join("\n")):"")+'</textarea></label><p class="hint" style="margin:6px 0 0">Ces entreprises s’ajoutent au menu déroulant « Nom de l’action ».</p>'+(ex?'<label style="display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--neg)"><input type="checkbox" id="ax_ld" style="width:auto"> Supprimer cette liste</label>':""),
+  dlg(ex?"Liste « "+ex.n+" »":"Nouvelle liste",'<label>Nom de la liste<input id="ax_ln" maxlength="30" autocomplete="off" placeholder="Ex. Ma sélection" value="'+(ex?esc(ex.n):"")+'"></label><label style="margin-top:8px">Entreprises (une par ligne)<textarea id="ax_li" rows="8" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)" placeholder="Air Liquide&#10;Sanofi">'+(ex?esc(ex.items.join("\n")):"")+'</textarea></label><p class="hint" style="margin:6px 0 0">Ces entreprises s’ajoutent au menu déroulant « Nom de l’action ».</p>'+(ex?'<label style="display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:flex-start;margin-top:8px;color:var(--neg);cursor:pointer"><input type="checkbox" id="ax_ld" style="width:auto;flex:none;margin:0"> Supprimer cette liste</label>':""),
    {ok:"Enregistrer",get:function(o){var n=o.querySelector("#ax_ln").value.trim().replace(/\s+/g," ");if(!n){o.querySelector("#ax_ln").focus();return false}
      var seen={},it=o.querySelector("#ax_li").value.split(/\n/).map(function(s){return s.trim().replace(/\s+/g," ")}).filter(function(s){var k=s.toLowerCase();if(!s||seen[k])return false;return seen[k]=true});
      return{n:n,items:it,del:!!(o.querySelector("#ax_ld")&&o.querySelector("#ax_ld").checked)}}}).then(function(v){
