@@ -1378,6 +1378,12 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 /* v222 carte ouverte : cadre complet de la couleur du compte, tracé vers l'intérieur (taille inchangée, aucun débordement) */
 #chips .ac.on:not(.tot):not(.add),#chips .ac.xt.on:not(.tot):not(.add){border-color:var(--c)!important;box-shadow:inset 2px 0 0 var(--c),inset -2px 0 0 var(--c),inset 0 -2px 0 var(--c)!important}
 #chips .ac.tot.on{border-color:var(--accent)!important;box-shadow:inset 2px 0 0 var(--accent),inset -2px 0 0 var(--accent),inset 0 -2px 0 var(--accent)!important}
+/* v225 proportions : cartes plus équilibrées, formulaire (Note plus étroite), registre plus compact */
+#chips .ac.tot{flex:1.05 1 150px!important}
+#chips .ac.ep,#chips .ac.bq2{flex:1.1 1 140px!important}
+.af .f-n{flex:.8 1 140px!important}.af .f-c{flex:1.3 1 160px!important}.af .f-s{flex:1.25 1 150px!important}
+.af label.f.f-n{min-width:120px!important}
+.fbar{margin-bottom:8px!important}
 </style>
 </head>
 <body>
@@ -1571,7 +1577,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v224'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v225'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2043,7 +2049,7 @@ function drawAcc(){
     <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form></div></div>
-  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><span class="hint fk">Clic droit sur un compte : options · Double-clic : modifier une cellule · Ctrl+clic : sélectionner des lignes</span><span id="cnt" hidden></span></div>
+  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><span class="hint fk">Clic droit : options · Double-clic : modifier · Ctrl+clic : sélection</span><span id="cnt" hidden></span></div>
    <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
    <div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
