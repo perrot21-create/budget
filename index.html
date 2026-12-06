@@ -1261,6 +1261,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #acw .axadl{font:inherit;font-size:12px;padding:1px 4px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);max-width:120px}
 #acw .axmt tbody td:first-child .axnm{grid-template-columns:minmax(0,190px)}#acw .axmt tbody td:first-child .axbd{left:208px}
 #acw .axlt{text-transform:none!important;letter-spacing:0!important}
+#acw .axadl:focus,#acw .axadl:focus-visible,#acw .axadl:active{outline:none!important;box-shadow:none!important;border-color:var(--line)!important}
 </style>
 </head>
 <body>
@@ -1454,7 +1455,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v191'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v192'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
