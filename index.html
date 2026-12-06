@@ -1301,6 +1301,17 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg>.fi:nth-child(1){padding-bottom:4px!important}
 #chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg>.fi:nth-child(2){padding-bottom:4px!important}
 #chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg>.fi:nth-child(3){padding-top:4px!important}
+
+/* v201 PEA bouton descendu, cartes plus basses */
+#chips .ac.bq2{position:relative}
+#chips .ac.bq2 .n .rb{position:absolute!important;right:10px;top:31px;margin:0}
+#chips .ac{padding-top:5px!important;padding-bottom:5px!important}
+#chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .v{margin-top:0!important;margin-bottom:1px!important}
+#chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .gj{margin-bottom:3px!important}
+#chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg{padding-top:2px!important}
+#chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg>.fi:nth-child(1),#chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg>.fi:nth-child(2){padding-bottom:3px!important}
+#chips .ac:not(.ep):not(.bq2):not(:has(.pv)) .fg>.fi:nth-child(3){padding-top:3px!important}
+#chips .ac.bq2 .v{margin-top:0!important}
 </style>
 </head>
 <body>
@@ -1494,7 +1505,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v200'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v201'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
