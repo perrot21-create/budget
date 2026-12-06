@@ -1163,6 +1163,13 @@ html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:c
 /* v167 : pied de tableau, fond uniforme (Gain/perte = Cumul), tous thèmes */
 html #acw .axmt tfoot td.axl3{background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important}
 #chips .ac.bq2 .vl{font-size:10.5px;color:var(--mute);font-weight:600;margin-bottom:-2px}
+
+#acw .axbp>h3{display:flex;align-items:center;gap:8px}
+#acw .axlsb{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:400}
+#acw .axlsb #ax_lcs{display:contents}
+#acw .axlsb .axlst{padding:0;font-size:12px}
+#acw .axlnew{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:16px;line-height:1;font-weight:600;cursor:pointer;padding:0}
+#acw .axlnew:hover{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
 </style>
 </head>
 <body>
@@ -1356,7 +1363,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v168'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v169'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3070,9 +3077,9 @@ function html(){
   +'<p class="hint" style="margin:8px 0 0">Ces frais sont déduits automatiquement du solde du compte à chaque échéance, depuis la date du premier prélèvement. Ils apparaissent dans le registre du compte.</p>'
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
-  +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span></h3>'
+  +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span><span class="axlsb" id="ax_lsb"><button type="button" class="axlst" id="ax_nmg">Liste CAC 40</button><span id="ax_lcs"></span><button type="button" class="axlnew" id="ax_lnew" title="Créer une nouvelle liste" aria-label="Créer une nouvelle liste">+</button></span></h3>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf" style="flex:1"><span>Nom de l’action <button type="button" class="axlst" id="ax_nmg">gérer la liste</button></span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide" list="ax_nml"></label><datalist id="ax_nml"></datalist></div>'
+  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide" list="ax_nml"></label><datalist id="ax_nml"></datalist></div>'
   +'<div class="axrw"><label class="axf" style="width:90px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:120px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
   +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div></div>'
@@ -3169,7 +3176,7 @@ function calcBuy(){
   if(sx&&ok)inf.push("Commission SRD <b>"+eur(com)+"</b> · "+dTo(dB,lq)+" j · liquidation le "+fd(lq));
   if(held>0)inf.push("Vous détenez déjà <b>"+held+" "+esc(hn)+"</b>");
   $("ax_inf").innerHTML=inf.length?inf.join(" · "):(ok?"":"Renseignez le nombre et le prix pour voir les frais.");
-  var dl=$("ax_nml"),sig=AX().lots.length+"|"+(AX().names||[]).join("|")+"|"+(AX().hid||[]).join("|");if(dl&&dl.dataset.n!==sig){dl.dataset.n=sig;var seen={};dl.innerHTML=myNames().concat(CAC40).filter(function(n){var k=n.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(n){return'<option value="'+esc(n)+'">'}).join("")}
+  var dl=$("ax_nml"),sig=AX().lots.length+"|"+(AX().names||[]).join("|")+"|"+(AX().hid||[]).join("|")+"|"+JSON.stringify(AX().lists||[]);drawLists();if(dl&&dl.dataset.n!==sig){dl.dataset.n=sig;var seen={};dl.innerHTML=myNames().concat(listNames()).concat(CAC40).filter(function(n){var k=n.toLowerCase();return seen[k]?false:(seen[k]=true)}).map(function(n){return'<option value="'+esc(n)+'">'}).join("")}
   $("ax_fa").textContent=ok?eur(r.fa+com):"–";
   $("ax_pru").textContent=ok?eur((r.tot+r.fa+com)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa+com):"–";
   NG=ok?msg(r.tot):"";BUYC=ok&&!sx?r.tot+r.fa:0;
@@ -3370,9 +3377,20 @@ function myNames(){
     seen[k]=true;out.push(n)});
   return out.sort(function(a,b){return a.localeCompare(b,"fr")})
 }
+function listNames(){var o=[];(AX().lists||[]).forEach(function(l){(l.items||[]).forEach(function(n){o.push(n)})});return o}
+function drawLists(){var c=$("ax_lcs");if(!c)return;var ls=AX().lists||[],sg2=JSON.stringify(ls.map(function(l){return l.n}));if(c.dataset.s===sg2)return;c.dataset.s=sg2;c.innerHTML=ls.map(function(l,i){return'<button type="button" class="axlst" data-lst="'+i+'" title="Modifier cette liste">'+esc(l.n)+'</button>'}).join("")}
+function listDlg(i){
+  var ls=AX().lists=AX().lists||[],ex=i>=0?ls[i]:null;
+  dlg(ex?"Liste « "+ex.n+" »":"Nouvelle liste",'<label>Nom de la liste<input id="ax_ln" maxlength="30" autocomplete="off" placeholder="Ex. Ma sélection" value="'+(ex?esc(ex.n):"")+'"></label><label style="margin-top:8px">Entreprises (une par ligne)<textarea id="ax_li" rows="8" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)" placeholder="Air Liquide&#10;Sanofi">'+(ex?esc(ex.items.join("\n")):"")+'</textarea></label><p class="hint" style="margin:6px 0 0">Ces entreprises s’ajoutent au menu déroulant « Nom de l’action ».</p>'+(ex?'<label style="display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--neg)"><input type="checkbox" id="ax_ld" style="width:auto"> Supprimer cette liste</label>':""),
+   {ok:"Enregistrer",get:function(o){var n=o.querySelector("#ax_ln").value.trim().replace(/\s+/g," ");if(!n){o.querySelector("#ax_ln").focus();return false}
+     var seen={},it=o.querySelector("#ax_li").value.split(/\n/).map(function(s){return s.trim().replace(/\s+/g," ")}).filter(function(s){var k=s.toLowerCase();if(!s||seen[k])return false;return seen[k]=true});
+     return{n:n,items:it,del:!!(o.querySelector("#ax_ld")&&o.querySelector("#ax_ld").checked)}}}).then(function(v){
+     if(!v)return;if(ex&&v.del)ls.splice(i,1);else if(ex){ex.n=v.n;ex.items=v.items}else ls.push({n:v.n,items:v.items});
+     bqSave();var dl=$("ax_nml");if(dl)dl.dataset.n="";var c=$("ax_lcs");if(c)c.dataset.s="";calcBuy();toast(ex&&v.del?"Liste supprimée":"Liste enregistrée")})
+}
 function nmList(){
   var old=myNames(),cur=old.slice(),lc=function(s){return s.toLowerCase()};
-  var P=dlg("Ma liste d’entreprises",'<div id="ax_cn"><p class="hint" style="margin:0 0 8px">Vos entreprises, ajoutées ici ou saisies lors d’un achat, apparaissent dans le menu déroulant « Nom de l’action ». Retirer une entreprise la masque du menu, sans modifier vos opérations passées. Les 40 valeurs du CAC 40 sont fixes.</p><div id="ax_cnl" class="axcnl"></div><div class="axcna"><input class="axin" id="ax_cni" maxlength="40" autocomplete="off" placeholder="Nom de l’entreprise à ajouter"><button type="button" class="btn sm" id="ax_cna">Ajouter</button></div><p class="hint" id="ax_cnm" style="margin:6px 0 0;min-height:1.2em"></p></div>',{ok:"Enregistrer",get:function(){return cur}});
+  var P=dlg("Liste CAC 40",'<div id="ax_cn"><p class="hint" style="margin:0 0 8px">Vos entreprises, ajoutées ici ou saisies lors d’un achat, apparaissent dans le menu déroulant « Nom de l’action ». Retirer une entreprise la masque du menu, sans modifier vos opérations passées. Les 40 valeurs du CAC 40 sont fixes.</p><div id="ax_cnl" class="axcnl"></div><div class="axcna"><input class="axin" id="ax_cni" maxlength="40" autocomplete="off" placeholder="Nom de l’entreprise à ajouter"><button type="button" class="btn sm" id="ax_cna">Ajouter</button></div><p class="hint" id="ax_cnm" style="margin:6px 0 0;min-height:1.2em"></p></div>',{ok:"Enregistrer",get:function(){return cur}});
   var draw=function(){$("ax_cnl").innerHTML=cur.length?cur.map(function(n,i){return'<div class="axcnr"><span>'+esc(n)+'</span><button type="button" data-cn-del="'+i+'" aria-label="Retirer '+esc(n)+'" title="Retirer">✕</button></div>'}).join(""):'<p class="hint" style="margin:0">Aucune entreprise ajoutée pour l’instant.</p>'};
   var msg=function(t){$("ax_cnm").textContent=t||""};
   var add=function(){var i=$("ax_cni"),v=i.value.trim().replace(/\s+/g," ");if(!v){msg("Saisissez un nom.");return}
@@ -3676,7 +3694,7 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_acce"){$("ax_tmp").hidden=true;var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
   else if(t.hasAttribute("data-ax-rdel")){var ri=+t.getAttribute("data-ax-rdel"),rf=cfg().rec[ri];confirmD("Supprimer le frais","Supprimer le frais récurrent « "+esc(rf?rf.name:"")+" » ? Les prélèvements déjà générés pour ce frais disparaissent du registre.","Supprimer").then(function(ok){if(!ok)return;cfg().rec.splice(ri,1);bqSave();recRows();kpi()})}
-  else if(t.id==="ax_nmg"){nmList()}
+  else if(t.id==="ax_nmg"){nmList()}else if(t.id==="ax_lnew"){listDlg(-1)}else if(t.hasAttribute&&t.hasAttribute("data-lst")){listDlg(+t.getAttribute("data-lst"))}
   else if(t.hasAttribute("data-ax-rep")){repSrd(t.getAttribute("data-ax-rep"))}
   else if(t.id==="ax_tmb"){var tp=$("ax_tmp");tp.hidden=!tp.hidden}
   else if(t.id==="ax_setb"){$("ax_tmp").hidden=true;SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
