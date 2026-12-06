@@ -1322,6 +1322,12 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 
 /* v204 fond doux des comptes inclus dans le total */
 #chips .ac:not(.tot):not(.xt):not(.on):not(.add){background:color-mix(in srgb,var(--c) 5%,var(--panel))!important}
+
+/* v205 comptes : contour de la couleur du fond, un peu plus foncé et plus fin */
+#chips .ac:not(.tot):not(.add){border:1px solid color-mix(in srgb,var(--c) 30%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:none!important}
+#chips .ac:not(.tot):not(.xt):not(.on):not(.add){background:color-mix(in srgb,var(--c) 10%,var(--panel))!important}
+#chips .ac.on:not(.tot){background:color-mix(in srgb,var(--c) 16%,var(--panel))!important;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent)!important}
+#chips .ac.xt:not(.tot){background:color-mix(in srgb,var(--c) 6%,var(--panel))!important;border:1px dashed color-mix(in srgb,var(--c) 40%,var(--panel))!important;border-top:3px solid color-mix(in srgb,var(--c) 40%,var(--panel))!important;opacity:.85;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1515,7 +1521,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v204'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v205'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
