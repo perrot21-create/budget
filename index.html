@@ -1421,7 +1421,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 .ot .fb{color:color-mix(in srgb,var(--mute) 70%,var(--panel));border-color:color-mix(in srgb,var(--line) 70%,var(--panel))}
 #chips .ac .sub2{color:color-mix(in srgb,var(--mute) 75%,var(--panel))}
 /* v231 boutons : même arrondi (8 px) dans tous les onglets */
-.btn,.btn.sm,.btn.p{border-radius:8px}
+.btn,.btn.sm,.btn.p,.btn.danger{border-radius:8px!important}
 </style>
 </head>
 <body>
@@ -1615,7 +1615,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v231'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v232'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
