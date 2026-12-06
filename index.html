@@ -1204,6 +1204,7 @@ html #acw .axmt td.act,html #acw .axmt thead tr:not(.axgr) th:last-child,html #a
 #acw .axpcs b{font-size:15px;color:var(--text)}
 #acw .axpcs.warn,#acw .axpcs.warn b{color:var(--neg)}
 #acw .axbp .axop,#acw .axsim .axop{display:none!important}
+#acw .axbp .axrw:has(#ax_pcs:not([hidden])) > .axf:has(#ax_tot),#acw .axbp .axrw:has(#ax_addlw:not([hidden])) > .axf:has(#ax_tot){flex:1 1 auto;align-items:center;text-align:center}
 </style>
 </head>
 <body>
@@ -1397,7 +1398,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v182'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v183'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
