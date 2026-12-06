@@ -1170,6 +1170,9 @@ html #acw .axmt tfoot td.axl3{background:color-mix(in srgb,var(--accent) 9%,var(
 #acw .axlsb .axlst{padding:0;font-size:12px}
 #acw .axlnew{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:16px;line-height:1;font-weight:600;cursor:pointer;padding:0}
 #acw .axlnew:hover{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+#acw .axlh{color:var(--text)!important;font-weight:500;display:flex;align-items:center;gap:10px}
+#acw .axlh .axlhi{font-size:22px;line-height:1;flex:none}
+#acw .axsim.idle .axlot:has(>.axlh){opacity:1}
 </style>
 </head>
 <body>
@@ -1363,7 +1366,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v169'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v170'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3198,7 +3201,7 @@ function calcSim(){
     ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_ttv").textContent="–";
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
-    $("ax_lg").innerHTML='<p class="axlh">👆 Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';SDT="";NV="";NE="";sfh();return}
+    $("ax_lg").innerHTML='<p class="axlh"><span class="axlhi">👆</span> Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';SDT="";NV="";NE="";sfh();return}
   setIdle(false);
   ch.textContent=l.nm+" · "+l.q+" action(s) · revient "+eur(l.pru0);ch.title=l.nm+" · achat du "+fd(l.d);
   var li=function(k,v){return"<div><small>"+k+"</small><b>"+v+"</b></div>"};
