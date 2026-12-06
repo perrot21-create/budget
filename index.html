@@ -1275,7 +1275,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #acw .axlmb{display:inline-flex;align-items:center;justify-content:center;gap:8px}#acw .axlmb svg{flex:none;width:16px;height:16px}
 
 /* v196 comptes hors total */
-.ac.xt{opacity:.62}.ac.xt .nm::after{content:" · hors total";font-weight:500;font-size:.8em;color:var(--mute)}
+.ac.xt{opacity:.62}
 .ac .xtn{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-top:1px}
 .cmtot button{display:flex;align-items:center;gap:8px}.cmtot .cmk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid var(--line);border-radius:4px;font-size:11px;line-height:1;color:var(--accent);font-weight:800;flex:none}
 .cmtot button[aria-checked=true] .cmk{background:rgba(15,118,110,.12);border-color:var(--accent)}.cmtot small{color:var(--mute);margin-left:auto}
@@ -1328,6 +1328,11 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac:not(.tot):not(.xt):not(.on):not(.add){background:color-mix(in srgb,var(--c) 10%,var(--panel))!important}
 #chips .ac.on:not(.tot){background:color-mix(in srgb,var(--c) 16%,var(--panel))!important;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent)!important}
 #chips .ac.xt:not(.tot){background:color-mix(in srgb,var(--c) 6%,var(--panel))!important;border:1px dashed color-mix(in srgb,var(--c) 40%,var(--panel))!important;border-top:3px solid color-mix(in srgb,var(--c) 40%,var(--panel))!important;opacity:.85;box-shadow:none!important}
+
+/* v206 case décochée sur les comptes hors total */
+#chips .ac.xt{position:relative}
+#chips .ac .xtb{position:absolute;right:12px;display:inline-flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--c) 55%,#6b7686);cursor:pointer;border-radius:5px;line-height:0}
+#chips .ac .xtb:hover,#chips .ac .xtb:focus-visible{color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);outline:none}
 </style>
 </head>
 <body>
@@ -1521,7 +1526,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v205'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v206'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2000,6 +2005,7 @@ function drawAcc(){
   $('#nacc2').onclick=()=>accDlg();
   $('#chips').onclick=e=>{
     if(LPD){LPD=false;return}
+    const xb=e.target.closest('[data-xt]');if(xb){const a1=accOf(xb.dataset.xt);if(a1){delete a1.xt;save();afterData();toast('Compte inclus dans le total.')}return}
     const rb=e.target.closest('[data-rec]');if(rb){const ca=rb.closest('.ac'),a0=accOf(ca&&ca.dataset.acc||A.acc);if(a0)recDlg(a0);return}
     const b=e.target.closest('button');if(!b)return;
     if(b.id==='narch'){A.showArch=!A.showArch;if(!A.showArch&&accOf(A.acc)&&accOf(A.acc).arch)A.acc='';drawChips();drawBal();drawOps();return}
@@ -2009,6 +2015,7 @@ function drawAcc(){
     if($('#fp'))$('#fp').checked=A.showP;if($('#fu'))$('#fu').checked=A.showU;
     drawChips();drawBal();drawOps();
   };
+  $('#chips').addEventListener('keydown',e=>{const xb=e.target.closest&&e.target.closest('[data-xt]');if(xb&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();const a1=accOf(xb.dataset.xt);if(a1){delete a1.xt;save();afterData()}}},true);
   const chipAcc=e=>{const b=e.target.closest('.ac[data-acc]');return b&&b.dataset.acc?accOf(b.dataset.acc):null};
   $('#chips').oncontextmenu=e=>{const a=chipAcc(e);if(!a){if(e.target.closest('.ac.tot, .ac[data-acc=""]')){e.preventDefault();totMenu(e.clientX,e.clientY)}return}e.preventDefault();accMenu(a,e.clientX,e.clientY)};
   $('#chips').addEventListener('touchstart',e=>{const a=chipAcc(e),tc=!a&&e.target.closest('.ac[data-acc=""]');if(!a&&!tc)return;const t=e.touches[0];clearTimeout(LPT);LPT=setTimeout(()=>{LPD=true;if(a)accMenu(a,t.clientX,t.clientY);else totMenu(t.clientX,t.clientY)},550)},{passive:true});
@@ -2096,7 +2103,8 @@ function drawChips(){
     (()=>{const cd=a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),(a.arch?' arch':'')+(a.xt?' xt':''),a),V=visAcc(),n1=V.filter(a=>!a.ep&&!a.bourse),nb=V.filter(a=>!a.ep&&a.bourse),n2=V.filter(a=>a.ep),sp='<span class="acsep" aria-hidden="true"></span>';return n1.map(cd).join('')+(nb.length?(n1.length?sp:'')+nb.map(cd).join(''):'')+(n2.length?(n1.length||nb.length?sp:'')+n2.map(cd).join(''):'')})()+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 xtMark();}
-function xtMark(){const tc=document.querySelector('#chips .ac[data-acc=""]');if(!tc)return;const L=S.acc.filter(a=>!a.arch),n=L.filter(a=>!a.xt).length;tc.title='Clic droit : choisir les comptes du total';if(n<L.length){const nm=tc.querySelector('.nm');if(nm&&!tc.querySelector('.xtn'))nm.insertAdjacentHTML('afterend','<small class="xtn">'+n+' sur '+L.length+'</small>')}}
+function xtMark(){document.querySelectorAll('#chips .ac.xt[data-acc]').forEach(a=>{if(a.querySelector('.xtb'))return;const v=a.querySelector('.v');if(!v)return;const s=document.createElement('span');s.className='xtb';s.setAttribute('role','checkbox');s.setAttribute('aria-checked','false');s.tabIndex=0;s.dataset.xt=a.dataset.acc;s.title='Non compté dans le total · cliquer pour l’inclure';s.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>';a.appendChild(s);s.style.top=(v.offsetTop+Math.max(0,(v.offsetHeight-18)/2))+'px'});
+  const tc=document.querySelector('#chips .ac[data-acc=""]');if(!tc)return;const L=S.acc.filter(a=>!a.arch),n=L.filter(a=>!a.xt).length;tc.title='Clic droit : choisir les comptes du total';if(n<L.length){const nm=tc.querySelector('.nm');if(nm&&!tc.querySelector('.xtn'))nm.insertAdjacentHTML('afterend','<small class="xtn">'+n+' sur '+L.length+'</small>')}}
 function drawBal(){return;
   const a=accOf(A.acc),t=totals(A.acc);let rs='';
   if(a&&a.stmt!=null){const d=a.stmt-t.pt;rs=Math.abs(d)<0.005?'<span class="rok">✓ Rapproché</span>':`<span class="rko">Écart ${sg(d)}</span>`}
