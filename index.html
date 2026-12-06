@@ -1375,7 +1375,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v171'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v172'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3392,10 +3392,11 @@ function myNames(){
 }
 function migLists(){var ls=AX().lists;if(!ls)return;var ix=-1;ls.forEach(function(l,i){if(l.n==="SRD")ix=i});if(ix>=0){AX().names=(AX().names||[]).concat(ls[ix].items||[]);ls.splice(ix,1);if(AX().alist==="SRD")AX().alist="sbf";bqSave()}}
 function listKey(){migLists();var k=AX().alist;if(k==="cac"||k==="sbf")return k;var ls=AX().lists||[];if(ls.some(function(l){return l.n===k}))return k;return"cac"}
-function activeNames(){var k=listKey();if(k==="sbf")return SBF120.slice();if(k==="cac")return myNames().concat(CAC40);var l=(AX().lists||[]).filter(function(x){return x.n===k})[0];return l?l.items.slice():[]}
+function activeNames(){var k=listKey();if(k==="sbf")return SBF120.concat(AX().xsbf||[]);if(k==="cac")return myNames().concat(CAC40);var l=(AX().lists||[]).filter(function(x){return x.n===k})[0];return l?l.items.slice():[]}
 function drawLists(){var c=$("ax_lcs");if(!c)return;var ls=AX().lists||[],k=listKey(),sg2=k+"|"+JSON.stringify(ls.map(function(l){return l.n}));if(c.dataset.s===sg2)return;c.dataset.s=sg2;
-  var chip=function(key,lab,edit,ei){return'<span class="axlch'+(k===key?" on":"")+'"><button type="button" class="axlsel" data-lsel="'+esc(key)+'" aria-pressed="'+(k===key)+'">'+esc(lab)+'</button>'+(edit?'<button type="button" class="axlg" '+edit+' title="Modifier la liste" aria-label="Modifier la liste '+esc(lab)+'">✎</button>':"")+'</span>'};
-  c.innerHTML=chip("cac","CAC 40",'id="ax_nmg"')+chip("sbf","SBF 120","")+ls.map(function(l,i){return chip(l.n,l.n,'data-lst="'+i+'"')}).join("")}
+  var chip=function(key,lab){return'<span class="axlch'+(k===key?" on":"")+'"><button type="button" class="axlsel" data-lsel="'+esc(key)+'" aria-pressed="'+(k===key)+'" title="Clic : afficher cette liste · Clic droit : réglages">'+esc(lab)+'</button></span>'};
+  c.innerHTML=chip("cac","CAC 40")+chip("sbf","SBF 120")+ls.map(function(l){return chip(l.n,l.n)}).join("")}
+document.addEventListener("contextmenu",function(e){var t=e.target.closest&&e.target.closest("#ax_lcs [data-lsel]");if(!t)return;e.preventDefault();var k=t.getAttribute("data-lsel");if(k==="cac")nmList("cac");else if(k==="sbf")nmList("sbf");else{var ls=AX().lists||[],ix=-1;ls.forEach(function(l,i){if(l.n===k)ix=i});if(ix>=0)listDlg(ix)}});
 function listDlg(i){
   var ls=AX().lists=AX().lists||[],ex=i>=0?ls[i]:null;
   dlg(ex?"Liste « "+ex.n+" »":"Nouvelle liste",'<label>Nom de la liste<input id="ax_ln" maxlength="30" autocomplete="off" placeholder="Ex. Ma sélection" value="'+(ex?esc(ex.n):"")+'"></label><label style="margin-top:8px">Entreprises (une par ligne)<textarea id="ax_li" rows="8" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)" placeholder="Air Liquide&#10;Sanofi">'+(ex?esc(ex.items.join("\n")):"")+'</textarea></label><p class="hint" style="margin:6px 0 0">Ces entreprises s’ajoutent au menu déroulant « Nom de l’action ».</p>'+(ex?'<label style="display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--neg)"><input type="checkbox" id="ax_ld" style="width:auto"> Supprimer cette liste</label>':""),
@@ -3405,13 +3406,13 @@ function listDlg(i){
      if(!v)return;if(ex&&v.del)ls.splice(i,1);else if(ex){ex.n=v.n;ex.items=v.items}else ls.push({n:v.n,items:v.items});
      bqSave();var dl=$("ax_nml");if(dl)dl.dataset.n="";var c=$("ax_lcs");if(c)c.dataset.s="";calcBuy();toast(ex&&v.del?"Liste supprimée":"Liste enregistrée")})
 }
-function nmList(){
-  var old=myNames(),cur=old.slice(),lc=function(s){return s.toLowerCase()};
-  var P=dlg("Liste CAC 40",'<div id="ax_cn"><p class="hint" style="margin:0 0 8px">Vos entreprises, ajoutées ici ou saisies lors d’un achat, apparaissent dans le menu déroulant « Nom de l’action ». Retirer une entreprise la masque du menu, sans modifier vos opérations passées. Les 40 valeurs du CAC 40 sont fixes.</p><div id="ax_cnl" class="axcnl"></div><div class="axcna"><input class="axin" id="ax_cni" maxlength="40" autocomplete="off" placeholder="Nom de l’entreprise à ajouter"><button type="button" class="btn sm" id="ax_cna">Ajouter</button></div><p class="hint" id="ax_cnm" style="margin:6px 0 0;min-height:1.2em"></p></div>',{ok:"Enregistrer",get:function(){return cur}});
+function nmList(kind){
+  var sb=kind==="sbf",base=sb?SBF120:CAC40,old=sb?(AX().xsbf||[]).slice():myNames(),cur=old.slice(),lc=function(s){return s.toLowerCase()};
+  var P=dlg(sb?"Liste SBF 120":"Liste CAC 40",'<div id="ax_cn"><p class="hint" style="margin:0 0 8px">Vos entreprises, ajoutées ici ou saisies lors d’un achat, apparaissent dans le menu déroulant « Nom de l’action ». Retirer une entreprise la masque du menu, sans modifier vos opérations passées. Les '+base.length+' valeurs de l’indice sont fixes.</p><div id="ax_cnl" class="axcnl"></div><div class="axcna"><input class="axin" id="ax_cni" maxlength="40" autocomplete="off" placeholder="Nom de l’entreprise à ajouter"><button type="button" class="btn sm" id="ax_cna">Ajouter</button></div><p class="hint" id="ax_cnm" style="margin:6px 0 0;min-height:1.2em"></p></div>',{ok:"Enregistrer",get:function(){return cur}});
   var draw=function(){$("ax_cnl").innerHTML=cur.length?cur.map(function(n,i){return'<div class="axcnr"><span>'+esc(n)+'</span><button type="button" data-cn-del="'+i+'" aria-label="Retirer '+esc(n)+'" title="Retirer">✕</button></div>'}).join(""):'<p class="hint" style="margin:0">Aucune entreprise ajoutée pour l’instant.</p>'};
   var msg=function(t){$("ax_cnm").textContent=t||""};
   var add=function(){var i=$("ax_cni"),v=i.value.trim().replace(/\s+/g," ");if(!v){msg("Saisissez un nom.");return}
-    if(CAC40.some(function(n){return lc(n)===lc(v)})){msg("« "+v+" » est déjà dans le CAC 40.");return}
+    if(base.some(function(n){return lc(n)===lc(v)})){msg("« "+v+" » est déjà dans l’indice.");return}
     if(cur.some(function(n){return lc(n)===lc(v)})){msg("« "+v+" » est déjà dans votre liste.");return}
     cur.push(v);cur.sort(function(a,b){return a.localeCompare(b,"fr")});i.value="";msg("");draw();i.focus()};
   var click=function(e){var t=e.target.closest&&e.target.closest("#ax_cn button");if(!t)return;
@@ -3421,6 +3422,7 @@ function nmList(){
   document.addEventListener("click",click,true);document.addEventListener("keydown",key,true);draw();
   P.then(function(v){document.removeEventListener("click",click,true);document.removeEventListener("keydown",key,true);
     if(v){var vk=v.map(lc),gone=old.filter(function(n){return vk.indexOf(lc(n))<0}).map(lc);
+      if(sb){AX().xsbf=v;bqSave();var dl0=$("ax_nml");if(dl0)dl0.dataset.n="";calcBuy();toast("Liste mise à jour");return}
       AX().names=v;AX().hid=(AX().hid||[]).concat(gone).filter(function(k,i,a){return a.indexOf(k)===i&&vk.indexOf(k)<0});bqSave();var dl=$("ax_nml");if(dl)dl.dataset.n="";calcBuy();toast("Liste mise à jour")}});
 }
 function durj(n,cap){return n===0?(cap?"Intraday":"intraday"):n+" j"}
@@ -3711,7 +3713,7 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_acce"){$("ax_tmp").hidden=true;var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
   else if(t.hasAttribute("data-ax-rdel")){var ri=+t.getAttribute("data-ax-rdel"),rf=cfg().rec[ri];confirmD("Supprimer le frais","Supprimer le frais récurrent « "+esc(rf?rf.name:"")+" » ? Les prélèvements déjà générés pour ce frais disparaissent du registre.","Supprimer").then(function(ok){if(!ok)return;cfg().rec.splice(ri,1);bqSave();recRows();kpi()})}
-  else if(t.id==="ax_nmg"){nmList()}else if(t.id==="ax_lnew"){listDlg(-1)}else if(t.hasAttribute&&t.hasAttribute("data-lsel")){AX().alist=t.getAttribute("data-lsel");bqSave();var dl2=$("ax_nml");if(dl2)dl2.dataset.n="";var c2=$("ax_lcs");if(c2)c2.dataset.s="";calcBuy()}else if(t.hasAttribute&&t.hasAttribute("data-lst")){listDlg(+t.getAttribute("data-lst"))}
+  else if(t.id==="ax_nmg"){nmList("cac")}else if(t.id==="ax_lnew"){listDlg(-1)}else if(t.hasAttribute&&t.hasAttribute("data-lsel")){AX().alist=t.getAttribute("data-lsel");bqSave();var dl2=$("ax_nml");if(dl2)dl2.dataset.n="";var c2=$("ax_lcs");if(c2)c2.dataset.s="";calcBuy()}else if(t.hasAttribute&&t.hasAttribute("data-lst")){listDlg(+t.getAttribute("data-lst"))}
   else if(t.hasAttribute("data-ax-rep")){repSrd(t.getAttribute("data-ax-rep"))}
   else if(t.id==="ax_tmb"){var tp=$("ax_tmp");tp.hidden=!tp.hidden}
   else if(t.id==="ax_setb"){$("ax_tmp").hidden=true;SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
