@@ -1195,14 +1195,15 @@ html #acw .axmt td.act,html #acw .axmt thead tr:not(.axgr) th:last-child,html #a
 #acw .axtwo>section.axbp .axft{margin-top:auto;padding-top:0}
 #acw #ax_addlw b{line-height:1.25}
 #acw .axnmw{position:relative;display:block}
-#acw .axnmw .axin{width:100%;box-sizing:border-box;padding-right:34px}
-#acw .axnmb{position:absolute;right:1px;top:1px;bottom:1px;width:32px;border:0;background:transparent;color:var(--text);font-size:14px;cursor:pointer;border-radius:0 8px 8px 0;padding:0}
+#acw .axnmw .axin{width:100%;box-sizing:border-box;padding-right:42px}
+#acw .axnmb{position:absolute;right:1px;top:1px;bottom:1px;width:40px;border:0;background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer;border-radius:0 8px 8px 0;padding:0}
 #acw .axnmb:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 #acw #ax_nm::-webkit-calendar-picker-indicator{display:none!important}
 #acw .axpcs{margin:0 0 6px auto;align-self:flex-end;text-align:right;font-size:12.5px;line-height:1.25;color:var(--mute);white-space:nowrap}
 #acw .axpcs[hidden]{display:none!important}
 #acw .axpcs b{font-size:15px;color:var(--text)}
 #acw .axpcs.warn,#acw .axpcs.warn b{color:var(--neg)}
+#acw .axbp .axop,#acw .axsim .axop{display:none!important}
 </style>
 </head>
 <body>
@@ -1396,7 +1397,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v181'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v182'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
