@@ -1363,7 +1363,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.tot{background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--panel))!important;border-top:3px solid var(--accent)!important;box-shadow:none!important}
 #chips .ac.tot.on{border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--panel))!important;border-top:3px solid var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)!important}
 /* v214 bloc Nouvelle opération : même filet coloré que le registre (couleur du compte ouvert) */
-.panel.fbar{border-top:6px solid var(--rc)!important}
+.panel.nobar{border-top:6px solid var(--rc)!important}
 /* v215 carte sélectionnée : même taille que non sélectionnée (bordure 1 px), contour très légèrement plus teinté */
 #chips .ac.on:not(.tot):not(.xt){border:1px solid color-mix(in srgb,var(--c) 55%,var(--panel))!important;border-top:3px solid var(--c)!important}
 #chips .ac.xt.on:not(.tot){border:1px solid color-mix(in srgb,var(--c) 75%,var(--panel))!important;border-top:3px solid var(--c)!important}
@@ -1561,7 +1561,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v215'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v216'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2352,7 +2352,7 @@ function paintReg(){
   const RG=cfg.rgt||'o',TM=RG==='t';let m=String(cfg.acc.reg||'0'),rc=String(cfg.acc.rchip||'0');if(TM){if(m==='0'||m==='3')m='2';if(rc==='0')rc='1'}const a=accOf(A.acc),col=a?accCol(a):'var(--accent)';
   let nm=a?a.name:'Tous les comptes';
   if(a){const same=visAcc().filter(x=>x.name===a.name);if(same.length>1)nm+=' ('+(same.indexOf(a)+1)+')'}
-  pn.dataset.reg=m;pn.dataset.chip=(m==='1'||m==='2')?rc:'';pn.style.setProperty('--rc',col);const fp=$('#ftitle')&&$('#ftitle').closest('.panel');if(fp){fp.classList.add('fbar');fp.style.setProperty('--rc',col)}
+  pn.dataset.reg=m;pn.dataset.chip=(m==='1'||m==='2')?rc:'';pn.style.setProperty('--rc',col);const fp=$('#ftitle')&&$('#ftitle').closest('.panel');if(fp){fp.classList.add('nobar');fp.style.setProperty('--rc',col)}
   /* Couleurs du registre : en-tête et lignes teintés selon le compte ouvert (couleur de l’application dans « Tous les comptes ») */
   const RV=TM?{'--row-tn':'color-mix(in srgb,var(--rc) 7%,var(--panel))','--row-tn2':'color-mix(in srgb,var(--rc) 3%,var(--panel))','--row-h':'color-mix(in srgb,var(--rc) 16%,var(--panel))'}:{'--th-bg':'color-mix(in srgb,var(--rc) 62%,#14202b)','--row-tn':'color-mix(in srgb,var(--rc) 13%,var(--panel))','--row-tn2':'color-mix(in srgb,var(--rc) 6%,var(--panel))','--row-h':'color-mix(in srgb,var(--rc) 24%,var(--panel))'};
   if(TM)pn.style.removeProperty('--th-bg');
