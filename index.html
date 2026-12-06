@@ -1410,6 +1410,16 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 .panel[data-reg="2"] .ot tbody tr td.c::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kc);margin-left:8px;vertical-align:middle;transform:translateY(-3px)}
 .ot .xft{color:var(--k-xf)!important}
 .ot tr.kx td.a{color:color-mix(in srgb,var(--k-xf) 60%,var(--text))!important}
+/* v230 hiérarchie visuelle : actions discrètes au repos, boutons secondaires unifiés, textes d'aide plus pâles */
+.ot td.act button{opacity:.4;transition:opacity .15s}
+.ot tbody tr:hover td.act button,.ot td.act button:focus-visible{opacity:1}
+#chips .ac .rb{border-color:transparent!important;background:transparent!important;box-shadow:none!important;transition:border-color .15s,background .15s}
+#chips .ac .rb:hover,#chips .ac .rb:focus-visible{border-color:color-mix(in srgb,var(--mute) 45%,var(--panel))!important;background:var(--panel)!important}
+.panel:has(.af) .lhead .ptg:not(.on),.panel:has(.af) .lhead .btn.sm:not(.p){height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:13px;font-weight:600}
+.panel:has(.af) .lhead .ptg:not(.on):hover,.panel:has(.af) .lhead .btn.sm:not(.p):hover{color:var(--text);border-color:color-mix(in srgb,var(--mute) 45%,var(--panel))}
+.panel:has(#tw) .lhead .hint.fk{color:color-mix(in srgb,var(--mute) 70%,var(--panel))}
+.ot .fb{color:color-mix(in srgb,var(--mute) 70%,var(--panel));border-color:color-mix(in srgb,var(--line) 70%,var(--panel))}
+#chips .ac .sub2{color:color-mix(in srgb,var(--mute) 75%,var(--panel))}
 </style>
 </head>
 <body>
@@ -1603,7 +1613,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v229'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v230'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
