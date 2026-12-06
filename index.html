@@ -1348,6 +1348,16 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.bq2 .n .rb{position:static!important;margin:0 0 0 auto!important;right:auto;top:auto}
 #chips .ac.bq2 .n .bq{margin:0 auto!important}
 #chips .ac.bq2 .n{align-items:center}
+
+/* v211 PEA : en-tête sur une seule ligne, toutes largeurs */
+#chips .ac.bq2 .n{flex-wrap:nowrap!important;gap:6px!important;width:100%}
+#chips .ac.bq2 .n .nm{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chips .ac.bq2 .n .bq{flex:none;padding:2px 6px!important;font-size:9.5px!important;letter-spacing:.02em;margin:0 auto!important}
+#chips .ac.bq2 .n .rb{flex:none;position:static!important;margin:0!important}
+#chips .ac.bq2 .n .lg{flex:none}
+#chips .ac.bq2{container-type:inline-size}
+@container (max-width:128px){#chips .ac.bq2 .n{flex-wrap:wrap!important}#chips .ac.bq2 .n .bq{margin:0!important}#chips .ac.bq2 .n .rb{margin-left:auto!important}}
+#chips .ac.bq2 .n .nm{min-width:2.4em!important;flex:0 0 auto!important}#chips .ac.bq2 .n .bq{flex:0 1 auto!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1541,7 +1551,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v210'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v211'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
