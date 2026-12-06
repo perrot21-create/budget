@@ -1373,6 +1373,8 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.on:not(.tot):not(.xt):not(.add){border-color:color-mix(in srgb,var(--c) 70%,var(--panel))!important}
 #chips .ac.xt.on:not(.tot){border-color:color-mix(in srgb,var(--c) 85%,var(--panel))!important}
 #chips .ac.tot.on{border-color:color-mix(in srgb,var(--accent) 70%,var(--panel))!important}
+/* v218 compte hors total : pas de liseré coloré en haut (retrouvé quand il est ouvert) */
+#chips .ac.xt:not(.tot):not(.on):not(.add){border-top:1px dashed color-mix(in srgb,var(--c) 40%,var(--panel))!important;padding-top:12px!important}
 </style>
 </head>
 <body>
@@ -1566,7 +1568,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v217'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v218'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
