@@ -1194,6 +1194,11 @@ html #acw .axmt td.act,html #acw .axmt thead tr:not(.axgr) th:last-child,html #a
 #acw .axtwo>section.axbp .axinf{position:absolute;left:14px;right:14px;bottom:54px;margin:0}
 #acw .axtwo>section.axbp .axft{margin-top:auto;padding-top:0}
 #acw #ax_addlw b{line-height:1.25}
+#acw .axnmw{position:relative;display:block}
+#acw .axnmw .axin{width:100%;box-sizing:border-box;padding-right:34px}
+#acw .axnmb{position:absolute;right:1px;top:1px;bottom:1px;width:32px;border:0;background:transparent;color:var(--text);font-size:14px;cursor:pointer;border-radius:0 8px 8px 0;padding:0}
+#acw .axnmb:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#acw #ax_nm::-webkit-calendar-picker-indicator{display:none!important}
 </style>
 </head>
 <body>
@@ -1387,7 +1392,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v178'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v179'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3105,7 +3110,7 @@ function html(){
   +'<div class="axmain">'
   +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span><span class="axlsb" id="ax_lsb"><span class="axlbl">Liste</span><span id="ax_lcs"></span><button type="button" class="axlnew" id="ax_lnew" title="Créer une nouvelle liste" aria-label="Créer une nouvelle liste">+</button></span></h3>'
   +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide" list="ax_nml"></label><datalist id="ax_nml"></datalist></div>'
+  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"><button type="button" class="axnmb" id="ax_nmb" tabindex="-1" aria-label="Afficher la liste des entreprises" title="Afficher la liste">▾</button></span></label><datalist id="ax_nml"></datalist></div>'
   +'<div class="axrw"><label class="axf" style="width:90px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:120px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
   +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à ma liste</b></label></div>'
@@ -3189,6 +3194,8 @@ function note(id,t){
   if(id==="ax_na"){NA=t||"";fh();return}if(id==="ax_nh"){NH=t||"";fh();return}
   if(id==="ax_nv"){NV=t||"";sfh();return}if(id==="ax_ne"){NE=t||"";sfh();return}
   var e=$(id);e.hidden=!t;e.textContent=t||""}
+document.addEventListener("focusout",function(e){var i=e.target;if(i&&i.id==="ax_nm")setTimeout(function(){if(document.activeElement!==i)i.removeAttribute("list")},200)});
+document.addEventListener("input",function(e){var i=e.target;if(i&&i.id==="ax_nm"&&e.inputType==="insertReplacementText")setTimeout(function(){i.removeAttribute("list")},0)});
 function calcBuy(){
   NH="";var q=pn("ax_q"),pa=pn("ax_pa"),r=res({q:q,pa:pa,pv:0,j:false}),ok=q>0&&pa>0,ac=curAcc(),cto=isCTO(ac),dB=$("ax_dt").value;
   $("ax_kt").textContent=ac?KL[kindOf(ac)]:"";$("acw").classList.toggle("axcto",cto);$("ax_srdw").hidden=!cto;if(!cto)$("ax_srd").checked=false;
@@ -3729,7 +3736,7 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_acce"){$("ax_tmp").hidden=true;var ca3=curAcc();if(ca3)accDlg(ca3)}
   else if(t.id==="ax_radd"){cfg().rec.push({id:uid(),name:"Droits de garde",amt:0,per:"a",d:today()});bqSave();recRows()}
   else if(t.hasAttribute("data-ax-rdel")){var ri=+t.getAttribute("data-ax-rdel"),rf=cfg().rec[ri];confirmD("Supprimer le frais","Supprimer le frais récurrent « "+esc(rf?rf.name:"")+" » ? Les prélèvements déjà générés pour ce frais disparaissent du registre.","Supprimer").then(function(ok){if(!ok)return;cfg().rec.splice(ri,1);bqSave();recRows();kpi()})}
-  else if(t.id==="ax_nmg"){nmList("cac")}else if(t.id==="ax_lnew"){listDlg(-1)}else if(t.hasAttribute&&t.hasAttribute("data-lsel")){AX().alist=t.getAttribute("data-lsel");bqSave();var dl2=$("ax_nml");if(dl2)dl2.dataset.n="";var c2=$("ax_lcs");if(c2)c2.dataset.s="";calcBuy()}else if(t.hasAttribute&&t.hasAttribute("data-lst")){listDlg(+t.getAttribute("data-lst"))}
+  else if(t.id==="ax_nmg"){nmList("cac")}else if(t.id==="ax_nmb"){var ni=$("ax_nm");ni.setAttribute("list","ax_nml");ni.focus();try{ni.showPicker()}catch(_){}}else if(t.id==="ax_lnew"){listDlg(-1)}else if(t.hasAttribute&&t.hasAttribute("data-lsel")){AX().alist=t.getAttribute("data-lsel");bqSave();var dl2=$("ax_nml");if(dl2)dl2.dataset.n="";var c2=$("ax_lcs");if(c2)c2.dataset.s="";calcBuy()}else if(t.hasAttribute&&t.hasAttribute("data-lst")){listDlg(+t.getAttribute("data-lst"))}
   else if(t.hasAttribute("data-ax-rep")){repSrd(t.getAttribute("data-ax-rep"))}
   else if(t.id==="ax_tmb"){var tp=$("ax_tmp");tp.hidden=!tp.hidden}
   else if(t.id==="ax_setb"){$("ax_tmp").hidden=true;SETO=!SETO;$("ax_set").hidden=!SETO;t.setAttribute("aria-expanded",String(SETO))}
