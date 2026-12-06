@@ -1337,6 +1337,10 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 /* v207 carte Tous les comptes : ligne Prévisionnel centrée en hauteur */
 #chips .ac[data-acc=""]:not(:has(.pv)) .fg{flex:1 1 auto;align-self:stretch;width:100%;grid-template-rows:auto 1fr!important}
 #chips .ac[data-acc=""]:not(:has(.pv)) .fg>.fi:nth-child(3){align-items:center!important;padding:0!important}
+
+/* v208 compte ouvert : fond identique aux autres comptes inclus, montant en noir */
+#chips .ac.on:not(.tot):not(.xt):not(.add){background:color-mix(in srgb,var(--c) 10%,var(--panel))!important}
+#chips .ac.on:not(.tot) .v{color:var(--text)!important}
 </style>
 </head>
 <body>
@@ -1530,7 +1534,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v207'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v208'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
