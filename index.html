@@ -1358,6 +1358,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.bq2{container-type:inline-size}
 @container (max-width:128px){#chips .ac.bq2 .n{flex-wrap:wrap!important}#chips .ac.bq2 .n .bq{margin:0!important}#chips .ac.bq2 .n .rb{margin-left:auto!important}}
 #chips .ac.bq2 .n .nm{min-width:2.4em!important;flex:0 0 auto!important}#chips .ac.bq2 .n .bq{flex:0 1 auto!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chips .ac.xt.on:not(.tot){opacity:1!important;background:color-mix(in srgb,var(--c) 8%,var(--panel))!important;border:1.5px solid color-mix(in srgb,var(--c) 70%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)!important}
 </style>
 </head>
 <body>
@@ -1551,7 +1552,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v211'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v212'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
