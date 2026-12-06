@@ -1233,6 +1233,15 @@ html.compact #acw #ax_kpi .axck{grid-column:auto!important}
 html.compact #acw #ax_kpi .axc7{grid-column:1/-1!important}
 html.compact #acw .axmt .axsb{display:none}
 #acw .axtwo>section{height:auto!important;min-height:274px}
+
+/* v188 demi-écran */
+@media (min-width:761px) and (max-width:1099px){
+#acw .axtwo{display:grid!important;grid-template-columns:1fr 1fr!important}
+#acw .axtwo>section.axbp{grid-column:1/-1}
+html.compact #acw .axtwo:has(.axsim.idle){grid-template-columns:1fr!important}
+#acw .axtbl,#acw .axmt{overflow-x:auto}
+html.compact #acw #ax_kpi.axkg{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body>
@@ -1426,7 +1435,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v187'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v188'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -1685,10 +1694,11 @@ if(cfg.uiv!==3){cfg.ui='n';cfg.uiv=3;try{saveCfg()}catch(e){}}
 /* Adaptation auto : la mise en page est toujours celle d'un plein écran (1900 px de large) mise à l'échelle */
 function autoZoom(){return Math.min(1.8,Math.max(.4,Math.min(innerWidth/1900,innerHeight/832)))}
 function CMPOK(){return innerWidth<=1920}
-function applyCompact(){document.documentElement.classList.toggle('compact',!!cfg.compact&&CMPOK())}
+function applyCompact(){document.documentElement.classList.toggle('compact',(!!cfg.compact&&CMPOK())||(innerWidth>760&&innerWidth<1100))}
 function applyZoom(){
   const u=cfg.ui||'auto';ZOOM=autoZoom()*(UIS[u]||UIS.n);
   if(innerWidth<761)ZOOM=u==='s'?.9:1;
+  if(innerWidth>=761&&innerWidth<1500)ZOOM=Math.max(ZOOM,innerWidth<900?.75:.85);
   document.documentElement.style.zoom=ZOOM===1?'':String(ZOOM);applyCompact();document.documentElement.classList.toggle('reduced',innerWidth<1300||(outerWidth>0&&screen.availWidth>0&&outerWidth<screen.availWidth*.95));if(typeof scaleMQ==='function')scaleMQ();if(typeof fitSide==='function')setTimeout(fitSide,0);
 }
 const isX=()=>innerWidth/ZOOM>=1560;
