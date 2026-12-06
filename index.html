@@ -1389,6 +1389,14 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #chips .ac.ep .bdg{margin:0!important}
 #chips .ac.ep .v{margin:0!important}
 #chips .ac.ep .sub2{margin:0!important}
+/* v227 registre et formulaire plus aérés, textes secondaires plus discrets */
+.ot tbody td{padding-top:11px;padding-bottom:11px}
+.view.fit .ot tbody td{padding-top:8px;padding-bottom:8px}
+.ot tbody td[data-f="note"],.ot tbody td[data-f="chq"]{font-size:12.5px;color:var(--mute)}
+.panel:has(#tw) .lhead{margin-bottom:18px!important}
+.fbar{margin-bottom:12px!important;gap:10px!important}
+.panel:has(.af) .lhead{margin-bottom:16px!important}
+.af{row-gap:14px!important;padding-top:2px}
 </style>
 </head>
 <body>
@@ -1582,7 +1590,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v226'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v227'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
