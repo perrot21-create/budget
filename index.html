@@ -719,7 +719,7 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .ot tbody tr.tn.sl:nth-child(even) td{background:color-mix(in srgb,var(--accent) 18%,var(--row))}
 /* Registre : rappel de la couleur du compte (réglage Comptes) */
 .rgchip{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 11px 2px 9px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rgchip i{width:10px;height:10px;border-radius:50%;background:var(--rc);flex:none}
-.panel[data-reg="1"]{border-top:4px solid var(--rc)}
+.panel[data-reg="1"]{border-left:4px solid var(--rc)}
 .panel[data-reg="2"] .ot tbody tr td:first-child{box-shadow:inset 5px 0 0 var(--ra,var(--rc))}
 .panel[data-reg="3"]{background:color-mix(in srgb,var(--rc) 7%,var(--panel));border-left:7px solid var(--rc)}
 /* Cartes de comptes : variante H3 (3 colonnes, sélection par teinte, taille constante) */
@@ -1571,7 +1571,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v223'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v224'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
