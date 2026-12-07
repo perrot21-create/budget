@@ -1499,6 +1499,16 @@ html.accT .af .f-act{grid-column:auto/-1;width:100%!important;align-self:stretch
 html.accT .af #osave{height:auto;min-height:48px;flex:1;width:100%!important}
 html.accT #fbody{justify-content:flex-start}
 html.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10px}
+
+/* v248 : bouton Réduire supprimé ; « En haut » : formulaire plus compact */
+#ffold{display:none!important}
+html.accT .af{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))!important;gap:8px!important}
+html.accT .page.pcp>.panel:nth-child(2){padding-top:14px;padding-bottom:14px}
+html.accT .page.pcp>.panel:nth-child(2) .lhead{gap:8px;flex-wrap:nowrap!important}
+html.accT .page.pcp>.panel:nth-child(2) .lhead h3{font-size:15px;white-space:nowrap}
+html.accT .page.pcp>.panel:nth-child(2) .kseg button{padding-left:7px!important;padding-right:7px!important;white-space:nowrap;font-size:12px!important}
+html.accT .page.pcp>.panel:nth-child(2) .lhead{gap:6px!important}
+html.accT .page.pcp>.panel:nth-child(2) .lhead .btn{padding-left:9px!important;padding-right:9px!important;font-size:12px!important}
 </style>
 </head>
 <body>
@@ -1692,7 +1702,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v247'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v248'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2253,7 +2263,7 @@ function drawAcc(){
   bindOps($('#tw'),()=>VIS);
   refreshAcc();resetForm();applyFold();if(A.edit)loadEdit();
 }
-function applyFold(){const f=!!cfg.acc.fold;$('#fkseg').hidden=f;$('#opt').hidden=f;$('#fhint').hidden=f;$('#fbody').hidden=f;$('#ffold').textContent=f?'Déplier':'Réduire';$('#ffold').setAttribute('aria-expanded',String(!f))}
+function applyFold(){const f=false;$('#fkseg').hidden=f;$('#opt').hidden=f;$('#fhint').hidden=f;$('#fbody').hidden=f;$('#ffold').textContent=f?'Déplier':'Réduire';$('#ffold').setAttribute('aria-expanded',String(!f))}
 function refreshAcc(){
   if(cur!=='comptes')return;
   if(!S.acc.length||!$('#chips')){drawAcc();return}
