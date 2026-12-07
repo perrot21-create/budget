@@ -1782,7 +1782,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v258'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v259'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2405,7 +2405,7 @@ function drawChips(){
     (on&&a&&rs?`<span class="rline">${rs}</span>`:'')+`</button>`};
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
   const nm=a=>{if(cnt[a.name]>1){seen[a.name]=(seen[a.name]||0)+1;return a.name+' ('+seen[a.name]+')'}return a.name};
-  $('#chips').innerHTML=card('','Tous les comptes',tt,'var(--accent)','')+(visAcc().length?'<span class="acsep" aria-hidden="true"></span>':'')+
+  const one=visAcc().length===1;if(one&&!A.acc)A.acc=visAcc()[0].id;$('#chips').innerHTML=(one?'':card('','Tous les comptes',tt,'var(--accent)','')+(visAcc().length?'<span class="acsep" aria-hidden="true"></span>':''))+
     (()=>{const cd=a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),(a.arch?' arch':'')+(a.xt?' xt':''),a),V=visAcc(),n1=V.filter(a=>!a.ep&&!a.bourse),nb=V.filter(a=>!a.ep&&a.bourse),n2=V.filter(a=>a.ep),sp='<span class="acsep" aria-hidden="true"></span>';return n1.map(cd).join('')+(nb.length?(n1.length?sp:'')+nb.map(cd).join(''):'')+(n2.length?(n1.length||nb.length?sp:'')+n2.map(cd).join(''):'')})()+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 $('#chips').style.setProperty('--nc',document.documentElement.classList.contains('accT2')?Math.max(3,Math.ceil($('#chips').querySelectorAll('.ac').length/2)):$('#chips').querySelectorAll('.ac').length);document.documentElement.style.setProperty('--nc',$('#chips').style.getPropertyValue('--nc'));try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}try{if(document.documentElement.classList.contains('accRep'))ensureRep(true)}catch(e){}try{drawFx()}catch(e){}try{placeGrip()}catch(e){}$('#chips').style.setProperty('--cc',Math.max(3,Math.ceil($('#chips').querySelectorAll('.ac').length/2)));
