@@ -1657,6 +1657,17 @@ html #fbody{background:color-mix(in srgb,var(--accent) 6%,var(--panel))!importan
 #tw .ot tbody tr.tn td.c input[type=checkbox]{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-radius:3px}
 #tw:not(.dense) .ot tbody tr{height:44px}
 #tw .ot tbody tr:hover td{background:color-mix(in srgb,var(--accent) 14%,var(--panel))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transparent)}
+
+/* v274 · contrastes des textes secondaires, cartes de comptes */
+:root[data-theme="light"]{--mute:#4b5565}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--mute:#4b5565}}
+#chips .ac .sub2{color:var(--mute)!important}
+#chips .ac .fg small{font-size:12.5px;color:var(--mute);font-weight:500}
+#chips .ac .fg b{font-size:14px;font-weight:700}
+#chips .ac .fg>.fi:nth-child(3) b{font-size:13px;font-weight:600}
+#chips .ac .fg>.fi:nth-child(3) small{font-size:12px}
+.fsum,.panel .hint,.fk{color:var(--mute)!important}
+:root[data-theme="light"] .fb{color:#3d4756!important;background:#dfe5ee!important}
 </style>
 </head>
 <body>
@@ -1850,7 +1861,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v273'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v274'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
