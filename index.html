@@ -1573,6 +1573,16 @@ html.ksd .f-act #opt:not(.on){border:1px solid var(--line);background:var(--pane
 html.ksd .f-act #osave{flex:none!important;width:auto!important}
 html.ksd .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:0!important}
 html.ksd .page.pcp>.panel:nth-child(2) .af{margin-top:-2px}
+
+/* v256 : carte Tous les comptes aeree en lateral */
+html.accFull #chips .ac.tot{justify-content:space-evenly!important;gap:2px}
+html.accFull #chips .ac.tot>*{flex:none!important}
+html.accFull #chips .ac.tot .fg{padding-top:6px;height:auto!important;margin:0!important}
+/* v256 : carte bourse aeree en lateral */
+html.accFull #chips .ac.bq2{justify-content:space-evenly!important;gap:2px}
+html.accFull #chips .ac.bq2>*{flex:none!important}
+html.accFull #chips .ac.bq2 .fg{display:grid!important;grid-template-columns:auto auto auto;justify-content:space-between;gap:0 10px;height:auto!important;margin:0!important;padding-top:6px}
+html.accFull #chips .ac.bq2 .fg>.fi{min-width:0;white-space:nowrap;overflow:visible!important;text-overflow:clip!important}
 </style>
 </head>
 <body>
@@ -1766,7 +1776,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v255'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v256'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
