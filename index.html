@@ -1532,10 +1532,10 @@ html.accT.accRep #reppanel{grid-column:3;grid-row:1;align-self:stretch;display:f
 #reppanel .db-pb{margin-top:3px}
 
 /* v250 aides à la saisie (deux rangées) + en-tête qui ne déborde plus */
-.oprev,.fx{display:none}
+.oprev,div.fx{display:none}
 html.accX .oprev{display:block;flex:1;min-width:0;font-size:12.5px;color:var(--mute)}
 html.accX .oprev b{color:inherit;font-weight:700}html.accX .oprev b.neg{color:var(--k-dep)}html.accX .oprev b.pos{color:var(--k-rev)}
-html.accX .fx{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+html.accX div.fx{display:flex;flex-direction:column;gap:9px;margin-top:10px}
 html.accT.accX .af{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html.accT.accX .af .f-act{grid-column:1/-1!important;display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%!important}
 html.accT.accX .af #osave{height:36px!important;min-height:0!important;width:auto!important;flex:none!important;padding:0 20px!important;font-size:13px}
@@ -1832,7 +1832,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v270'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v271'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
