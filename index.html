@@ -1598,7 +1598,7 @@ html.accT.accRep #reppanel .db-pb{margin-top:0}
 .bsub{font-size:12px}
 html[data-sbh] #nav .grp{font-size:11px}
 /* v262 : configuration a un compte */
-html.accT.accRep.acc1 .page.pcp{grid-template-columns:minmax(0,max(245px,var(--p1w,19%))) minmax(0,1fr) minmax(0,var(--p3w,41%))}
+html.accT.accRep.acc1 .page.pcp{grid-template-columns:minmax(0,max(245px,var(--p1w,19.7%))) minmax(0,1fr) minmax(0,var(--p3w,33.2%))}
 #reppanel .rp2{flex:1 1 auto!important;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:34px}
 #reppanel .rp2l{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0}
 #reppanel .rp2r{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;border-left:1px solid var(--line);padding-left:30px}
@@ -1627,7 +1627,7 @@ html.accT #fbody{container-type:inline-size}
  html.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 5!important}
  html.accT #fbody .af #lchq{grid-column:span 4!important}
 }
-@container (min-width:1140px){
+@container (min-width:1320px){
  html.accT #fbody .af{grid-template-columns:repeat(24,minmax(0,1fr))!important}
  html.accT #fbody .af .f-d{grid-column:span 3!important}
  html.accT #fbody .af #lacc,html.accT #fbody .af #ltier,html.accT #fbody .af #lto,html.accT #fbody .af #lcat,html.accT #fbody .af #lsub{grid-column:span 3!important}
@@ -1832,7 +1832,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v269'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v270'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
