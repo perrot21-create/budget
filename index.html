@@ -1610,6 +1610,33 @@ html.accT.accRep.acc1 .page.pcp{grid-template-columns:minmax(0,max(245px,var(--p
 /* v262 : Ajouter l'operation et A pointer : meme hauteur partout */
 html #opt,html #osave{height:36px!important;min-height:0!important;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 html.ksd .f-act #opt{height:36px!important}
+/* v263 : largeurs des champs de Nouvelle operation (config en haut) */
+html.accT #fbody{container-type:inline-size}
+@container (min-width:564px){
+ html.accT #fbody .af{grid-template-columns:repeat(24,minmax(0,1fr))!important}
+ html.accT #fbody .af .f-d{grid-column:span 5!important}
+ html.accT #fbody .af #lacc{grid-column:span 6!important}
+ html.accT #fbody .af #ltier,html.accT #fbody .af #lto{grid-column:span 6!important}
+ html.accT #fbody .af #lcat{grid-column:span 7!important}
+ html.accT #fbody .af #lsub{grid-column:span 7!important}
+ html.accT #fbody .af .f-q:not(#lacc):not(#lchq){grid-column:span 4!important}
+ html.accT #fbody .af .f-t:not(#lto):not(#ltier){grid-column:span 6!important}
+ html.accT #fbody .af .f-n{grid-column:span 7!important}
+ html.accT #fbody .af:has(#lchq:not([hidden])) #lsub{grid-column:span 6!important}
+ html.accT #fbody .af:has(#lchq:not([hidden])) .f-t:not(#lto):not(#ltier){grid-column:span 5!important}
+ html.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 5!important}
+ html.accT #fbody .af #lchq{grid-column:span 4!important}
+}
+@container (min-width:1140px){
+ html.accT #fbody .af{grid-template-columns:repeat(24,minmax(0,1fr))!important}
+ html.accT #fbody .af .f-d{grid-column:span 3!important}
+ html.accT #fbody .af #lacc,html.accT #fbody .af #ltier,html.accT #fbody .af #lto,html.accT #fbody .af #lcat,html.accT #fbody .af #lsub{grid-column:span 3!important}
+ html.accT #fbody .af .f-q:not(#lacc):not(#lchq){grid-column:span 2!important}
+ html.accT #fbody .af .f-t:not(#lto):not(#ltier){grid-column:span 3!important}
+ html.accT #fbody .af .f-n{grid-column:span 4!important}
+ html.accT #fbody .af #lchq{grid-column:span 2!important}
+ html.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 2!important}
+}
 </style>
 </head>
 <body>
@@ -1803,7 +1830,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v262'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v263'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
