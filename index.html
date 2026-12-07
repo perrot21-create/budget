@@ -1597,6 +1597,19 @@ html.accT.accRep #reppanel .db-pb{margin-top:0}
 .brand h1{font-size:16px}
 .bsub{font-size:12px}
 html[data-sbh] #nav .grp{font-size:11px}
+/* v262 : configuration a un compte */
+html.accT.accRep.acc1 .page.pcp{grid-template-columns:minmax(0,max(245px,var(--p1w,19%))) minmax(0,1fr) minmax(0,var(--p3w,41%))}
+#reppanel .rp2{flex:1 1 auto!important;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:34px}
+#reppanel .rp2l{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0}
+#reppanel .rp2r{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;border-left:1px solid var(--line);padding-left:30px}
+#reppanel .rp-c{display:grid;grid-template-columns:minmax(0,150px) 1fr 90px;align-items:center;gap:12px;font-size:13px}
+#reppanel .rp-cn{display:flex;align-items:center;gap:7px;min-width:0}#reppanel .rp-cn i{width:9px;height:9px;border-radius:50%;flex:none}
+#reppanel .rp-cn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reppanel .rp-cb{height:8px;border-radius:5px;background:var(--line);overflow:hidden}#reppanel .rp-cb i{display:block;height:100%;border-radius:5px}
+#reppanel .rp-c b{text-align:right;white-space:nowrap}
+/* v262 : Ajouter l'operation et A pointer : meme hauteur partout */
+html #opt,html #osave{height:36px!important;min-height:0!important;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+html.ksd .f-act #opt{height:36px!important}
 </style>
 </head>
 <body>
@@ -1790,7 +1803,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v261'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v262'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2055,7 +2068,7 @@ if(cfg.uiv!==3){cfg.ui='n';cfg.uiv=3;try{saveCfg()}catch(e){}}
 function autoZoom(){return Math.min(1.8,Math.max(.4,Math.min(innerWidth/1900,innerHeight/832)))}
 function CMPOK(){return innerWidth<=1920}
 function applyCompact(){document.documentElement.classList.toggle('compact',(!!cfg.compact&&CMPOK())||(innerWidth>760&&innerWidth<1100))}
-function accN(){try{return visAcc().length}catch(e){return 99}} function applyAccPos(){let m=(cfg.acc&&cfg.acc.pos)||'auto';if(m==='trio')m='top';const W=typeof ZOOM==='number'?innerWidth/ZOOM:0,n=accN(),L=document.documentElement.classList;if(n<=3)m='top';else if(m==='auto')m=W>=2000?'right':'top';L.toggle('accL',m==='left');L.toggle('accR',m==='right');const side=m==='top'&&W>=1700,cols=Math.ceil((n+1)/2),two=side&&n>=5&&n%2===1&&W-340>=cols*217+560&&!!(cfg.acc&&cfg.acc.two);L.toggle('accT',side&&(n<=4||two));L.toggle('accT2',two);L.toggle('accX',two&&!(cfg.acc&&cfg.acc.fx===false));L.toggle('accFull',n>=4&&n<=8&&(m==='left'||m==='right'));const rp=side&&!two&&n<=2&&W-340>=1500&&!(cfg.acc&&cfg.acc.rep===false);L.toggle('accRep',rp);const p3=cfg.acc&&cfg.acc.p3w;if(p3&&rp)document.documentElement.style.setProperty('--p3w',p3+'px');else document.documentElement.style.removeProperty('--p3w');try{ensureRep(rp)}catch(e){}const pw=cfg.acc&&cfg.acc.p1w,onT=L.contains('accT');L.toggle('p1w',!!(pw&&onT));if(pw)document.documentElement.style.setProperty('--p1w',pw+'px');try{ensureGrip()}catch(e){}try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}} function fitChips(){const L=document.documentElement.classList;L.remove('ct1','ct2');if(!L.contains('accFull'))return;const ch=document.getElementById('chips');if(!ch)return;const ov=()=>[...ch.querySelectorAll('.ac')].some(a=>a.scrollHeight>a.clientHeight+1);if(ov()){L.add('ct1');if(ov())L.add('ct2')}} 
+function accN(){try{return visAcc().length}catch(e){return 99}} function applyAccPos(){let m=(cfg.acc&&cfg.acc.pos)||'auto';if(m==='trio')m='top';const W=typeof ZOOM==='number'?innerWidth/ZOOM:0,n=accN(),L=document.documentElement.classList;if(n<=3)m='top';else if(m==='auto')m=W>=2000?'right':'top';L.toggle('accL',m==='left');L.toggle('accR',m==='right');const side=m==='top'&&W>=1700,cols=Math.ceil((n+1)/2),two=side&&n>=5&&n%2===1&&W-340>=cols*217+560&&!!(cfg.acc&&cfg.acc.two);L.toggle('accT',side&&(n<=4||two));L.toggle('accT2',two);L.toggle('acc1',n===1);L.toggle('accX',two&&!(cfg.acc&&cfg.acc.fx===false));L.toggle('accFull',n>=4&&n<=8&&(m==='left'||m==='right'));const rp=side&&!two&&n<=2&&W-340>=1500&&!(cfg.acc&&cfg.acc.rep===false);L.toggle('accRep',rp);const p3=cfg.acc&&cfg.acc.p3w;if(p3&&rp)document.documentElement.style.setProperty('--p3w',p3+'px');else document.documentElement.style.removeProperty('--p3w');try{ensureRep(rp)}catch(e){}const pw=cfg.acc&&cfg.acc.p1w,onT=L.contains('accT');L.toggle('p1w',!!(pw&&onT));if(pw)document.documentElement.style.setProperty('--p1w',pw+'px');try{ensureGrip()}catch(e){}try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}} function fitChips(){const L=document.documentElement.classList;L.remove('ct1','ct2');if(!L.contains('accFull'))return;const ch=document.getElementById('chips');if(!ch)return;const ov=()=>[...ch.querySelectorAll('.ac')].some(a=>a.scrollHeight>a.clientHeight+1);if(ov()){L.add('ct1');if(ov())L.add('ct2')}} 
 /* Colonne latérale pleine hauteur : courbe de 30 jours et dernière opération quand la carte a de la place */
 function enrichChips(){const L=document.documentElement.classList,ch=document.getElementById('chips');if(!ch)return;
   ch.querySelectorAll('.cx').forEach(e=>e.remove());
@@ -2074,7 +2087,7 @@ function enrichChips(){const L=document.documentElement.classList,ch=document.ge
     fg.insertAdjacentHTML('beforebegin',h);
     if(c.scrollHeight>c.clientHeight+1)c.querySelectorAll('.cx').forEach(e=>e.remove())})}
 function placeKseg(){const L=document.documentElement.classList,k=document.getElementById('fkseg'),f=document.getElementById('of'),act=f&&f.querySelector('.f-act');if(!k||!act)return;const cols=getComputedStyle(f).gridTemplateColumns.split(' ').length,want=L.contains('accT')&&!L.contains('accX')&&cols>=4;const o=document.getElementById('opt'),sv=document.getElementById('osave');if(want){if(k.parentElement!==act)act.insertBefore(k,act.firstChild);if(o&&sv&&o.parentElement!==act)act.insertBefore(o,sv)}else{if(k.parentElement===act){const t=document.getElementById('ftitle');if(t)t.after(k)}if(o&&o.parentElement===act){const fo=document.getElementById('ffold');fo&&fo.parentElement?fo.parentElement.insertBefore(o,fo):0}}L.toggle('ksd',want&&k.parentElement===act);f.style.marginTop='';if(L.contains('ksd')){const cs=[...document.querySelectorAll('#chips .ac')],sv2=document.getElementById('osave');if(cs.length&&sv2){const cb=Math.max(...cs.map(c=>c.getBoundingClientRect().bottom)),d=(cb-sv2.getBoundingClientRect().bottom)/(typeof ZOOM==='number'&&ZOOM?ZOOM:1);if(d>0.5)f.style.marginTop=(d-2)+'px'}}}
-function ensureRep(on){const pg=document.querySelector('.page.pcp');if(!pg)return;let p=pg.querySelector(':scope>#reppanel');if(!on){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.className='panel';p.id='reppanel';pg.appendChild(p)}p.hidden=false;p.innerHTML=DB.reperes()}
+function ensureRep(on){const pg=document.querySelector('.page.pcp');if(!pg)return;let p=pg.querySelector(':scope>#reppanel');if(!on){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.className='panel';p.id='reppanel';pg.appendChild(p)}p.hidden=false;p.innerHTML=DB.reperes(accN()===1)}
 function ensureGrip(){const pg=document.querySelector('.page.pcp');if(!pg)return;const L=document.documentElement.classList,on=L.contains('accT');['p1grip','p3grip'].forEach(id=>{let g=pg.querySelector(':scope>#'+id);const want=on&&(id==='p1grip'||L.contains('accRep'));if(!want){if(g)g.hidden=true;return}if(!g)g=mkGrip(pg,id);g.hidden=false});if(window.ResizeObserver&&!pg._ro){pg._ro=new ResizeObserver(placeGrip);pg._ro.observe(pg)}placeGrip()}
 function mkGrip(pg,id){const g=document.createElement('div'),k=id==='p1grip'?'p1w':'p3w',rp=()=>{const r=document.getElementById('reppanel');return r&&!r.hidden?r:null};g.id=id;g.title='Glisser pour redimensionner · double-clic : taille automatique';pg.appendChild(g);
 g.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();const r0=pg.getBoundingClientRect(),W=pg.offsetWidth,Z=(r0.width/W)||1,x0=e.clientX,p1=pg.children[0].offsetWidth,p3=rp()?rp().offsetWidth:0,w0=k==='p1w'?p1:p3,nc=parseInt(getComputedStyle(document.getElementById('chips')).getPropertyValue('--nc'))||4;g.classList.add('drag');document.body.style.userSelect='none';document.body.style.cursor='col-resize';
@@ -4491,7 +4504,7 @@ document.addEventListener('click',e=>{if(cur!=='dashboard')return;
     const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=+m[1]}});
   if(best!==null&&bd<=DIST*(parseFloat(getComputedStyle(document.documentElement).zoom)||1)){BY=Math.max(2026,Math.min(2045,best));BCM={};if(BY===new Date().getFullYear())BCM[new Date().getMonth()]=true;go('budget')}
 });
-const reperes=()=>{
+const reperes=one=>{
   const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth(),first=iso(new Date(yr,mo,1)),lim=iso(new Date(yr,mo+1,0)),
     mn=cap(new Date(yr,mo,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})),valid=new Set();
   S.cats.forEach(c=>{c.subs.forEach(s=>valid.add(c.id+':'+s.id));valid.add(c.id+':')});
@@ -4505,7 +4518,12 @@ const reperes=()=>{
   const bar=TB>0?`<div class="rp-l"><span class="hint">Dépensé en ${esc(mn.split(' ')[0].toLowerCase())}</span><b>${fe(TR)} <span class="hint">/ ${fe(TB)}</span></b></div><div class="db-pb${TR>TB?' ov':''}" role="img" aria-label="${pct} % du budget utilisé"><i style="width:${Math.min(100,pct)}%"></i></div><p class="hint rp-n">${left<0?`Budget dépassé de <b class="neg">${fe(-left)}</b>`:`Reste <b class="pos">${fe(left)}</b>`} · ${pct} % du budget · jour ${n0.getDate()}/${dm}</p>`
     :`<div class="rp-l"><span class="hint">Dépensé en ${esc(mn.split(' ')[0].toLowerCase())}</span><b>${fe(TR)}</b></div><p class="hint rp-n">Aucun budget défini pour ce mois. <button type="button" class="btn sm" data-go="budget">Définir un budget</button></p>`;
   const dl=LY>0?(()=>{const d=Math.round((TR-LY)/LY*100);return `<div class="rp-l"><span class="hint">Même mois l’an dernier</span><b>${fe(LY)} <span class="${d>0?'neg':'pos'}">(${d>0?'+':d<0?'−':''}${Math.abs(d)} %)</span></b></div>`})():'';
-  return `<div class="rp-h"><h3>Repères du budget</h3><span class="hint">${esc(mn)}</span></div>${bar}${ext}<div class="rp-s">${tc?`<div class="rp-l"><span class="hint">Plus grosse catégorie</span><b>${esc(tc.name)} · ${fe(rea[tk])}</b></div>`:''}${dl}</div>`};
+  const main=`<div class="rp-h"><h3>Repères du budget</h3><span class="hint">${esc(mn)}</span></div>${bar}${ext}<div class="rp-s">${tc?`<div class="rp-l"><span class="hint">Plus grosse catégorie</span><b>${esc(tc.name)} · ${fe(rea[tk])}</b></div>`:''}${dl}</div>`;
+  if(!one)return main;
+  const ks=Object.keys(rea).sort((x,y)=>rea[y]-rea[x]),top=ks.slice(0,4),mx=top.length?rea[top[0]]:1,rest=ks.slice(4).reduce((q,k)=>q+rea[k],0);
+  const rows=top.map(k=>{const c=catOf(k);return `<div class="rp-c"><span class="rp-cn"><i style="background:${c?catCol(c):'var(--accent)'}"></i><span>${esc(c?c.name:'—')}</span></span><span class="rp-cb"><i style="width:${Math.max(3,Math.round(rea[k]/mx*100))}%;background:${c?catCol(c):'var(--accent)'}"></i></span><b>${fe(rea[k])}</b></div>`}).join('');
+  const right=`<div class="rp-h"><h3>Où part l’argent en ${esc(mn.split(' ')[0].toLowerCase())}</h3><span class="hint">${fe(TR)}</span></div>${rows||'<p class="hint rp-n">Aucune dépense ce mois-ci.</p>'}${ks.length>4?`<div class="rp-l"><span class="hint">+ ${ks.length-4} autre${ks.length>5?'s':''} catégorie${ks.length>5?'s':''}</span><span class="hint">${fe(rest)}</span></div>`:''}`;
+  return `<div class="rp2"><div class="rp2l">${main}</div><div class="rp2r">${right}</div></div>`};
 return{draw(){$('#view').innerHTML=build();fillCum()},reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
 })();
 function drawDash(){DB.draw()}
