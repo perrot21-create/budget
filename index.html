@@ -1489,6 +1489,16 @@ html.ct2 #chips .ac:not(.add) .v{font-size:20px!important}
 html.ct1 #chips .ac.ep{justify-content:center!important;gap:8px!important}
 html.ct2 #chips .ac.tot .fg{margin-top:0!important}
 html.ct2 #chips .ac:not(.ep):not(.bq2):not(:has(.pv)):not(.tot) .fg>.fi:nth-child(3){display:none!important}
+
+/* v246 « En haut » : séparation par défaut ≈ 13,4 % par carte, bouton Ajouter à côté de Note */
+html.accT .page.pcp{grid-template-columns:minmax(0,max(calc(var(--nc,4)*205px + 40px),min(calc(var(--nc,4)*13.4%),62%))) minmax(0,1fr)}
+html.accT .page.pcp>.panel:nth-child(1){align-self:stretch}
+html.accT #chips,html.accT2 #chips{display:grid!important;grid-template-columns:repeat(var(--nc,4),minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+html.accT #chips .ac,html.accT2 #chips .ac{width:auto!important;flex:none!important;min-width:0!important}
+html.accT .af .f-act{grid-column:auto/-1;width:100%!important;align-self:stretch;display:flex}
+html.accT .af #osave{height:auto;min-height:48px;flex:1;width:100%!important}
+html.accT #fbody{justify-content:flex-start}
+html.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1682,7 +1692,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v245'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v246'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
