@@ -1589,6 +1589,13 @@ html.accT.accRep #reppanel{justify-content:space-between}
 html.accT.accRep #reppanel .rp-n{margin-top:0}
 html.accT.accRep #reppanel .rp-s{margin-top:0}
 html.accT.accRep #reppanel .db-pb{margin-top:0}
+/* v260 : barre laterale au meme gabarit que le tableau */
+.item,.todo{font-size:14px}
+.item{padding:clamp(3px,.5vh,7px) 10px}
+.item svg{width:17px;height:17px}
+.brand h1{font-size:16px}
+.bsub{font-size:12px}
+html[data-sbh] #nav .grp{font-size:11px}
 </style>
 </head>
 <body>
@@ -1782,7 +1789,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v259'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v260'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
