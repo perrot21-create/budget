@@ -1639,6 +1639,14 @@ html.accT #fbody{container-type:inline-size}
 }
 /* v265 : + Compte a gauche, comme le titre Nouvelle operation */
 html.accT .acxh,html.accL .acxh,html.accR .acxh{justify-content:flex-start}
+
+/* v272 · saisie distincte du registre, filtres actifs mis en valeur */
+html #fbody{background:color-mix(in srgb,var(--accent) 6%,var(--panel))!important;border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
+.panel:has(#tw) .fbar input:not([type=checkbox]),.panel:has(#tw) .fbar select{border:1px solid color-mix(in srgb,var(--text) 14%,transparent)!important;background:transparent!important;box-shadow:none!important;font-size:13px}
+.panel:has(#tw) .fbar input.on:not([type=checkbox]),.panel:has(#tw) .fbar select.on{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;border:2px solid var(--accent)!important;color:var(--accent)!important;font-weight:600}
+.fbar .chip.on{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;font-weight:600}
+#frst{background:var(--accent);color:#fff;border:0;border-radius:16px;padding:0 14px;height:30px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+#frst:hover{filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -1832,7 +1840,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v271'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v272'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2719,7 +2727,26 @@ function drawOps(){
   $('#tw').innerHTML=opsTable(L,{acc:!A.acc,bal:!!A.acc,bm,sel:true,sort:true,empty:S.tx.length?'Aucune opération ne correspond aux filtres.':'Aucune opération pour le moment. Saisissez la première dans le formulaire ci-dessus.'});
   $('#cnt').textContent=S.tx.length+' opération(s) au total';
   try{const tb=$('#tw table.ot');if(tb&&L.length&&!tb.classList.contains('fx')){const w={};tb.querySelectorAll('thead th[data-col]').forEach(t=>w[t.dataset.col]=t.offsetWidth);window.LASTW=w}}catch(e){}
-  drawBulk();
+  paintFilt();drawBulk();
+}
+function paintFilt(){
+  const fb=$('#tw')&&$('#tw').closest('.panel')&&$('#tw').closest('.panel').querySelector('.fbar');if(!fb)return;
+  const dP=!!cfg.acc.showP,dU=!!cfg.acc.showU;
+  const st={oq:!!A.q,fper:A.per!=='all',fc:!!A.cat,ft:!!A.tier,fy:!!A.pay};
+  Object.keys(st).forEach(k=>{const e=$('#'+k);if(e)e.classList.toggle('on',st[k])});
+  const cp=$('#fp'),cu=$('#fu');
+  if(cp&&cp.parentNode)cp.parentNode.classList.toggle('on',!!A.showP!==dP);
+  if(cu&&cu.parentNode)cu.parentNode.classList.toggle('on',!!A.showU!==dU);
+  const n=Object.values(st).filter(Boolean).length+((!!A.showP!==dP)?1:0)+((!!A.showU!==dU)?1:0);
+  let b=$('#frst');
+  if(!n){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.type='button';b.id='frst';b.onclick=()=>{
+    A.q='';A.cat='';A.tier='';A.pay='';A.per='all';A.d1='';A.d2='';A.showP=cfg.acc.showP;A.showU=cfg.acc.showU;
+    if($('#oq'))$('#oq').value='';['fc','ft','fy'].forEach(k=>{if($('#'+k))$('#'+k).value=''});
+    if($('#fper'))$('#fper').value='all';if($('#fd1')){$('#fd1').value='';$('#fd1').hidden=true}if($('#fd2')){$('#fd2').value='';$('#fd2').hidden=true}
+    if($('#fp'))$('#fp').checked=A.showP;if($('#fu'))$('#fu').checked=A.showU;
+    drawOps()};fb.append(b)}
+  b.textContent='✕ Réinitialiser · '+n+(n>1?' filtres':' filtre');
 }
 function drawBulk(){
   const el=$('#bulk');if(!el)return;
