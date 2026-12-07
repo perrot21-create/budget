@@ -1637,6 +1637,8 @@ html.accT #fbody{container-type:inline-size}
  html.accT #fbody .af #lchq{grid-column:span 2!important}
  html.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 2!important}
 }
+/* v265 : + Compte a gauche, comme le titre Nouvelle operation */
+html.accT .acxh{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -1830,7 +1832,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v264'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v265'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
