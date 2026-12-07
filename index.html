@@ -1554,6 +1554,9 @@ html.accT .page.pcp>.panel:nth-child(2) .kseg{min-width:0;flex:0 1 auto;overflow
 html.accT .page.pcp>.panel:nth-child(2) .kseg button{min-width:0;overflow:hidden;text-overflow:ellipsis}
 html.accT .page.pcp>.panel:nth-child(2) .lhead>*{flex-shrink:0}
 html.accT .page.pcp>.panel:nth-child(2) .lhead>.kseg{flex-shrink:1}
+
+/* v251 espace entre Dépense / Revenu / Virement hors disposition « En haut » */
+html:not(.accT) #fkseg{gap:16px!important;padding:4px 6px!important}
 </style>
 </head>
 <body>
@@ -1747,7 +1750,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v250'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v251'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
