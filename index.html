@@ -1677,6 +1677,18 @@ html #fbody{background:color-mix(in srgb,var(--accent) 6%,var(--panel))!importan
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f6;--pline:#d6dde9;--th-bg:#3a4b66;--row-tn:#eef3f9;--row-h:#e0e8f3;--rline:#e3e9f1;--strip:#eef2f8;--band:#3a4b66;--inp:#f4f6fa;--inp-b:#d3dae6}}
 :root[data-theme="light"] #fbody{background:#f4f7fb!important;box-shadow:0 0 0 1px #dde4ee!important}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #fbody{background:#f4f7fb!important;box-shadow:0 0 0 1px #dde4ee!important}}
+
+/* v277 · micro-interactions discrètes */
+.panel .fbar input,.panel .fbar select,.fbar .chip,#frst{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+#chips .ac{transition:border-color .15s ease,box-shadow .18s ease}
+#chips .ac:hover{box-shadow:0 5px 16px rgba(20,32,50,.14)}
+#tw .ot td.c input[type=checkbox]{transition:transform .12s ease}
+#tw .ot tr.pt-pop td{animation:ptfade .4s ease}
+#tw .ot tr.pt-pop td.c input[type=checkbox]{animation:ptpop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ptpop{0%{transform:scale(.7)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes ptfade{from{filter:brightness(.94)}to{filter:none}}
+#chips .ac .gj i{transition:width .45s ease}
+@media (prefers-reduced-motion:reduce){#tw .ot tr.pt-pop td,#tw .ot tr.pt-pop td.c input[type=checkbox]{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1870,7 +1882,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v276'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v277'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2890,7 +2902,9 @@ function bindOps(root,vis){
         const ids=vis().map(x=>x.id),i=ids.indexOf(LASTPT),j=ids.indexOf(id);
         if(i>=0&&j>=0){const set=new Set(ids.slice(Math.min(i,j),Math.max(i,j)+1));S.tx.forEach(x=>{if(set.has(x.id))x.p=on})}else t.p=on;
       }else t.p=on;
-      LASTPT=id;save();afterData();return;
+      LASTPT=id;save();afterData();
+      try{const r=document.querySelector('#tw tr[data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(r){r.classList.add('pt-pop');setTimeout(()=>r.classList.remove('pt-pop'),450)}}catch(_){}
+      return;
     }
     if(e.target.closest('[data-ed]')){A.edit=id;A.acc=t.acc;if(cur==='comptes'){loadEdit();drawChips();drawBal();drawOps()}else go('comptes')}
     else if(e.target.closest('[data-du]')){
@@ -4686,6 +4700,22 @@ if(DEMO){const bn=document.getElementById('demobar');bn.hidden=false;document.ge
     else SYT.st='ok';
   }catch(e){SYT.st='err'}
   syncUi();
+})();
+
+/* v277 · la barre de progression d'un compte glisse quand sa valeur change */
+(function(){
+  const _dc=drawChips;
+  drawChips=function(){
+    const prev={};
+    try{document.querySelectorAll('#chips .ac').forEach(c=>{const i=c.querySelector('.gj i');if(i)prev[c.dataset.acc||'']=i.style.width})}catch(_){}
+    const r=_dc.apply(this,arguments);
+    try{document.querySelectorAll('#chips .ac').forEach(c=>{
+      const i=c.querySelector('.gj i'),k=c.dataset.acc||'',p=prev[k];
+      if(!i||p==null||p===''||p===i.style.width)return;
+      const w=i.style.width;i.style.transition='none';i.style.width=p;void i.offsetWidth;i.style.transition='';i.style.width=w;
+    })}catch(_){}
+    return r;
+  };
 })();
 </script>
 </body>
