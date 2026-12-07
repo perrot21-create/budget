@@ -1647,6 +1647,16 @@ html #fbody{background:color-mix(in srgb,var(--accent) 6%,var(--panel))!importan
 .fbar .chip.on{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;font-weight:600}
 #frst{background:var(--accent);color:#fff;border:0;border-radius:16px;padding:0 14px;height:30px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 #frst:hover{filter:brightness(1.08)}
+
+/* v273 · registre : montants, pointage, survol */
+#tw .ot td.a{font-weight:700!important;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#tw:not(.dense) .ot td.a{font-size:14.5px}
+#tw .ot tbody tr:not(.tn) td:not(.a):not(.c):not(.act):not(.empty){color:var(--mute)!important}
+#tw .ot tbody tr:not(.tn) td.a{opacity:.72}
+#tw .ot tbody tr:not(.tn) td.c input[type=checkbox]{accent-color:#1b8a3a}
+#tw .ot tbody tr.tn td.c input[type=checkbox]{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-radius:3px}
+#tw:not(.dense) .ot tbody tr{height:44px}
+#tw .ot tbody tr:hover td{background:color-mix(in srgb,var(--accent) 14%,var(--panel))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transparent)}
 </style>
 </head>
 <body>
@@ -1840,7 +1850,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v272'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v273'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
