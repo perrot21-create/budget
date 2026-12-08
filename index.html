@@ -1946,6 +1946,10 @@ html.accX #fbody{margin-top:0!important}
 
 /* v311 · titres de blocs : même taille */
 :root:root #p5 .hh b{font-size:15px;font-weight:700}
+
+/* v312 · saisie : espaces réguliers (13 px entre lignes, sous le titre et sous les boutons) */
+html.accX #fbody .af{row-gap:13px!important}
+html.accX.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10.5px!important}
 </style>
 </head>
 <body>
@@ -2139,7 +2143,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v311'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v312'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
