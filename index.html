@@ -1912,9 +1912,19 @@ html.accX .af .f-act .kseg button{border:1px solid var(--line);background:var(--
 html.accX .af .f-act .kseg button.on{border-color:transparent}
 html.accX .af .f-act .kseg button[data-k="dep"]{grid-column:1/5}
 html.accX .af .f-act .kseg button[data-k="rev"]{grid-column:5/11}
-html.accX .af .f-act .kseg button[data-k="xf"]{grid-column:11/16}
+html.accX .af .f-act .kseg button[data-k="xf"]{grid-column:11/18}
 html.accX.accT .af #osave{grid-column:18/25;width:100%!important}
 html.accX #fbody{margin-top:-8px}
+
+/* v305 · À pointer sur la ligne du bas, Tiers élargi, montant à droite */
+html.accX.accT #fbody .af #ltier,html.accX.accT #fbody .af #lto{grid-column:span 7!important}
+html.accX.accT #fbody .af #lcat{grid-column:span 7!important}
+html.accX.accT #fbody .af #lsub{grid-column:span 6!important}
+html.accX.accT #fbody .af .f-n{grid-column:span 7!important}
+html.accX.accT #fbody .af:has(#lchq:not([hidden])) #lsub{grid-column:span 5!important}
+html.accX.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 6!important}
+html.accX.accT #fbody .af>#opt{grid-row:2!important}
+html.accX #oamt{text-align:right}
 </style>
 </head>
 <body>
@@ -2108,7 +2118,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v304'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v305'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
