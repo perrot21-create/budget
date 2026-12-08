@@ -1933,6 +1933,16 @@ html.accX #p5panel #p5{display:flex!important;flex:1 1 auto;min-height:0;border-
 html.accX #fbody{margin-top:0!important}
 
 #p5 svg .vl{font-size:12px;font-weight:700}
+
+/* v309 · blocs fixes : seul le registre défile (en-tête du tableau figé) */
+@media (min-width:761px){
+ :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp{height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp>.panel:has(#tw){display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp>.panel:has(#tw)>*{flex:none}
+ :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp>.panel:has(#tw)>#fbar,:is(html.accT,html.accL,html.accR) .view.fit>.page.pcp>.panel:has(#tw)>.fbar{flex:none}
+ :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp>.panel:has(#tw)>#tw{flex:1 1 0;min-height:0;overflow:auto}
+ :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp .ot thead th{position:sticky;top:0;z-index:3}
+}
 </style>
 </head>
 <body>
@@ -2126,7 +2136,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v308'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v309'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
