@@ -1796,6 +1796,13 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 :is(.lhead,.f-act) #fkseg button[data-k=rev]::before{background:#1f9d5a!important}
 :is(.lhead,.f-act) #fkseg button[data-k=xf]::before{background:#3f74d4!important}
 :is(.lhead,.f-act) #fkseg button.on::before{box-shadow:0 0 0 2px #fff!important}
+
+/* v293 · cadre des cartes de comptes : couleur de la puce du registre (non sélectionnée), couleur de l'en-tête « Pointé » (sélectionnée) */
+:root:root #chips .ac:not(.add){--fr:var(--c);border:2px solid var(--fr)!important;border-top:2px solid var(--fr)!important}
+:root:root #chips .ac:is(.tot,[data-acc=""]):not(.add){--fr:color-mix(in srgb,var(--tcol) 38%,#fff)}
+:root[data-theme="dark"]:root #chips .ac:is(.tot,[data-acc=""]):not(.add){--fr:color-mix(in srgb,var(--tcol) 55%,#fff)}
+:root:root #chips .ac.on:not(.add){--fr:color-mix(in srgb,var(--c) 62%,#17202e)}
+:root:root #chips .ac.on:is(.tot,[data-acc=""]):not(.add){--fr:var(--th-bg)}
 </style>
 </head>
 <body>
@@ -1989,7 +1996,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v292'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v293'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
