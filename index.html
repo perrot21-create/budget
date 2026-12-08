@@ -1700,6 +1700,30 @@ html.accT .acxh,html.accL .acxh,html.accR .acxh{justify-content:flex-start}
 .btw tr.hdr td:not(.nm){font-weight:600}
 .btw tr.sub td.nm{font-weight:400}
 .btw tr.bsec td{font-weight:700}
+
+/* v281 · type d'opération très visible dans la saisie */
+.panel:has(#fkseg [data-k=dep].on){background:color-mix(in srgb,var(--k-dep) 8%,var(--panel))!important;box-shadow:inset 0 5px 0 var(--k-dep),0 0 0 1px color-mix(in srgb,var(--k-dep) 35%,transparent)!important}
+.panel:has(#fkseg [data-k=dep].on) #fkseg [data-k=dep].on{background:var(--k-dep)!important;color:#fff!important;border-color:var(--k-dep)!important;font-weight:700}
+.panel:has(#fkseg [data-k=dep].on) .af label.f{border-left:6px solid var(--k-dep)!important}
+.panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt){border:2px solid var(--k-dep)!important;border-left-width:6px!important;background:color-mix(in srgb,var(--k-dep) 8%,var(--fld))!important}
+.panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt) input{color:var(--k-dep)!important;font-weight:800}
+.panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:var(--k-dep)!important;border-color:var(--k-dep)!important}
+.panel:has(#fkseg [data-k=rev].on){background:color-mix(in srgb,var(--k-rev) 8%,var(--panel))!important;box-shadow:inset 0 5px 0 var(--k-rev),0 0 0 1px color-mix(in srgb,var(--k-rev) 35%,transparent)!important}
+.panel:has(#fkseg [data-k=rev].on) #fkseg [data-k=rev].on{background:var(--k-rev)!important;color:#fff!important;border-color:var(--k-rev)!important;font-weight:700}
+.panel:has(#fkseg [data-k=rev].on) .af label.f{border-left:6px solid var(--k-rev)!important}
+.panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt){border:2px solid var(--k-rev)!important;border-left-width:6px!important;background:color-mix(in srgb,var(--k-rev) 8%,var(--fld))!important}
+.panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt) input{color:var(--k-rev)!important;font-weight:800}
+.panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]){background:var(--k-rev)!important;border-color:var(--k-rev)!important}
+.panel:has(#fkseg [data-k=xf].on){background:color-mix(in srgb,var(--k-xf) 8%,var(--panel))!important;box-shadow:inset 0 5px 0 var(--k-xf),0 0 0 1px color-mix(in srgb,var(--k-xf) 35%,transparent)!important}
+.panel:has(#fkseg [data-k=xf].on) #fkseg [data-k=xf].on{background:var(--k-xf)!important;color:#fff!important;border-color:var(--k-xf)!important;font-weight:700}
+.panel:has(#fkseg [data-k=xf].on) .af label.f{border-left:6px solid var(--k-xf)!important}
+.panel:has(#fkseg [data-k=xf].on) .af label.f:has(#oamt){border:2px solid var(--k-xf)!important;border-left-width:6px!important;background:color-mix(in srgb,var(--k-xf) 8%,var(--fld))!important}
+.panel:has(#fkseg [data-k=xf].on) .af label.f:has(#oamt) input{color:var(--k-xf)!important;font-weight:800}
+.panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:var(--k-xf)!important;border-color:var(--k-xf)!important}
+.panel:has(#fkseg [data-k].on) .af label.f:focus-within{border-left-color:var(--accent)!important}
+
+:root[data-theme="dark"] .panel:has(#fkseg [data-k].on) #fkseg [data-k].on,:root[data-theme="dark"] .panel:has(#fkseg [data-k].on) #osave:not([data-edit]){color:#14202f!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel:has(#fkseg [data-k].on) #fkseg [data-k].on,:root:not([data-theme="light"]) .panel:has(#fkseg [data-k].on) #osave:not([data-edit]){color:#14202f!important}}
 </style>
 </head>
 <body>
@@ -1893,7 +1917,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v280'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v281'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4738,6 +4762,23 @@ if(DEMO){const bn=document.getElementById('demobar');bn.hidden=false;document.ge
     })}catch(_){}
     return r;
   };
+})();
+
+/* v281 · libellé du bouton d'envoi selon le type */
+(function(){
+  const lab={dep:'Ajouter la dépense',rev:'Ajouter le revenu',xf:'Ajouter le virement'};
+  let busy=false;
+  function sync(){
+    if(busy)return;const b=document.getElementById('osave'),k=document.querySelector('#fkseg [data-k].on');
+    if(!b||!k)return;const t=b.textContent.trim();
+    if(!/^Ajouter/.test(t))return;
+    const want=lab[k.dataset.k];if(want&&t!==want){busy=true;b.textContent=want;busy=false}
+  }
+  function arm(){
+    const k=document.getElementById('fkseg'),b=document.getElementById('osave');if(!k||!b||k._m)return;
+    k._m=1;const mo=new MutationObserver(sync);mo.observe(k,{attributes:true,subtree:true,attributeFilter:['class']});mo.observe(b,{childList:true,characterData:true,subtree:true});sync();
+  }
+  new MutationObserver(arm).observe(document.body,{childList:true,subtree:true});arm();
 })();
 </script>
 </body>
