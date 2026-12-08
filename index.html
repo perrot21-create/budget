@@ -280,7 +280,7 @@ input[type=file]{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ===== Harmonisation barre latérale / contenu ===== */
-:root{--bg:#eef1f6;--text:#1b2433;--mute:#64748b;--line:#d6dde9;--sel:#2f3f5c;--shadow:0 1px 2px rgba(27,36,51,.05)}
+:root{--bg:#f4f6f9;--text:#1b2433;--mute:#64748b;--line:#d6dde9;--sel:#2f3f5c;--shadow:0 1px 2px rgba(27,36,51,.05)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sel:#2c3d5a;--shadow:none}}
 :root[data-theme="dark"]{--sel:#2c3d5a;--shadow:none}
 .top{height:var(--bh,64px);padding:0 28px;background:var(--side-2);border-bottom:1px solid var(--side-line)}
@@ -1673,8 +1673,8 @@ html.accT .acxh,html.accL .acxh,html.accR .acxh{justify-content:flex-start}
 #tw .ot tbody tr.mnrow td{background:color-mix(in srgb,var(--accent) 22%,var(--panel))!important}
 
 /* v276 · palette claire plus sobre : turquoise réservé aux actions */
-:root[data-theme="light"]{--bg:#eef1f6;--pline:#d6dde9;--th-bg:#3a4b66;--row-tn:#eef3f9;--row-h:#e0e8f3;--rline:#e3e9f1;--strip:#eef2f8;--band:#3a4b66;--inp:#f4f6fa;--inp-b:#d3dae6}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f6;--pline:#d6dde9;--th-bg:#3a4b66;--row-tn:#eef3f9;--row-h:#e0e8f3;--rline:#e3e9f1;--strip:#eef2f8;--band:#3a4b66;--inp:#f4f6fa;--inp-b:#d3dae6}}
+:root[data-theme="light"]{--bg:#f4f6f9;--pline:#d6dde9;--th-bg:#3a4b66;--row-tn:#eef3f9;--row-h:#e0e8f3;--rline:#e3e9f1;--strip:#eef2f8;--band:#3a4b66;--inp:#f4f6fa;--inp-b:#d3dae6}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f6f9;--pline:#d6dde9;--th-bg:#3a4b66;--row-tn:#eef3f9;--row-h:#e0e8f3;--rline:#e3e9f1;--strip:#eef2f8;--band:#3a4b66;--inp:#f4f6fa;--inp-b:#d3dae6}}
 :root[data-theme="light"] .panel:has(>#fbody){background:#f4f7fb!important;box-shadow:0 0 0 1px #dde4ee!important}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .panel:has(>#fbody){background:#f4f7fb!important;box-shadow:0 0 0 1px #dde4ee!important}}
 
@@ -1939,7 +1939,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v286'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v287'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
