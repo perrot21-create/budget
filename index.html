@@ -1702,28 +1702,40 @@ html.accT .acxh,html.accL .acxh,html.accR .acxh{justify-content:flex-start}
 .btw tr.bsec td{font-weight:700}
 
 /* v281 · type d'opération très visible dans la saisie */
-.panel:has(#fkseg [data-k=dep].on){background:color-mix(in srgb,var(--k-dep) 8%,var(--panel))!important;box-shadow:inset 0 5px 0 var(--k-dep),0 0 0 1px color-mix(in srgb,var(--k-dep) 35%,transparent)!important}
+.panel:has(#fkseg [data-k=dep].on){background:color-mix(in srgb,var(--k-dep) 8%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-dep) 55%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-dep) 22%,transparent)!important}
 .panel:has(#fkseg [data-k=dep].on) #fkseg [data-k=dep].on{background:var(--k-dep)!important;color:#fff!important;border-color:var(--k-dep)!important;font-weight:700}
-.panel:has(#fkseg [data-k=dep].on) .af label.f{border-left:6px solid var(--k-dep)!important}
-.panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt){border:2px solid var(--k-dep)!important;border-left-width:6px!important;background:color-mix(in srgb,var(--k-dep) 8%,var(--fld))!important}
+.panel:has(#fkseg [data-k=dep].on) .af label.f{border-left:3px solid color-mix(in srgb,var(--k-dep) 60%,var(--fld-b))!important}
+.panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt){border:1px solid color-mix(in srgb,var(--k-dep) 50%,var(--fld-b))!important;border-left:3px solid color-mix(in srgb,var(--k-dep) 75%,var(--fld-b))!important;background:color-mix(in srgb,var(--k-dep) 6%,var(--fld))!important}
 .panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt) input{color:var(--k-dep)!important;font-weight:800}
 .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:var(--k-dep)!important;border-color:var(--k-dep)!important}
-.panel:has(#fkseg [data-k=rev].on){background:color-mix(in srgb,var(--k-rev) 8%,var(--panel))!important;box-shadow:inset 0 5px 0 var(--k-rev),0 0 0 1px color-mix(in srgb,var(--k-rev) 35%,transparent)!important}
+.panel:has(#fkseg [data-k=rev].on){background:color-mix(in srgb,var(--k-rev) 8%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-rev) 55%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-rev) 22%,transparent)!important}
 .panel:has(#fkseg [data-k=rev].on) #fkseg [data-k=rev].on{background:var(--k-rev)!important;color:#fff!important;border-color:var(--k-rev)!important;font-weight:700}
-.panel:has(#fkseg [data-k=rev].on) .af label.f{border-left:6px solid var(--k-rev)!important}
-.panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt){border:2px solid var(--k-rev)!important;border-left-width:6px!important;background:color-mix(in srgb,var(--k-rev) 8%,var(--fld))!important}
+.panel:has(#fkseg [data-k=rev].on) .af label.f{border-left:3px solid color-mix(in srgb,var(--k-rev) 60%,var(--fld-b))!important}
+.panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt){border:1px solid color-mix(in srgb,var(--k-rev) 50%,var(--fld-b))!important;border-left:3px solid color-mix(in srgb,var(--k-rev) 75%,var(--fld-b))!important;background:color-mix(in srgb,var(--k-rev) 6%,var(--fld))!important}
 .panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt) input{color:var(--k-rev)!important;font-weight:800}
 .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]){background:var(--k-rev)!important;border-color:var(--k-rev)!important}
-.panel:has(#fkseg [data-k=xf].on){background:color-mix(in srgb,var(--k-xf) 8%,var(--panel))!important;box-shadow:inset 0 5px 0 var(--k-xf),0 0 0 1px color-mix(in srgb,var(--k-xf) 35%,transparent)!important}
+.panel:has(#fkseg [data-k=xf].on){background:color-mix(in srgb,var(--k-xf) 8%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-xf) 55%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-xf) 22%,transparent)!important}
 .panel:has(#fkseg [data-k=xf].on) #fkseg [data-k=xf].on{background:var(--k-xf)!important;color:#fff!important;border-color:var(--k-xf)!important;font-weight:700}
-.panel:has(#fkseg [data-k=xf].on) .af label.f{border-left:6px solid var(--k-xf)!important}
-.panel:has(#fkseg [data-k=xf].on) .af label.f:has(#oamt){border:2px solid var(--k-xf)!important;border-left-width:6px!important;background:color-mix(in srgb,var(--k-xf) 8%,var(--fld))!important}
+.panel:has(#fkseg [data-k=xf].on) .af label.f{border-left:3px solid color-mix(in srgb,var(--k-xf) 60%,var(--fld-b))!important}
+.panel:has(#fkseg [data-k=xf].on) .af label.f:has(#oamt){border:1px solid color-mix(in srgb,var(--k-xf) 50%,var(--fld-b))!important;border-left:3px solid color-mix(in srgb,var(--k-xf) 75%,var(--fld-b))!important;background:color-mix(in srgb,var(--k-xf) 6%,var(--fld))!important}
 .panel:has(#fkseg [data-k=xf].on) .af label.f:has(#oamt) input{color:var(--k-xf)!important;font-weight:800}
 .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:var(--k-xf)!important;border-color:var(--k-xf)!important}
 .panel:has(#fkseg [data-k].on) .af label.f:focus-within{border-left-color:var(--accent)!important}
 
 :root[data-theme="dark"] .panel:has(#fkseg [data-k].on) #fkseg [data-k].on,:root[data-theme="dark"] .panel:has(#fkseg [data-k].on) #osave:not([data-edit]){color:#14202f!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel:has(#fkseg [data-k].on) #fkseg [data-k].on,:root:not([data-theme="light"]) .panel:has(#fkseg [data-k].on) #osave:not([data-edit]){color:#14202f!important}}
+
+/* v282 · cartes de compte épurées et aérées : solde, solde pointé, à pointer, prévisionnel */
+html #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg{display:grid!important;grid-template-columns:1fr 1fr!important;row-gap:9px!important;column-gap:12px!important;padding-top:9px!important;margin-top:4px!important}
+html.ct1 #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg{row-gap:5px!important;padding-top:5px!important;margin-top:0!important}
+html.ct2 #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg{row-gap:2px!important;padding-top:3px!important}
+html #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg .fi:nth-child(3){grid-column:1/-1!important}
+html #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg .fi small{font-size:12.5px}
+html #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg .fi b{font-size:14px}
+html #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .v{margin-bottom:2px}
+html.ct2.accFull #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add) .fg>.fi:nth-child(3){display:flex!important}
+html.ct2 #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not(:has(.pv)) .fg>.fi:nth-child(3){display:flex!important}
+html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-content,1fr)!important}
 </style>
 </head>
 <body>
@@ -1917,7 +1929,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v281'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v282'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2182,7 +2194,7 @@ if(cfg.uiv!==3){cfg.ui='n';cfg.uiv=3;try{saveCfg()}catch(e){}}
 function autoZoom(){return Math.min(1.8,Math.max(.4,Math.min(innerWidth/1900,innerHeight/832)))}
 function CMPOK(){return innerWidth<=1920}
 function applyCompact(){document.documentElement.classList.toggle('compact',(!!cfg.compact&&CMPOK())||(innerWidth>760&&innerWidth<1100))}
-function accN(){try{return visAcc().length}catch(e){return 99}} function applyAccPos(){let m=(cfg.acc&&cfg.acc.pos)||'auto';if(m==='trio')m='top';const W=typeof ZOOM==='number'?innerWidth/ZOOM:0,n=accN(),L=document.documentElement.classList;if(n<=3)m='top';else if(m==='auto')m=W>=2000?'right':'top';L.toggle('accL',m==='left');L.toggle('accR',m==='right');const side=m==='top'&&W>=1700,cols=Math.ceil((n+1)/2),two=side&&n>=5&&n%2===1&&W-340>=cols*217+560&&!!(cfg.acc&&cfg.acc.two);L.toggle('accT',side&&(n<=4||two));L.toggle('accT2',two);L.toggle('acc1',n===1);L.toggle('accX',two&&!(cfg.acc&&cfg.acc.fx===false));L.toggle('accFull',n>=4&&n<=8&&(m==='left'||m==='right'));const rp=side&&!two&&n<=2&&W-340>=1500&&!(cfg.acc&&cfg.acc.rep===false);L.toggle('accRep',rp);const p3=cfg.acc&&cfg.acc.p3w;if(p3&&rp)document.documentElement.style.setProperty('--p3w',p3+'px');else document.documentElement.style.removeProperty('--p3w');try{ensureRep(rp)}catch(e){}const pw=cfg.acc&&cfg.acc.p1w,onT=L.contains('accT');L.toggle('p1w',!!(pw&&onT));if(pw)document.documentElement.style.setProperty('--p1w',pw+'px');try{ensureGrip()}catch(e){}try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}} function fitChips(){const L=document.documentElement.classList;L.remove('ct1','ct2');if(!L.contains('accFull'))return;const ch=document.getElementById('chips');if(!ch)return;const ov=()=>[...ch.querySelectorAll('.ac')].some(a=>a.scrollHeight>a.clientHeight+1);if(ov()){L.add('ct1');if(ov())L.add('ct2')}} 
+function accN(){try{return visAcc().length}catch(e){return 99}} function applyAccPos(){let m=(cfg.acc&&cfg.acc.pos)||'auto';if(m==='trio')m='top';const W=typeof ZOOM==='number'?innerWidth/ZOOM:0,n=accN(),L=document.documentElement.classList;if(n<=3)m='top';else if(m==='auto')m=W>=2000?'right':'top';L.toggle('accL',m==='left');L.toggle('accR',m==='right');const side=m==='top'&&W>=1700,cols=Math.ceil((n+1)/2),two=side&&n>=5&&n%2===1&&W-340>=cols*217+560&&!!(cfg.acc&&cfg.acc.two);L.toggle('accT',side&&(n<=4||two));L.toggle('accT2',two);L.toggle('acc1',n===1);L.toggle('accX',two&&!(cfg.acc&&cfg.acc.fx===false));L.toggle('accFull',n>=4&&n<=8&&(m==='left'||m==='right'));const rp=side&&!two&&n<=2&&W-340>=1500&&!(cfg.acc&&cfg.acc.rep===false);L.toggle('accRep',rp);const p3=cfg.acc&&cfg.acc.p3w;if(p3&&rp)document.documentElement.style.setProperty('--p3w',p3+'px');else document.documentElement.style.removeProperty('--p3w');try{ensureRep(rp)}catch(e){}const pw=cfg.acc&&cfg.acc.p1w,onT=L.contains('accT');L.toggle('p1w',!!(pw&&onT));if(pw)document.documentElement.style.setProperty('--p1w',pw+'px');try{ensureGrip()}catch(e){}try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}} function fitChips(){const L=document.documentElement.classList;L.remove('ct1','ct2');if(!L.contains('accFull'))return;const ch=document.getElementById('chips');if(!ch)return;const ov=()=>ch.scrollHeight>ch.clientHeight+1||[...ch.querySelectorAll('.ac')].some(a=>a.scrollHeight>a.clientHeight+1);if(ov()){L.add('ct1');if(ov())L.add('ct2')}} 
 /* Colonne latérale pleine hauteur : courbe de 30 jours et dernière opération quand la carte a de la place */
 function enrichChips(){const L=document.documentElement.classList,ch=document.getElementById('chips');if(!ch)return;
   ch.querySelectorAll('.cx').forEach(e=>e.remove());
@@ -2190,7 +2202,7 @@ function enrichChips(){const L=document.documentElement.classList,ch=document.ge
   const td=today(),fmt=n=>eur(Math.abs(n)),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   ch.querySelectorAll('.ac').forEach(c=>{if(c.classList.contains('add')||c.classList.contains('ep')||c.classList.contains('bq2'))return;const fg=c.querySelector('.fg');if(!fg)return;let h='';
     if(c.classList.contains('tot')){const f=DB.monthFlow();h='<div class="cx cx-l"><span>Ce mois</span><span><b class="pos">+'+fmt(f.r)+'</b> · <b class="neg">−'+fmt(f.d)+'</b></span></div>'}
-    else{const a=accOf(c.dataset.acc);if(!a)return;
+    else{return;const a=accOf(c.dataset.acc);if(!a)return;
       const T=S.tx.filter(t=>t.acc===a.id&&t.date<=td).sort((p,q)=>p.date.localeCompare(q.date)),st=new Date();st.setDate(st.getDate()-30);const s0=iso(st);
       let bal=a.open||0;T.forEach(t=>{if(t.date<s0)bal+=t.v});const pts=[];
       for(let i=0;i<=30;i++){const d=new Date(st);d.setDate(d.getDate()+i);const k=iso(d);T.forEach(t=>{if(t.date===k)bal+=t.v});pts.push(bal)}
@@ -2536,9 +2548,8 @@ function drawChips(){
     const L=S.tx.filter(x=>!id||x.acc===id),pc=L.length?Math.round((L.length-L.filter(x=>!x.p).length)/L.length*100):100;
     const ln=(col,lab,val,tip)=>`<span class="ln"${tip?` title="${tip}"`:''}><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
     return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${a&&a.bourse?'<em class="bq">Bourse</em>':''}${a?'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
-    `<span class="gj" title="${pc} % des opérations pointées${t.un?' · '+t.un+' à pointer':''}"><i style="width:${pc}%"></i></span>`+
-    `<span class="fg" title="${t.fut?'Prévisionnel : dont '+t.fut+' opération(s) à venir':''}">`+fi('Pointé',`<b>${eur(t.pt)}</b>`)+
-    fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`)+
+    `<span class="fg" title="${t.fut?'Prévisionnel : dont '+t.fut+' opération(s) à venir':''}">`+fi('Solde pointé',`<b>${eur(t.pt)}</b>`)+
+    (t.un?fi('À pointer',`<b>${t.un} opération${t.un>1?'s':''}</b>`):fi('À pointer','<b class="pos">✓ Tout pointé</b>'))+
     fi('Prévisionnel',`<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b>`)+`</span>`+
     (on&&a&&rs?`<span class="rline">${rs}</span>`:'')+`</button>`};
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
