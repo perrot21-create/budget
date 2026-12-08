@@ -1773,6 +1773,12 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 .kinfo .tip b{font-weight:700}
 :root:root #rgchip.rc1.lt,:root:root #rgchip.rc1.lt .rgn,:root:root #rgchip.rc1.lt .rgl.mono{color:#1c2433!important}
 :root:root #rgchip.rc1.lt .rgl{border-color:#fff}
+
+/* v290 · saisie : fond rouge/vert de dépense et de revenu moins intense */
+.panel:has(#fkseg [data-k=dep].on){background:color-mix(in srgb,var(--k-dep) 4%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-dep) 45%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-dep) 16%,transparent)!important}
+.panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-dep) 3%,var(--fld))!important}
+.panel:has(#fkseg [data-k=rev].on){background:color-mix(in srgb,var(--k-rev) 4%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-rev) 45%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-rev) 16%,transparent)!important}
+.panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-rev) 3%,var(--fld))!important}
 </style>
 </head>
 <body>
@@ -1966,7 +1972,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v289'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v290'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
