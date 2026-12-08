@@ -2021,6 +2021,8 @@ html.bld.accT.accT2.accX .page.pcp>.panel:last-of-type{min-height:420px}
 .bk-rz{position:absolute;z-index:21;right:-6px;bottom:-6px;width:20px;height:20px;cursor:nwse-resize;touch-action:none;border-radius:6px;background:var(--accent);opacity:.85;clip-path:polygon(100% 0,100% 100%,0 100%);}
 .bk-rz:hover,.bk-rzing .bk-rz{opacity:1}
 html.bld #chips>.bk.bk-rzing{outline-style:solid;user-select:none}
+.bk-ghost{position:fixed;z-index:99999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--accent);color:#fff;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+html.bld.bedit #chips>.bk.bk-drag{opacity:.35}
 </style>
 </head>
 <body>
@@ -2214,7 +2216,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v320'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v321'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5301,13 +5303,14 @@ function bldWire(ch){
   ch.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.btb'))e.stopPropagation()},true);
   ch.addEventListener('change',e=>{const s=e.target.closest('[data-bs]');if(!s)return;const b=BLD.d(),bl=b.blocks.find(x=>x.id===s.closest('.bk').dataset.b);if(bl){bl.a=s.value;BLD.save()}});
   ch.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.bt-h');if(!h||e.button>0)return;e.preventDefault();
-    const w=h.closest('.bk'),id=w.dataset.b;let tgt=null,after=false,moved=false;const x0=e.clientX,y0=e.clientY;
+    const w=h.closest('.bk'),id=w.dataset.b;let tgt=null,after=false,moved=false;const gh=document.createElement('div');gh.className='bk-ghost';gh.textContent=bldName(BLD.d().blocks.find(x=>x.id===id)||{t:'acc',a:''});const x0=e.clientX,y0=e.clientY;
     const clr=()=>ch.querySelectorAll('.bk-over').forEach(x=>x.classList.remove('bk-over','bk-ovl','bk-ovr'));
     try{h.setPointerCapture(e.pointerId)}catch(_){}
-    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<5)return;if(!moved){moved=true;w.classList.add('bk-drag');document.body.style.cursor='grabbing'}
-      clr();tgt=null;const t=[...ch.querySelectorAll(':scope>.bk')].find(k=>{if(k===w)return false;const r=k.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top-34&&ev.clientY<=r.bottom});
-      if(t){const r=t.getBoundingClientRect();after=ev.clientX>=r.left+r.width/2;tgt=t;t.classList.add('bk-over',after?'bk-ovr':'bk-ovl')}};
-    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);document.body.style.cursor='';w.classList.remove('bk-drag');clr();
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<5)return;if(!moved){moved=true;w.classList.add('bk-drag');document.body.style.cursor='grabbing';document.body.appendChild(gh)}
+      clr();tgt=null;gh.style.left=(ev.clientX+14)+'px';gh.style.top=(ev.clientY+14)+'px';
+      let best=null,bd=1e9;ch.querySelectorAll(':scope>.bk').forEach(k=>{if(k===w)return;const r=k.getBoundingClientRect(),cx=Math.max(r.left,Math.min(ev.clientX,r.right)),cy=Math.max(r.top,Math.min(ev.clientY,r.bottom)),d=Math.hypot(ev.clientX-cx,ev.clientY-cy);if(d<bd){bd=d;best=k}});
+      if(best){const r=best.getBoundingClientRect(),inRow=ev.clientY>=r.top-40&&ev.clientY<=r.bottom;after=inRow?ev.clientX>=r.left+r.width/2:ev.clientY>r.bottom;tgt=best;best.classList.add('bk-over',after?'bk-ovr':'bk-ovl')}};
+    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);document.body.style.cursor='';gh.remove();w.classList.remove('bk-drag');clr();
       if(!moved||!tgt)return;const b=BLD.d(),i=b.blocks.findIndex(x=>x.id===id);if(i<0)return;const it=b.blocks.splice(i,1)[0];let j=b.blocks.findIndex(x=>x.id===tgt.dataset.b);if(j<0)j=b.blocks.length;b.blocks.splice(after?j+1:j,0,it);BLD.save()};
     h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
 }
