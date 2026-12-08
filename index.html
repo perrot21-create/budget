@@ -1746,6 +1746,14 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 :root:root #chips .ac.tot,:root:root #chips .ac[data-acc=""]{background:color-mix(in srgb,var(--c) 17%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--c) 45%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:none!important}
 :root:root #chips .ac.tot.on,:root:root #chips .ac.on[data-acc=""]{border-color:var(--c)!important;border-top:3px solid var(--c)!important;box-shadow:inset 2px 0 0 var(--c),inset -2px 0 0 var(--c),inset 0 -2px 0 var(--c)!important}
 :root:root #chips .ac.tot .gj i,:root:root #chips .ac[data-acc=""] .gj i{background:var(--c)!important}
+
+/* v288 : menu contextuel plus léger ; cartes de comptes plus fines */
+.cmenu{box-shadow:0 6px 18px rgba(10,16,28,.16)!important}
+:root[data-theme="dark"] .cmenu{box-shadow:0 8px 22px rgba(0,0,0,.4)!important}
+:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .fg>.fi:nth-child(2){border-left:0!important;padding-left:0!important}
+:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .rb{width:18px!important;height:18px!important;font-size:13px!important;opacity:.6;place-items:center end!important;padding:0!important;margin-right:0!important;transition:opacity .15s,color .15s}
+:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]):hover .rb,:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .rb:hover,:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .rb:focus-visible{opacity:1;color:var(--c)!important}
+:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .v{margin-top:auto!important;margin-bottom:auto!important}
 </style>
 </head>
 <body>
@@ -1939,7 +1947,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v287'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v288'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2390,7 +2398,8 @@ function rowMenu(btn){
   const am=tr.querySelector('td.a'),ar=am&&am.getBoundingClientRect(),tb=tr.getBoundingClientRect();
   let lx=Math.max(8,Math.min(r.right-mr.width,innerWidth-mr.width-8)),ty=Math.max(8,Math.min(r.bottom+4,innerHeight-mr.height-8));
   /* le menu ne recouvre jamais la colonne Montant : il se place juste avant, à hauteur de la ligne */
-  if(ar&&ar.left-8-mr.width>=8){lx=ar.left-8-mr.width;ty=Math.max(8,Math.min(tb.top,innerHeight-mr.height-8))}
+  /* v288 : ancré sous le bouton ⋯, aligné à droite ; s'ouvre vers le haut s'il manque de place en bas */
+  if(r.bottom+4+mr.height>innerHeight-8&&r.top-4-mr.height>=8)ty=r.top-4-mr.height;
   m.style.left=lx/z+'px';m.style.top=ty/z+'px';tr.classList.add('mnrow');
   const off=()=>{tr.classList.remove('mnrow');closeMenu();document.removeEventListener('mousedown',away,true);document.removeEventListener('keydown',esc2,true);removeEventListener('resize',off);removeEventListener('blur',off)};
   const away=e=>{if(!m.contains(e.target)&&e.target!==btn)off()},esc2=e=>{if(e.key==='Escape'){e.stopPropagation();off();btn.focus()}};
