@@ -2032,7 +2032,7 @@ html.bld.bedit #chips>.bk.bk-over.bk-ovl::after,html.bld.bedit #chips>.bk.bk-ove
 :root:root html.bld #chips>.bk>.bk-rz{right:2px;bottom:6px}
 html.bld #chips>.bk-ph{margin:10px 6px}
 .btb .bt-h:focus-visible{outline:2px solid var(--accent)}
-:root:root:root.bld .view.fit>.page.pcp>.panel:has(#of),:root:root:root.bld .view.fit>.page.pcp>#p5panel{display:none!important}
+:root:root:root.bld .view.fit>.page.pcp>.panel:has(#of):not(:has(#chips)),:root:root:root.bld .view.fit>.page.pcp>#p5panel{display:none!important}
 </style>
 </head>
 <body>
@@ -2226,7 +2226,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v326'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v327'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
