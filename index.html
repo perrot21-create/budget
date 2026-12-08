@@ -2242,7 +2242,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v331'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v332'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3759,7 +3759,7 @@ function drawBud(first){
 }
 
 /* =====================================================================
-   ONGLET PRÊTS ENTRE PROCHES (données isolées : S.prets, sans effet sur comptes/budget)
+   ONGLET PRÊTS ENTRE PROCHES (données isolées : S.prets ; seule une opération avec un compte choisi alimente S.tx)
    ===================================================================== */
 const PRT={pret:{l:'J’ai prêté',s:1,out:1,w:'prêt de ma part'},recu:{l:'On m’a remboursé',s:-1,out:0,w:'remboursement reçu'},emp:{l:'J’ai emprunté',s:-1,out:0,w:'emprunt auprès de toi'},rendu:{l:'J’ai remboursé',s:1,out:1,w:'remboursement versé'}};
 let PQO=false,PQE=null,PQP=null,PQH=true,PQG=0,PQF={q:'',t:'',w:''};
@@ -3823,13 +3823,13 @@ function drawPrets(){
     ${rec.length?`<div class="pq-chips"><span class="hint">Récents :</span>${rec.map(n=>`<button type="button" class="pq-chip" data-pq-who="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}</div>
     <label>Montant (€)<input name="a" inputmode="decimal" required value="${e.v===''?'':String(e.v).replace('.',',')}" placeholder="0,00"></label>
     <label>Date<input type="date" name="d" required value="${esc(e.date)}"></label>
-    <label>Payé via<select name="c"><option value="">— Non précisé —</option>${S.acc.map(a=>`<option value="${esc(a.id)}"${a.id===e.ac?' selected':''}>${esc(a.name)}</option>`).join('')}<option value="esp"${e.ac==='esp'?' selected':''}>Espèces</option><option value="aut"${e.ac==='aut'?' selected':''}>Autre</option></select></label>
+    <label><span id="pqcl">${out?'Compte débité':'Compte crédité'}</span><select name="c" data-pq-c="1"><option value="">— Non précisé —</option>${S.acc.map(a=>`<option value="${esc(a.id)}"${a.id===e.ac?' selected':''}>${esc(a.name)}</option>`).join('')}<option value="esp"${e.ac==='esp'?' selected':''}>Espèces</option><option value="aut"${e.ac==='aut'?' selected':''}>Autre</option></select><small class="hint" id="pqac"></small></label>
     <label class="pq-due"${rep?' hidden':''}>Échéance (facultatif)<input type="date" name="e" value="${esc(e.due||'')}"></label>
     <label class="pq-n">Note (facultatif)<input name="n" maxlength="120" value="${esc(e.note||'')}" placeholder="Motif, mode de paiement…"></label>
    </div>
    <div class="pq-bt"><button class="btn p">${ed?'Enregistrer':'Ajouter'}</button><button type="button" class="btn" data-pq-cancel="1">${ed?'Annuler':'Fermer'}</button></div></form>`:'';
   $('#view').innerHTML=`<div class="page pq-root">
-  <details class="pq-info"><summary>ℹ Cet onglet est indépendant</summary><p>Ce que vous y saisissez n’apparaît dans aucun compte, budget, solde ou graphique du reste de l’application. Il est simplement conservé avec vos autres données (sauvegarde et export). « Payé via » est une simple information.</p></details>
+  <details class="pq-info"><summary>ℹ Cet onglet est indépendant</summary><p>Ce que vous y saisissez n’apparaît dans aucun compte, budget, solde ou graphique du reste de l’application. Il est simplement conservé avec vos autres données (sauvegarde et export). Seule exception : quand vous choisissez un compte, l’opération (prêt, emprunt ou remboursement) est aussi inscrite dans ce compte, comme une opération non pointée et sans catégorie, donc sans effet sur le budget ; elle suit ensuite les modifications ou la suppression de l’opération du suivi. Sans compte (ou avec « Espèces » / « Autre »), rien n’est inscrit.</p></details>
   <div class="pq-k"><div class="pq-kc p"><span class="hint">On me doit · ${dueG.length} pers.</span><b class="pq-pos">${eur(due)}</b></div><div class="pq-kc n"><span class="hint">Je dois · ${oweG.length} pers.</span><b class="pq-neg">${eur(owe)}</b></div><div class="pq-kc"><span class="hint">Solde net · ${G.length} proche(s)</span><b class="${net>0?'pq-pos':net<0?'pq-neg':''}">${pqSg(net)}</b></div></div>
   <div class="pq-cols"><div class="pq-lc"><section class="panel"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération'}</h3>${ed?'':`<button type="button" class="btn p sm" data-pq-new aria-expanded="${!!showF}">${showF?'Fermer':'+ Nouvelle opération'}</button>`}</div>${form}</section>
    <section class="panel"><div class="pq-fh"><h3>Par proche</h3>${G.some(g=>!g.bal)?`<label class="pq-chk"><input type="checkbox" id="pqhd"${PQH?' checked':''}>Masquer les soldés</label>`:''}</div><div class="pq-cs" id="pqc"></div><div class="pq-pgr" id="pqpg"></div></section></div>
@@ -3839,10 +3839,17 @@ function drawPrets(){
     <select id="pqw" aria-label="Proche"><option value="">Tous les proches</option>${G.map(g=>`<option value="${esc(g.key)}"${g.key===PQF.w?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
     <div id="pqhl"></div></section>
   </div></div>`;
-  pqCards();pqHist();
+  pqCards();pqHist();const f0=$('#pqf');if(f0)pqAcHint(f0);
 }
+/* v332 : une opération du suivi des prêts avec un compte choisi crée (et tient à jour) l'écriture correspondante dans ce compte */
+const PQN={pret:'Prêt à ',recu:'Remboursement reçu de ',emp:'Emprunt auprès de ',rendu:'Remboursement versé à '};
+function pqTx(op){const a=accOf(op.ac),want=a&&!a.bourse&&PRT[op.k];let t=op.tx&&S.tx.find(x=>x.id===op.tx);
+  if(!want){if(t)S.tx=S.tx.filter(x=>x!==t);delete op.tx;return''}
+  const rec={acc:op.ac,date:op.date,tier:'',cat:'',sub:'',pay:'',chq:'',note:PQN[op.k]+op.who+(op.note?' — '+op.note:''),v:PRT[op.k].out?-op.v:op.v};
+  if(t){Object.assign(t,rec);return'maj'}t={id:uid(),...rec,p:false,pq:op.id};S.tx.push(t);op.tx=t.id;return'new'}
 function pqSync(fm){const o=fm.querySelector('[data-pq-out][aria-pressed=true]').dataset.pqOut==='1',r=fm.querySelector('[data-pq-rep][aria-pressed=true]').dataset.pqRep==='1',k=pqK(o,r);
-  fm.elements.k.value=k;fm.querySelector('#pqk').textContent='Enregistré : '+PRT[k].l;fm.querySelector('.pq-due').hidden=r}
+  fm.elements.k.value=k;fm.querySelector('#pqk').textContent='Enregistré : '+PRT[k].l;fm.querySelector('.pq-due').hidden=r;pqAcHint(fm)}
+function pqAcHint(fm){const h=fm.querySelector('#pqac');if(!h)return;const lb=fm.querySelector('#pqcl');if(lb)lb.textContent=PRT[fm.elements.k.value]&&PRT[fm.elements.k.value].out?'Compte débité':'Compte crédité';const c=fm.elements.c.value,a=accOf(c);h.textContent=fm.elements.k.value&&PRT[fm.elements.k.value]?(a&&!a.bourse?'✓ Cette opération sera inscrite automatiquement dans le compte « '+a.name+' ».':'Choisissez un compte pour l’inscrire automatiquement dans vos opérations.'):''}
 function pqFilter(key){PQF.w=PQF.w===key?'':key;pqMark();pqHist();if(PQF.w){const h=$('#pqhl');h&&h.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 async function pqCopy(txt){try{await navigator.clipboard.writeText(txt);toast('Récapitulatif copié')}catch(_){toast('Copie impossible : autorisez le presse-papiers')}}
 function pqCsv(){const{list}=pqRows(),q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
@@ -3853,10 +3860,11 @@ document.addEventListener('submit',e=>{const fm=e.target;if(fm.id!=='pqf')return
   if(!who0||!(amt>0)){toast('Indiquez un proche et un montant supérieur à 0');return}
   const P=PR(),ex=P.ops.find(o=>prKey(o.who)===prKey(who0)),k=fm.elements.k.value,o={who:ex?ex.who:who0,k,ac:fm.elements.c.value,date:fm.elements.d.value||today(),v:Math.round(amt*100)/100,note:fm.elements.n.value.trim(),due:pqRep(k)?'':(fm.elements.e.value||'')};
   const sn=snap();S.prets=P;
-  if(PQE&&P.ops.some(x=>x.id===PQE)){Object.assign(P.ops.find(x=>x.id===PQE),o);PQE=null;PQP=null;PQO=false;save();drawPrets();toast('Opération modifiée',sn)}
-  else{P.ops.push({id:uid(),...o});PQP={who:o.who,k:o.k,ac:o.ac,date:o.date,v:'',note:'',due:''};PQO=true;save();drawPrets();toast('Opération ajoutée',sn);const a=$('#pqf');a&&a.elements.a.focus()}});
+  if(PQE&&P.ops.some(x=>x.id===PQE)){const ex2=P.ops.find(x=>x.id===PQE);Object.assign(ex2,o);const r=pqTx(ex2);PQE=null;PQP=null;PQO=false;save();drawPrets();toast('Opération modifiée'+(r?' · compte mis à jour':''),sn)}
+  else{const n={id:uid(),...o},r=pqTx(n);P.ops.push(n);PQP={who:o.who,k:o.k,ac:o.ac,date:o.date,v:'',note:'',due:''};PQO=true;save();drawPrets();toast('Opération ajoutée'+(r?' · inscrite aussi dans « '+(accOf(o.ac)||{}).name+' »':''),sn);const a=$('#pqf');a&&a.elements.a.focus()}});
 document.addEventListener('input',e=>{if(e.target.id==='pqq'){PQF.q=e.target.value;pqHist()}});
 document.addEventListener('change',e=>{const t=e.target;if(cur!=='prets')return;
+  if(t.dataset&&t.dataset.pqC){pqAcHint(t.form);return}
   if(t.id==='pqt'){PQF.t=t.value;pqHist()}else if(t.id==='pqw'){PQF.w=t.value;pqMark();pqHist()}else if(t.id==='pqhd'){PQH=t.checked;PQG=0;pqCards()}});
 document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e.target.closest(s);let x;
   document.querySelectorAll('.pq-mn[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')});
@@ -3868,7 +3876,7 @@ document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e
   else if(x=g('[data-pq-add]')){const v=x.dataset.pqAdd,key=v.split(':').slice(0,-1).join(':'),mode=v.split(':').pop(),gr=prGroups().find(z=>z.key===key);if(!gr)return;
     PQE=null;PQO=true;PQP={who:gr.name,k:mode==='pret'?'pret':(gr.bal<0?'rendu':'recu'),ac:'',date:today(),v:'',note:'',due:''};drawPrets();const fm=$('#pqf');fm&&(fm.scrollIntoView({block:'center'}),fm.elements.a.focus())}
   else if(x=g('[data-pq-e]')){PQE=x.dataset.pqE;PQP=null;drawPrets();const fm=$('#pqf');fm&&fm.scrollIntoView({block:'center'})}
-  else if(x=g('[data-pq-del]')){const did=x.dataset.pqDel;confirmD('Supprimer l’opération','Supprimer cette opération du suivi des prêts ?','Supprimer').then(ok=>{if(!ok)return;const sn=snap(),P=PR();S.prets=P;P.ops=P.ops.filter(o=>o.id!==did);if(PQE===did)PQE=null;save();drawPrets();toast('Opération supprimée',sn)})}
+  else if(x=g('[data-pq-del]')){const did=x.dataset.pqDel;confirmD('Supprimer l’opération','Supprimer cette opération du suivi des prêts ?','Supprimer').then(ok=>{if(!ok)return;const sn=snap(),P=PR();S.prets=P;const gone=P.ops.find(o=>o.id===did);if(gone&&gone.tx)S.tx=S.tx.filter(t=>t.id!==gone.tx);P.ops=P.ops.filter(o=>o.id!==did);if(PQE===did)PQE=null;save();drawPrets();toast('Opération supprimée'+(gone&&gone.tx?' (et l’écriture du compte)':''),sn)})}
   else if(x=g('[data-pq-hist]')){pqFilter(x.dataset.pqHist)}
   else if(x=g('[data-pq-csv]')){pqCsv()}
   else if(x=g('[data-pq-recap]')){const gr=prGroups().find(z=>z.key===x.dataset.pqRecap);if(!gr)return;
@@ -3878,7 +3886,7 @@ document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e
     if(await confirmD('Solder le compte',`Enregistrer un remboursement de ${eur(Math.abs(gr.bal))} ${gr.bal>0?'reçu de':'versé à'} ${esc(gr.name)} pour solder le compte ?`,'Enregistrer',false)){const sn=snap(),P=PR();S.prets=P;P.ops.push({id:uid(),who:gr.name,k:gr.bal>0?'recu':'rendu',date:today(),v:Math.abs(gr.bal),note:'Solde',ac:'',due:''});save();drawPrets();toast('Compte soldé',sn)}}
   else if(x=g('[data-pq-ren]')){const gr=prGroups().find(z=>z.key===x.dataset.pqRen);if(!gr)return;
     const n=await dlg('Renommer le proche',`<label>Nouveau nom<input id="dn" maxlength="40" autocomplete="off" value="${esc(gr.name)}"></label>`,{ok:'Renommer',get:o=>{const i=o.querySelector('#dn'),v=i.value.trim();if(!v){i.focus();return false}return v}});
-    if(n){const sn=snap(),P=PR();S.prets=P;P.ops.forEach(o=>{if(prKey(o.who)===gr.key)o.who=n});PQF.w='';save();drawPrets();toast('Proche renommé',sn)}}
+    if(n){const sn=snap(),P=PR();S.prets=P;P.ops.forEach(o=>{if(prKey(o.who)===gr.key){o.who=n;if(o.tx)pqTx(o)}});PQF.w='';save();drawPrets();toast('Proche renommé',sn)}}
   else if((x=g('[data-pq-card]'))&&!g('button,a,input,select,label,details')){pqFilter(x.dataset.pqCard)}
   if(x&&x.closest){const mn=x.closest('.pq-mn');mn&&mn.removeAttribute('open')}
 });
@@ -3921,7 +3929,7 @@ function period(s){const n=new Date(),y=n.getFullYear(),m=n.getMonth();let a,b;
     default:a=s.d1;b=s.d2;if(a&&b&&a>b)[a,b]=[b,a]}
   return{a,b}}
 function filt(s,a,b){const A=new Set(s.accs),C=new Set(s.cats),T2=new Set(s.tiers),arch=new Set(S.acc.filter(x=>x.arch||x.xt).map(x=>x.id));
-  return S.tx.filter(t=>!t.xf&&!t.bq&&(!A.size?!arch.has(t.acc):A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||'_')))
+  return S.tx.filter(t=>!t.xf&&!t.bq&&!t.pq&&(!A.size?!arch.has(t.acc):A.has(t.acc))&&t.date>=a&&t.date<=b&&(!C.size||C.has(t.cat))&&(!T2.size||T2.has(t.tier||'_')))
     .sort((x,y)=>y.date.localeCompare(x.date))}
 function groups(ops,by){const M=new Map(),key=t=>by==='cat'?(t.cat||'_'):(t.tier||'_');
   ops.forEach(t=>{const k=kd(t)+'|'+key(t);(M.get(k)||M.set(k,[]).get(k)).push(t)});
