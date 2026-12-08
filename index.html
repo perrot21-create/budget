@@ -1943,6 +1943,9 @@ html.accX #fbody{margin-top:0!important}
  :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp>.panel:has(#tw)>#tw{flex:1 1 0;min-height:0;overflow:auto}
  :is(html.accT,html.accL,html.accR) .view.fit>.page.pcp .ot thead th{position:sticky;top:0;z-index:3}
 }
+
+/* v311 · titres de blocs : même taille */
+:root:root #p5 .hh b{font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
@@ -2136,7 +2139,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v310'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v311'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
