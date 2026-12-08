@@ -1825,6 +1825,11 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-rev) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-rev) 86%,var(--panel))!important}
 .panel:has(#fkseg [data-k=xf].on) #fkseg [data-k=xf].on{background:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important}
 .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important}
+
+/* v297 · cartes de comptes plus aérées : espace entre les cartes et marges intérieures */
+html.accL #chips,html.accR #chips{gap:14px!important}
+:root:root:root #chips .ac:not(.add){padding-top:12px!important;padding-bottom:12px!important}
+html.accL #chips .acsep,html.accR #chips .acsep{margin:0!important}
 </style>
 </head>
 <body>
@@ -2018,7 +2023,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v296'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v297'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
