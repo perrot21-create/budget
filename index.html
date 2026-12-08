@@ -1893,7 +1893,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v278'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v279'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3184,7 +3184,7 @@ function drawTiers(){
    S.budget["année|idCat:idSousCat"] = 12 montants ; S.colw = largeurs de colonnes.
    ===================================================================== */
 const MOISB=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-let BY=Math.max(2026,new Date().getFullYear()),BCM={},BCL={},BCA=false,BCT=true;
+let BINIT={},BY=Math.max(2026,new Date().getFullYear()),BCM={},BCL={},BCA=false,BCT=true;
 const bkind=id=>(catOf(id)||{}).kind;
 const bnum=n=>nf2.format(Math.round(n*100)/100+0);
 function bgoMonth(i){const w=$('#bt');if(!w)return;const n=new Date(),m=i??(BY===n.getFullYear()?n.getMonth():0);const th=w.querySelector(`th[data-mo="${m}"]`),nm=w.querySelector('th.nm');const sc=(w.getBoundingClientRect().width/w.offsetWidth)||(ZOOM||1);if(th&&nm)w.scrollLeft+=(th.getBoundingClientRect().left-nm.getBoundingClientRect().right)/sc}
@@ -3224,6 +3224,7 @@ function drawBudget(){
    <p><b>Réel et Écart</b> : ouvrez un mois avec ▸ devant son nom.</p>
    <p><b>Colonnes</b> : glissez le bord d’un en-tête pour l’élargir.</p>
   </div></div></div><div id="balert" class="balert"></div><div class="btw" id="bt"></div><div id="bch"></div></div>`;
+  {const n=new Date();if(BY===n.getFullYear()&&!BINIT[BY]){BCM[n.getMonth()]=true;BINIT[BY]=1}}
   drawBud(true);
 }
 function bcharts(rb,db,ra,da,op,carry,A){
