@@ -1814,6 +1814,17 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 :root[data-theme="dark"]:root:root #chips .ac:is(.tot,[data-acc=""]):not(.add){--fr:color-mix(in srgb,var(--tcol) 55%,#fff)}
 :root:root:root #chips .ac.on:not(.add){--fr:color-mix(in srgb,var(--c) 62%,#17202e);border:3px solid var(--fr)!important;border-top:3px solid var(--fr)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--fr) 16%,transparent)!important}
 :root:root:root #chips .ac.on:is(.tot,[data-acc=""]):not(.add){--fr:var(--th-bg)}
+
+/* v296 · total du registre plus sobre, colonne Note plus lisible, boutons de type / d'ajout un peu moins intenses */
+#fsum .tgx{background:none!important;border-color:var(--line)!important;font-weight:600!important}
+#fsum .tgx small{color:var(--mute)!important;opacity:1!important}
+#tw .ot tbody tr td.nw:not(.a):not(.c):not(.act):not(.empty){color:color-mix(in srgb,var(--text) 72%,var(--mute))!important;font-size:13px}
+.panel:has(#fkseg [data-k=dep].on) #fkseg [data-k=dep].on{background:color-mix(in srgb,var(--k-dep) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-dep) 86%,var(--panel))!important}
+.panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-dep) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-dep) 86%,var(--panel))!important}
+.panel:has(#fkseg [data-k=rev].on) #fkseg [data-k=rev].on{background:color-mix(in srgb,var(--k-rev) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-rev) 86%,var(--panel))!important}
+.panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-rev) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-rev) 86%,var(--panel))!important}
+.panel:has(#fkseg [data-k=xf].on) #fkseg [data-k=xf].on{background:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important}
+.panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important;border-color:color-mix(in srgb,var(--k-xf) 86%,var(--panel))!important}
 </style>
 </head>
 <body>
@@ -2007,7 +2018,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v295'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v296'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
