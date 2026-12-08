@@ -1830,6 +1830,11 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 html.accL #chips,html.accR #chips{gap:14px!important}
 :root:root:root #chips .ac:not(.add){padding-top:12px!important;padding-bottom:12px!important}
 html.accL #chips .acsep,html.accR #chips .acsep{margin:0!important}
+
+/* v298 · disposition comptes à gauche / saisie à droite : pas de liseré au-dessus du bloc de saisie */
+html.accT .panel:has(#fkseg [data-k=dep].on){box-shadow:0 0 0 1px color-mix(in srgb,var(--k-dep) 12%,transparent)!important}
+html.accT .panel:has(#fkseg [data-k=rev].on){box-shadow:0 0 0 1px color-mix(in srgb,var(--k-rev) 12%,transparent)!important}
+html.accT .panel:has(#fkseg [data-k=xf].on){box-shadow:0 0 0 1px color-mix(in srgb,var(--k-xf) 12%,transparent)!important}
 </style>
 </head>
 <body>
@@ -2023,7 +2028,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v297'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v298'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
