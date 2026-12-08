@@ -2018,6 +2018,9 @@ html.bld.accT.accT2.accX .page.pcp>.panel:last-of-type{min-height:420px}
 :root:root.bld .view.fit>.page.pcp{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
 :root:root:root:root.bld .view.fit>.page.pcp #tw{height:480px!important;max-height:480px!important;min-height:200px!important;flex:none!important;overflow:auto!important}
 :root:root:root:root.bld .view.fit>.page.pcp>.panel:has(#tw){max-height:none!important;height:auto!important;overflow:visible!important;flex:none!important}
+.bk-rz{position:absolute;z-index:21;right:-6px;bottom:-6px;width:20px;height:20px;cursor:nwse-resize;touch-action:none;border-radius:6px;background:var(--accent);opacity:.85;clip-path:polygon(100% 0,100% 100%,0 100%);}
+.bk-rz:hover,.bk-rzing .bk-rz{opacity:1}
+html.bld #chips>.bk.bk-rzing{outline-style:solid;user-select:none}
 </style>
 </head>
 <body>
@@ -2211,7 +2214,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v318'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v319'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5234,7 +5237,6 @@ function bldTb(bl){
   let h='<span class="bt-h" draggable="true" title="Glisser pour déplacer" aria-label="Déplacer le bloc">⠿</span>';
   if(bl.t==='acc')h+='<select data-bs aria-label="Compte du bloc"><option value=""'+(bl.a===''?' selected':'')+'>Tous les comptes</option>'+S.acc.filter(a=>!a.arch||A.showArch).map(a=>'<option value="'+esc(a.id)+'"'+(a.id===bl.a?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</select>';
   else h+='<span class="bt-t">'+(bl.t==='saisie'?'Saisie des opérations':'Solde cumulé budgétaire')+'</span>';
-  h+='<button type="button" data-ba="wm" title="Moins large" aria-label="Moins large">◂</button><button type="button" data-ba="wp" title="Plus large" aria-label="Plus large">▸</button><button type="button" data-ba="hm" title="Moins haut" aria-label="Moins haut">▴</button><button type="button" data-ba="hp" title="Plus haut" aria-label="Plus haut">▾</button>';
   if(bl.t==='acc')h+='<button type="button" data-ba="dup" title="Dupliquer" aria-label="Dupliquer">⧉</button>';
   h+='<button type="button" data-ba="del" title="Supprimer" aria-label="Supprimer le bloc">✕</button>';
   t.innerHTML=h;return t;
@@ -5255,7 +5257,7 @@ function bldRender(){
     if(bl.t==='acc'){const c=src[bl.a];if(c)w.appendChild(c.cloneNode(true));else{const e=document.createElement('div');e.className='bk-empty';e.textContent='Compte introuvable';w.appendChild(e)}}
     else if(bl.t==='saisie'&&sp)w.appendChild(sp);
     else if(bl.t==='solde')w.appendChild(pp);
-    if(b.edit)w.appendChild(bldTb(bl));
+    if(b.edit){w.appendChild(bldTb(bl));const g=document.createElement('div');g.className='bk-rz';g.title='Tirer pour redimensionner';g.setAttribute('aria-label','Redimensionner le bloc');w.appendChild(g)}
     ch.appendChild(w);
   });
   bldBar(ch);bldWire(ch);
@@ -5288,6 +5290,13 @@ function bldAct(id,act){
 }
 function bldWire(ch){
   if(ch._bw)return;ch._bw=1;
+  ch.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.bk-rz');if(!g)return;e.preventDefault();
+    const w=g.closest('.bk'),b=BLD.d(),bl=b.blocks.find(x=>x.id===w.dataset.b);if(!bl)return;
+    const z=ch.getBoundingClientRect().width/ch.offsetWidth||1,cx=(ch.offsetWidth+12)/12*z,cy=52*z,x0=e.clientX,y0=e.clientY,w0=bl.w,h0=bl.h,mw=bl.t==='acc'?2:3;
+    try{g.setPointerCapture(e.pointerId)}catch(_){}w.classList.add('bk-rzing');
+    const mv=ev=>{bl.w=Math.max(mw,Math.min(12,w0+Math.round((ev.clientX-x0)/cx)));bl.h=Math.max(2,Math.min(16,h0+Math.round((ev.clientY-y0)/cy)));w.style.gridColumn='span '+bl.w;w.style.gridRow='span '+bl.h};
+    const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);w.classList.remove('bk-rzing');BLD.save()};
+    g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
   ch.addEventListener('click',e=>{const tb=e.target.closest('.btb');if(!tb)return;e.stopPropagation();const bt=e.target.closest('[data-ba]');if(bt){e.preventDefault();bldAct(bt.closest('.bk').dataset.b,bt.dataset.ba)}},true);
   ch.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.btb'))e.stopPropagation()},true);
   ch.addEventListener('change',e=>{const s=e.target.closest('[data-bs]');if(!s)return;const b=BLD.d(),bl=b.blocks.find(x=>x.id===s.closest('.bk').dataset.b);if(bl){bl.a=s.value;BLD.save()}});
