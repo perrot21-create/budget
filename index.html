@@ -1858,6 +1858,14 @@ html.accX div.fx{display:none!important}
 /* v300 · cases à cocher : simple trait (plus de contour double) ; l'anneau reste visible au clavier seulement */
 #tw .ot tbody tr.tn td.c input[type=checkbox],#tw .ot td.c input[type=checkbox]{outline:none!important;outline-offset:0}
 #tw .ot td.c input[type=checkbox]:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+
+/* v301 · récapitulatif : la courbe occupe toute la hauteur disponible du bloc */
+html.accX #p5{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+html.accX #p5 .bd{flex:1 1 auto;min-height:118px}
+#p5 .pc{position:relative;height:auto!important;min-height:118px}
+#p5 svg{position:absolute!important;left:0;top:0;width:100%!important;height:100%!important}
+#p5 svg .ax.sm{font-size:9.5px;opacity:.8}
+#p5 .hh span{min-width:0;overflow:hidden;text-overflow:ellipsis}#p5 .hh .hy{flex:none}#p5 .hh b{flex:none}
 </style>
 </head>
 <body>
@@ -2051,7 +2059,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v300'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v301'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4933,6 +4941,11 @@ if(DEMO){const bn=document.getElementById('demobar');bn.hidden=false;document.ge
 
 /* v299 · récapitulatif sur 5 ans (disposition comptes à gauche, saisie à droite avec colonne de suivi) */
 let P5RO=null;
+function projYear(Y){
+  let r=0,d=0;
+  Object.keys(S.budget||{}).forEach(k=>{const[y,key]=k.split('|');if(+y!==Y)return;const c=catOf(key.split(':')[0]);if(!c)return;const v=(S.budget[k]||[]).reduce((a,b)=>a+(+b||0),0);if(c.kind==='rev')r+=v;else if(c.kind==='dep')d+=v});
+  return(r>0||d>0)?{r,d}:null;
+}
 function projBase(){
   const Y=new Date().getFullYear();let r=0,d=0;
   Object.keys(S.budget||{}).forEach(k=>{const[y,key]=k.split('|');if(+y!==Y)return;const c=catOf(key.split(':')[0]);if(!c)return;const v=(S.budget[k]||[]).reduce((a,b)=>a+(+b||0),0);if(c.kind==='rev')r+=v;else if(c.kind==='dep')d+=v});
@@ -4947,16 +4960,17 @@ function drawProj(){
   const pj=cfg.proj||{},gr=pj.gr==null?1.5:+pj.gr,gd=pj.gd==null?2:+pj.gd,b=projBase(),Y0=new Date().getFullYear();
   const E=n=>Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' ')+' €';
   if(!(b.r>0||b.d>0)){el.innerHTML='<div class="hh"><b>Budget des 5 prochaines années</b><span>Saisissez un budget annuel ou des opérations pour obtenir une estimation.</span></div>';return}
-  let sol=totals('').cur;const Ys=[];
-  for(let i=1;i<=5;i++){const r=b.r*Math.pow(1+gr/100,i),d=b.d*Math.pow(1+gd/100,i),e=r-d;sol+=e;Ys.push({y:Y0+i,r,d,e,tx:r>0?e/r*100:0,sol})}
-  const pts=[{l:'Auj.',v:totals('').cur},...Ys.map(y=>({l:y.y,v:y.sol}))],ea=Ys.reduce((a,y)=>a+y.e,0)/5,tm=Ys.reduce((a,y)=>a+y.tx,0)/5;
-  el.innerHTML=`<div class="hh"><b>Budget des 5 prochaines années</b><span>estimation · base ${b.src}</span><div class="hy"><i>Revenus ${gr>=0?'+':''}<input type="number" step="0.5" data-pj="gr" value="${gr}" aria-label="Évolution annuelle des revenus (%)"> %/an</i><i>Dépenses ${gd>=0?'+':''}<input type="number" step="0.5" data-pj="gd" value="${gd}" aria-label="Évolution annuelle des dépenses (%)"> %/an</i></div></div>
+  const t0=totals(''),st0=t0.eom;let sol=st0,pr=b.r,pd=b.d,nb=0;const Ys=[];
+  for(let i=1;i<=5;i++){const by=projYear(Y0+i);let r,d;if(by){r=by.r;d=by.d;nb++}else{r=pr*(1+gr/100);d=pd*(1+gd/100)}pr=r;pd=d;const e=r-d;sol+=e;Ys.push({y:Y0+i,r,d,e,tx:r>0?e/r*100:0,sol,bud:!!by})}
+  const src=nb===0?'estimation · base '+b.src:nb===5?'d’après vos budgets annuels':nb+'/5 années au budget annuel, reste estimé';
+  const pts=[{l:'Fin de mois',v:st0},...Ys.map(y=>({l:y.y,v:y.sol,bud:y.bud}))],ea=Ys.reduce((a,y)=>a+y.e,0)/5,tm=Ys.reduce((a,y)=>a+y.tx,0)/5;
+  el.innerHTML=`<div class="hh"><b>Budget des 5 prochaines années</b><span>${src}</span><div class="hy"><i title="Appliqué aux années sans budget saisi">Revenus ${gr>=0?'+':''}<input type="number" step="0.5" data-pj="gr" value="${gr}" aria-label="Évolution annuelle des revenus (%)"> %/an</i><i title="Appliqué aux années sans budget saisi">Dépenses ${gd>=0?'+':''}<input type="number" step="0.5" data-pj="gd" value="${gd}" aria-label="Évolution annuelle des dépenses (%)"> %/an</i></div></div>
 <div class="bd"><div class="kp"><div class="big"><span>Solde en ${Ys[4].y}</span><b>${E(Ys[4].sol)}</b></div><div><span>Épargne moyenne / an</span><b class="${ea<0?'neg':'pos'}">${ea>0?'+':''}${E(ea)}</b></div><div><span>Taux d’épargne</span><b>${Math.round(tm)} %</b></div></div><div class="pc" id="p5c" role="img" aria-label="Solde projeté : ${pts.map(p=>p.l+' '+E(p.v)).join(', ')}"></div></div>`;
   el.querySelectorAll('input[data-pj]').forEach(i=>i.onchange=()=>{const v=parseFloat(String(i.value).replace(',','.'));cfg.proj=Object.assign({},cfg.proj,{[i.dataset.pj]:isFinite(v)?Math.max(-20,Math.min(20,v)):0});saveCfg();drawProj()});
-  const paint=()=>{const c=document.getElementById('p5c');if(!c)return;const W=c.clientWidth,H=118;if(W<120)return;const pl=36,pr=40,pt=22,pb=16,vmin=Math.min(...pts.map(p=>p.v))-(Math.max(...pts.map(p=>p.v))-Math.min(...pts.map(p=>p.v)))*.1,vmax=Math.max(...pts.map(p=>p.v)),sp=(vmax-vmin)||1;
+  const paint=()=>{const c=document.getElementById('p5c');if(!c)return;const W=c.clientWidth,H=Math.max(118,c.clientHeight);if(W<120)return;const pl=36,pr=40,pt=24,pb=28,vmin=Math.min(...pts.map(p=>p.v))-(Math.max(...pts.map(p=>p.v))-Math.min(...pts.map(p=>p.v)))*.1,vmax=Math.max(...pts.map(p=>p.v)),sp=(vmax-vmin)||1;
     const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Yy=v=>pt+(1-(v-vmin)/sp)*(H-pt-pb),line=pts.map((p,i)=>X(i)+','+Yy(p.v)).join(' '),area=X(0)+','+(H-pb)+' '+line+' '+X(pts.length-1)+','+(H-pb);
-    c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polygon points="${area}" fill="var(--accent)" opacity=".12"/><polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Yy(p.v)}" r="${i===0?3.5:4}" fill="${i===0?'var(--panel)':'var(--accent)'}" stroke="var(--accent)" stroke-width="2"/><text x="${X(i)}" y="${Yy(p.v)-9}" text-anchor="middle">${E(p.v)}</text><text class="ax" x="${X(i)}" y="${H-3}" text-anchor="middle">${p.l}</text>`).join('')}</svg>`};
-  paint();if(P5RO)P5RO.disconnect();if(typeof ResizeObserver==='function'){let w0=document.getElementById('p5c').clientWidth;P5RO=new ResizeObserver(()=>{const c=document.getElementById('p5c');if(c&&Math.abs(c.clientWidth-w0)>2){w0=c.clientWidth;paint()}});P5RO.observe(document.getElementById('p5c'))}
+    c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polygon points="${area}" fill="var(--accent)" opacity=".12"/><polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Yy(p.v)}" r="${i===0?3.5:4}" fill="${i===0?'var(--panel)':'var(--accent)'}" stroke="var(--accent)" stroke-width="2"/><text x="${X(i)}" y="${Yy(p.v)-9}" text-anchor="middle">${E(p.v)}</text><text class="ax" x="${X(i)}" y="${H-14}" text-anchor="middle">${p.l}</text>${i>0?`<text class="ax sm" x="${X(i)}" y="${H-2}" text-anchor="middle">${p.bud?'budget':'estimé'}</text>`:''}`).join('')}</svg>`};
+  paint();if(P5RO)P5RO.disconnect();if(typeof ResizeObserver==='function'){let w0=document.getElementById('p5c').clientWidth,h0=document.getElementById('p5c').clientHeight;P5RO=new ResizeObserver(()=>{const c=document.getElementById('p5c');if(c&&(Math.abs(c.clientWidth-w0)>2||Math.abs(c.clientHeight-h0)>2)){w0=c.clientWidth;h0=c.clientHeight;paint()}});P5RO.observe(document.getElementById('p5c'))}
 }
 </script>
 </body>
