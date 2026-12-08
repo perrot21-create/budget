@@ -2096,7 +2096,6 @@ html.bedit .af>label.f>.fw-m:hover{opacity:1}
 .bbar .bb-lay select{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-weight:600;padding:0 8px;max-width:190px}
 .bbar .bb-lay .bb-menu{left:auto;right:0}
 
-html.bld #chips>.bk[data-col=closed]>.panel{display:none!important}
 html.bld #chips>.bk .col-btn{flex:1 1 auto;width:100%;height:100%;border:1.5px dashed var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--panel));color:var(--accent);font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
 html.bld #chips>.bk .col-btn b{font-size:22px;line-height:1}
 html.bld #chips>.bk .col-btn:hover{background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
@@ -2107,6 +2106,23 @@ html.bld #chips>.bk .col-x:hover{border-color:var(--accent);color:var(--accent)}
 
 #of.fcust{display:flex!important;flex-wrap:wrap;gap:10px!important;align-items:stretch}
 #of.fcust>label.f,#of.fcust>#opt{grid-column:auto!important;box-sizing:border-box}
+
+html.bld #chips>.bk[data-col=closed]>.panel #fbody,html.bld #chips>.bk[data-col=closed]>.panel .lhead .kseg{display:none!important}
+html.bld #chips>.bk[data-col=closed]>.panel{overflow:hidden}
+html.bld #chips>.bk .col-t{position:absolute;top:18px;right:20px;z-index:7;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent);border-radius:8px;padding:5px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+html.bld #chips>.bk .col-t:hover{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}
+html.bld #chips>.bk .col-t b{font-size:17px;line-height:1}
+#of.fcust>.f-act,#of.fcust>.f-act #fkseg{display:contents!important}
+#of.fcust .f-act #oprev{flex:1 1 100%;order:1001}#of.fcust .f-act #oprev:empty{display:none}
+#of.fcust .f-act #ocancel{order:1000;flex:none}
+#of.fcust>#opt,#of.fcust .f-act #fkseg>button,#of.fcust .f-act>#osave{box-sizing:border-box;margin:0}
+html.bedit .af .f-act #fkseg>button,html.bedit .af .f-act>#osave{position:relative}
+html.bedit .af .f-act #fkseg>button>.fw-h,html.bedit .af .f-act>#osave>.fw-h{display:block;position:absolute;top:4px;bottom:4px;right:0;width:9px;cursor:ew-resize;z-index:5;touch-action:none}
+html.bedit .af .f-act #fkseg>button>.fw-h::after,html.bedit .af .f-act>#osave>.fw-h::after{content:'';position:absolute;top:0;bottom:0;left:3px;width:3px;border-radius:2px;background:var(--accent);opacity:.55}
+html.bedit .af .f-act #fkseg>button>.fw-m,html.bedit .af .f-act>#osave>.fw-m{display:block;position:absolute;top:3px;right:14px;font-size:15px;line-height:1;padding:2px 6px;border-radius:6px;background:var(--panel);border:1px solid var(--line);cursor:grab;color:var(--accent);z-index:6;touch-action:none;user-select:none}
+
+html.bedit .af .f-act #fkseg>button,html.bedit .af .f-act>#osave{cursor:grab;box-shadow:inset -4px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}
+html.bedit .af .f-act #fkseg>button:hover,html.bedit .af .f-act>#osave:hover{box-shadow:inset -4px 0 0 var(--accent)}
 </style>
 </head>
 <body>
@@ -2300,7 +2316,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v340'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v341'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5393,13 +5409,12 @@ function bldRender(){
   ch.innerHTML='';
   b.blocks.slice().sort((x,y)=>x.r-y.r||x.c-y.c).forEach(bl=>{
     const w=document.createElement('div');w.className='bk bk-'+bl.t;w.dataset.b=bl.id;w.dataset.hide=BLD.hid(bl);w.style.gridColumn=bl.c+' / span '+bl.w;w.style.gridRow=bl.r+' / span '+bl.h;
-    if(bl.t==='saisie'&&(bl.o||{}).col===1&&!b.edit){w.dataset.col=BLD.colO?'open':'closed';if(!BLD.colO)w.style.gridRow=bl.r+' / span '+Math.min(bl.h,12)}
+    if(bl.t==='saisie'&&(bl.o||{}).col===1&&!b.edit){w.dataset.col=BLD.colO?'open':'closed';if(!BLD.colO)w.style.gridRow=bl.r+' / span '+Math.min(bl.h,15)}
     if(bl.t==='acc'){const c=src[bl.a];if(c)w.appendChild(c.cloneNode(true));else{const e=document.createElement('div');e.className='bk-empty';e.textContent='Compte introuvable';w.appendChild(e)}}
     else if(bl.t==='saisie'&&sp)w.appendChild(sp);
     else if(bl.t==='solde')w.appendChild(pp);
     else if(bl.t==='note')w.appendChild(ntTile());
-    if(w.dataset.col==='closed'){const q=document.createElement('button');q.type='button';q.className='col-btn';q.innerHTML='<b>+</b> Nouvelle opération';w.appendChild(q)}
-    else if(w.dataset.col==='open'){const q=document.createElement('button');q.type='button';q.className='col-x';q.title='Réduire';q.setAttribute('aria-label','Réduire la saisie');q.textContent='▴ Réduire';w.appendChild(q)}
+    if(w.dataset.col){const q=document.createElement('button');q.type='button';q.className='col-t';q.innerHTML=w.dataset.col==='closed'?'<b>+</b> Ajouter':'▴ Réduire';q.setAttribute('aria-label',w.dataset.col==='closed'?'Ouvrir la saisie':'Réduire la saisie');w.appendChild(q)}
     if(b.edit){w.appendChild(bldTb(bl));const g=document.createElement('div');g.className='bk-rz';g.title='Tirer pour redimensionner';g.setAttribute('aria-label','Redimensionner le bloc');w.appendChild(g)}
     ch.appendChild(w);
   });
@@ -5515,48 +5530,51 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('nt2')&&!document.documentElement.classList.contains('bedit')){e.preventDefault();ntOpen()}});
 
 /* ===== v335 · largeur réglable des cellules de « Nouvelle opération » (cfg.build.fw = % de la largeur du formulaire) ===== */
-function fwK(e){const c=e&&e.querySelector&&e.querySelector('input,select');return c?c.id:(e&&e.id==='opt'?'opt':'')}
+function fwK(e){const c=e&&e.querySelector&&e.querySelector('input,select');return c?c.id:(e&&e.id==='opt'?'opt':e&&e.id==='osave'?'osave':e&&e.dataset&&e.dataset.k&&e.parentElement&&e.parentElement.id==='fkseg'?'k_'+e.dataset.k:'')}
+function fwItems(f){return [...f.querySelectorAll(':scope>label.f,:scope>#opt,:scope>.f-act #fkseg>button,:scope>.f-act>#osave')]}
 function fwP(e){const k=fwK(e),b=BLD.d();return BLD.on()&&k&&b.fw&&b.fw[k]>0?b.fw[k]:0}
 function fwSpan(e){const p=fwP(e);return p?Math.max(1,Math.ceil(p*24/100)):0}
 function fwCust(){const b=BLD.d();return BLD.on()&&((b.fo||[]).length>0||Object.keys(b.fw||{}).some(k=>b.fw[k]>0))}
-const FW_DEF={opt:10,odate:12,oacc:17,oto:17,otier:17,ocat:17,osub:17,oamt:12,opay:15,ochq:10,onote:22};
+const FW_DEF={k_dep:23,k_rev:23,k_xf:23,osave:23,opt:10,odate:12,oacc:17,oto:17,otier:17,ocat:17,osub:17,oamt:12,opay:15,ochq:10,onote:22};
 function fwApply(){
   const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',f.clientWidth+'px');
-  const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=BLD.d().fo||[],act=f.querySelector('.f-act');
+  const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=BLD.d().fo||[];
   f.classList.toggle('fcust',cu);
-  [...f.children].forEach(l=>{
-    const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');
+  fwItems(f).forEach((l,idx)=>{
+    const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');if(!k)return;
     ['flex','min-width','width','justify-self','order'].forEach(n=>l.style.removeProperty(n));
-    if(l===act){if(cu){S('order','999');S('flex','1 1 100%')}return}
-    if(!(l.matches('label.f')||l.id==='opt')||!k)return;
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width','0')}
-      else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width','70px')}
-      S('order',String(i<0?500:i));l.style.removeProperty('grid-column')}
+      else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',/^k_|osave/.test(k)?'110px':'70px')}
+      S('order',String(i<0?500+idx:i));l.style.removeProperty('grid-column')}
+    if(/^k_|^osave$/.test(k))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
     if(ed&&!h){h=document.createElement('span');h.className='fw-h';h.title='Tirer pour régler la largeur · double-clic : largeur d’origine';l.appendChild(h)}else if(!ed&&h)h.remove();
     if(ed&&!m){m=document.createElement('span');m.className='fw-m';m.textContent='⠿';m.title='Glisser pour déplacer la cellule';l.appendChild(m)}else if(!ed&&m)m.remove()});
+  if(!f._fwmo&&typeof MutationObserver==='function'){f._fwmo=1;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(document.documentElement.classList.contains('bedit')&&fwItems(f).some(x=>!x.querySelector(':scope>.fw-m')))try{fwApply()}catch(e){}})}).observe(f,{childList:true,subtree:true})}
   try{fitForm()}catch(e){}
 }
+function fwBtn(e){if(!document.documentElement.classList.contains('bedit')||!BLD.on())return null;const B=e.target.closest&&e.target.closest('#of .f-act #fkseg>button,#of .f-act>#osave');return B||null}
 document.addEventListener('pointerdown',e=>{
-  const h=e.target.closest&&e.target.closest('.fw-h');if(!h)return;e.preventDefault();e.stopPropagation();
-  const l=h.parentElement,f=l.parentElement,k=fwK(l),W=f.getBoundingClientRect().width,x0=e.clientX,w0=l.getBoundingClientRect().width,b=BLD.d();
+  const h=e.target.closest&&e.target.closest('.fw-h'),B=h?null:fwBtn(e);if(!h&&!(B&&e.clientX>=B.getBoundingClientRect().right-12))return;e.preventDefault();e.stopPropagation();
+  const l=h?h.parentElement:B,f=document.getElementById('of'),k=fwK(l),W=f.getBoundingClientRect().width,x0=e.clientX,w0=l.getBoundingClientRect().width,b=BLD.d();
   const mv=ev=>{const p=Math.max(Math.ceil(7000/W*10)/10,Math.min(100,Math.round((w0+ev.clientX-x0)/W*1000)/10));b.fw=b.fw||{};b.fw[k]=p;fwApply()};
   const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);saveCfg()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 },true);
 document.addEventListener('pointerdown',e=>{
-  const m=e.target.closest&&e.target.closest('.fw-m');if(!m)return;e.preventDefault();e.stopPropagation();
-  const l=m.parentElement,f=l.parentElement,b=BLD.d(),idOf=x=>fwK(x);
-  if(!(b.fo&&b.fo.length))b.fo=[...f.children].filter(x=>x.matches('label.f')||x.id==='opt').map(idOf).filter(Boolean);
+  const m=e.target.closest&&e.target.closest('.fw-m'),B=m?null:fwBtn(e);if(!m&&!(B&&e.clientX<B.getBoundingClientRect().right-12))return;e.preventDefault();e.stopPropagation();
+  const l=m?m.parentElement:B,f=document.getElementById('of'),b=BLD.d(),idOf=x=>fwK(x);
+  if(!(b.fo&&b.fo.length))b.fo=fwItems(f).map(idOf).filter(Boolean);
   const me=idOf(l);l.style.opacity='.55';document.body.style.cursor='grabbing';
-  let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;[...f.querySelectorAll(':scope>label.f,:scope>#opt')].forEach(x=>{if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
+  let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;fwItems(f).forEach(x=>{if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
     const r=t.getBoundingClientRect(),after=ev.clientY>r.bottom||(ev.clientY>=r.top&&ev.clientX>r.left+r.width/2),k=idOf(t);if(!k)return;
     const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);if(o.join()!==b.fo.join()){b.fo=o;lp=[ev.clientX,ev.clientY];fwApply()}};
   const up=()=>{l.style.opacity='';document.body.style.cursor='';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);saveCfg()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 },true);
-document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('.fw-h');if(!h)return;const k=fwK(h.parentElement),b=BLD.d();if(b.fw)delete b.fw[k];saveCfg();fwApply()});
+document.addEventListener('click',e=>{if(e.target.closest&&(e.target.closest('.fw-m,.fw-h')||fwBtn(e))){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('.fw-h'),B=h?null:fwBtn(e);if(!h&&!(B&&e.clientX>=B.getBoundingClientRect().right-12))return;const k=fwK(h?h.parentElement:B),b=BLD.d();if(b.fw)delete b.fw[k];saveCfg();fwApply()});
 
 /* ===== v338 · plusieurs dispositions enregistrées (cfg.build.L / cfg.build.cur) ===== */
 Object.assign(BLD,{
@@ -5591,8 +5609,7 @@ Object.assign(BLD,{colO:false,
   colShow(){if(!BLD.colOn()||BLD.colO)return;BLD.colO=true;drawChips()},
   colClose(){if(!BLD.colOn()||!BLD.colO)return false;BLD.colO=false;drawChips();return true}});
 document.addEventListener('click',e=>{
-  if(e.target.closest&&e.target.closest('.col-btn')){BLD.colO=true;drawChips();setTimeout(()=>{const a=document.getElementById('oamt');a&&a.focus()},60);return}
-  if(e.target.closest&&e.target.closest('.col-x')){BLD.colO=false;drawChips()}
+  if(e.target.closest&&e.target.closest('.col-t')){BLD.colO=!BLD.colO;drawChips();if(BLD.colO)setTimeout(()=>{const a=document.getElementById('oamt');a&&a.focus()},60)}
 });
 </script>
 </body>
