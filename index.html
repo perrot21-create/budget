@@ -1803,6 +1803,10 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 :root[data-theme="dark"]:root #chips .ac:is(.tot,[data-acc=""]):not(.add){--fr:color-mix(in srgb,var(--tcol) 55%,#fff)}
 :root:root #chips .ac.on:not(.add){--fr:color-mix(in srgb,var(--c) 62%,#17202e)}
 :root:root #chips .ac.on:is(.tot,[data-acc=""]):not(.add){--fr:var(--th-bg)}
+
+/* v294 · point du type d'opération un peu plus petit */
+:is(.lhead,.f-act) #fkseg button::before{width:9px!important;height:9px!important}
+:is(.lhead,.f-act) #fkseg button.on::before{box-shadow:0 0 0 1.5px #fff!important}
 </style>
 </head>
 <body>
@@ -1996,7 +2000,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v293'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v294'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
