@@ -1950,6 +1950,12 @@ html.accX #fbody{margin-top:0!important}
 /* v312 · saisie : espaces réguliers (13 px entre lignes, sous le titre et sous les boutons) */
 html.accX #fbody .af{row-gap:13px!important}
 html.accX.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10.5px!important}
+
+/* v314 · puce du registre sur la carte du compte ouvert */
+#chips .ac .n .selchip{flex:0 1 auto;min-width:0;max-width:calc(100% - 44px);margin:0}
+#chips .ac .n .selchip.rc1{font-size:13px;padding:1px 11px 1px 3px;gap:7px}
+#chips .ac .n .selchip,#chips .ac .n .selchip.rc1{color:#111!important}
+#chips .ac .n .selchip .rgl{width:20px;height:20px;font-size:10px}
 </style>
 </head>
 <body>
@@ -2143,7 +2149,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v313'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v314'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2775,7 +2781,21 @@ function drawChips(){
     (()=>{const cd=a=>card(a.id,nm(a)+(a.arch?' (archivé)':''),totals(a.id),accCol(a),(a.arch?' arch':'')+(a.xt?' xt':''),a),V=visAcc(),n1=V.filter(a=>!a.ep&&!a.bourse),nb=V.filter(a=>!a.ep&&a.bourse),n2=V.filter(a=>a.ep),sp='<span class="acsep" aria-hidden="true"></span>';return n1.map(cd).join('')+(nb.length?(n1.length?sp:'')+nb.map(cd).join(''):'')+(n2.length?(n1.length||nb.length?sp:'')+n2.map(cd).join(''):'')})()+
     (na?`<button class="ac add mini" id="narch" aria-pressed="${A.showArch}">${A.showArch?'Masquer':'Voir'} les archivés (${na})</button>`:'');
 $('#chips').style.setProperty('--nc',document.documentElement.classList.contains('accT2')?Math.max(3,Math.ceil($('#chips').querySelectorAll('.ac').length/2)):$('#chips').querySelectorAll('.ac').length);document.documentElement.style.setProperty('--nc',$('#chips').style.getPropertyValue('--nc'));try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}try{if(document.documentElement.classList.contains('accRep'))ensureRep(true)}catch(e){}try{drawFx()}catch(e){}try{placeGrip()}catch(e){}$('#chips').style.setProperty('--cc',Math.max(3,Math.ceil($('#chips').querySelectorAll('.ac').length/2)));
-xtMark();try{layP5()}catch(_){}requestAnimationFrame(()=>{try{layP5()}catch(_){}})}
+xtMark();try{selChip()}catch(_){}try{layP5()}catch(_){}requestAnimationFrame(()=>{try{layP5()}catch(_){}})}
+/* v314 · le compte ouvert dans le registre porte, sur sa carte, la même puce que l'en-tête du registre */
+function selChip(){
+  document.querySelectorAll('#chips .ac.on[data-acc]:not([data-acc=""])').forEach(c=>{
+    const n=c.querySelector('.n'),a=accOf(c.dataset.acc);if(!n||!a||n.querySelector('.rgchip'))return;
+    const m=String(cfg.acc.reg||'0');if(m!=='1'&&m!=='2')return;const rc=String(cfg.acc.rchip||'0'),col=accCol(a);
+    let nm=a.name;const same=visAcc().filter(x=>x.name===a.name);if(same.length>1)nm+=' ('+(same.indexOf(a)+1)+')';
+    const lg=a.logo?`<img class="rgl" src="${esc(a.logo)}" alt="">`:(rc==='0'?'':`<i class="rgl mono" style="background:${col}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`),dot=rc==='0'?'<i class="rgd"></i>':'';
+    const h=/^#[0-9a-f]{6}$/i.test(col)?col:'',q=h?[1,3,5].map(i=>parseInt(h.substr(i,2),16)):null,lt=q&&(0.299*q[0]+0.587*q[1]+0.114*q[2]>150);
+    const chip=document.createElement('span');chip.className='rgchip rc'+rc+(lt?' lt':'')+' selchip';chip.style.setProperty('--rc',col);
+    chip.innerHTML=dot+(rc==='0'?'':lg)+'<span class="rgn">'+esc(nm)+'</span>';
+    const old=n.querySelector('.lg'),nmEl=n.querySelector('.nm');if(!nmEl)return;
+    nmEl.replaceWith(chip);if(old)old.remove();
+  });
+}
 function xtMark(){
   document.querySelectorAll('#chips .ac[data-acc]:not([data-acc=""]):not(.add)').forEach(a=>{const n=a.querySelector('.n');if(!n||n.querySelector('.tgi'))return;const ex=a.classList.contains('xt'),t=document.createElement('span');t.className='tgi';t.setAttribute('role','switch');t.setAttribute('aria-checked',ex?'false':'true');t.tabIndex=0;t.dataset.tg=a.dataset.acc;t.title=ex?'Non compté dans « Tous les comptes » · cliquer pour l’inclure':'Compté dans « Tous les comptes » · cliquer pour l’exclure';t.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4l2.4 2.4 4.6-5"/></svg>';n.append(t)});
   document.querySelectorAll('#chips .ac.xt[data-acc]').forEach(a=>{return;if(a.querySelector('.xtb'))return;const v=a.querySelector('.v');if(!v)return;const s=document.createElement('span');s.className='xtb';s.setAttribute('role','checkbox');s.setAttribute('aria-checked','false');s.tabIndex=0;s.dataset.xt=a.dataset.acc;s.title='Non compté dans le total · cliquer pour l’inclure';s.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>';a.appendChild(s);s.style.top=(v.offsetTop+Math.max(0,(v.offsetHeight-18)/2))+'px'});
