@@ -2071,9 +2071,9 @@ html[data-theme=dark] .nt2{background:#4a4420;border-color:#7a6e2e}html[data-the
 .ntf{width:100%;min-height:260px;box-sizing:border-box;resize:vertical;padding:10px;border-radius:10px;border:1px solid var(--line,#d8dde6);background:var(--bg,transparent);color:inherit;font:inherit}
 .ntc{margin-top:10px;text-align:right}
 
-html.bedit .af>label.f{position:relative}
+html.bedit .af>label.f,html.bedit .af>#opt{position:relative}
 .fw-h{display:none}
-html.bedit .af>label.f>.fw-h{display:block;position:absolute;top:4px;bottom:4px;right:0;width:9px;cursor:ew-resize;z-index:5;touch-action:none}
+html.bedit .af>label.f>.fw-h,html.bedit .af>#opt>.fw-h{display:block;position:absolute;top:4px;bottom:4px;right:0;width:9px;cursor:ew-resize;z-index:5;touch-action:none}
 html.bedit .af>label.f>.fw-h::after{content:'';position:absolute;top:0;bottom:0;left:3px;width:3px;border-radius:2px;background:var(--accent);opacity:.55}
 html.bedit .af>label.f>.fw-h:hover::after{opacity:1}
 
@@ -2089,7 +2089,7 @@ html.bedit .af>label.f>.fw-h:hover::after{opacity:1}
 #p5 .vl2{font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
 
 .fw-m{display:none}
-html.bedit .af>label.f>.fw-m{display:block;position:absolute;top:3px;right:14px;font-size:15px;line-height:1;padding:2px 6px;border-radius:6px;background:var(--panel);border:1px solid var(--line);cursor:grab;color:var(--accent);opacity:.85;z-index:6;touch-action:none;user-select:none}
+html.bedit .af>label.f>.fw-m,html.bedit .af>#opt>.fw-m{display:block;position:absolute;top:3px;right:14px;font-size:15px;line-height:1;padding:2px 6px;border-radius:6px;background:var(--panel);border:1px solid var(--line);cursor:grab;color:var(--accent);opacity:.85;z-index:6;touch-action:none;user-select:none}
 html.bedit .af>label.f>.fw-m:hover{opacity:1}
 
 .bbar .bb-lay{display:inline-flex;align-items:center;gap:4px}
@@ -2104,6 +2104,9 @@ html.bld #chips>.bk[data-col=open]{z-index:20}
 html.bld #chips>.bk[data-col=open]>.panel{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 html.bld #chips>.bk .col-x{position:absolute;top:16px;right:18px;z-index:6;border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 html.bld #chips>.bk .col-x:hover{border-color:var(--accent);color:var(--accent)}
+
+#of.fcust{display:flex!important;flex-wrap:wrap;gap:10px!important;align-items:stretch}
+#of.fcust>label.f,#of.fcust>#opt{grid-column:auto!important;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -2297,7 +2300,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v339'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v340'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5303,9 +5306,8 @@ function fitForm(){
       let left=24-tot;const W=w.reduce((a,b)=>a+b,0)||1,add=w.map(x=>x/W*left),fl=add.map(Math.floor);let r=left-fl.reduce((a,b)=>a+b,0);
       add.map((a,i)=>[a-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(([,i])=>fl[i]++);sp=sp.map((x,i)=>x+fl[i])}
     row.forEach((e,i)=>spans[e.id||('k'+i)+key(e)]=sp[i]);return sp};
-  let s1,s2;const CU=!!(typeof BLD!=='undefined'&&BLD.on()&&(BLD.d().fo||[]).length);
-  if(CU){const DEF={d:4,lacc:5,lto:5,ltier:5,lcat:5,lsub:5,q:3,t:4,lchq:3,n:6,opt:3};
-    vis.forEach(e=>{const k=key(e),sp=Math.min(24,fwSpan(e)||Math.max(need(FF_MIN[k]),DEF[k]||4));e.style.setProperty('grid-column','span '+sp,'important')});s1=[8,8,8]}
+  let s1,s2;const CU=!!(typeof fwCust==='function'&&fwCust());
+  if(CU){vis.forEach(e=>e.style.removeProperty('grid-column'));s1=[6,6,6]}
   else{s1=dist(r1);s2=dist(r2.concat([]));
   r1.forEach((e,i)=>e.style.setProperty('grid-column','span '+s1[i],'important'));
   r2.forEach((e,i)=>e.style.setProperty('grid-column',e.id==='opt'?(25-s2[i])+' / span '+s2[i]:'span '+s2[i],'important'))}
@@ -5513,43 +5515,48 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('nt2')&&!document.documentElement.classList.contains('bedit')){e.preventDefault();ntOpen()}});
 
 /* ===== v335 · largeur réglable des cellules de « Nouvelle opération » (cfg.build.fw = % de la largeur du formulaire) ===== */
-function fwP(e){const c=e&&e.querySelector&&e.querySelector('input,select'),b=BLD.d();return BLD.on()&&c&&b.fw&&b.fw[c.id]>0?b.fw[c.id]:0}
+function fwK(e){const c=e&&e.querySelector&&e.querySelector('input,select');return c?c.id:(e&&e.id==='opt'?'opt':'')}
+function fwP(e){const k=fwK(e),b=BLD.d();return BLD.on()&&k&&b.fw&&b.fw[k]>0?b.fw[k]:0}
 function fwSpan(e){const p=fwP(e);return p?Math.max(1,Math.ceil(p*24/100)):0}
+function fwCust(){const b=BLD.d();return BLD.on()&&((b.fo||[]).length>0||Object.keys(b.fw||{}).some(k=>b.fw[k]>0))}
+const FW_DEF={opt:10,odate:12,oacc:17,oto:17,otier:17,ocat:17,osub:17,oamt:12,opay:15,ochq:10,onote:22};
 function fwApply(){
-  const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',f.clientWidth+'px');const ed=document.documentElement.classList.contains('bedit'),grid=getComputedStyle(f).display==='grid',g=10;
-  f.querySelectorAll(':scope>label.f').forEach(l=>{const c=l.querySelector('input,select');if(!c||!c.id)return;const p=fwP(l),S=(k,v)=>l.style.setProperty(k,v,'important');
-    ['flex','min-width','width','justify-self'].forEach(k=>l.style.removeProperty(k));
-    if(p){const w='calc('+p+'% - '+(g*p/100).toFixed(2)+'px)';if(grid){S('width','calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('justify-self','start');S('min-width','0')}else{S('flex','0 0 '+w);S('min-width','0')}}
-    let h=l.querySelector(':scope>.fw-h');
-    if(ed&&!h){h=document.createElement('span');h.className='fw-h';h.title='Tirer pour régler la largeur · double-clic : largeur d’origine';l.appendChild(h)}
-    else if(!ed&&h)h.remove()});
-  const fo=BLD.d().fo||[],act=f.querySelector('.f-act');
-  [...f.children].forEach(l=>{if(l===act){l.style.removeProperty('order');if(fo.length)l.style.setProperty('order','999','important');return}
-    const c=l.querySelector&&l.querySelector('input,select'),k=c?c.id:l.id,i=fo.indexOf(k);
-    if(fo.length&&k)l.style.setProperty('order',String(i<0?500:i),'important');else l.style.removeProperty('order');
-    if(ed&&k&&l.matches('label.f')&&!l.querySelector(':scope>.fw-m')){const m=document.createElement('span');m.className='fw-m';m.textContent='⠿';m.title='Glisser pour déplacer la cellule';l.appendChild(m)}
-    else if(!ed){const m=l.querySelector&&l.querySelector(':scope>.fw-m');if(m)m.remove()}});
-  if(grid){try{fitForm()}catch(e){}}
+  const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',f.clientWidth+'px');
+  const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=BLD.d().fo||[],act=f.querySelector('.f-act');
+  f.classList.toggle('fcust',cu);
+  [...f.children].forEach(l=>{
+    const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');
+    ['flex','min-width','width','justify-self','order'].forEach(n=>l.style.removeProperty(n));
+    if(l===act){if(cu){S('order','999');S('flex','1 1 100%')}return}
+    if(!(l.matches('label.f')||l.id==='opt')||!k)return;
+    if(cu){const p=fwP(l),i=fo.indexOf(k);
+      if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width','0')}
+      else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width','70px')}
+      S('order',String(i<0?500:i));l.style.removeProperty('grid-column')}
+    let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
+    if(ed&&!h){h=document.createElement('span');h.className='fw-h';h.title='Tirer pour régler la largeur · double-clic : largeur d’origine';l.appendChild(h)}else if(!ed&&h)h.remove();
+    if(ed&&!m){m=document.createElement('span');m.className='fw-m';m.textContent='⠿';m.title='Glisser pour déplacer la cellule';l.appendChild(m)}else if(!ed&&m)m.remove()});
+  try{fitForm()}catch(e){}
 }
 document.addEventListener('pointerdown',e=>{
   const h=e.target.closest&&e.target.closest('.fw-h');if(!h)return;e.preventDefault();e.stopPropagation();
-  const l=h.parentElement,f=l.parentElement,k=l.querySelector('input,select').id,W=f.getBoundingClientRect().width,x0=e.clientX,w0=l.getBoundingClientRect().width,b=BLD.d();
+  const l=h.parentElement,f=l.parentElement,k=fwK(l),W=f.getBoundingClientRect().width,x0=e.clientX,w0=l.getBoundingClientRect().width,b=BLD.d();
   const mv=ev=>{const p=Math.max(Math.ceil(7000/W*10)/10,Math.min(100,Math.round((w0+ev.clientX-x0)/W*1000)/10));b.fw=b.fw||{};b.fw[k]=p;fwApply()};
   const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);saveCfg()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 },true);
 document.addEventListener('pointerdown',e=>{
   const m=e.target.closest&&e.target.closest('.fw-m');if(!m)return;e.preventDefault();e.stopPropagation();
-  const l=m.parentElement,f=l.parentElement,b=BLD.d(),idOf=x=>{const c=x.querySelector('input,select');return c?c.id:x.id};
-  if(!(b.fo&&b.fo.length))b.fo=[...f.children].filter(x=>x.matches('label.f')).map(idOf).filter(Boolean);
+  const l=m.parentElement,f=l.parentElement,b=BLD.d(),idOf=x=>fwK(x);
+  if(!(b.fo&&b.fo.length))b.fo=[...f.children].filter(x=>x.matches('label.f')||x.id==='opt').map(idOf).filter(Boolean);
   const me=idOf(l);l.style.opacity='.55';document.body.style.cursor='grabbing';
-  const mv=ev=>{let t=null,bd=1e9;[...f.querySelectorAll(':scope>label.f')].forEach(x=>{if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
+  let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;[...f.querySelectorAll(':scope>label.f,:scope>#opt')].forEach(x=>{if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
     const r=t.getBoundingClientRect(),after=ev.clientY>r.bottom||(ev.clientY>=r.top&&ev.clientX>r.left+r.width/2),k=idOf(t);if(!k)return;
-    const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);if(o.join()!==b.fo.join()){b.fo=o;fwApply()}};
+    const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);if(o.join()!==b.fo.join()){b.fo=o;lp=[ev.clientX,ev.clientY];fwApply()}};
   const up=()=>{l.style.opacity='';document.body.style.cursor='';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);saveCfg()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 },true);
-document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('.fw-h');if(!h)return;const k=h.parentElement.querySelector('input,select').id,b=BLD.d();if(b.fw)delete b.fw[k];saveCfg();fwApply()});
+document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('.fw-h');if(!h)return;const k=fwK(h.parentElement),b=BLD.d();if(b.fw)delete b.fw[k];saveCfg();fwApply()});
 
 /* ===== v338 · plusieurs dispositions enregistrées (cfg.build.L / cfg.build.cur) ===== */
 Object.assign(BLD,{
