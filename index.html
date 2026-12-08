@@ -1931,6 +1931,8 @@ html.accX.accT .page.pcp>.panel:nth-child(2){height:var(--h1,196px)!important;ma
 html.accX.accT .page.pcp>#p5panel{grid-column:2;grid-row:1;align-self:start;margin-top:var(--m2,208px);height:var(--h2,170px);display:flex;flex-direction:column;padding:12px 16px;min-height:0;overflow:hidden}
 html.accX #p5panel #p5{display:flex!important;flex:1 1 auto;min-height:0;border-top:0!important;margin:0!important;padding:0!important}
 html.accX #fbody{margin-top:0!important}
+
+#p5 svg .vl{font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -2124,7 +2126,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v307'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v308'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5036,18 +5038,18 @@ function drawProj(){
   el.innerHTML=`<div class="hh"><b>Solde cumulé budgétaire · 5 ans à venir</b><span class="lgd"><i></i> budget non renseigné</span></div>
 <div class="bd"><div class="kp"><div class="big"><span>Fin ${D[0].y}</span><b class="${sc(v[0])}">${fe(v[0])}</b></div><div><span>Plus bas · ${D[imin].y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b></div><div><span>Plus haut · ${D[imax].y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b></div><div><span>Années négatives</span><b class="${neg?'neg':'pos'}">${neg} sur ${D.length-1}</b></div></div><div class="pc" id="p5c" role="img" aria-label="Courbe du solde cumulé budgétaire de ${D[0].y} à ${D[D.length-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."></div></div>`;
   const paint=()=>{const c=document.getElementById('p5c');if(!c)return;const W=c.clientWidth,H=Math.max(118,c.clientHeight);if(W<160)return;
-    const n=D.length,L=44,R=W-14,T0=24,B=H-26;let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
-    const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0),step=[500,1000,2000,2500,5000,10000,20000,50000].find(q=>(hi-lo)/q<=3)||100000;
+    const n=D.length,L=44,R=W-14,T0=28,B=H-26;let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
+    const step=[500,1000,2000,2500,5000,10000,20000,50000].find(q=>(hi-lo)/q<=5)||100000;hi=Math.ceil(hi/step)*step;lo=Math.min(0,...v)<0?Math.floor(lo/step)*step:0;
+    const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
     const pts=v.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' '),area='M'+X(0)+','+z+' L'+pts.replace(/ /g,' L')+' L'+X(n-1)+','+z+' Z';
     let g=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="p5u"><rect x="0" y="0" width="${W}" height="${Math.max(0,z)}"/></clipPath><clipPath id="p5d"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,H-z)}"/></clipPath></defs>`;
     for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)g+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':''}/><text class="ax" x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t===0?'0':(t/1000).toString().replace('.',',')+' k'}</text>`;
-    g+=`<path d="${area}" style="fill:var(--pos);fill-opacity:.16" clip-path="url(#p5u)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#p5d)"/><polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#p5u)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#p5d)"/>`;
+    g+=`<path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#p5d)"/><polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#p5u)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#p5d)"/>`;
     D.forEach((d,i)=>{g+=`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${d.y}</text>`});
     D.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3.5" style="fill:${d.b?(d.v<0?'var(--neg)':'var(--pos)'):'var(--panel)'};stroke:${d.v<0?'var(--neg)':'var(--pos)'}" stroke-width="1.6"><title>${d.y} : ${fe(d.v)}${d.b?'':' (budget non renseigné)'}</title></circle>`});
     const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;g+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}">${txt}</text>`};
-    lab(0,D[0].y+' · en cours',-11,'var(--accent)','start');
-    if(imin>0&&v[imin]<0)lab(imin,D[imin].y+' · '+fe(v[imin]),15,'var(--neg)');
-    if(imax>0&&imax!==imin)lab(imax,D[imax].y+' · '+fe(v[imax]),-11,'var(--pos)');
+    g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:var(--accent);stroke:var(--panel)" stroke-width="2"/>`;
+    D.forEach((d,i)=>{const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-4:i===n-1?4:0;g+=`<text class="vl" x="${x+dx}" y="${Y(d.v)+(d.v<0?20:-11)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'}">${fe(d.v)}</text>`});
     c.innerHTML=g+'</svg>'};
   paint();
   const c0=document.getElementById('p5c');
