@@ -1689,6 +1689,17 @@ html #fbody{background:color-mix(in srgb,var(--accent) 6%,var(--panel))!importan
 @keyframes ptfade{from{filter:brightness(.94)}to{filter:none}}
 #chips .ac .gj i{transition:width .45s ease}
 @media (prefers-reduced-motion:reduce){#tw .ot tr.pt-pop td,#tw .ot tr.pt-pop td.c input[type=checkbox]{animation:none!important}}
+
+/* v278 · budget annuel : catégories moins grasses, tableau resserré */
+.btw td{height:var(--bh,34px)}
+.btw tr.bsec td{height:min(30px,var(--bh,34px))}
+.btw.bcomp td,.btw.bcomp th{padding-top:0;padding-bottom:0;font-size:13px}
+#bt.bcomp{--bf:1}
+.btw.bcomp td input,#bt.bcomp td input[data-k],#bt.bcomp td input[data-ak]{height:calc(var(--bh,34px) - 6px)!important;font-size:12.5px}
+.btw tr.hdr td.nm{font-weight:500}
+.btw tr.hdr td:not(.nm){font-weight:600}
+.btw tr.sub td.nm{font-weight:400}
+.btw tr.bsec td{font-weight:700}
 </style>
 </head>
 <body>
@@ -1882,7 +1893,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v277'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v278'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3183,7 +3194,16 @@ function bshowCat(id){const w=$('#bt');if(!w)return;const b=w.querySelector(`[da
   const t=tr.getBoundingClientRect().top,bt=last.getBoundingClientRect().bottom;
   const bh=bt-t,av=vb-vt;
   w.scrollTop+=(bh>=av?t-vt:(t+bh/2)-(vt+av/2))/sc}
-function bsize(){const w=$('#bt');if(w)w.style.maxHeight=Math.max(300,innerHeight/(ZOOM||1)-225)+'px'}
+function bsize(){const w=$('#bt');if(!w)return;w.style.maxHeight=Math.max(300,innerHeight/(ZOOM||1)-172)+'px';
+  /* v278 : les lignes se resserrent pour que tout le tableau tienne en hauteur sur la page */
+  const tb=w.querySelector('tbody'),t=w.querySelector('table');if(!tb||!t)return;
+  const n=tb.rows.length,mh=w.clientHeight,th=t.tHead?t.tHead.offsetHeight:0;
+  w.style.setProperty('--bh','34px');w.classList.remove('bcomp');
+  if(t.offsetHeight<=mh+1){return}
+  let h=Math.max(20,Math.min(34,Math.floor((mh-th-2)/n)));w.classList.add('bcomp');
+  for(let i=0;i<14;i++){w.style.setProperty('--bh',h+'px');if(t.offsetHeight<=mh+1||h<=20)break;h--}
+  const v=w.querySelector('.vs i');if(v)v.style.height=t.offsetHeight+'px';
+}
 function drawBudget(){
   if(!S.budget)S.budget={};
   let yo='';for(let y=2026;y<=2045;y++)yo+=`<option ${y===BY?'selected':''}>${y}</option>`;
