@@ -1991,8 +1991,6 @@ html.accX.accT .af .f-act{column-gap:8px}
 .bbar .bb-m{position:relative}.bbar .bb-menu{position:absolute;z-index:30;top:calc(100% + 4px);left:0;display:flex;flex-direction:column;min-width:210px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 8px 24px rgba(15,25,40,.18)}
 .bbar .bb-menu[hidden]{display:none}.bbar .bb-menu button{border:0;text-align:left;background:transparent;padding:7px 10px}
 .bbar .bb-menu button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 10%,transparent)}
-html.bld.accT.accT2.accX .page.pcp{display:block!important;height:auto!important}
-html.bld.accT.accT2.accX .page.pcp>*{margin-bottom:16px}
 html.bld.accT.accT2.accX .page.pcp>#p5panel,html.bld.accT.accT2.accX .page.pcp>#reppanel,html.bld.accT.accT2.accX .page.pcp>[id$="grip"]{display:none!important}
 html.bld.accT.accT2.accX #chips{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-flow:row!important;grid-auto-rows:40px!important;column-gap:12px!important;row-gap:20px!important;height:auto!important;max-height:none!important;width:auto!important;overflow:visible!important;padding:0!important}
 html.bld #chips>.bk{position:relative;min-width:0;min-height:0;display:flex}
@@ -2013,19 +2011,19 @@ html.bld.bedit #chips>.bk.bk-over.bk-ovr{box-shadow:6px 0 0 var(--accent)}
 .btb .bt-t{padding:0 4px;font-weight:600;white-space:nowrap}
 html.bld.bedit.accT.accT2.accX #chips{padding-top:26px!important}
 html.bld.accT.accT2.accX #chips{padding-bottom:6px!important;min-height:120px}
-:root:root:root html.bld .view .page.pcp>.panel{margin-bottom:26px!important}
 .bk-ph{z-index:6;pointer-events:none;border:2px dashed var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
 html.bld #chips>.bk>.panel#p5panel,html.bld #chips>.bk>.panel{min-height:0}
-html.bld.accT.accT2.accX .page.pcp>.panel:last-of-type{min-height:420px}
 :root:root:root html.bld #chips>.bk>.ac,:root:root:root.bld #chips>.bk>.ac{width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;flex:1 1 auto!important;box-sizing:border-box}
-:root:root.bld .view.fit>.page.pcp{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
-:root:root:root:root.bld .view.fit>.page.pcp #tw{height:480px!important;max-height:480px!important;min-height:200px!important;flex:none!important;overflow:auto!important}
-:root:root:root:root.bld .view.fit>.page.pcp>.panel:has(#tw){max-height:none!important;height:auto!important;overflow:visible!important;flex:none!important}
 .bk-rz{position:absolute;z-index:21;right:-6px;bottom:-6px;width:20px;height:20px;cursor:nwse-resize;touch-action:none;border-radius:6px;background:var(--accent);opacity:.85;clip-path:polygon(100% 0,100% 100%,0 100%);}
 .bk-rz:hover,.bk-rzing .bk-rz{opacity:1}
 html.bld #chips>.bk.bk-rzing{outline-style:solid;user-select:none}
 .bk-ghost{position:fixed;z-index:99999;pointer-events:none;padding:5px 10px;border-radius:8px;background:var(--accent);color:#fff;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 html.bld.bedit #chips>.bk.bk-drag{opacity:.35}
+:root:root:root.bld .view.fit>.page.pcp{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}
+:root:root:root.bld .view.fit>.page.pcp>.panel:first-child{align-self:stretch!important;width:auto!important;flex:0 0 440px!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain}
+:root:root:root.bld .view.fit>.page.pcp>.panel:has(#tw){align-self:stretch!important;width:auto!important;flex:1 1 0!important;min-height:230px!important;max-height:none!important;height:auto!important;overflow:hidden!important;margin-bottom:0!important}
+:root:root:root.bld .view.fit>.page.pcp>.panel:has(#tw)>#tw{flex:1 1 0!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:auto!important}
+:root:root:root.bld .view.fit>.page.pcp>[id$="grip"]{display:none!important}
 </style>
 </head>
 <body>
@@ -2219,7 +2217,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v323'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v324'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
