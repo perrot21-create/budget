@@ -1807,6 +1807,13 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 /* v294 · point du type d'opération un peu plus petit */
 :is(.lhead,.f-act) #fkseg button::before{width:9px!important;height:9px!important}
 :is(.lhead,.f-act) #fkseg button.on::before{box-shadow:0 0 0 1.5px #fff!important}
+
+/* v295 · cadre des cartes : 4 côtés, sans surcharge des anciens liserés ni ombres internes */
+:root:root:root #chips .ac:not(.add){--fr:var(--c);border:2px solid var(--fr)!important;border-top:2px solid var(--fr)!important}
+:root:root:root #chips .ac:is(.tot,[data-acc=""]):not(.add){--fr:color-mix(in srgb,var(--tcol) 38%,#fff)}
+:root[data-theme="dark"]:root:root #chips .ac:is(.tot,[data-acc=""]):not(.add){--fr:color-mix(in srgb,var(--tcol) 55%,#fff)}
+:root:root:root #chips .ac.on:not(.add){--fr:color-mix(in srgb,var(--c) 62%,#17202e);border:3px solid var(--fr)!important;border-top:3px solid var(--fr)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--fr) 16%,transparent)!important}
+:root:root:root #chips .ac.on:is(.tot,[data-acc=""]):not(.add){--fr:var(--th-bg)}
 </style>
 </head>
 <body>
@@ -2000,7 +2007,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v294'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v295'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
