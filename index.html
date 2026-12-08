@@ -2136,7 +2136,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v309'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v310'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5034,6 +5034,7 @@ function layP5(){
   const pn=pg.children[1],cs=[...document.querySelectorAll('#chips .ac:not(.add)')].map(c=>c.getBoundingClientRect());if(!pn||cs.length<2)return;
   const t0=Math.min(...cs.map(c=>c.top)),r1=Math.max(...cs.filter(c=>Math.abs(c.top-t0)<6).map(c=>c.bottom)),lo=cs.filter(c=>c.top>t0+20);if(!lo.length)return;
   const r2=Math.min(...lo.map(c=>c.top)),r3=pn.previousElementSibling?pn.previousElementSibling.getBoundingClientRect().bottom:Math.max(...lo.map(c=>c.bottom)),pr=pn.getBoundingClientRect(),z=(pn.offsetHeight?pr.height/pn.offsetHeight:1)||1;
+  if(!el.firstChild&&!layP5._r){layP5._r=1;try{drawProj()}finally{layP5._r=0}}
   pg.style.setProperty('--h1',Math.round((r1-pr.top)/z)+'px');pg.style.setProperty('--m2',Math.round((r2-pr.top)/z)+'px');pg.style.setProperty('--h2',Math.round((r3-r2)/z)+'px');
   if(!P5LO&&typeof ResizeObserver==='function'){P5LO=new ResizeObserver(()=>{if(P5LO._b)return;P5LO._b=1;requestAnimationFrame(()=>{P5LO._b=0;layP5()})});P5LO.observe(pg);const ch=document.getElementById('chips');ch&&P5LO.observe(ch);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>layP5());window.addEventListener('load',()=>layP5())}
   if(P5LO&&typeof P5LO.observe==='function')document.querySelectorAll('#chips .ac').forEach(c=>P5LO.observe(c));
