@@ -1925,6 +1925,12 @@ html.accX.accT #fbody .af:has(#lchq:not([hidden])) #lsub{grid-column:span 5!impo
 html.accX.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 6!important}
 html.accX.accT #fbody .af>#opt{grid-row:2!important}
 html.accX #oamt{text-align:right}
+
+/* v306 · deux blocs : Nouvelle opération (rangée haute des comptes) et Solde cumulé (rangée basse) */
+html.accX.accT .page.pcp>.panel:nth-child(2){height:var(--h1,196px)!important;max-height:var(--h1,196px)!important;align-self:start!important;overflow:hidden}
+html.accX.accT .page.pcp>#p5panel{grid-column:2;grid-row:1;align-self:start;margin-top:var(--m2,208px);height:var(--h2,170px);display:flex;flex-direction:column;padding:12px 16px;min-height:0;overflow:hidden}
+html.accX #p5panel #p5{display:flex!important;flex:1 1 auto;min-height:0;border-top:0!important;margin:0!important;padding:0!important}
+html.accX #fbody{margin-top:0!important}
 </style>
 </head>
 <body>
@@ -2118,7 +2124,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v305'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v306'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5005,7 +5011,22 @@ if(DEMO){const bn=document.getElementById('demobar');bn.hidden=false;document.ge
 
 /* v299 · récapitulatif sur 5 ans (disposition comptes à gauche, saisie à droite avec colonne de suivi) */
 let P5RO=null;
+/* v306 · le récapitulatif forme son propre bloc, aligné sur les rangées de cartes de comptes */
+let P5LO=null;
+function layP5(){
+  const pg=document.querySelector('.page.pcp'),el=document.getElementById('p5');if(!pg||!el)return;
+  const on=document.documentElement.classList.contains('accX');let pp=pg.querySelector(':scope>#p5panel');
+  if(!on){if(pp){pp.hidden=true;if(el.parentElement===pp){const fb=document.getElementById('fbody');fb&&fb.appendChild(el)}}['--h1','--m2','--h2'].forEach(k=>pg.style.removeProperty(k));return}
+  if(!pp){pp=document.createElement('div');pp.className='panel';pp.id='p5panel';pg.appendChild(pp)}
+  pp.hidden=false;if(el.parentElement!==pp)pp.appendChild(el);
+  const pn=pg.children[1],cs=[...document.querySelectorAll('#chips .ac:not(.add)')].map(c=>c.getBoundingClientRect());if(!pn||cs.length<2)return;
+  const t0=Math.min(...cs.map(c=>c.top)),r1=Math.max(...cs.filter(c=>Math.abs(c.top-t0)<6).map(c=>c.bottom)),lo=cs.filter(c=>c.top>t0+20);if(!lo.length)return;
+  const r2=Math.min(...lo.map(c=>c.top)),r3=Math.max(...lo.map(c=>c.bottom)),pr=pn.getBoundingClientRect(),z=(pn.offsetHeight?pr.height/pn.offsetHeight:1)||1;
+  pg.style.setProperty('--h1',Math.round((r1-pr.top)/z)+'px');pg.style.setProperty('--m2',Math.round((r2-pr.top)/z)+'px');pg.style.setProperty('--h2',Math.round((r3-r2)/z)+'px');
+  if(!P5LO&&typeof ResizeObserver==='function'){P5LO=new ResizeObserver(()=>{if(P5LO._b)return;P5LO._b=1;requestAnimationFrame(()=>{P5LO._b=0;layP5()})});P5LO.observe(pg);const ch=document.getElementById('chips');ch&&P5LO.observe(ch)}
+}
 function drawProj(){
+  layP5();
   const el=document.getElementById('p5');if(!el)return;
   if(!document.documentElement.classList.contains('accX')){el.innerHTML='';return}
   const D=DB.cum().slice(0,6);if(D.length<2){el.innerHTML='';return}
