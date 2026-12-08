@@ -2032,6 +2032,7 @@ html.bld.bedit #chips>.bk.bk-over.bk-ovl::after,html.bld.bedit #chips>.bk.bk-ove
 :root:root html.bld #chips>.bk>.bk-rz{right:2px;bottom:6px}
 html.bld #chips>.bk-ph{margin:10px 6px}
 .btb .bt-h:focus-visible{outline:2px solid var(--accent)}
+:root:root:root.bld .view.fit>.page.pcp>.panel:has(#of),:root:root:root.bld .view.fit>.page.pcp>#p5panel{display:none!important}
 </style>
 </head>
 <body>
@@ -2225,7 +2226,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v325'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v326'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5253,7 +5254,7 @@ function bldName(bl){return bl.t==='saisie'?'Saisie':bl.t==='solde'?'Solde cumul
 function bldTb(bl){
   const t=document.createElement('div');t.className='btb';
   let h='<span class="bt-h" tabindex="0" title="Glisser pour déplacer · flèches du clavier pour affiner (Maj = ×10)" aria-label="Déplacer le bloc">⠿</span>';
-  if(bl.t==='acc')h+='<select data-bs aria-label="Compte du bloc"><option value=""'+(bl.a===''?' selected':'')+'>Tous les comptes</option>'+S.acc.filter(a=>!a.arch||A.showArch).map(a=>'<option value="'+esc(a.id)+'"'+(a.id===bl.a?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</select>';
+  if(bl.t==='acc')h+='<select data-bs aria-label="Compte du bloc"><option value=""'+(bl.a===''?' selected':'')+'>Tous les comptes</option>'+[['Comptes',a=>!a.ep&&!a.bourse],['Épargne',a=>a.ep],['Bourse',a=>a.bourse]].map(([g,f])=>{const L=S.acc.filter(a=>(!a.arch||A.showArch)&&f(a));return L.length?'<optgroup label="'+g+'">'+L.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===bl.a?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</optgroup>':''}).join('')+'</select>';
   else h+='<span class="bt-t">'+(bl.t==='saisie'?'Saisie des opérations':'Solde cumulé budgétaire')+'</span>';
   if(bl.t==='acc')h+='<button type="button" data-ba="dup" title="Dupliquer" aria-label="Dupliquer">⧉</button>';
   h+='<button type="button" data-ba="del" title="Supprimer" aria-label="Supprimer le bloc">✕</button>';
@@ -5285,15 +5286,15 @@ function bldRender(){
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
   const b=BLD.d(),bar=document.createElement('div');bar.className='bbar';
-  const has=t=>b.blocks.some(x=>x.t===t);
+  const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
   bar.innerHTML='<b>Mode construction</b><span class="bb-s">'+(b.edit?'Modification de la disposition':'Disposition enregistrée')+'</span><span class="bb-g"></span>'+
-    (b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc">Carte de compte</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button></span></span><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+
+    (b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button></span></span><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+
     '<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-bb="quit">Quitter le mode</button>';
   pn.insertBefore(bar,ch);
   bar.onclick=e=>{
     const ad=e.target.closest('[data-add]'),bb=e.target.closest('[data-bb]');
-    if(ad&&!ad.disabled){const t=ad.dataset.add,V=visAcc(),used=new Set(b.blocks.filter(x=>x.t==='acc').map(x=>x.a)),free=V.find(a=>!used.has(a.id))||V[0];
-      b.blocks.push(t==='acc'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
+    if(ad&&!ad.disabled){const t=ad.dataset.add,V=visAcc(),used=new Set(b.blocks.filter(x=>x.t==='acc').map(x=>x.a)),kf=t==='liv'?(a=>a.ep):t==='bq'?(a=>a.bourse):(a=>!a.ep&&!a.bourse),W=V.filter(kf),free=W.find(a=>!used.has(a.id))||W[0]||V[0];
+      b.blocks.push(t==='acc'||t==='liv'||t==='bq'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
     if(!bb)return;const k=bb.dataset.bb;
     if(k==='add'){const m=bar.querySelector('.bb-menu');m.hidden=!m.hidden;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='edit'){b.edit=!b.edit;BLD.save();return}
