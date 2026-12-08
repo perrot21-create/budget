@@ -1779,6 +1779,11 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 .panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-dep) 3%,var(--fld))!important}
 .panel:has(#fkseg [data-k=rev].on){background:color-mix(in srgb,var(--k-rev) 4%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-rev) 45%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-rev) 16%,transparent)!important}
 .panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-rev) 3%,var(--fld))!important}
+
+/* v291 · puce « Tous les comptes » en pastel, comme les puces des comptes */
+:root:root #rgchip.rc1.all{background:color-mix(in srgb,var(--rc) 38%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 38%,#fff)!important}
+:root:root #rgchip.rc1.all,:root:root #rgchip.rc1.all .rgn{color:#14243a!important}
+:root[data-theme="dark"] #rgchip.rc1.all{background:color-mix(in srgb,var(--rc) 55%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 55%,#fff)!important}
 </style>
 </head>
 <body>
@@ -1972,7 +1977,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v290'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v291'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2851,7 +2856,7 @@ function paintReg(){
   let ch=pn.querySelector('#rgchip');
   if(m==='1'||m==='2'){
     if(!ch){ch=document.createElement('span');ch.id='rgchip';const hd=pn.querySelector('.lhead h3');hd&&hd.after(ch)}
-    ch.className='rgchip rc'+rc;{const h=/^#[0-9a-f]{6}$/i.test(col)?col:'';if(h){const q=[1,3,5].map(i=>parseInt(h.substr(i,2),16));if(0.299*q[0]+0.587*q[1]+0.114*q[2]>150)ch.classList.add('lt')}}
+    ch.className='rgchip rc'+rc+(a?'':' all');{const h=/^#[0-9a-f]{6}$/i.test(col)?col:'';if(h){const q=[1,3,5].map(i=>parseInt(h.substr(i,2),16));if(0.299*q[0]+0.587*q[1]+0.114*q[2]>150)ch.classList.add('lt')}}
     const lg=a?(a.logo?`<img class="rgl" src="${esc(a.logo)}" alt="">`:(rc==='0'?'':`<i class="rgl mono" style="background:${col}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`)):'';
     const dot=rc==='0'?'<i class="rgd"></i>':'';
     ch.innerHTML=dot+(rc==='0'?'':lg)+'<span class="rgn">'+esc(nm)+'</span>'+(rc==='3'?'<b class="rgb">'+eur(totals(A.acc).cur)+'</b>':'');
