@@ -1738,13 +1738,14 @@ html.ct2 #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not(:has(.pv)) .fg>.f
 html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-content,1fr)!important}
 
 /* v284 · carte « Tous les comptes » au thème général */
-html #chips .ac.tot{--c:#3a4b66!important}
-:root[data-theme="dark"] #chips .ac.tot{--c:#9db4d8!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #chips .ac.tot{--c:#9db4d8!important}}
-html #chips .ac.tot .v{color:var(--c)!important}
-#chips .ac.tot{background:color-mix(in srgb,var(--c) 9%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--c) 30%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:none!important}
-#chips .ac.tot.on{border-color:var(--c)!important;border-top:3px solid var(--c)!important;box-shadow:inset 2px 0 0 var(--c),inset -2px 0 0 var(--c),inset 0 -2px 0 var(--c)!important}
-#chips .ac.tot .gj i{background:var(--c)!important}
+:root{--tcol:var(--th-bg)}
+:root[data-theme="dark"]{--tcol:#7c97c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tcol:#7c97c4}}
+:root:root #chips .ac.tot{--c:var(--tcol)!important}
+:root:root #chips .ac.tot .v{color:var(--c)!important}
+:root:root #chips .ac.tot{background:color-mix(in srgb,var(--c) 17%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--c) 45%,var(--panel))!important;border-top:3px solid var(--c)!important;box-shadow:none!important}
+:root:root #chips .ac.tot.on{border-color:var(--c)!important;border-top:3px solid var(--c)!important;box-shadow:inset 2px 0 0 var(--c),inset -2px 0 0 var(--c),inset 0 -2px 0 var(--c)!important}
+:root:root #chips .ac.tot .gj i{background:var(--c)!important}
 </style>
 </head>
 <body>
@@ -1938,7 +1939,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v284'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v285'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2801,7 +2802,7 @@ function sumLine(L){
 }
 function paintReg(){
   const pn=$('#tw')&&$('#tw').closest('.panel');if(!pn)return;
-  const RG=cfg.rgt||'o',TM=RG==='t';let m=String(cfg.acc.reg||'0'),rc=String(cfg.acc.rchip||'0');if(TM){if(m==='0'||m==='3')m='2';if(rc==='0')rc='1'}const a=accOf(A.acc),col=a?accCol(a):'var(--accent)';
+  const RG=cfg.rgt||'o',TM=RG==='t';let m=String(cfg.acc.reg||'0'),rc=String(cfg.acc.rchip||'0');if(TM){if(m==='0'||m==='3')m='2';if(rc==='0')rc='1'}const a=accOf(A.acc),col=a?accCol(a):'var(--tcol)';
   let nm=a?a.name:'Tous les comptes';
   if(a){const same=visAcc().filter(x=>x.name===a.name);if(same.length>1)nm+=' ('+(same.indexOf(a)+1)+')'}
   pn.dataset.reg=m;pn.dataset.chip=(m==='1'||m==='2')?rc:'';pn.style.setProperty('--rc',col);
