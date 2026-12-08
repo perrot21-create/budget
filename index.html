@@ -1951,12 +1951,6 @@ html.accX #fbody{margin-top:0!important}
 html.accX #fbody .af{row-gap:13px!important}
 html.accX.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10.5px!important}
 
-/* v314 · puce du registre sur la carte du compte ouvert */
-#chips .ac .n .selchip{flex:0 1 auto;min-width:0;max-width:calc(100% - 44px);margin:0}
-#chips .ac .n .selchip.rc1{font-size:13px;padding:1px 11px 1px 3px;gap:7px}
-#chips .ac .n .selchip,#chips .ac .n .selchip.rc1{color:#fff!important;background:color-mix(in srgb,var(--rc) 72%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 72%,#fff)!important}
-#chips .ac .n .selchip.lt{color:#1c2430!important}
-#chips .ac .n .selchip .rgl{width:20px;height:20px;font-size:10px}
 
 /* v316 · interface grande (zone de saisie étroite) : mêmes hauteurs de cellules, Note réduite, libellés sur une ligne */
 html.accX #fbody .af label.f{white-space:nowrap}
@@ -1978,6 +1972,15 @@ html.accX #fbody .af>#opt{white-space:normal}
  html.accX.accT .af #osave{grid-column:19/25}
 }
 html.accX .af .f-act #fkseg button::before{flex:none!important;min-width:9px!important;width:9px!important;height:9px!important}
+
+/* v317 · À pointer toujours sur une ligne ; colonnes de la ligne des boutons = colonnes du dessus */
+html.accX #fbody .af>#opt{white-space:nowrap!important;padding-left:8px!important;padding-right:8px!important}
+html.accX.accT .af .f-act{column-gap:8px}
+
+/* v317 · ronds des cartes de comptes plus petits */
+:root:root #chips .ac .tgi{width:17px;height:17px;border-width:1.5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 14%,transparent)}
+:root:root #chips .ac .tgi svg{width:9px!important;height:9px!important;stroke-width:3.2}
+:root:root #chips .ac.xt .tgi{box-shadow:none}
 </style>
 </head>
 <body>
@@ -2171,7 +2174,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v316'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v317'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2436,7 +2439,7 @@ if(cfg.uiv!==3){cfg.ui='n';cfg.uiv=3;try{saveCfg()}catch(e){}}
 function autoZoom(){return Math.min(1.8,Math.max(.4,Math.min(innerWidth/1900,innerHeight/832)))}
 function CMPOK(){return innerWidth<=1920}
 function applyCompact(){document.documentElement.classList.toggle('compact',(!!cfg.compact&&CMPOK())||(innerWidth>760&&innerWidth<1100))}
-function accN(){try{return visAcc().length}catch(e){return 99}} function applyAccPos(){let m=(cfg.acc&&cfg.acc.pos)||'auto';if(m==='trio')m='top';const W=typeof ZOOM==='number'?innerWidth/ZOOM:0,n=accN(),L=document.documentElement.classList;if(n<=3)m='top';else if(m==='auto')m='top';L.toggle('accL',m==='left');L.toggle('accR',m==='right');const side=m==='top'&&W>=1700,cols=Math.ceil((n+1)/2),two=side&&n>=5&&n%2===1&&W-340>=cols*217+560&&!(cfg.acc&&cfg.acc.two===false);L.toggle('accT',side&&(n<=4||two));L.toggle('accT2',two);L.toggle('acc1',n===1);L.toggle('accX',two&&!(cfg.acc&&cfg.acc.fx===false));L.toggle('accFull',n>=4&&n<=8&&(m==='left'||m==='right'));const rp=side&&!two&&n<=2&&W-340>=1500&&!(cfg.acc&&cfg.acc.rep===false);L.toggle('accRep',rp);const p3=cfg.acc&&cfg.acc.p3w;if(p3&&rp)document.documentElement.style.setProperty('--p3w',p3+'px');else document.documentElement.style.removeProperty('--p3w');try{ensureRep(rp)}catch(e){}const pw=cfg.acc&&cfg.acc.p1w,onT=L.contains('accT');L.toggle('p1w',!!(pw&&onT));if(pw)document.documentElement.style.setProperty('--p1w',pw+'px');try{ensureGrip()}catch(e){}try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}} function fitChips(){const L=document.documentElement.classList;L.remove('ct1','ct2');if(!L.contains('accFull'))return;const ch=document.getElementById('chips');if(!ch)return;const ov=()=>ch.scrollHeight>ch.clientHeight+1||[...ch.querySelectorAll('.ac')].some(a=>a.scrollHeight>a.clientHeight+1);if(ov()){L.add('ct1');if(ov())L.add('ct2')}} 
+function accN(){try{return visAcc().length}catch(e){return 99}} function applyAccPos(){let m=(cfg.acc&&cfg.acc.pos)||'auto';if(m==='trio')m='top';const W=typeof ZOOM==='number'?innerWidth/ZOOM:0,n=accN(),L=document.documentElement.classList;if(n<=3)m='top';else if(m==='auto')m='top';L.toggle('accL',m==='left');L.toggle('accR',m==='right');const side=m==='top'&&W>=1700,cols=Math.ceil((n+1)/2),two=side&&n>=5&&n%2===1&&W-340>=cols*217+560&&!(cfg.acc&&cfg.acc.two===false);L.toggle('accT',side&&(n<=4||two));L.toggle('accT2',two);L.toggle('acc1',n===1);L.toggle('accX',two&&!(cfg.acc&&cfg.acc.fx===false));L.toggle('accFull',n>=4&&n<=8&&(m==='left'||m==='right'));const rp=side&&!two&&n<=2&&W-340>=1500&&!(cfg.acc&&cfg.acc.rep===false);L.toggle('accRep',rp);const p3=cfg.acc&&cfg.acc.p3w;if(p3&&rp)document.documentElement.style.setProperty('--p3w',p3+'px');else document.documentElement.style.removeProperty('--p3w');try{ensureRep(rp)}catch(e){}const pw=cfg.acc&&cfg.acc.p1w,onT=L.contains('accT');L.toggle('p1w',!!(pw&&onT));if(pw)document.documentElement.style.setProperty('--p1w',pw+'px');try{ensureGrip()}catch(e){}try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}try{fitForm()}catch(e){}} function fitChips(){const L=document.documentElement.classList;L.remove('ct1','ct2');if(!L.contains('accFull'))return;const ch=document.getElementById('chips');if(!ch)return;const ov=()=>ch.scrollHeight>ch.clientHeight+1||[...ch.querySelectorAll('.ac')].some(a=>a.scrollHeight>a.clientHeight+1);if(ov()){L.add('ct1');if(ov())L.add('ct2')}} 
 /* Colonne latérale pleine hauteur : courbe de 30 jours et dernière opération quand la carte a de la place */
 function enrichChips(){const L=document.documentElement.classList,ch=document.getElementById('chips');if(!ch)return;
   ch.querySelectorAll('.cx').forEach(e=>e.remove());
@@ -2805,7 +2808,7 @@ function drawChips(){
 $('#chips').style.setProperty('--nc',document.documentElement.classList.contains('accT2')?Math.max(3,Math.ceil($('#chips').querySelectorAll('.ac').length/2)):$('#chips').querySelectorAll('.ac').length);document.documentElement.style.setProperty('--nc',$('#chips').style.getPropertyValue('--nc'));try{fitChips()}catch(e){}try{enrichChips()}catch(e){}try{placeKseg()}catch(e){}try{if(document.documentElement.classList.contains('accRep'))ensureRep(true)}catch(e){}try{drawFx()}catch(e){}try{placeGrip()}catch(e){}$('#chips').style.setProperty('--cc',Math.max(3,Math.ceil($('#chips').querySelectorAll('.ac').length/2)));
 xtMark();try{selChip()}catch(_){}try{layP5()}catch(_){}requestAnimationFrame(()=>{try{layP5()}catch(_){}})}
 /* v314 · le compte ouvert dans le registre porte, sur sa carte, la même puce que l'en-tête du registre */
-function selChip(){
+function selChip(){return; /* v317 : puce du registre sur la carte du compte ouvert retirée */
   document.querySelectorAll('#chips .ac.on[data-acc]:not([data-acc=""])').forEach(c=>{
     const n=c.querySelector('.n'),a=accOf(c.dataset.acc);if(!n||!a||n.querySelector('.rgchip'))return;
     const m=String(cfg.acc.reg||'0');if(m!=='1'&&m!=='2')return;const rc=String(cfg.acc.rchip||'0'),col=accCol(a);
@@ -5127,6 +5130,41 @@ function toggleInc(id){
   save();afterData();toast(a.xt?'Compte exclu du total.':'Compte inclus dans le total.',sn);
 }
 function paintRap(){const b=document.getElementById('rrap');if(!b)return;const a=A.acc&&accOf(A.acc);b.hidden=!a;if(a)b.title='Rapprocher '+a.name+' avec le relevé bancaire'}
+
+/* v317 · saisie (deux rangées) : largeur des champs adaptée automatiquement ; « Note » absorbe le manque de place */
+const FF_MIN={d:122,lacc:140,lto:150,ltier:150,lcat:118,lsub:124,q:100,t:132,lchq:84,n:60,opt:84},FF_W={d:1,lacc:1.3,lto:1.3,ltier:1.6,lcat:1.4,lsub:1.4,q:1,t:1.3,lchq:1,n:.7};
+let FF_BUSY=false,FF_RO=null,FF_MO=null;
+function fitForm(){
+  const f=document.getElementById('of');if(!f||FF_BUSY)return;
+  const L=document.documentElement.classList,act=f.querySelector('.f-act'),all=[...f.children].filter(e=>e!==act);
+  const SPS=e=>e.style.removeProperty('grid-column');
+  if(!L.contains('accX')){all.forEach(SPS);if(act){SPS(act);act.querySelectorAll('button').forEach(SPS);act.style.removeProperty('column-gap')}return}
+  const cs=getComputedStyle(f),gap=parseFloat(cs.columnGap)||8,inner=f.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);if(inner<200)return;
+  const u=(inner-23*gap)/24,need=m=>Math.max(1,Math.ceil((m+gap)/(u+gap))),key=e=>e.id==='lacc'?'lacc':e.id==='lto'?'lto':e.id==='ltier'?'ltier':e.id==='lcat'?'lcat':e.id==='lsub'?'lsub':e.id==='lchq'?'lchq':e.id==='opt'?'opt':e.classList.contains('f-d')?'d':e.classList.contains('f-n')?'n':e.classList.contains('f-q')?'q':'t';
+  const vis=all.filter(e=>!e.hidden&&e.offsetParent!==null||e.id==='opt'&&!e.hidden);
+  const r1=vis.filter(e=>['d','lacc','lto','ltier','lcat'].includes(key(e))),r2=vis.filter(e=>!r1.includes(e));
+  const spans={};
+  const dist=(row)=>{
+    const ks=row.map(key),mn=ks.map(k=>need(FF_MIN[k])),w=ks.map(k=>FF_W[k]||1);let sp=mn.slice(),tot=sp.reduce((a,b)=>a+b,0);
+    if(tot>24){ /* manque de place : Note d'abord, puis les plus larges */
+      let guard=40;while(tot>24&&guard--){let i=ks.indexOf('n');if(i<0||sp[i]<=need(44)){i=sp.indexOf(Math.max(...sp))}if(sp[i]<=1)break;sp[i]--;tot--}
+    }else{ /* surplus : réparti selon les poids (Note reçoit le moins) */
+      let left=24-tot;const W=w.reduce((a,b)=>a+b,0),add=w.map(x=>x/W*left),fl=add.map(Math.floor);let r=left-fl.reduce((a,b)=>a+b,0);
+      add.map((a,i)=>[a-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(([,i])=>fl[i]++);sp=sp.map((x,i)=>x+fl[i])}
+    row.forEach((e,i)=>spans[e.id||('k'+i)+key(e)]=sp[i]);return sp};
+  const s1=dist(r1),s2=dist(r2.concat([]));
+  r1.forEach((e,i)=>e.style.setProperty('grid-column','span '+s1[i],'important'));
+  r2.forEach((e,i)=>e.style.setProperty('grid-column',e.id==='opt'?(25-s2[i])+' / span '+s2[i]:'span '+s2[i],'important'));
+  /* ligne des boutons : alignée sur les colonnes de la première ligne */
+  if(act){act.style.setProperty('column-gap',gap+'px');const b=k=>act.querySelector('#fkseg [data-k="'+k+'"]'),sv=document.getElementById('osave'),a1=s1[0]||6,a2=s1[1]||6,a3=s1[2]||6;
+    let c=1;const put=(el,n)=>{if(!el)return;el.style.setProperty('grid-column',c+' / span '+n,'important');c+=n};
+    put(b('dep'),a1);put(b('rev'),a2);put(b('xf'),a3);const rest=Math.max(2,25-c);if(sv)sv.style.setProperty('grid-column',c+' / span '+rest,'important')}
+}
+(function(){const arm=()=>{const f=document.getElementById('of');if(!f||f._ff)return;f._ff=1;
+  if(typeof ResizeObserver==='function'){let w0=f.clientWidth;FF_RO=new ResizeObserver(()=>{if(Math.abs(f.clientWidth-w0)>1){w0=f.clientWidth;requestAnimationFrame(()=>{try{fitForm()}catch(e){}})}});FF_RO.observe(f)}
+  if(typeof MutationObserver==='function'){FF_MO=new MutationObserver(()=>{requestAnimationFrame(()=>{try{fitForm()}catch(e){}})});FF_MO.observe(f,{attributes:true,subtree:true,attributeFilter:['hidden']})}
+  fitForm()};
+  new MutationObserver(arm).observe(document.body,{childList:true,subtree:true});arm()})();
 </script>
 </body>
 </html>
