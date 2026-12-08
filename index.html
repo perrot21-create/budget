@@ -1954,7 +1954,8 @@ html.accX.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10.5px!importa
 /* v314 · puce du registre sur la carte du compte ouvert */
 #chips .ac .n .selchip{flex:0 1 auto;min-width:0;max-width:calc(100% - 44px);margin:0}
 #chips .ac .n .selchip.rc1{font-size:13px;padding:1px 11px 1px 3px;gap:7px}
-#chips .ac .n .selchip,#chips .ac .n .selchip.rc1{color:#111!important}
+#chips .ac .n .selchip,#chips .ac .n .selchip.rc1{color:#fff!important;background:color-mix(in srgb,var(--rc) 72%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 72%,#fff)!important}
+#chips .ac .n .selchip.lt{color:#1c2430!important}
 #chips .ac .n .selchip .rgl{width:20px;height:20px;font-size:10px}
 </style>
 </head>
@@ -2149,7 +2150,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v314'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v315'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
