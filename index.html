@@ -2008,7 +2008,7 @@ html.bld.bedit #chips>.bk.bk-over.bk-ovl{box-shadow:-6px 0 0 var(--accent)}
 html.bld.bedit #chips>.bk.bk-over.bk-ovr{box-shadow:6px 0 0 var(--accent)}
 .btb{position:absolute;z-index:20;top:-33px;right:0;display:flex;align-items:center;gap:3px;max-width:calc(100% - 12px);padding:3px 4px;border:1px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:0 3px 12px rgba(15,25,40,.16);font-size:12px}
 .btb button,.btb .bt-h{border:0;background:transparent;color:var(--text);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;cursor:pointer;font-size:13px;padding:0}
-.btb .bt-h{cursor:grab;font-size:15px}.btb button:hover,.btb .bt-h:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.btb .bt-h{cursor:grab;font-size:15px;touch-action:none}.btb button:hover,.btb .bt-h:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .btb select{min-width:0;max-width:130px;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);padding:2px 4px}
 .btb .bt-t{padding:0 4px;font-weight:600;white-space:nowrap}
 html.bld.bedit.accT.accT2.accX #chips{row-gap:40px!important;padding-top:34px!important}
@@ -2214,7 +2214,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v319'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v320'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5234,7 +5234,7 @@ function bldPark(){
 function bldName(bl){return bl.t==='saisie'?'Saisie':bl.t==='solde'?'Solde cumulé':(bl.a?((accOf(bl.a)||{}).name||'Compte'):'Tous les comptes')}
 function bldTb(bl){
   const t=document.createElement('div');t.className='btb';
-  let h='<span class="bt-h" draggable="true" title="Glisser pour déplacer" aria-label="Déplacer le bloc">⠿</span>';
+  let h='<span class="bt-h" title="Glisser pour déplacer" aria-label="Déplacer le bloc">⠿</span>';
   if(bl.t==='acc')h+='<select data-bs aria-label="Compte du bloc"><option value=""'+(bl.a===''?' selected':'')+'>Tous les comptes</option>'+S.acc.filter(a=>!a.arch||A.showArch).map(a=>'<option value="'+esc(a.id)+'"'+(a.id===bl.a?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</select>';
   else h+='<span class="bt-t">'+(bl.t==='saisie'?'Saisie des opérations':'Solde cumulé budgétaire')+'</span>';
   if(bl.t==='acc')h+='<button type="button" data-ba="dup" title="Dupliquer" aria-label="Dupliquer">⧉</button>';
@@ -5300,13 +5300,16 @@ function bldWire(ch){
   ch.addEventListener('click',e=>{const tb=e.target.closest('.btb');if(!tb)return;e.stopPropagation();const bt=e.target.closest('[data-ba]');if(bt){e.preventDefault();bldAct(bt.closest('.bk').dataset.b,bt.dataset.ba)}},true);
   ch.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.btb'))e.stopPropagation()},true);
   ch.addEventListener('change',e=>{const s=e.target.closest('[data-bs]');if(!s)return;const b=BLD.d(),bl=b.blocks.find(x=>x.id===s.closest('.bk').dataset.b);if(bl){bl.a=s.value;BLD.save()}});
-  const clr=()=>ch.querySelectorAll('.bk-over,.bk-drag').forEach(x=>x.classList.remove('bk-over','bk-ovl','bk-ovr','bk-drag'));
-  ch.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('.bt-h');if(!h)return;const w=h.closest('.bk');BLD._drag=w.dataset.b;e.dataTransfer.setData('text/plain',w.dataset.b);e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setDragImage(w,24,24)}catch(_){}setTimeout(()=>w.classList.add('bk-drag'),0)});
-  ch.addEventListener('dragover',e=>{if(!BLD._drag)return;const w=e.target.closest('.bk');if(!w)return;e.preventDefault();ch.querySelectorAll('.bk-over').forEach(x=>x.classList.remove('bk-over','bk-ovl','bk-ovr'));if(w.dataset.b!==BLD._drag){const r=w.getBoundingClientRect();w.classList.add('bk-over',e.clientX<r.left+r.width/2?'bk-ovl':'bk-ovr')}});
-  ch.addEventListener('drop',e=>{if(!BLD._drag)return;const w=e.target.closest('.bk');e.preventDefault();const from=BLD._drag;BLD._drag=null;if(!w||w.dataset.b===from){clr();return}
-    const r=w.getBoundingClientRect(),after=e.clientX>=r.left+r.width/2,b=BLD.d(),i=b.blocks.findIndex(x=>x.id===from);if(i<0){clr();return}
-    const it=b.blocks.splice(i,1)[0];let j=b.blocks.findIndex(x=>x.id===w.dataset.b);if(j<0)j=b.blocks.length;b.blocks.splice(after?j+1:j,0,it);BLD.save()});
-  ch.addEventListener('dragend',()=>{BLD._drag=null;clr()});
+  ch.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.bt-h');if(!h||e.button>0)return;e.preventDefault();
+    const w=h.closest('.bk'),id=w.dataset.b;let tgt=null,after=false,moved=false;const x0=e.clientX,y0=e.clientY;
+    const clr=()=>ch.querySelectorAll('.bk-over').forEach(x=>x.classList.remove('bk-over','bk-ovl','bk-ovr'));
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<5)return;if(!moved){moved=true;w.classList.add('bk-drag');document.body.style.cursor='grabbing'}
+      clr();tgt=null;const t=[...ch.querySelectorAll(':scope>.bk')].find(k=>{if(k===w)return false;const r=k.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top-34&&ev.clientY<=r.bottom});
+      if(t){const r=t.getBoundingClientRect();after=ev.clientX>=r.left+r.width/2;tgt=t;t.classList.add('bk-over',after?'bk-ovr':'bk-ovl')}};
+    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);document.body.style.cursor='';w.classList.remove('bk-drag');clr();
+      if(!moved||!tgt)return;const b=BLD.d(),i=b.blocks.findIndex(x=>x.id===id);if(i<0)return;const it=b.blocks.splice(i,1)[0];let j=b.blocks.findIndex(x=>x.id===tgt.dataset.b);if(j<0)j=b.blocks.length;b.blocks.splice(after?j+1:j,0,it);BLD.save()};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
 }
 </script>
 </body>
