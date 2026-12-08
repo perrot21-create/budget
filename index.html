@@ -1835,6 +1835,25 @@ html.accL #chips .acsep,html.accR #chips .acsep{margin:0!important}
 html.accT .panel:has(#fkseg [data-k=dep].on){box-shadow:0 0 0 1px color-mix(in srgb,var(--k-dep) 12%,transparent)!important}
 html.accT .panel:has(#fkseg [data-k=rev].on){box-shadow:0 0 0 1px color-mix(in srgb,var(--k-rev) 12%,transparent)!important}
 html.accT .panel:has(#fkseg [data-k=xf].on){box-shadow:0 0 0 1px color-mix(in srgb,var(--k-xf) 12%,transparent)!important}
+
+/* v299 · récapitulatif sur 5 ans (remplace tiers fréquents / dernières saisies dans la disposition à deux lignes) */
+#p5{display:none}
+html.accX #p5{display:block;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+html.accX div.fx{display:none!important}
+#p5 .hh{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+#p5 .hh b{font-size:14px;white-space:nowrap}#p5 .hh span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+#p5 .hy{margin-left:auto;display:flex;gap:6px}
+#p5 .hy i{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute);background:var(--panel);white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
+:root:root #p5 .hy input{width:38px!important;height:18px!important;padding:0 2px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;color:var(--text)!important;font:inherit!important;text-align:right}
+#p5 .bd{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:stretch}
+#p5 .kp{display:flex;flex-direction:column;justify-content:center;gap:5px}
+#p5 .kp div{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mute)}
+#p5 .kp b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}#p5 .kp b.pos{color:var(--pos)}#p5 .kp b.neg{color:var(--neg)}
+#p5 .kp .big b{font-size:19px}
+#p5 .pc{min-width:0;height:118px}
+#p5 svg{display:block;overflow:visible;width:100%!important;height:118px!important}
+#p5 svg text{stroke:none!important;text-shadow:none!important;letter-spacing:0;font:600 11px -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--text)}
+#p5 svg .ax{fill:var(--mute);font-weight:500}
 </style>
 </head>
 <body>
@@ -2028,7 +2047,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v298'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v299'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2552,7 +2571,7 @@ function drawAcc(){
     <label class="f f-q" id="lchq" hidden>N° de chèque<input id="ochq" autocomplete="off"></label>
     <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><span id="oprev" class="oprev" aria-live="polite"></span><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
-   </form><div id="fx" class="fx"><div id="fxt" class="fxt"></div><div id="fxr" class="fxr"></div></div></div></div>
+   </form><div id="fx" class="fx"><div id="fxt" class="fxt"></div><div id="fxr" class="fxr"></div></div><div id="p5" class="p5"></div></div></div>
   <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><span class="pgrp"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></span><span class="kinfo" tabindex="0" role="note" aria-label="Raccourcis : clic droit pour les options, double-clic pour modifier, Ctrl+clic pour sélectionner">i<span class="tip"><b>Clic droit</b> · options<br><b>Double-clic</b> · modifier<br><b>Ctrl+clic</b> · sélection</span></span><span id="cnt" hidden></span></div>
    <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
    <div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
@@ -2918,6 +2937,7 @@ function drawOps(){
   const{L,bm}=listOps();VIS=L;
   const all=new Set(S.tx.map(t=>t.id));SEL.forEach(i=>{if(!all.has(i))SEL.delete(i)});
   $('#fsum').innerHTML=sumReg(L);
+  try{drawProj()}catch(e){}
   $('#tw').classList.toggle('dense',!!cfg.acc.dense);
   $('#tw').innerHTML=opsTable(L,{acc:!A.acc,bal:!!A.acc,bm,sel:true,sort:true,empty:S.tx.length?'Aucune opération ne correspond aux filtres.':'Aucune opération pour le moment. Saisissez la première dans le formulaire ci-dessus.'});
   $('#cnt').textContent=S.tx.length+' opération(s) au total';
@@ -4906,6 +4926,34 @@ if(DEMO){const bn=document.getElementById('demobar');bn.hidden=false;document.ge
   }
   new MutationObserver(arm).observe(document.body,{childList:true,subtree:true});arm();
 })();
+
+/* v299 · récapitulatif sur 5 ans (disposition comptes à gauche, saisie à droite avec colonne de suivi) */
+let P5RO=null;
+function projBase(){
+  const Y=new Date().getFullYear();let r=0,d=0;
+  Object.keys(S.budget||{}).forEach(k=>{const[y,key]=k.split('|');if(+y!==Y)return;const c=catOf(key.split(':')[0]);if(!c)return;const v=(S.budget[k]||[]).reduce((a,b)=>a+(+b||0),0);if(c.kind==='rev')r+=v;else if(c.kind==='dep')d+=v});
+  if(r>0||d>0)return{r,d,src:'budget '+Y};
+  const lim=new Date();lim.setFullYear(lim.getFullYear()-1);const ls=lim.toISOString().slice(0,10),td=new Date().toISOString().slice(0,10);
+  S.tx.forEach(t=>{if(!t.cat||t.date<ls||t.date>td)return;const k=bkind(t.cat);if(k==='rev')r+=t.v;else if(k==='dep')d-=t.v});
+  return{r,d,src:'12 derniers mois'};
+}
+function drawProj(){
+  const el=document.getElementById('p5');if(!el)return;
+  if(!document.documentElement.classList.contains('accX')){el.innerHTML='';return}
+  const pj=cfg.proj||{},gr=pj.gr==null?1.5:+pj.gr,gd=pj.gd==null?2:+pj.gd,b=projBase(),Y0=new Date().getFullYear();
+  const E=n=>Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' ')+' €';
+  if(!(b.r>0||b.d>0)){el.innerHTML='<div class="hh"><b>Budget des 5 prochaines années</b><span>Saisissez un budget annuel ou des opérations pour obtenir une estimation.</span></div>';return}
+  let sol=totals('').cur;const Ys=[];
+  for(let i=1;i<=5;i++){const r=b.r*Math.pow(1+gr/100,i),d=b.d*Math.pow(1+gd/100,i),e=r-d;sol+=e;Ys.push({y:Y0+i,r,d,e,tx:r>0?e/r*100:0,sol})}
+  const pts=[{l:'Auj.',v:totals('').cur},...Ys.map(y=>({l:y.y,v:y.sol}))],ea=Ys.reduce((a,y)=>a+y.e,0)/5,tm=Ys.reduce((a,y)=>a+y.tx,0)/5;
+  el.innerHTML=`<div class="hh"><b>Budget des 5 prochaines années</b><span>estimation · base ${b.src}</span><div class="hy"><i>Revenus ${gr>=0?'+':''}<input type="number" step="0.5" data-pj="gr" value="${gr}" aria-label="Évolution annuelle des revenus (%)"> %/an</i><i>Dépenses ${gd>=0?'+':''}<input type="number" step="0.5" data-pj="gd" value="${gd}" aria-label="Évolution annuelle des dépenses (%)"> %/an</i></div></div>
+<div class="bd"><div class="kp"><div class="big"><span>Solde en ${Ys[4].y}</span><b>${E(Ys[4].sol)}</b></div><div><span>Épargne moyenne / an</span><b class="${ea<0?'neg':'pos'}">${ea>0?'+':''}${E(ea)}</b></div><div><span>Taux d’épargne</span><b>${Math.round(tm)} %</b></div></div><div class="pc" id="p5c" role="img" aria-label="Solde projeté : ${pts.map(p=>p.l+' '+E(p.v)).join(', ')}"></div></div>`;
+  el.querySelectorAll('input[data-pj]').forEach(i=>i.onchange=()=>{const v=parseFloat(String(i.value).replace(',','.'));cfg.proj=Object.assign({},cfg.proj,{[i.dataset.pj]:isFinite(v)?Math.max(-20,Math.min(20,v)):0});saveCfg();drawProj()});
+  const paint=()=>{const c=document.getElementById('p5c');if(!c)return;const W=c.clientWidth,H=118;if(W<120)return;const pl=36,pr=40,pt=22,pb=16,vmin=Math.min(...pts.map(p=>p.v))-(Math.max(...pts.map(p=>p.v))-Math.min(...pts.map(p=>p.v)))*.1,vmax=Math.max(...pts.map(p=>p.v)),sp=(vmax-vmin)||1;
+    const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Yy=v=>pt+(1-(v-vmin)/sp)*(H-pt-pb),line=pts.map((p,i)=>X(i)+','+Yy(p.v)).join(' '),area=X(0)+','+(H-pb)+' '+line+' '+X(pts.length-1)+','+(H-pb);
+    c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polygon points="${area}" fill="var(--accent)" opacity=".12"/><polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Yy(p.v)}" r="${i===0?3.5:4}" fill="${i===0?'var(--panel)':'var(--accent)'}" stroke="var(--accent)" stroke-width="2"/><text x="${X(i)}" y="${Yy(p.v)-9}" text-anchor="middle">${E(p.v)}</text><text class="ax" x="${X(i)}" y="${H-3}" text-anchor="middle">${p.l}</text>`).join('')}</svg>`};
+  paint();if(P5RO)P5RO.disconnect();if(typeof ResizeObserver==='function'){let w0=document.getElementById('p5c').clientWidth;P5RO=new ResizeObserver(()=>{const c=document.getElementById('p5c');if(c&&Math.abs(c.clientWidth-w0)>2){w0=c.clientWidth;paint()}});P5RO.observe(document.getElementById('p5c'))}
+}
 </script>
 </body>
 </html>
