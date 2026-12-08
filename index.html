@@ -2042,6 +2042,12 @@ html.bld #chips>.bk-ph{margin:10px 6px}
 :root:root:root:root #chips>.bk[data-hide~=vl] #p5c .vl{display:none!important}
 .bk-pop{position:absolute;top:calc(100% + 6px);right:0;z-index:40;min-width:200px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 8px 24px rgba(15,25,40,.2);font-size:12.5px;color:var(--text)}
 .bk-pop b{font-size:12px;color:var(--mute);font-weight:700}.bk-pop label{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.reg-rz{right:8px!important;bottom:8px!important;z-index:30}
+html.bld.btight #chips>.bk{padding:0}
+html.bld.btight.bedit #chips>.bk::after{inset:0}
+html.bld.btight #chips>.bk-ph{margin:0}
+:root:root html.bld.btight #chips>.bk>.btb{top:-24px}
+:root:root html.bld.btight #chips>.bk>.bk-rz{right:2px;bottom:2px}
 </style>
 </head>
 <body>
@@ -2235,7 +2241,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v328'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v330'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5239,8 +5245,22 @@ var BLD={
   save(){saveCfg();drawChips();try{drawOps()}catch(e){}},
   opts:{acc:[['det','Solde pointé / à pointer'],['prev','Prévisionnel'],['logo','Logo du compte']],saisie:[['hdr','Titre et aide']],solde:[['hh','Titre'],['kp','Repères chiffrés'],['vl','Valeurs sur la courbe']]},
   hid(bl){return Object.keys(bl.o||{}).filter(k=>bl.o[k]===0).join(' ')},
+  reg(on){const pg=document.querySelector('.page.pcp'),rg=pg&&pg.querySelector(':scope>.panel:has(#tw)');if(!rg)return;const b=BLD.d();
+    if(!on){rg.style.removeProperty('flex');rg.style.removeProperty('height');rg.style.removeProperty('position');rg.querySelectorAll(':scope>.reg-rz').forEach(x=>x.remove());return}
+    rg.style.position='relative';
+    if(b.rh>0){rg.style.setProperty('flex','0 0 auto','important');rg.style.setProperty('height',b.rh+'px','important')}else{rg.style.removeProperty('flex');rg.style.removeProperty('height')}
+    let h=rg.querySelector(':scope>.reg-rz');if(b.edit){if(!h){h=document.createElement('div');h.className='bk-rz reg-rz';h.title='Tirer vers le haut pour réduire la hauteur du registre';rg.appendChild(h)}}else if(h)h.remove()},
+  free(o,w,h,c,r){const t={c,r,w,h};return !o.some(q=>q.id!==undefined&&BLD.hit(t,q))},
+  near(o,w,h,tc,tr){tc=Math.max(1,Math.min(193-w,tc));tr=Math.max(1,tr);if(BLD.free(o,w,h,tc,tr))return[tc,tr];
+    const mr=o.reduce((m,q)=>Math.max(m,q.r+q.h),1)+h+2;let best=null,bd=1e18;
+    for(let r=1;r<=mr;r++)for(let c=1;c<=193-w;c++){const d=((c-tc)*2)**2+(r-tr)**2;if(d<bd&&BLD.free(o,w,h,c,r)){bd=d;best=[c,r]}}
+    return best||[1,mr]},
+  clip(o,c,r,w,h,mw,mh){if(BLD.free(o,w,h,c,r))return[w,h];let best=[mw,mh],ba=0;
+    for(let ww=w;ww>=mw;ww--)for(let hh=h;hh>=mh;hh--){if(ww*hh<=ba)break;if(BLD.free(o,ww,hh,c,r)){ba=ww*hh;best=[ww,hh];break}}
+    return best},
   hit(a,b){return a.c<b.c+b.w&&b.c<a.c+a.w&&a.r<b.r+b.h&&b.r<a.r+a.h},
-  fit(bs,pri){const pl=[],o=bs.slice().sort((x,y)=>(x.id===pri?-1:y.id===pri?1:0)||((x.r||1e6)-(y.r||1e6))||((x.c||1e6)-(y.c||1e6)));
+  fit(bs,pri){const pb=pri&&bs.find(x=>x.id===pri&&x.c>0&&x.r>0);if(pb){const oth=bs.filter(x=>x!==pb);BLD.fit(oth);const p=BLD.near(oth,pb.w,pb.h,pb.c,pb.r);pb.c=p[0];pb.r=p[1];return}
+    const pl=[],o=bs.slice().sort((x,y)=>(x.id===pri?-1:y.id===pri?1:0)||((x.r||1e6)-(y.r||1e6))||((x.c||1e6)-(y.c||1e6)));
     o.forEach(b=>{b.w=Math.max(1,Math.min(192,b.w));if(b.c>0&&b.r>0){b.c=Math.max(1,Math.min(193-b.w,b.c|0));b.r=b.r|0;while(pl.some(q=>BLD.hit(b,q)))b.r++}
       else{let r=1,ok=false;while(!ok){for(let c=1;c<=193-b.w&&!ok;c++){b.c=c;b.r=r;if(!pl.some(q=>BLD.hit(b,q)))ok=true}if(!ok)r++}}
       pl.push(b)})},
@@ -5274,12 +5294,12 @@ function bldTb(bl){
 }
 function bldRender(){
   const L=document.documentElement.classList;
-  if(!BLD||!BLD.on()){L.remove('bld','bedit');return}
+  if(!BLD||!BLD.on()){L.remove('bld','bedit','btight');try{BLD.reg(false)}catch(e){}return}
   const b=BLD.d(),ch=document.getElementById('chips'),of=document.getElementById('of'),pg=document.querySelector('.page.pcp');if(!ch||!of||!pg)return;
   if(b.blocks.length&&b.g!==2){b.blocks.forEach(x=>{x.w=x.w*16;x.h=x.h*12;if(x.c>0&&x.r>0){x.c=(x.c-1)*16+1;x.r=(x.r-1)*12+1}});b.g=2;BLD.fit(b.blocks);saveCfg()}
   if(!b.blocks.length){b.g=2;b.blocks=BLD.preset();BLD.fit(b.blocks);saveCfg()}
   else if(b.blocks.some(x=>!(x.c>0&&x.r>0))){BLD.fit(b.blocks);saveCfg()}
-  L.toggle('bedit',!!b.edit);
+  L.toggle('bedit',!!b.edit);L.toggle('btight',!!b.tight);
   const src={};ch.querySelectorAll('.ac[data-acc]').forEach(c=>{src[c.dataset.acc]=c});
   const sp=of.closest('.panel');let pp=document.getElementById('p5panel');
   if(!pp){pp=document.createElement('div');pp.className='panel';pp.id='p5panel';pg.appendChild(pp)}
@@ -5293,14 +5313,14 @@ function bldRender(){
     if(b.edit){w.appendChild(bldTb(bl));const g=document.createElement('div');g.className='bk-rz';g.title='Tirer pour redimensionner';g.setAttribute('aria-label','Redimensionner le bloc');w.appendChild(g)}
     ch.appendChild(w);
   });
-  document.querySelectorAll('.bk-ghost').forEach(x=>x.remove());bldBar(ch);bldWire(ch);
+  document.querySelectorAll('.bk-ghost').forEach(x=>x.remove());BLD.reg(true);bldBar(ch);bldWire(ch);
 }
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
   const b=BLD.d(),bar=document.createElement('div');bar.className='bbar';
   const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
   bar.innerHTML='<b>Mode construction</b><span class="bb-s">'+(b.edit?'Modification de la disposition':'Disposition enregistrée')+'</span><span class="bb-g"></span>'+
-    (b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button></span></span><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+
+    (b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+
     '<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-bb="quit">Quitter le mode</button>';
   pn.insertBefore(bar,ch);
   bar.onclick=e=>{
@@ -5310,7 +5330,8 @@ function bldBar(ch){
     if(!bb)return;const k=bb.dataset.bb;
     if(k==='add'){const m=bar.querySelector('.bb-menu');m.hidden=!m.hidden;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='edit'){b.edit=!b.edit;BLD.save();return}
-    if(k==='reset'){b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
+    if(k==='tight'){b.tight=!b.tight;BLD.save();return}
+    if(k==='reset'){b.rh=0;b.tight=false;b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
     if(k==='quit'){b.on=false;b.edit=false;saveCfg();drawChips();try{drawOps()}catch(e){}toast('Mode construction désactivé. Votre disposition est conservée.')}
   };
 }
@@ -5338,8 +5359,9 @@ function bldWire(ch){
     const place=()=>{ph.style.gridColumn=tc+' / span '+tw;ph.style.gridRow=tr+' / span '+th};
     const mv=ev=>{const c=C();if(!c)return;if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<4)return;
       if(!moved){moved=true;c.appendChild(ph);if(kind==='mv'){document.body.style.cursor='grabbing';document.body.appendChild(gh);const k=K();k&&k.classList.add('bk-drag')}}
-      if(kind==='mv'){gh.style.left=(ev.clientX+14)+'px';gh.style.top=(ev.clientY+14)+'px';tc=Math.max(1,Math.min(193-bl.w,Math.round((ev.clientX-30*G.z-G.ox)/G.cx)+1));tr=Math.max(1,Math.round((ev.clientY-14*G.z-G.oy)/G.cy)+1)}
-      else{tw=Math.max(mw,Math.min(193-bl.c,w0+Math.round((ev.clientX-x0)/G.cx)));th=Math.max(20,Math.min(900,h0+Math.round((ev.clientY-y0)/G.cy)))}
+      const oth=b.blocks.filter(x=>x.id!==id);
+      if(kind==='mv'){gh.style.left=(ev.clientX+14)+'px';gh.style.top=(ev.clientY+14)+'px';const p=BLD.near(oth,bl.w,bl.h,Math.round((ev.clientX-30*G.z-G.ox)/G.cx)+1,Math.round((ev.clientY-14*G.z-G.oy)/G.cy)+1);tc=p[0];tr=p[1]}
+      else{tw=Math.max(mw,Math.min(193-bl.c,w0+Math.round((ev.clientX-x0)/G.cx)));th=Math.max(20,Math.min(900,h0+Math.round((ev.clientY-y0)/G.cy)));const q=BLD.clip(oth,bl.c,bl.r,tw,th,mw,20);tw=q[0];th=q[1]}
       place()};
     const end=ev=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);window.removeEventListener('blur',end);
       document.body.style.cursor='';document.querySelectorAll('.bk-ghost,.bk-ph').forEach(x=>x.remove());const k=K();k&&k.classList.remove('bk-drag');
@@ -5347,6 +5369,12 @@ function bldWire(ch){
       if(kind==='mv'){bl.c=tc;bl.r=tr}else{bl.w=tw;bl.h=th}
       BLD.fit(b.blocks,id);BLD.save()};
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);window.addEventListener('blur',end)};
+  if(!BLD._rg){BLD._rg=1;document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.reg-rz');if(!g||e.button>0)return;e.preventDefault();
+    const rg=g.parentElement,pg=rg.parentElement,b=BLD.d(),y0=e.clientY,R=rg.getBoundingClientRect(),z=R.height/rg.offsetHeight||1,h0=rg.offsetHeight,nat=(pg.getBoundingClientRect().bottom-R.top)/z;
+    rg.style.setProperty('flex','0 0 auto','important');
+    const mv=ev=>{const h=Math.max(200,Math.min(Math.floor(nat),Math.round(h0+(ev.clientY-y0)/z)));b.rh=h>=Math.floor(nat)-1?0:h;rg.style.setProperty('height',h+'px','important')};
+    const up=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',up,true);saveCfg();BLD.reg(true)};
+    window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true)})}
   ch.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.bt-h');if(!h)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();
     const id=h.closest('.bk').dataset.b,b=BLD.d(),bl=b.blocks.find(x=>x.id===id);if(!bl)return;const m=e.shiftKey?10:1;bl.c=Math.max(1,Math.min(193-bl.w,bl.c+d[0]*m));bl.r=Math.max(1,bl.r+d[1]*m);BLD.fit(b.blocks,id);BLD.save();
     setTimeout(()=>{const n=document.querySelector('#chips>.bk[data-b="'+id+'"] .bt-h');n&&n.focus()},0)},true);
