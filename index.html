@@ -1957,6 +1957,27 @@ html.accX.accT .page.pcp>.panel:nth-child(2) .lhead{margin-bottom:10.5px!importa
 #chips .ac .n .selchip,#chips .ac .n .selchip.rc1{color:#fff!important;background:color-mix(in srgb,var(--rc) 72%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 72%,#fff)!important}
 #chips .ac .n .selchip.lt{color:#1c2430!important}
 #chips .ac .n .selchip .rgl{width:20px;height:20px;font-size:10px}
+
+/* v316 · interface grande (zone de saisie étroite) : mêmes hauteurs de cellules, Note réduite, libellés sur une ligne */
+html.accX #fbody .af label.f{white-space:nowrap}
+html.accX #fbody .af label.f>*{min-width:0}
+html.accX #fbody .af>#opt{white-space:normal}
+@container (max-width:720px){
+ html.accX.accT #fbody .af .f-d,html.accX.accT #fbody .af #lacc,html.accX.accT #fbody .af #ltier,html.accX.accT #fbody .af #lto,html.accX.accT #fbody .af #lcat{grid-column:span 6!important}
+ html.accX.accT #fbody .af #lsub{grid-column:span 6!important}
+ html.accX.accT #fbody .af .f-q:not(#lacc):not(#lchq){grid-column:span 4!important}
+ html.accX.accT #fbody .af .f-t:not(#lto):not(#ltier){grid-column:span 6!important}
+ html.accX.accT #fbody .af .f-n{grid-column:span 5!important}
+ html.accX.accT #fbody .af:has(#lchq:not([hidden])) #lsub{grid-column:span 5!important}
+ html.accX.accT #fbody .af:has(#lchq:not([hidden])) .f-t:not(#lto):not(#ltier){grid-column:span 4!important}
+ html.accX.accT #fbody .af:has(#lchq:not([hidden])) #lchq{grid-column:span 3!important}
+ html.accX.accT #fbody .af:has(#lchq:not([hidden])) .f-n{grid-column:span 5!important}
+ html.accX .af .f-act .kseg button[data-k="dep"]{grid-column:1/7}
+ html.accX .af .f-act .kseg button[data-k="rev"]{grid-column:7/12}
+ html.accX .af .f-act .kseg button[data-k="xf"]{grid-column:12/19;font-size:11.5px;gap:5px;padding:0 4px}
+ html.accX.accT .af #osave{grid-column:19/25}
+}
+html.accX .af .f-act #fkseg button::before{flex:none!important;min-width:9px!important;width:9px!important;height:9px!important}
 </style>
 </head>
 <body>
@@ -2150,7 +2171,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v315'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v316'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5088,7 +5109,7 @@ function drawProj(){
     D.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3.5" style="fill:${d.b?(d.v<0?'var(--neg)':'var(--pos)'):'var(--panel)'};stroke:${d.v<0?'var(--neg)':'var(--pos)'}" stroke-width="1.6"><title>${d.y} : ${fe(d.v)}${d.b?'':' (budget non renseigné)'}</title></circle>`});
     const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;g+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}">${txt}</text>`};
     g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:var(--accent);stroke:var(--panel)" stroke-width="2"/>`;
-    D.forEach((d,i)=>{const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-4:i===n-1?4:0;g+=`<text class="vl" x="${x+dx}" y="${Y(d.v)+(d.v<0?20:-11)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'}">${fe(d.v)}</text>`});
+    D.forEach((d,i)=>{const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-4:i===n-1?4:0;g+=`<text class="vl" x="${x+dx}" y="${Y(d.v)+(d.v<0?20:-11)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'};font-size:${(R-L)/(n-1)<100?10.5:12}px">${fe(d.v)}</text>`});
     c.innerHTML=g+'</svg>'};
   paint();
   const c0=document.getElementById('p5c');
