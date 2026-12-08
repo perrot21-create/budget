@@ -1784,6 +1784,18 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 :root:root #rgchip.rc1.all{background:color-mix(in srgb,var(--rc) 38%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 38%,#fff)!important}
 :root:root #rgchip.rc1.all,:root:root #rgchip.rc1.all .rgn{color:#14243a!important}
 :root[data-theme="dark"] #rgchip.rc1.all{background:color-mix(in srgb,var(--rc) 55%,#fff)!important;border-color:color-mix(in srgb,var(--rc) 55%,#fff)!important}
+
+/* v292 · saisie : fonds des trois types encore plus légers, point de couleur plus marqué */
+.panel:has(#fkseg [data-k=dep].on){background:color-mix(in srgb,var(--k-dep) 2.5%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-dep) 38%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-dep) 12%,transparent)!important}
+.panel:has(#fkseg [data-k=dep].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-dep) 2%,var(--fld))!important}
+.panel:has(#fkseg [data-k=rev].on){background:color-mix(in srgb,var(--k-rev) 2.5%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-rev) 38%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-rev) 12%,transparent)!important}
+.panel:has(#fkseg [data-k=rev].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-rev) 2%,var(--fld))!important}
+.panel:has(#fkseg [data-k=xf].on){background:color-mix(in srgb,var(--k-xf) 2.5%,var(--panel))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--k-xf) 38%,var(--panel)),0 0 0 1px color-mix(in srgb,var(--k-xf) 12%,transparent)!important}
+.panel:has(#fkseg [data-k=xf].on) .af label.f:has(#oamt){background:color-mix(in srgb,var(--k-xf) 2%,var(--fld))!important}
+:is(.lhead,.f-act) #fkseg button::before{width:11px!important;height:11px!important;background:#e0452b!important;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+:is(.lhead,.f-act) #fkseg button[data-k=rev]::before{background:#1f9d5a!important}
+:is(.lhead,.f-act) #fkseg button[data-k=xf]::before{background:#3f74d4!important}
+:is(.lhead,.f-act) #fkseg button.on::before{box-shadow:0 0 0 2px #fff!important}
 </style>
 </head>
 <body>
@@ -1977,7 +1989,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v291'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v292'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
