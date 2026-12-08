@@ -1754,6 +1754,25 @@ html.accFull.accL #chips,html.accFull.accR #chips{grid-auto-rows:minmax(min-cont
 :root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .rb{width:18px!important;height:18px!important;font-size:13px!important;opacity:.6;place-items:center end!important;padding:0!important;margin-right:0!important;transition:opacity .15s,color .15s}
 :root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]):hover .rb,:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .rb:hover,:root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .rb:focus-visible{opacity:1;color:var(--c)!important}
 :root:root #chips .ac:not(.ep):not(.bq2):not(.tot):not(.add):not([data-acc=""]) .v{margin-top:auto!important;margin-bottom:auto!important}
+
+/* v289 · en-tête du registre : alignement, compteur, total en étiquette, puces remontées, aide en infobulle, pastille lisible */
+.panel:has(#fsum) .lhead{align-items:center!important;gap:12px!important;flex-wrap:nowrap!important}
+.panel:has(#fsum) .lhead h3{line-height:1;margin:0 2px 0 0!important}
+.panel:has(#fsum) .lhead #rgchip{margin-right:12px;align-self:center}
+.lhead #fsum{display:inline-flex;align-items:center;gap:8px;margin:0!important;font-size:13.5px;line-height:1}
+#fsum .ct{color:var(--mute)}#fsum .ct b{color:var(--text);font-size:14px}
+#fsum .tgx{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+#fsum .tgx.neg{background:color-mix(in srgb,var(--neg) 12%,var(--panel));color:var(--neg);border-color:color-mix(in srgb,var(--neg) 28%,var(--panel))}
+#fsum .tgx.pos{background:color-mix(in srgb,var(--pos) 12%,var(--panel));color:var(--pos);border-color:color-mix(in srgb,var(--pos) 28%,var(--panel))}
+#fsum .tgx small{font-size:11px;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.pgrp{display:inline-flex;gap:8px;align-items:center;flex:none}.pgrp .chip{margin:0}
+.kinfo{position:relative;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font:italic 600 13px/1 Georgia,serif;cursor:help;flex:none;outline:0}
+.kinfo:hover,.kinfo:focus-visible{color:var(--accent);border-color:var(--accent)}
+.kinfo .tip{display:none;position:absolute;right:0;top:32px;z-index:30;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:0 6px 18px rgba(10,16,28,.16);font:normal 500 12.5px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);text-align:left}
+.kinfo:hover .tip,.kinfo:focus .tip{display:block}
+.kinfo .tip b{font-weight:700}
+:root:root #rgchip.rc1.lt,:root:root #rgchip.rc1.lt .rgn,:root:root #rgchip.rc1.lt .rgl.mono{color:#1c2433!important}
+:root:root #rgchip.rc1.lt .rgl{border-color:#fff}
 </style>
 </head>
 <body>
@@ -1947,7 +1966,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v288'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v289'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2472,8 +2491,8 @@ function drawAcc(){
     <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><span id="oprev" class="oprev" aria-live="polite"></span><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form><div id="fx" class="fx"><div id="fxt" class="fxt"></div><div id="fxr" class="fxr"></div></div></div></div>
-  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><span class="hint fk">Clic droit : options · Double-clic : modifier · Ctrl+clic : sélection</span><span id="cnt" hidden></span></div>
-   <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
+  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><span class="pgrp"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></span><span class="kinfo" tabindex="0" role="note" aria-label="Raccourcis : clic droit pour les options, double-clic pour modifier, Ctrl+clic pour sélectionner">i<span class="tip"><b>Clic droit</b> · options<br><b>Double-clic</b> · modifier<br><b>Ctrl+clic</b> · sélection</span></span><span id="cnt" hidden></span></div>
+   <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
    <div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
   $('#nacc2').onclick=()=>accDlg();
@@ -2805,6 +2824,10 @@ function opsTable(L,o){
   return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th data-col="act" class="actth">${gr}</th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
+function sumReg(L){
+  const s=L.reduce((k,t)=>k+t.v,0),n=L.length;
+  return `<span class="ct"><b>${n}</b> opération${n>1?'s':''}</span><span class="tgx ${s<0?'neg':s>0?'pos':''}"><small>Total</small>${sg(s)}</span>`;
+}
 function sumLine(L){
   const s=L.reduce((k,t)=>k+t.v,0);
   return `<b>${L.length}</b> opération(s) · total <b class="${s<0?'neg':s>0?'pos':''}">${sg(s)}</b>`;
@@ -2822,7 +2845,7 @@ function paintReg(){
   let ch=pn.querySelector('#rgchip');
   if(m==='1'||m==='2'){
     if(!ch){ch=document.createElement('span');ch.id='rgchip';const hd=pn.querySelector('.lhead h3');hd&&hd.after(ch)}
-    ch.className='rgchip rc'+rc;
+    ch.className='rgchip rc'+rc;{const h=/^#[0-9a-f]{6}$/i.test(col)?col:'';if(h){const q=[1,3,5].map(i=>parseInt(h.substr(i,2),16));if(0.299*q[0]+0.587*q[1]+0.114*q[2]>150)ch.classList.add('lt')}}
     const lg=a?(a.logo?`<img class="rgl" src="${esc(a.logo)}" alt="">`:(rc==='0'?'':`<i class="rgl mono" style="background:${col}">${esc((a.name.trim()[0]||'?').toUpperCase())}</i>`)):'';
     const dot=rc==='0'?'<i class="rgd"></i>':'';
     ch.innerHTML=dot+(rc==='0'?'':lg)+'<span class="rgn">'+esc(nm)+'</span>'+(rc==='3'?'<b class="rgb">'+eur(totals(A.acc).cur)+'</b>':'');
@@ -2832,7 +2855,7 @@ function drawOps(){
   paintReg();
   const{L,bm}=listOps();VIS=L;
   const all=new Set(S.tx.map(t=>t.id));SEL.forEach(i=>{if(!all.has(i))SEL.delete(i)});
-  $('#fsum').innerHTML=sumLine(L);
+  $('#fsum').innerHTML=sumReg(L);
   $('#tw').classList.toggle('dense',!!cfg.acc.dense);
   $('#tw').innerHTML=opsTable(L,{acc:!A.acc,bal:!!A.acc,bm,sel:true,sort:true,empty:S.tx.length?'Aucune opération ne correspond aux filtres.':'Aucune opération pour le moment. Saisissez la première dans le formulaire ci-dessus.'});
   $('#cnt').textContent=S.tx.length+' opération(s) au total';
