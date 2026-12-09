@@ -2239,8 +2239,9 @@ html.bld #chips>.bk-saisie #of{height:auto!important;min-height:0!important;alig
 /* v368 : marge basse réduite + fond blanc du bloc Saisie */
 html.bld #chips>.bk-saisie{padding-bottom:3px!important}
 html.bld #chips>.bk-saisie>.panel{padding-bottom:8px!important}
-html[data-theme="light"].bld #chips>.bk-saisie,html[data-theme="light"].bld #chips>.bk-saisie>.panel{background:#fff!important}
-@media (prefers-color-scheme:light){html:not([data-theme]).bld #chips>.bk-saisie,html:not([data-theme]).bld #chips>.bk-saisie>.panel{background:#fff!important}}
+html[data-theme="light"].bld #chips>.bk-saisie>.panel,html[data-theme="light"].bld #chips>.bk-solde>.panel{background:#fff!important}
+html[data-theme="light"].bld .page.pcp>.panel:has(#chips){background:var(--row-tn2,#f1faf8)!important}
+@media (prefers-color-scheme:light){html:not([data-theme]).bld #chips>.bk-saisie>.panel,html:not([data-theme]).bld #chips>.bk-solde>.panel{background:#fff!important}html:not([data-theme]).bld .page.pcp>.panel:has(#chips){background:var(--row-tn2,#f1faf8)!important}}
 </style>
 </head>
 <body>
@@ -2462,7 +2463,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v368'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v369'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
