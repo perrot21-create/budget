@@ -2246,10 +2246,9 @@ html[data-theme="light"].bld .page.pcp>.panel:has(#chips){background:var(--row-t
 html[data-theme="light"].bld #chips>.bk-saisie>.panel,html[data-theme="light"].bld #chips>.bk-solde>.panel{background:var(--row-tn2,#f1faf8)!important}
 html[data-theme="light"].bld .page.pcp>.panel:has(#chips){background:#fff!important}
 @media (prefers-color-scheme:light){html:not([data-theme]).bld #chips>.bk-saisie>.panel,html:not([data-theme]).bld #chips>.bk-solde>.panel{background:var(--row-tn2,#f1faf8)!important}html:not([data-theme]).bld .page.pcp>.panel:has(#chips){background:#fff!important}}
-html:root:root:root:root.bld #chips>.bk-saisie>.panel{box-shadow:inset 5px 0 0 var(--ocol,transparent)!important}
+html:root:root:root:root.bld #chips>.bk-saisie>.panel{box-shadow:inset 3px 0 0 var(--ocol,transparent)!important}
 /* v371 */
-html:root:root:root:root.bld.bedit #chips .ac.on{box-shadow:none!important;outline:0!important}
-html:root:root:root:root.bld.bedit #chips .ac.on[data-acc=""]{border-color:var(--line,#d6dde9)!important}
+
 /* v372 : bouton Ajouter = fond des voisines, contour+texte couleur du type */
 html:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:var(--fld-bg,var(--panel))!important;color:var(--k-dep)!important;border:2px solid var(--k-dep)!important;font-weight:800!important}
 html:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]):hover{background:color-mix(in srgb,var(--k-dep) 8%,var(--fld-bg,var(--panel)))!important}
@@ -2257,6 +2256,12 @@ html:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edi
 html:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]):hover{background:color-mix(in srgb,var(--k-rev) 8%,var(--fld-bg,var(--panel)))!important}
 html:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:var(--fld-bg,var(--panel))!important;color:var(--k-xf)!important;border:2px solid var(--k-xf)!important;font-weight:800!important}
 html:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]):hover{background:color-mix(in srgb,var(--k-xf) 8%,var(--fld-bg,var(--panel)))!important}
+/* v373 */
+html:root:root:root:root #chips .ac.on{box-shadow:none!important;outline:0!important;border-color:var(--c)!important}
+html:root:root:root:root #chips .ac.on[data-acc=""]{border-color:color-mix(in srgb,var(--text) 35%,var(--panel))!important}
+html:root:root:root:root:not(.bedit) .panel:has(#fkseg [data-k=dep].on) #fkseg [data-k=dep].on{background:color-mix(in srgb,var(--k-dep) 8%,var(--fld-bg,var(--panel)))!important;color:var(--k-dep)!important;border-color:var(--k-dep)!important;box-shadow:inset 0 0 0 1px var(--k-dep)!important;font-weight:800!important}
+html:root:root:root:root:not(.bedit) .panel:has(#fkseg [data-k=rev].on) #fkseg [data-k=rev].on{background:color-mix(in srgb,var(--k-rev) 8%,var(--fld-bg,var(--panel)))!important;color:var(--k-rev)!important;border-color:var(--k-rev)!important;box-shadow:inset 0 0 0 1px var(--k-rev)!important;font-weight:800!important}
+html:root:root:root:root:not(.bedit) .panel:has(#fkseg [data-k=xf].on) #fkseg [data-k=xf].on{background:color-mix(in srgb,var(--k-xf) 8%,var(--fld-bg,var(--panel)))!important;color:var(--k-xf)!important;border-color:var(--k-xf)!important;box-shadow:inset 0 0 0 1px var(--k-xf)!important;font-weight:800!important}
 </style>
 </head>
 <body>
@@ -2478,7 +2483,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v372'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v373'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
