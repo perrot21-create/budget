@@ -2450,7 +2450,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v363'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v364'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5698,7 +5698,7 @@ function fwApply(){
   const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',fwCW(f)+'px');
   const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=fwNorm((BLD.d().fo||[]).slice());
   f.classList.toggle('fcust',cu);try{BLD.bar2()}catch(e){}
-  const fb=document.getElementById('fbar');if(fb)fb.style.setProperty('--fw-w',fwCW(fb)+'px');{const bk=document.getElementById('fbrk');if(bk)bk.style.setProperty('order',String(fo.indexOf('brk')<0?-1:fo.indexOf('brk')),'important')}
+  const fb=document.getElementById('fbar');if(fb)fb.style.removeProperty('--fw-w');{const bk=document.getElementById('fbrk');if(bk)bk.style.setProperty('order',String(fo.indexOf('brk')<0?-1:fo.indexOf('brk')),'important')}
   fwItems(f).forEach((l,idx)=>{
     const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');if(!k)return;
     ['flex','min-width','width','justify-self','order','margin-left'].forEach(n=>l.style.removeProperty(n));const fso=((BLD.d().fs||{})[k])||0,FSM=()=>{if(fso>0)S('margin-left','calc(var(--fw-w,800px) * '+(fso/100)+')')};if(ed&&/^k_|^osave$/.test(k))l.title='Glisser pour déplacer (gauche/droite) · bord droit : largeur';
@@ -5720,8 +5720,8 @@ function fwApply(){
 function fwBtn(e){if(!document.documentElement.classList.contains('bedit')||!BLD.on())return null;const B=e.target.closest&&e.target.closest('#fbar #fkseg>button,#fbar>#osave,#of>.f-act>#osave,#of>#opt,#of>label.f');return B&&!e.target.closest('.fw-h')?B:null}
 document.addEventListener('pointerdown',e=>{
   const h=e.target.closest&&e.target.closest('.fw-h'),B=h?null:fwBtn(e);if(!h&&!(B&&e.clientX>=B.getBoundingClientRect().right-12))return;e.preventDefault();e.stopPropagation();
-  const l=h?h.parentElement:B,f=fwG(l)?document.getElementById('fbar'):document.getElementById('of'),k=fwK(l),W=fwCW(f)*(f.getBoundingClientRect().width/(f.offsetWidth||1)),x0=e.clientX,w0=l.getBoundingClientRect().width,b=BLD.d();
-  const mv=ev=>{const p=Math.max(Math.ceil((FW_MIN[k]||70)*100/W*10)/10,Math.min(100,Math.round((w0+ev.clientX-x0)/W*1000)/10));b.fw=b.fw||{};b.fw[k]=p;fwApply()};
+  const l=h?h.parentElement:B,f=fwG(l)?document.getElementById('fbar'):document.getElementById('of'),k=fwK(l),zr=f.getBoundingClientRect().width/(f.offsetWidth||1),W=fwCW(f)*zr,x0=e.clientX,w0=l.getBoundingClientRect().width,b=BLD.d();
+  const mv=ev=>{const p=Math.max(Math.ceil((FW_MIN[k]||70)*zr*100/W*10)/10,Math.min(100,Math.round((w0+ev.clientX-x0)/W*1000)/10));b.fw=b.fw||{};b.fw[k]=p;fwApply()};
   const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);saveCfg()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 },true);
@@ -5731,17 +5731,17 @@ document.addEventListener('pointerdown',e=>{
   if(!(b.fo&&b.fo.length))b.fo=fwItems(f).map(idOf).filter(Boolean);
   b.fo=fwNorm(b.fo);
   const me=idOf(l);l.style.opacity='.55';document.body.style.cursor='grabbing';
-  const x0=e.clientX,cont=fwG(l)?document.getElementById('fbar'):f,Wc=fwCW(cont)*(cont.getBoundingClientRect().width/(cont.offsetWidth||1)),fs0=(b.fs&&b.fs[me])||0;const init=new Map(fwItems(f).filter(x=>x.offsetParent&&!x.hidden&&fwG(x)===fwG(l)).map(x=>{const r=x.getBoundingClientRect();return [x,{t:r.top,w:r.width}]}));let dropRow=null;
+  const x0=e.clientX,cont=fwG(l)?document.getElementById('fbar'):f,zrc=cont.getBoundingClientRect().width/(cont.offsetWidth||1),Wc=fwCW(cont)*zrc,fs0=(b.fs&&b.fs[me])||0;const init=new Map(fwItems(f).filter(x=>x.offsetParent&&!x.hidden&&fwG(x)===fwG(l)).map(x=>{const r=x.getBoundingClientRect();return [x,{t:r.top,w:r.width}]}));let dropRow=null;
   let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();
     const sib=fwItems(f).filter(x=>x!==l&&fwG(x)===fwG(l));
     const ov=sib.some(x=>{const r=x.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom});
     if(!ov&&ev.clientY>=own.top-8&&ev.clientY<=own.bottom+8&&Math.abs(ev.clientX-x0)>6){const FS=x=>(b.fs&&b.fs[fwK(x)])||0,ord=x=>+x.style.order||0,rw=sib.filter(x=>Math.abs(x.getBoundingClientRect().top-own.top)<8),used=rw.reduce((t,x)=>t+x.getBoundingClientRect().width+FS(x)/100*Wc+10,0)+own.width+10,mx=Math.max(0,Math.floor((Wc-used)/Wc*1000)/10-0.5),aft=rw.filter(x=>ord(x)>ord(l)).sort((a,c)=>ord(a)-ord(c)),red=aft.reduce((t,x)=>t+FS(x),0);let v=Math.round((fs0+(ev.clientX-x0)/Wc*100)*2)/2;v=Math.max(0,Math.min(mx+red,v));b.fs=b.fs||{};let need=v-mx;if(need>0)aft.forEach(x=>{const kx=fwK(x),f0=FS(x);if(need<=0||!f0)return;const d=Math.min(f0,need);need-=d;if(f0-d<1)delete b.fs[kx];else b.fs[kx]=f0-d});if(v<1)delete b.fs[me];else b.fs[me]=v;fwApply();return}
     if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;fwItems(f).forEach(x=>{if(fwG(x)!==fwG(l))return;if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
     const r=t.getBoundingClientRect(),after=ev.clientY>r.bottom||(ev.clientY>=r.top&&ev.clientX>r.left+r.width/2),k=idOf(t);if(!k)return;if(init.has(t))dropRow=init.get(t).t;
-    const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);if(o.join()!==b.fo.join()){b.fo=o;lp=[ev.clientX,ev.clientY];fwApply()}};
+    const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);const rsf=!!(b.fs&&b.fs[me])&&(ev.clientY<own.top-8||ev.clientY>own.bottom+8);if(rsf)delete b.fs[me];if(o.join()!==b.fo.join()||rsf){b.fo=o;lp=[ev.clientX,ev.clientY];fwApply()}};
   const up=()=>{l.style.opacity='';document.body.style.cursor='';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
     try{if(dropRow!==null&&!fwG(l)){const RA=[...init.keys()].filter(x=>x===l||Math.abs(init.get(x).t-dropRow)<8),FIXK=x=>/^(ttl|k_pill)$/.test(fwK(x)),R=RA.filter(x=>!FIXK(x)),fixW=RA.filter(FIXK).reduce((t,x)=>t+init.get(x).w,0),FSx=x=>(b.fs&&b.fs[fwK(x)])||0,gap=10,tot=RA.reduce((t,x)=>t+init.get(x).w+FSx(x)/100*Wc+gap,0)-gap;
-      if(R.length>0&&RA.length>1&&tot>Wc){const av=Wc-gap*(RA.length-1)-fixW-RA.reduce((t,x)=>t+FSx(x)/100*Wc,0),sw=R.reduce((t,x)=>t+(FW_DEF[fwK(x)]||15),0);b.fw=b.fw||{};R.forEach(x=>{const kk=fwK(x),mn=FW_MIN[kk]||70,w=av*(FW_DEF[kk]||15)/sw;b.fw[kk]=Math.max(Math.ceil(mn*100/Wc*10)/10,Math.floor(w/Wc*1000)/10-.3)});fwApply()}}}catch(er){}
+      if(R.length>0&&RA.length>1&&tot>Wc){const av=Wc-gap*(RA.length-1)-fixW-RA.reduce((t,x)=>t+FSx(x)/100*Wc,0),sw=R.reduce((t,x)=>t+(FW_DEF[fwK(x)]||15),0);b.fw=b.fw||{};R.forEach(x=>{const kk=fwK(x),mn=FW_MIN[kk]||70,w=av*(FW_DEF[kk]||15)/sw;b.fw[kk]=Math.max(Math.ceil(mn*zrc*100/Wc*10)/10,Math.floor(w/Wc*1000)/10-.3)});fwApply()}}}catch(er){}
     saveCfg()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 },true);
