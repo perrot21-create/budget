@@ -2268,8 +2268,8 @@ html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=dep]
 html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=rev]:not(.on){border-color:var(--k-rev)!important;box-shadow:inset 0 0 0 1px var(--k-rev)!important}
 html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=xf]:not(.on){border-color:var(--k-xf)!important;box-shadow:inset 0 0 0 1px var(--k-xf)!important}
 /* v376 : contour 2px neutre vert-gris sur Nouvelle operation et Solde cumule */
-html:root:root:root:root[data-theme="light"].bld #chips>.bk-saisie>.panel,html:root:root:root:root[data-theme="light"].bld #chips>.bk-solde>.panel{border:1px solid #9fc9bd!important;border-radius:3px!important}
-@media (prefers-color-scheme:light){html:root:root:root:root:not([data-theme]).bld #chips>.bk-saisie>.panel,html:root:root:root:root:not([data-theme]).bld #chips>.bk-solde>.panel{border:1px solid #9fc9bd!important;border-radius:3px!important}}
+html:root:root:root:root[data-theme="light"].bld #chips>.bk-saisie>.panel,html:root:root:root:root[data-theme="light"].bld #chips>.bk-solde>.panel{border:1px solid #9fc9bd!important;border-radius:12px!important}
+@media (prefers-color-scheme:light){html:root:root:root:root:not([data-theme]).bld #chips>.bk-saisie>.panel,html:root:root:root:root:not([data-theme]).bld #chips>.bk-solde>.panel{border:1px solid #9fc9bd!important;border-radius:12px!important}}
 /* v377 : cadre fin des deux gros blocs, liseré Registre */
 html:root:root:root:root .page.pcp>.panel:has(#chips),html:root:root:root:root .page.pcp>.panel:has(#tw){border:1px solid var(--accent-2)!important}
 html:root:root:root:root .panel:not([data-reg="2"]) .ot tbody tr td:first-child{box-shadow:none!important}
@@ -2279,6 +2279,8 @@ html:root:root:root:root #chips .ac,html:root:root:root:root #chips .ac.on{borde
 html:root:root:root:root #chips .ac.on[data-acc=""]{border-width:1px!important}
 html:root:root:root:root[data-theme="light"].bld #chips>.bk-saisie>.panel{border-left-color:var(--ocol,#9fc9bd)!important}
 @media (prefers-color-scheme:light){html:root:root:root:root:not([data-theme]).bld #chips>.bk-saisie>.panel{border-left-color:var(--ocol,#9fc9bd)!important}}
+/* v379 : arrondi des cartes comptes = autres blocs */
+html:root:root:root:root #chips .ac,html:root:root:root:root #chips .ac.on{border-radius:12px!important}
 </style>
 </head>
 <body>
@@ -2500,7 +2502,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v378'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v379'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
