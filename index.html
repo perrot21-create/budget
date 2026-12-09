@@ -2349,7 +2349,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v351'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v352'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5390,8 +5390,11 @@ var BLD={
   reg(on){const pg=document.querySelector('.page.pcp'),c1=pg&&pg.firstElementChild,rg=pg&&pg.querySelector(':scope>.panel:has(#tw)');if(!rg||!c1)return;const b=BLD.d();
     if(!on){c1.style.removeProperty('flex');rg.style.removeProperty('position');rg.querySelectorAll(':scope>.reg-rz').forEach(x=>x.remove());return}
     rg.style.position='relative';
-    if(b.ch>0)c1.style.setProperty('flex','0 0 '+b.ch+'px','important');else c1.style.removeProperty('flex');
+    if(b.ch>0)c1.style.setProperty('flex','0 0 '+(b.ch+BLD.xtra(c1))+'px','important');else c1.style.removeProperty('flex');
     let h=rg.querySelector(':scope>.reg-rz');if(b.edit){if(!h){h=document.createElement('div');h.className='reg-rz';h.title='Tirer vers le bas pour agrandir la zone des blocs (le registre reste ancré en bas)';rg.appendChild(h)}}else if(h)h.remove()},
+  xtra(c1){if(!document.documentElement.classList.contains('bedit'))return 0;let x=0;const bar=c1.querySelector('.bb-ed'),chs=document.getElementById('chips');
+    if(bar){const cs=getComputedStyle(bar);x+=bar.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0)}
+    if(chs)x+=parseFloat(getComputedStyle(chs).paddingTop)||0;return Math.round(x)},
   free(o,w,h,c,r){const t={c,r,w,h};return !o.some(q=>BLD.hit(t,q))},
   near(o,w,h,tc,tr){tc=Math.max(1,Math.min(193-w,tc));tr=Math.max(1,tr);if(BLD.free(o,w,h,tc,tr))return[tc,tr];
     const mr=o.reduce((m,q)=>Math.max(m,q.r+q.h),1)+h+2;let best=null,bd=1e18;
@@ -5458,7 +5461,7 @@ function bldRender(){
     if(b.edit){w.appendChild(bldTb(bl));const g=document.createElement('div');g.className='bk-rz';g.title='Tirer pour redimensionner';g.setAttribute('aria-label','Redimensionner le bloc');w.appendChild(g)}
     ch.appendChild(w);
   });
-  document.querySelectorAll('.bk-ghost').forEach(x=>x.remove());BLD.reg(true);bldBar(ch);bldWire(ch);try{fwApply()}catch(e){}
+  document.querySelectorAll('.bk-ghost').forEach(x=>x.remove());BLD.reg(true);bldBar(ch);bldWire(ch);try{fwApply()}catch(e){}try{BLD.reg(true)}catch(e){}
 }
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
@@ -5520,7 +5523,7 @@ function bldWire(ch){
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);window.addEventListener('blur',end)};
   if(!BLD._rg){BLD._rg=1;document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.reg-rz');if(!g||e.button>0)return;e.preventDefault();
     const rg=g.parentElement,pg=rg.parentElement,c1=pg.firstElementChild,b=BLD.d(),y0=e.clientY,R=c1.getBoundingClientRect(),z=R.height/c1.offsetHeight||1,h0=c1.offsetHeight,tot=pg.offsetHeight,gap=(rg.getBoundingClientRect().top-R.bottom)/z;
-    const mv=ev=>{const h=Math.max(160,Math.min(Math.floor(tot-gap-230),Math.round(h0+(ev.clientY-y0)/z)));b.ch=h;c1.style.setProperty('flex','0 0 '+h+'px','important')};
+    const xt=BLD.xtra(c1),mv=ev=>{const h=Math.max(160+xt,Math.min(Math.floor(tot-gap-230),Math.round(h0+(ev.clientY-y0)/z)));b.ch=h-xt;c1.style.setProperty('flex','0 0 '+h+'px','important')};
     const up=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',up,true);saveCfg()};
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true)})}
   ch.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.bt-h');if(!h)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();
