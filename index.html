@@ -2156,6 +2156,7 @@ html.bld #of .f-act:not(:has(#fkseg)):not(:has(#osave)):not(:has(#oprev:not(:emp
 @media (max-width:1000px){.pane-w.gen{flex-direction:column;align-items:stretch}.pane-w.gen .card.pane:has(input[name=tcs]){grid-template-columns:1fr}}
 .pane-w.gen>.card.pane{max-width:640px}
 .bbar .bb-ti{padding:5px 8px;font-size:15px;line-height:1;border-radius:8px}
+html.bld #chips>.bk .col-t.col-a{padding:2px 9px;font-size:14px;line-height:1.2;border-radius:7px;top:14px;right:16px}
 </style>
 </head>
 <body>
@@ -2350,7 +2351,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v353'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v354'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5458,7 +5459,7 @@ function bldRender(){
     else if(bl.t==='saisie'&&sp)w.appendChild(sp);
     else if(bl.t==='solde')w.appendChild(pp);
     else if(bl.t==='note')w.appendChild(ntTile());
-    if(w.dataset.col){const q=document.createElement('button');q.type='button';q.className='col-t';q.innerHTML=w.dataset.col==='closed'?'<b>+</b> Ajouter':'▴ Réduire';q.setAttribute('aria-label',w.dataset.col==='closed'?'Ouvrir la saisie':'Réduire la saisie');w.appendChild(q)}
+    if(w.dataset.col){const q=document.createElement('button');q.type='button';q.className='col-t';q.innerHTML=w.dataset.col==='closed'?'<b>+</b> Ajouter':'▴';q.title=w.dataset.col==='closed'?'Ouvrir la saisie':'Réduire la saisie';if(w.dataset.col!=='closed')q.classList.add('col-a');q.setAttribute('aria-label',w.dataset.col==='closed'?'Ouvrir la saisie':'Réduire la saisie');w.appendChild(q)}
     if(b.edit){w.appendChild(bldTb(bl));const g=document.createElement('div');g.className='bk-rz';g.title='Tirer pour redimensionner';g.setAttribute('aria-label','Redimensionner le bloc');w.appendChild(g)}
     ch.appendChild(w);
   });
@@ -5619,7 +5620,7 @@ document.addEventListener('pointerdown',e=>{
   let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();
     const sib=fwItems(f).filter(x=>x!==l&&(!!x.closest('#fbar'))===(!!l.closest('#fbar')));
     const ov=sib.some(x=>{const r=x.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom});
-    if(!ov&&ev.clientY>=own.top-8&&ev.clientY<=own.bottom+8&&Math.abs(ev.clientX-x0)>6){const rw=sib.filter(x=>Math.abs(x.getBoundingClientRect().top-own.top)<8),used=rw.reduce((t,x)=>t+x.getBoundingClientRect().width+(parseFloat(getComputedStyle(x).marginLeft)||0)+10,0)+own.width+10-(parseFloat(getComputedStyle(l).marginLeft)||0)*0,mx=Math.max(0,Math.floor((Wc-used)/Wc*1000)/10+((parseFloat(getComputedStyle(l).marginLeft)||0)/Wc*100)-0.5);let v=Math.round((fs0+(ev.clientX-x0)/Wc*100)*2)/2;v=Math.max(0,Math.min(mx,v));b.fs=b.fs||{};if(v<1)delete b.fs[me];else b.fs[me]=v;fwApply();return}
+    if(!ov&&ev.clientY>=own.top-8&&ev.clientY<=own.bottom+8&&Math.abs(ev.clientX-x0)>6){const FS=x=>(b.fs&&b.fs[fwK(x)])||0,ord=x=>+x.style.order||0,rw=sib.filter(x=>Math.abs(x.getBoundingClientRect().top-own.top)<8),used=rw.reduce((t,x)=>t+x.getBoundingClientRect().width+FS(x)/100*Wc+10,0)+own.width+10,mx=Math.max(0,Math.floor((Wc-used)/Wc*1000)/10-0.5),aft=rw.filter(x=>ord(x)>ord(l)).sort((a,c)=>ord(a)-ord(c)),red=aft.reduce((t,x)=>t+FS(x),0);let v=Math.round((fs0+(ev.clientX-x0)/Wc*100)*2)/2;v=Math.max(0,Math.min(mx+red,v));b.fs=b.fs||{};let need=v-mx;if(need>0)aft.forEach(x=>{const kx=fwK(x),f0=FS(x);if(need<=0||!f0)return;const d=Math.min(f0,need);need-=d;if(f0-d<1)delete b.fs[kx];else b.fs[kx]=f0-d});if(v<1)delete b.fs[me];else b.fs[me]=v;fwApply();return}
     if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;fwItems(f).forEach(x=>{if((!!x.closest('#fbar'))!==(!!l.closest('#fbar')))return;if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
     const r=t.getBoundingClientRect(),after=ev.clientY>r.bottom||(ev.clientY>=r.top&&ev.clientX>r.left+r.width/2),k=idOf(t);if(!k)return;
     const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);if(o.join()!==b.fo.join()){b.fo=o;lp=[ev.clientX,ev.clientY];fwApply()}};
