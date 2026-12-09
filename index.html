@@ -2527,7 +2527,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v383'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v384'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5795,7 +5795,7 @@ function fwApply(){
   try{BLD.kxApply()}catch(e){}
   try{fitForm()}catch(e){}try{BLD.colAlign()}catch(e){}
   try{segJoin()}catch(e){}
-  try{fitBig()}catch(e){}
+  try{fitBig();fbWatch();fitBigSoon();setTimeout(fitBigSoon,600);setTimeout(fitBigSoon,1800)}catch(e){}
 }
 function fwBtn(e){if(!document.documentElement.classList.contains('bedit')||!BLD.on())return null;const B=e.target.closest&&e.target.closest('#fbar #fkseg>button,#fbar>#osave,#of>.f-act>#osave,#of>#opt,#of>label.f');return B&&!e.target.closest('.fw-h')?B:null}
 document.addEventListener('pointerdown',e=>{
@@ -5922,7 +5922,11 @@ function fitBig(){if(!BLD.on())return;const b=BLD.d(),of=document.getElementById
   const low=Math.max(...K.map(x=>I(x).bottom)),d=(low+g-R.bottom)/z;
   if(Math.abs(d)<1.5)return;
   b.ch=Math.max(60,Math.round(c1.offsetHeight+d-BLD.xtra(c1)));saveCfg();BLD.reg(true)}
+let FBT=0,FBO=null;
+function fitBigSoon(){clearTimeout(FBT);FBT=setTimeout(()=>{try{fitBig()}catch(e){}},120)}
+function fbWatch(){const chs=document.getElementById('chips');if(!chs||typeof ResizeObserver!=='function')return;if(!FBO)FBO=new ResizeObserver(()=>fitBigSoon());try{FBO.observe(chs);chs.querySelectorAll(':scope>.bk').forEach(k=>{FBO.observe(k);k.firstElementChild&&FBO.observe(k.firstElementChild)})}catch(e){}}
 window.addEventListener('resize',()=>{requestAnimationFrame(()=>{try{fitBig()}catch(e){}})});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBigSoon);
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.reg-rz')){const b=BLD.d();delete b.chA;saveCfg();try{fitBig()}catch(x){}}});
 </script>
 </body>
