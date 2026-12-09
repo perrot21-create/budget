@@ -2308,6 +2308,20 @@ html:root:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data
 html:root:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]):hover{background:var(--k-xf)!important;border-color:var(--k-xf)!important}
 /* v390 : pas de barre de défilement dans le gros bloc (évite les sauts de largeur) */
 html:root:root:root:root.bld .page.pcp>.panel:has(#chips){overflow:hidden!important}
+
+/* v393 : libellé et valeur sur la même ligne, cellules moins hautes */
+html:root:root:root:root #of label.f{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding-top:0!important;padding-bottom:0!important;min-height:36px!important;height:auto!important;white-space:nowrap}
+html:root:root:root:root #of label.f>input,html:root:root:root:root #of label.f>select{flex:1 1 0!important;min-width:0!important;width:auto!important;margin-left:0!important;height:22px!important;text-overflow:ellipsis}
+html:root:root:root:root #of label.f>span{white-space:nowrap}
+html:root:root:root:root #of label.f:has(#oamt)>input{text-align:right}
+html:root:root:root:root #of label.f.f-d{min-width:165px!important}
+html:root:root:root:root #of label.f:has(#opay){min-width:215px!important}
+html:root:root:root:root #of label.f:has(#oamt){min-width:165px!important}
+html:root:root:root:root #of label.f:has(#osub){min-width:200px!important}
+html:root:root:root:root #of label.f:has(#ocat){min-width:190px!important}
+html:root:root:root:root #of label.f:has(#oacc),html:root:root:root:root #of label.f:has(#otier){min-width:170px!important}
+html:root:root:root:root #of .f-act{min-height:36px}
+html:root:root:root:root #of .f-act .btn{min-height:36px!important}
 </style>
 </head>
 <body>
@@ -2529,7 +2543,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v392'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v393'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
