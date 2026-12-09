@@ -2209,7 +2209,7 @@ html.bedit #fbar>.kx-h{display:inline-flex;align-items:center;justify-content:ce
 #of>#fttl>#ftitle{margin:0}
 #of>#fbrk{flex:1 0 100%;height:0;margin:-10px 0 0;padding:0;border:0;pointer-events:none}
 :root:root:root:root.bld #fbar{flex:0 0 auto!important;margin:0!important;max-width:100%}
-html.bld #chips>.bk[data-col] #of{padding-right:60px}
+html.bld #chips>.bk[data-colo] #of{padding-right:60px}
 html.bld #chips>.bk[data-col=closed]>.panel #fbody>*:not(#of){display:none!important}
 html.bld #chips>.bk[data-col=closed]>.panel #of>*:not(#fttl){display:none!important}
 html.bld #chips>.bk[data-col=closed]>.panel #of{padding-bottom:0}
@@ -2450,7 +2450,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v364'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v365'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5559,6 +5559,7 @@ function bldRender(){
   ch.innerHTML='';
   b.blocks.slice().sort((x,y)=>x.r-y.r||x.c-y.c).forEach(bl=>{
     const w=document.createElement('div');w.className='bk bk-'+bl.t;w.dataset.b=bl.id;w.dataset.hide=BLD.hid(bl);w.style.gridColumn=bl.c+' / span '+bl.w;w.style.gridRow=bl.r+' / span '+bl.h;
+    if(bl.t==='saisie'&&(bl.o||{}).col===1)w.dataset.colo='1';
     if(bl.t==='saisie'&&(bl.o||{}).col===1&&!b.edit){w.dataset.col=BLD.colO?'open':'closed';if(!BLD.colO)w.style.gridRow=bl.r+' / span '+Math.min(bl.h,17)}
     if(bl.t==='acc'){const c=src[bl.a];if(c)w.appendChild(c.cloneNode(true));else{const e=document.createElement('div');e.className='bk-empty';e.textContent='Compte introuvable';w.appendChild(e)}}
     else if(bl.t==='saisie'&&sp)w.appendChild(sp);
