@@ -2286,6 +2286,19 @@ html:root:root:root:root:root[data-theme="light"] .panel:has(#of):not(:has(#chip
 @media (prefers-color-scheme:light){html:root:root:root:root:root:not([data-theme]) .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root:not([data-theme]) .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}}
 html:root:root:root:root:root[data-theme="dark"] .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root[data-theme="dark"] .panel:has(#p5):not(:has(#chips)){border:1px solid color-mix(in srgb,var(--accent-2) 50%,var(--panel))!important;border-radius:12px!important}
 html:root:root:root:root:root .panel:has(#of):not(:has(#chips)){border-left-color:var(--ocol,currentColor)!important;box-shadow:none!important}
+/* v381 */
+html:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-dep) 88%,var(--panel))!important;color:#fff!important;border:2px solid var(--k-dep)!important}
+html:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]):hover{background:var(--k-dep)!important}
+html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=dep]:not(.on){border-color:var(--fld-b,var(--line))!important;box-shadow:none!important}
+html:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-rev) 88%,var(--panel))!important;color:#fff!important;border:2px solid var(--k-rev)!important}
+html:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]):hover{background:var(--k-rev)!important}
+html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=rev]:not(.on){border-color:var(--fld-b,var(--line))!important;box-shadow:none!important}
+html:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-xf) 88%,var(--panel))!important;color:#fff!important;border:2px solid var(--k-xf)!important}
+html:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]):hover{background:var(--k-xf)!important}
+html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=xf]:not(.on){border-color:var(--fld-b,var(--line))!important;box-shadow:none!important}
+html:root:root:root:root:root:root #of #fkseg>button.sj{border-top-left-radius:0!important;border-bottom-left-radius:0!important}
+html:root:root:root:root:root:root #of #fkseg>button.sn{border-top-right-radius:0!important;border-bottom-right-radius:0!important}
+html:root:root:root:root:root:root #of #fkseg>button.on{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -2507,7 +2520,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v380'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v381'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5759,13 +5772,13 @@ function fwApply(){
   const fb=document.getElementById('fbar');if(fb)fb.style.removeProperty('--fw-w');{const bk=document.getElementById('fbrk');if(bk)bk.style.setProperty('order',String(fo.indexOf('brk')<0?20:fo.indexOf('brk')),'important')}
   fwItems(f).forEach((l,idx)=>{
     const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');if(!k)return;
-    ['flex','min-width','width','justify-self','order','margin-left'].forEach(n=>l.style.removeProperty(n));const fso=((BLD.d().fs||{})[k])||0,FSM=()=>{if(fso>0)S('margin-left','calc(var(--fw-w,800px) * '+(fso/100)+')')};if(ed&&/^k_|^osave$/.test(k))l.title='Glisser pour déplacer (gauche/droite) · bord droit : largeur';
+    ['flex','min-width','width','justify-self','order','margin-left','max-width'].forEach(n=>l.style.removeProperty(n));const fso=((BLD.d().fs||{})[k])||0,FSM=()=>{if(fso>0)S('margin-left','calc(var(--fw-w,800px) * '+(fso/100)+')')};if(ed&&/^k_|^osave$/.test(k))l.title='Glisser pour déplacer (gauche/droite) · bord droit : largeur';
     if(k==='k_pill'||k==='ttl'){S('flex','0 0 auto');S('min-width','0px');S('align-self','center');const i=fo.indexOf(k);S('order',String(i<0?(k==='ttl'?-3:-2):i));FSM();return}
     if(fwG(l)){const p=fwP(l),i=fo.indexOf(k);if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||90)+'px')}else{S('flex','0 0 auto');S('min-width','0px')}S('order',String(i<0?500+idx:i));FSM();return}
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
       else if(/^k_/.test(k)){S('flex','0 0 auto');S('min-width','0px')}
-      else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
+      else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}
       S('order',String(i<0?(/^k_/.test(k)?10+idx:500+idx):i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_/.test(k)||(k==='osave'&&fwG(l)))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
@@ -5774,6 +5787,7 @@ function fwApply(){
   if(!f._fwmo&&typeof MutationObserver==='function'){f._fwmo=1;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(document.documentElement.classList.contains('bedit')&&fwItems(f).some(x=>!x.querySelector(':scope>.fw-m')))try{fwApply()}catch(e){}})}).observe(f,{childList:true,subtree:true})}
   try{BLD.kxApply()}catch(e){}
   try{fitForm()}catch(e){}try{BLD.colAlign()}catch(e){}
+  try{segJoin()}catch(e){}
 }
 function fwBtn(e){if(!document.documentElement.classList.contains('bedit')||!BLD.on())return null;const B=e.target.closest&&e.target.closest('#fbar #fkseg>button,#fbar>#osave,#of>.f-act>#osave,#of>#opt,#of>label.f');return B&&!e.target.closest('.fw-h')?B:null}
 document.addEventListener('pointerdown',e=>{
@@ -5877,6 +5891,16 @@ try{if(cur&&cur!=='dashboard')go(cur)}catch(e){console.error(e)}
 function accStripe(){try{const sel=document.getElementById('oacc'),p=sel&&sel.closest('.panel');if(!p||!sel)return;const a=accOf(sel.value);if(a)p.style.setProperty('--ocol',accCol(a));else p.style.removeProperty('--ocol')}catch(e){}}
 (function(){const u=updPrev;updPrev=function(){const r=u.apply(this,arguments);accStripe();return r};const g=fillForm;fillForm=function(){const r=g.apply(this,arguments);accStripe();return r};
 const d=()=>setTimeout(accStripe,0);document.addEventListener('change',d,true);document.addEventListener('click',d,true);new MutationObserver(d).observe(document.getElementById('chips')||document.body,{childList:true});d()})();
+
+/* v381 : onglets Dépense/Revenu/Virement soudés quand ils sont côte à côte (restent indépendants et déplaçables) */
+function segJoin(){const f=document.getElementById('of');if(!f||!BLD.on())return;
+  const T=[...document.querySelectorAll('#fbar #fkseg>button')];
+  T.forEach(b=>{b.classList.remove('sj','sn');if(b._sjm){b.style.removeProperty('margin-left');b._sjm=0}});
+  const zr=f.getBoundingClientRect().width/(f.offsetWidth||1),gp=parseFloat(getComputedStyle(f).columnGap)||10;
+  const o=b=>parseFloat(b.style.order)||0,L=T.slice().sort((a,b)=>o(a)-o(b));
+  for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),d=rb.left-ra.right;
+    if(Math.abs(ra.top-rb.top)<4&&d>=0&&d<=gp*zr*1.6&&!(o(b)-o(a)>1&&L.some(x=>x!==a&&x!==b&&o(x)>o(a)&&o(x)<o(b)))){a.classList.add('sn');b.classList.add('sj');b.style.setProperty('margin-left',(-(gp+1))+'px','important');b._sjm=1}}}
+window.addEventListener('resize',()=>{requestAnimationFrame(()=>{try{segJoin()}catch(e){}})});
 </script>
 </body>
 </html>
