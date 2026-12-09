@@ -2024,13 +2024,13 @@ html.bld.bedit #chips>.bk.bk-drag{opacity:.35}
 :root:root:root.bld .view.fit>.page.pcp>.panel:has(#tw){align-self:stretch!important;width:auto!important;flex:1 1 0!important;min-height:230px!important;max-height:none!important;height:auto!important;overflow:visible!important;margin-bottom:0!important}
 :root:root:root.bld .view.fit>.page.pcp>.panel:has(#tw)>#tw{flex:1 1 0!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:auto!important}
 :root:root:root.bld .view.fit>.page.pcp>[id$="grip"]{display:none!important}
-html.bld #chips>.bk{padding:10px 6px;box-sizing:border-box}
+html.bld #chips>.bk{padding:10px;box-sizing:border-box}
 html.bld.bedit #chips>.bk{outline:0!important;box-shadow:none!important}
-html.bld.bedit #chips>.bk::after{content:'';position:absolute;inset:10px 6px;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;pointer-events:none;z-index:19}
+html.bld.bedit #chips>.bk::after{content:'';position:absolute;inset:10px;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:12px;pointer-events:none;z-index:19}
 html.bld.bedit #chips>.bk.bk-over.bk-ovl::after,html.bld.bedit #chips>.bk.bk-over.bk-ovr::after{border-color:var(--accent)}
 :root:root html.bld #chips>.bk>.btb{top:-12px;right:8px}
 :root:root html.bld #chips>.bk>.bk-rz{right:2px;bottom:6px}
-html.bld #chips>.bk-ph{margin:10px 6px}
+html.bld #chips>.bk-ph{margin:10px}
 .btb .bt-h:focus-visible{outline:2px solid var(--accent)}
 :root:root:root.bld .view.fit>.page.pcp>.panel:has(#of):not(:has(#chips)),:root:root:root.bld .view.fit>.page.pcp>#p5panel{display:none!important}
 :root:root:root:root #chips>.bk[data-hide~=det] .fg>.fi:nth-child(-n+2){display:none!important}
@@ -2333,6 +2333,14 @@ html:root:root:root:root #of label.f>input#onote{text-align:left!important}
 html:root:root:root:root[data-theme="light"] #p5 .pc{background:#fff!important;border:1px solid #cfe5de;border-radius:10px;padding:8px 10px;margin:4px 0 4px 10px}
 @media (prefers-color-scheme:light){html:root:root:root:root:not([data-theme]) #p5 .pc{background:#fff!important;border:1px solid #cfe5de;border-radius:10px;padding:8px 10px;margin:4px 0 4px 10px}}
 html:root:root:root:root #p5 .kp>div:not(.big):not(:last-child) b{color:var(--text)!important}
+
+/* v396 : repères d'alignement pendant le déplacement / redimensionnement ; écart constant 20px entre blocs */
+.bk-guide{pointer-events:none;z-index:7;background:var(--accent);opacity:.75;border-radius:1px}
+html.bld #chips>.bk-guide.gl{width:2px;justify-self:start;margin-left:9px}
+html.bld #chips>.bk-guide.gr{width:2px;justify-self:end;margin-right:9px}
+html.bld #chips>.bk-guide.gt{height:2px;align-self:start;margin-top:9px}
+html.bld #chips>.bk-guide.gb{height:2px;align-self:end;margin-bottom:9px}
+html.bld.btight #chips>.bk-guide.gl{margin-left:-1px}html.bld.btight #chips>.bk-guide.gr{margin-right:-1px}html.bld.btight #chips>.bk-guide.gt{margin-top:-1px}html.bld.btight #chips>.bk-guide.gb{margin-bottom:-1px}
 </style>
 </head>
 <body>
@@ -2554,7 +2562,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v395'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v396'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5726,8 +5734,12 @@ function bldWire(ch){
       const oth=b.blocks.filter(x=>x.id!==id);
       if(kind==='mv'){gh.style.left=(ev.clientX+14)+'px';gh.style.top=(ev.clientY+14)+'px';let qc=Math.round((ev.clientX-offX-G.ox)/G.cx)+1,qr=Math.round((ev.clientY-offY-G.oy)/G.cy)+1;if(!ev.altKey){let bd=5,bs=0;oth.forEach(x=>{[[x.c,0],[x.c+x.w,0],[x.c+x.w-bl.w,0],[x.c-bl.w,0]].forEach(([e])=>{const dd=Math.abs(qc-e);if(dd<bd){bd=dd;bs=e}});});if(bd<5&&bs>=1)qc=bs;let br=5,rs=0;oth.forEach(x=>{[x.r,x.r+x.h,x.r+x.h-bl.h,x.r-bl.h].forEach(e=>{const dd=Math.abs(qr-e);if(dd<br){br=dd;rs=e}})});if(br<5&&rs>=1)qr=rs}const p=BLD.near(oth,bl.w,bl.h,qc,qr);tc=p[0];tr=p[1]}
       else{tw=Math.max(mw,Math.min(193-bl.c,w0+Math.round((ev.clientX-x0)/G.cx)));if(!ev.altKey){let bd=5,bs=0;oth.forEach(x=>{[x.c+x.w-bl.c,x.c-bl.c].forEach(e=>{const dd=Math.abs(tw-e);if(dd<bd&&e>=mw){bd=dd;bs=e}})});if(bd<5)tw=Math.min(193-bl.c,bs)}th=Math.max(mnh,Math.min(900,h0+Math.round((ev.clientY-y0)/G.cy)));const q=BLD.clip(oth,bl.c,bl.r,tw,th,mw,mnh);tw=q[0];th=q[1]}
-      place()};
-    const end=ev=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);window.removeEventListener('blur',end);
+      place();guides()};
+    const guides=()=>{const c=C();if(!c)return;c.querySelectorAll(':scope>.bk-guide').forEach(x=>x.remove());const L=tc,R=tc+tw,T=tr,B=tr+th,add=(cls,gc,gr)=>{const g=document.createElement('div');g.className='bk-guide '+cls;g.style.gridColumn=gc;g.style.gridRow=gr;c.appendChild(g)};
+      b.blocks.forEach(x=>{if(x.id===id||!(x.c>0&&x.r>0))return;const xl=x.c,xr=x.c+x.w,xt=x.r,xb=x.r+x.h,r0=Math.min(T,xt),r1=Math.max(B,xb),c0=Math.min(L,xl),c1=Math.max(R,xr);
+        if(L===xl)add('gl',L+' / span 1',r0+' / '+r1);if(R===xr)add('gr',(R-1)+' / span 1',r0+' / '+r1);
+        if(T===xt)add('gt',c0+' / '+c1,T+' / span 1');if(B===xb)add('gb',c0+' / '+c1,(B-1)+' / span 1')})};
+    const end=ev=>{document.querySelectorAll('#chips>.bk-guide').forEach(x=>x.remove());window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);window.removeEventListener('blur',end);
       document.body.style.cursor='';document.querySelectorAll('.bk-ghost,.bk-ph').forEach(x=>x.remove());const k=K();k&&k.classList.remove('bk-drag');
       if(!moved||(ev&&ev.type==='pointercancel'))return;
       if(kind==='mv'){bl.c=tc;bl.r=tr}else{bl.w=tw;bl.h=th}
