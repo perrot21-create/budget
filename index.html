@@ -2242,6 +2242,11 @@ html.bld #chips>.bk-saisie>.panel{padding-bottom:8px!important}
 html[data-theme="light"].bld #chips>.bk-saisie>.panel,html[data-theme="light"].bld #chips>.bk-solde>.panel{background:#fff!important}
 html[data-theme="light"].bld .page.pcp>.panel:has(#chips){background:var(--row-tn2,#f1faf8)!important}
 @media (prefers-color-scheme:light){html:not([data-theme]).bld #chips>.bk-saisie>.panel,html:not([data-theme]).bld #chips>.bk-solde>.panel{background:#fff!important}html:not([data-theme]).bld .page.pcp>.panel:has(#chips){background:var(--row-tn2,#f1faf8)!important}}
+/* v370 */
+html[data-theme="light"].bld #chips>.bk-saisie>.panel,html[data-theme="light"].bld #chips>.bk-solde>.panel{background:var(--row-tn2,#f1faf8)!important}
+html[data-theme="light"].bld .page.pcp>.panel:has(#chips){background:#fff!important}
+@media (prefers-color-scheme:light){html:not([data-theme]).bld #chips>.bk-saisie>.panel,html:not([data-theme]).bld #chips>.bk-solde>.panel{background:var(--row-tn2,#f1faf8)!important}html:not([data-theme]).bld .page.pcp>.panel:has(#chips){background:#fff!important}}
+html:root:root:root:root.bld #chips>.bk-saisie>.panel{box-shadow:inset 5px 0 0 var(--ocol,transparent),0 0 0 1px rgba(208,85,63,.12)!important}
 </style>
 </head>
 <body>
@@ -2463,7 +2468,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v369'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v370'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5828,6 +5833,11 @@ try{applyPgw()}catch(e){}
 try{if(!cfg.bld363){cfg.bld363=1;const b=cfg.build;if(b){const fx=o=>{if(!o)return;if(o.fo&&o.fo.length)o.fo=fwNorm(o.fo.slice());['fw','fs'].forEach(q=>{if(o[q]){['k_dep','k_rev','k_xf','k_pill','ttl'].forEach(k=>delete o[q][k])}});delete o.kx};fx(b);(b.L||[]).forEach(l=>fx(l.d))}saveCfg()}}catch(e){console.error(e)}
 /* Au démarrage la vue est dessinée avant que tout le script soit chargé : on la redessine une fois prêt */
 try{if(cur&&cur!=='dashboard')go(cur)}catch(e){console.error(e)}
+
+/* v370 : liseré = couleur du compte de saisie */
+function accStripe(){try{const p=document.querySelector('#chips>.bk-saisie>.panel'),sel=document.getElementById('oacc');if(!p||!sel)return;const a=accOf(sel.value);if(a)p.style.setProperty('--ocol',accCol(a));else p.style.removeProperty('--ocol')}catch(e){}}
+(function(){const u=updPrev;updPrev=function(){const r=u.apply(this,arguments);accStripe();return r};const g=fillForm;fillForm=function(){const r=g.apply(this,arguments);accStripe();return r};
+const d=()=>setTimeout(accStripe,0);document.addEventListener('change',d,true);document.addEventListener('click',d,true);new MutationObserver(d).observe(document.getElementById('chips')||document.body,{childList:true});d()})();
 </script>
 </body>
 </html>
