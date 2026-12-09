@@ -2527,7 +2527,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v382'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v383'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5708,7 +5708,7 @@ function bldWire(ch){
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);window.addEventListener('blur',end)};
   if(!BLD._rg){BLD._rg=1;document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.reg-rz');if(!g||e.button>0)return;e.preventDefault();
     const rg=g.parentElement,pg=rg.parentElement,c1=pg.firstElementChild,b=BLD.d(),y0=e.clientY,R=c1.getBoundingClientRect(),z=R.height/c1.offsetHeight||1,h0=c1.offsetHeight,tot=pg.offsetHeight,gap=(rg.getBoundingClientRect().top-R.bottom)/z;
-    const xt=BLD.xtra(c1),mv=ev=>{const h=Math.max(160+xt,Math.min(Math.floor(tot-gap-230),Math.round(h0+(ev.clientY-y0)/z)));b.ch=h-xt;c1.style.setProperty('flex','0 0 '+h+'px','important')};
+    const xt=BLD.xtra(c1),mv=ev=>{const h=Math.max(160+xt,Math.min(Math.floor(tot-gap-230),Math.round(h0+(ev.clientY-y0)/z)));b.ch=h-xt;b.chA=0;c1.style.setProperty('flex','0 0 '+h+'px','important')};
     const up=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',up,true);saveCfg()};
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true)})}
   ch.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.bt-h');if(!h)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();
@@ -5795,6 +5795,7 @@ function fwApply(){
   try{BLD.kxApply()}catch(e){}
   try{fitForm()}catch(e){}try{BLD.colAlign()}catch(e){}
   try{segJoin()}catch(e){}
+  try{fitBig()}catch(e){}
 }
 function fwBtn(e){if(!document.documentElement.classList.contains('bedit')||!BLD.on())return null;const B=e.target.closest&&e.target.closest('#fbar #fkseg>button,#fbar>#osave,#of>.f-act>#osave,#of>#opt,#of>label.f');return B&&!e.target.closest('.fw-h')?B:null}
 document.addEventListener('pointerdown',e=>{
@@ -5829,7 +5830,7 @@ document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.clos
 
 /* ===== v338 · plusieurs dispositions enregistrées (cfg.build.L / cfg.build.cur) ===== */
 Object.assign(BLD,{
-  LK:['blocks','n','g','tight','ch','fw','fo','fs','kx'],
+  LK:['blocks','n','g','tight','ch','chA','fw','fo','fs','kx'],
   lay(){const b=BLD.d();if(!Array.isArray(b.L)||!b.L.length){b.L=[{id:'l1',name:'Principale',d:null}];b.cur='l1'}if(!b.L.some(x=>x.id===b.cur))b.cur=b.L[0].id;return b},
   cut(){const b=BLD.lay(),o={};BLD.LK.forEach(k=>{if(b[k]!==undefined)o[k]=JSON.parse(JSON.stringify(b[k]))});return o},
   stash(){const b=BLD.lay(),c=b.L.find(x=>x.id===b.cur);if(c)c.d=BLD.cut()},
@@ -5908,6 +5909,21 @@ function segJoin(){const f=document.getElementById('of');if(!f||!BLD.on())return
   for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),d=rb.left-ra.right;
     if(Math.abs(ra.top-rb.top)<4&&d>=0&&d<=gp*zr*1.6&&!(o(b)-o(a)>1&&L.some(x=>x!==a&&x!==b&&o(x)>o(a)&&o(x)<o(b)))){a.classList.add('sn');b.classList.add('sj');b.style.setProperty('margin-left',(-(gp+1))+'px','important');b._sjm=1}}}
 window.addEventListener('resize',()=>{requestAnimationFrame(()=>{try{segJoin()}catch(e){}})});
+
+/* v383 : espacements verticaux réguliers (bas de saisie = écart entre lignes ; bas du gros bloc = écart entre blocs) */
+function fitBig(){if(!BLD.on())return;const b=BLD.d(),of=document.getElementById('of'),chs=document.getElementById('chips'),pg=document.querySelector('.page.pcp'),c1=pg&&pg.firstElementChild;if(!of||!chs||!c1)return;
+  const sa=chs.querySelector(':scope>.bk-saisie'),pan=sa&&sa.firstElementChild;
+  if(pan){const rg=parseFloat(getComputedStyle(of).rowGap)||10,bw=parseFloat(getComputedStyle(pan).borderBottomWidth)||0;pan.style.setProperty('padding-bottom',Math.max(0,rg-bw).toFixed(2)+'px','important')}
+  if(b.chA===0)return;
+  const K=[...chs.querySelectorAll(':scope>.bk')].filter(x=>x.firstElementChild);if(!K.length)return;
+  const R=c1.getBoundingClientRect(),z=R.height/(c1.offsetHeight||1)||1,I=x=>x.firstElementChild.getBoundingClientRect();
+  let g=20*z;if(sa){const st=I(sa).top,up=K.filter(x=>x!==sa&&I(x).bottom<=st+1);if(up.length)g=st-Math.max(...up.map(x=>I(x).bottom))}
+  g=Math.max(8*z,Math.min(40*z,g));
+  const low=Math.max(...K.map(x=>I(x).bottom)),d=(low+g-R.bottom)/z;
+  if(Math.abs(d)<1.5)return;
+  b.ch=Math.max(60,Math.round(c1.offsetHeight+d-BLD.xtra(c1)));saveCfg();BLD.reg(true)}
+window.addEventListener('resize',()=>{requestAnimationFrame(()=>{try{fitBig()}catch(e){}})});
+document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.reg-rz')){const b=BLD.d();delete b.chA;saveCfg();try{fitBig()}catch(x){}}});
 </script>
 </body>
 </html>
