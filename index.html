@@ -2281,6 +2281,11 @@ html:root:root:root:root[data-theme="light"].bld #chips>.bk-saisie>.panel{border
 @media (prefers-color-scheme:light){html:root:root:root:root:not([data-theme]).bld #chips>.bk-saisie>.panel{border-left-color:var(--ocol,#9fc9bd)!important}}
 /* v379 : arrondi des cartes comptes = autres blocs */
 html:root:root:root:root #chips .ac,html:root:root:root:root #chips .ac.on{border-radius:12px!important}
+/* v380 : memes reglages quel que soit le mode (classique/construction) et le theme */
+html:root:root:root:root:root[data-theme="light"] .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root[data-theme="light"] .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}
+@media (prefers-color-scheme:light){html:root:root:root:root:root:not([data-theme]) .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root:not([data-theme]) .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}}
+html:root:root:root:root:root[data-theme="dark"] .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root[data-theme="dark"] .panel:has(#p5):not(:has(#chips)){border:1px solid color-mix(in srgb,var(--accent-2) 50%,var(--panel))!important;border-radius:12px!important}
+html:root:root:root:root:root .panel:has(#of):not(:has(#chips)){border-left-color:var(--ocol,currentColor)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -2502,7 +2507,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v379'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v380'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5869,7 +5874,7 @@ try{if(!cfg.bld363){cfg.bld363=1;const b=cfg.build;if(b){const fx=o=>{if(!o)retu
 try{if(cur&&cur!=='dashboard')go(cur)}catch(e){console.error(e)}
 
 /* v370 : liseré = couleur du compte de saisie */
-function accStripe(){try{const p=document.querySelector('#chips>.bk-saisie>.panel'),sel=document.getElementById('oacc');if(!p||!sel)return;const a=accOf(sel.value);if(a)p.style.setProperty('--ocol',accCol(a));else p.style.removeProperty('--ocol')}catch(e){}}
+function accStripe(){try{const sel=document.getElementById('oacc'),p=sel&&sel.closest('.panel');if(!p||!sel)return;const a=accOf(sel.value);if(a)p.style.setProperty('--ocol',accCol(a));else p.style.removeProperty('--ocol')}catch(e){}}
 (function(){const u=updPrev;updPrev=function(){const r=u.apply(this,arguments);accStripe();return r};const g=fillForm;fillForm=function(){const r=g.apply(this,arguments);accStripe();return r};
 const d=()=>setTimeout(accStripe,0);document.addEventListener('change',d,true);document.addEventListener('click',d,true);new MutationObserver(d).observe(document.getElementById('chips')||document.body,{childList:true});d()})();
 </script>
