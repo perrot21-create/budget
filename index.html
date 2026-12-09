@@ -2576,7 +2576,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v401'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v402'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3294,6 +3294,7 @@ function setKind(k,touch){
   if(x&&(accOf($('#oacc').value)||{}).bourse){const o=[...$('#oacc').options].find(o=>!o.disabled);if(o)$('#oacc').value=o.value}
   if(x&&$('#oto').value===$('#oacc').value){const o=[...$('#oto').options].find(o=>o.value!==$('#oacc').value);if(o)$('#oto').value=o.value}
   fillCats();
+  try{fwApply()}catch(e){}
 }
 /* Mémoire du tiers : reprend catégorie, paiement et sens de sa dernière opération */
 function memTier(id){
@@ -5719,7 +5720,7 @@ function bldBar(ch){
     if(k==='pop'){BLD.popO=!BLD.popO;const m=bar.querySelector('.bb-pop');m.hidden=!BLD.popO;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='edit'){BLD.popO=false;b.edit=!b.edit;BLD.save();return}
     if(k==='tight'){b.tight=!b.tight;BLD.save();return}
-    if(k==='reset'){b.fw={};b.fo=[];b.fs={};b.ch=0;b.tight=false;b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
+    if(k==='reset'){b.fw={};b.fo=[];b.fs={};b.vk={};b.ch=0;b.tight=false;b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
     if(k==='adopt'){BLD.popO=false;const ok=await confirmD('Adopter cette disposition','Cette disposition deviendra l’affichage permanent de l’onglet Comptes. Vous pourrez toujours la modifier, en créer d’autres, ou revenir à l’affichage normal via « — Affichage normal — » dans le sélecteur. Vos données ne sont pas modifiées.','Adopter');if(!ok)return;BLD.stash();b.adopted=true;b.on=true;b.edit=false;BLD.save();toast('Disposition adoptée.');return}
     if(k==='quit'){BLD.popO=false;b.on=false;b.edit=false;saveCfg();drawChips();try{drawOps()}catch(e){}toast('Mode construction désactivé. Votre disposition est conservée.')}
   };
@@ -5828,8 +5829,13 @@ function fwSpan(e){const p=fwP(e);return p?Math.max(1,Math.ceil(p*24/100)):0}
 function fwCust(){const b=BLD.d();return BLD.on()&&(true||(b.fo||[]).length>0||Object.keys(b.fw||{}).some(k=>b.fw[k]>0)||Object.keys(b.fs||{}).some(k=>b.fs[k]>0))}
 const FW_MIN={odate:150,oacc:178,oto:150,otier:130,ocat:130,osub:130,oamt:110,opay:130,ochq:90,onote:120,opt:70,k_dep:100,k_rev:100,k_xf:200,osave:110};
 const FW_DEF={k_dep:13,k_rev:13,k_xf:17,osave:18,opt:12,odate:18,oacc:18,oto:18,otier:18,ocat:18,osub:18,oamt:18,opay:18,ochq:12,onote:24};
+/* v402 : réglages du formulaire indépendants — Dépense et Revenu partagent les mêmes, Virement a les siens */
+function fwSync(){const b=BLD.d(),g=(typeof FK!=='undefined'&&FK==='xf')?'xf':'dr';if(b._g===g)return;b.vk=b.vk||{};const cur=b._g||'dr';
+  b.vk[cur]={fw:b.fw||{},fo:b.fo||[],fs:b.fs||{}};
+  const nx=b.vk[g]||JSON.parse(JSON.stringify({fw:b.fw||{},fo:b.fo||[],fs:b.fs||{}}));
+  b.fw=nx.fw;b.fo=nx.fo;b.fs=nx.fs;b._g=g;delete b.vk[g];saveCfg()}
 function fwApply(){
-  const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',fwCW(f)+'px');
+  const f=document.getElementById('of');if(!f||!BLD.on())return;try{fwSync()}catch(e){}f.style.setProperty('--fw-w',fwCW(f)+'px');
   const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=fwNorm((BLD.d().fo||[]).slice());
   f.classList.toggle('fcust',cu);try{BLD.bar2()}catch(e){}
   const fb=document.getElementById('fbar');if(fb)fb.style.removeProperty('--fw-w');{const bk=document.getElementById('fbrk');if(bk)bk.style.setProperty('order',String(fo.indexOf('brk')<0?20:fo.indexOf('brk')),'important')}
@@ -5886,7 +5892,7 @@ document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.clos
 
 /* ===== v338 · plusieurs dispositions enregistrées (cfg.build.L / cfg.build.cur) ===== */
 Object.assign(BLD,{
-  LK:['blocks','n','g','tight','ch','chA','fw','fo','fs','kx'],
+  LK:['blocks','n','g','tight','ch','chA','fw','fo','fs','kx','vk','_g'],
   lay(){const b=BLD.d();if(!Array.isArray(b.L)||!b.L.length){b.L=[{id:'l1',name:'Principale',d:null}];b.cur='l1'}if(!b.L.some(x=>x.id===b.cur))b.cur=b.L[0].id;return b},
   cut(){const b=BLD.lay(),o={};BLD.LK.forEach(k=>{if(b[k]!==undefined)o[k]=JSON.parse(JSON.stringify(b[k]))});return o},
   stash(){const b=BLD.lay(),c=b.L.find(x=>x.id===b.cur);if(c)c.d=BLD.cut()},
