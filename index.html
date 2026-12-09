@@ -2576,7 +2576,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v400'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v401'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3449,7 +3449,7 @@ function row(t,o){
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
   o.cols=colOrder(o).show;
-  let cw=cfg.acc.cw||{};if(o.sort&&!L.length&&!(o.cols.some(k=>cw[k])||cw.act)&&window.LASTW)cw=Object.assign({},window.LASTW);const fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
+  let cw=cfg.acc.cw||{};if(cw.act>110&&!cfg.rz401){cfg.rz401=1;cw.act=88;cfg.acc.cw=cw;saveCfg()}if(o.sort&&!L.length&&!(o.cols.some(k=>cw[k])||cw.act)&&window.LASTW)cw=Object.assign({},window.LASTW);const fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
   const th=k=>{
     const l=o.x&&k==='tier'?'Tiers':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':'',dr=o.sort?' draggable="true" title="Glisser pour déplacer la colonne"':'';
     if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}${gr}</th>`;
@@ -3603,7 +3603,7 @@ function bindOps(root,vis){
     const col=tb.querySelector('col[data-col="'+k+'"]'),x0=e.clientX,w0=parseFloat(col.style.width)||th.offsetWidth;
     document.body.classList.add('rzing');
     const sc=(tb.getBoundingClientRect().width/tb.offsetWidth)||(ZOOM||1);
-    const mv=ev=>{const w=Math.max(k==='act'?170:44,Math.round(w0+(ev.clientX-x0)/sc));col.style.width=w+'px';cfg.acc.cw[k]=w;if(k==='acc')cfg.acc.cw.bal=w;else if(k==='bal')cfg.acc.cw.acc=w};
+    const mv=ev=>{const w=Math.max(k==='act'?84:44,Math.round(w0+(ev.clientX-x0)/sc));col.style.width=w+'px';cfg.acc.cw[k]=w;if(k==='acc')cfg.acc.cw.bal=w;else if(k==='bal')cfg.acc.cw.acc=w};
     const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.classList.remove('rzing');saveCfg();SUPCLICK=Date.now()};
     document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
   };
