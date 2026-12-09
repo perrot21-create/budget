@@ -2032,7 +2032,7 @@ html.bld.bedit #chips>.bk.bk-over.bk-ovl::after,html.bld.bedit #chips>.bk.bk-ove
 :root:root html.bld #chips>.bk>.bk-rz{right:2px;bottom:6px}
 html.bld #chips>.bk-ph{margin:10px}
 .btb .bt-h:focus-visible{outline:2px solid var(--accent)}
-:root:root:root.bld .view.fit>.page.pcp>.panel:has(#of):not(:has(#chips)),:root:root:root.bld .view.fit>.page.pcp>#p5panel{display:none!important}
+:root:root:root.bld .view.fit>.page.pcp>.panel:has(#of):not(:has(#chips)):not(:has(#tw)),:root:root:root.bld .view.fit>.page.pcp>#p5panel{display:none!important}
 :root:root:root:root #chips>.bk[data-hide~=det] .fg>.fi:nth-child(-n+2){display:none!important}
 :root:root:root:root #chips>.bk[data-hide~=prev] .fg>.fi:nth-child(3){display:none!important}
 :root:root:root:root #chips>.bk[data-hide~=logo] .n .lg{display:none!important}
@@ -2282,10 +2282,10 @@ html:root:root:root:root[data-theme="light"].bld #chips>.bk-saisie>.panel{border
 /* v379 : arrondi des cartes comptes = autres blocs */
 html:root:root:root:root #chips .ac,html:root:root:root:root #chips .ac.on{border-radius:12px!important}
 /* v380 : memes reglages quel que soit le mode (classique/construction) et le theme */
-html:root:root:root:root:root[data-theme="light"] .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root[data-theme="light"] .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}
-@media (prefers-color-scheme:light){html:root:root:root:root:root:not([data-theme]) .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root:not([data-theme]) .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}}
-html:root:root:root:root:root[data-theme="dark"] .panel:has(#of):not(:has(#chips)),html:root:root:root:root:root[data-theme="dark"] .panel:has(#p5):not(:has(#chips)){border:1px solid color-mix(in srgb,var(--accent-2) 50%,var(--panel))!important;border-radius:12px!important}
-html:root:root:root:root:root .panel:has(#of):not(:has(#chips)){border-left-color:var(--ocol,currentColor)!important;box-shadow:none!important}
+html:root:root:root:root:root[data-theme="light"] .panel:has(#of):not(:has(#chips)):not(:has(#tw)),html:root:root:root:root:root[data-theme="light"] .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}
+@media (prefers-color-scheme:light){html:root:root:root:root:root:not([data-theme]) .panel:has(#of):not(:has(#chips)):not(:has(#tw)),html:root:root:root:root:root:not([data-theme]) .panel:has(#p5):not(:has(#chips)){background:var(--row-tn2,#f1faf8)!important;border:1px solid #9fc9bd!important;border-radius:12px!important}}
+html:root:root:root:root:root[data-theme="dark"] .panel:has(#of):not(:has(#chips)):not(:has(#tw)),html:root:root:root:root:root[data-theme="dark"] .panel:has(#p5):not(:has(#chips)){border:1px solid color-mix(in srgb,var(--accent-2) 50%,var(--panel))!important;border-radius:12px!important}
+html:root:root:root:root:root .panel:has(#of):not(:has(#chips)):not(:has(#tw)){border-left-color:var(--ocol,currentColor)!important;box-shadow:none!important}
 /* v381 */
 html:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-dep) 88%,var(--panel))!important;color:#fff!important;border:2px solid var(--k-dep)!important}
 html:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]):hover{background:var(--k-dep)!important}
@@ -2341,6 +2341,12 @@ html.bld #chips>.bk-guide.gr{width:2px;justify-self:end;margin-right:9px}
 html.bld #chips>.bk-guide.gt{height:2px;align-self:start;margin-top:9px}
 html.bld #chips>.bk-guide.gb{height:2px;align-self:end;margin-bottom:9px}
 html.bld.btight #chips>.bk-guide.gl{margin-left:-1px}html.bld.btight #chips>.bk-guide.gr{margin-right:-1px}html.bld.btight #chips>.bk-guide.gt{margin-top:-1px}html.bld.btight #chips>.bk-guide.gb{margin-bottom:-1px}
+
+/* v397 : « Nouvelle opération » intégrée au bloc Registre */
+html.bld .panel.sg-in{position:relative;margin:0 0 14px!important;padding:12px 16px 8px!important;height:auto!important;min-height:0!important;flex:none!important;border:1px solid #9fc9bd!important;border-radius:12px!important;box-shadow:none!important;background:var(--row-tn2,var(--panel))!important}
+html.bld .panel.sg-in #fbody{flex:none!important;height:auto!important;min-height:0!important}
+html.bld .panel.sg-in #of{height:auto!important;min-height:0!important;align-content:flex-start;padding-bottom:0!important}
+html[data-theme="dark"].bld .panel.sg-in{border-color:var(--line)!important}
 </style>
 </head>
 <body>
@@ -2562,7 +2568,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v396'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v397'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2852,7 +2858,7 @@ function enrichChips(){const L=document.documentElement.classList,ch=document.ge
         (last?'<div class="cx cx-l"><span>Dernière '+last.date.slice(8,10)+'/'+last.date.slice(5,7)+'</span><span>'+esc(ti?ti.name:'—')+' <b class="'+(last.v<0?'neg':'pos')+'">'+(last.v<0?'−':'+')+fmt(last.v)+'</b></span></div>':'')}
     fg.insertAdjacentHTML('beforebegin',h);
     if(c.scrollHeight>c.clientHeight+1)c.querySelectorAll('.cx').forEach(e=>e.remove())})}
-function placeKseg(again){if(typeof BLD!=='undefined'){if(BLD.on()&&document.querySelector('#chips .bk-saisie')){BLD.bar2();return}if(document.getElementById('fbar'))BLD.bar2()}const L=document.documentElement.classList,k=document.getElementById('fkseg'),f=document.getElementById('of'),act=f&&f.querySelector('.f-act');if(!k||!act)return;const cols=getComputedStyle(f).gridTemplateColumns.split(' ').length,want0=L.contains('accT')&&!L.contains('accX')&&cols>=4,want=want0||L.contains('accX');const o=document.getElementById('opt'),sv=document.getElementById('osave');if(want){if(k.parentElement!==act)act.insertBefore(k,act.firstChild);if(o&&sv){if(L.contains('accX')){if(o.parentElement!==f)f.insertBefore(o,act)}else if(o.parentElement!==act)act.insertBefore(o,sv)}}else{if(k.parentElement===act){const t=document.getElementById('ftitle');if(t)t.after(k)}if(o&&(o.parentElement===act||o.parentElement===f)){const fo=document.getElementById('ffold');fo&&fo.parentElement?fo.parentElement.insertBefore(o,fo):0}}L.toggle('ksd',want0&&k.parentElement===act);f.style.marginTop='';f.style.height='';f.style.alignContent='';f.style.rowGap='';if(L.contains('ksd')){const cs=[...document.querySelectorAll('#chips .ac:not(.add)')],tt=document.getElementById('ftitle'),h0=f.getBoundingClientRect().height,Z=h0>0?f.offsetHeight/h0:1;if(cs.length&&tt&&h0>0){const B=Math.max(...cs.map(c=>c.getBoundingClientRect().bottom)),T=tt.getBoundingClientRect().bottom,cst=getComputedStyle(f),S=cst.gridTemplateRows.split(' ').map(parseFloat).filter(x=>x>=0).reduce((a,b)=>a+b,0),pt=parseFloat(cst.paddingTop)||0,pb=parseFloat(cst.paddingBottom)||0,g=((B-T)*Z-S-pt-pb)/3;if(g>=6){f.style.rowGap='0px';f.style.marginTop=((T-f.getBoundingClientRect().top)*Z+g-pt)+'px';f.style.height=(S+2*g+pt+pb)+'px';f.style.alignContent='space-between';try{const R=e=>e.getBoundingClientRect(),ls=[...f.querySelectorAll('label.f:not([hidden])')],tops=[...new Set(ls.map(l=>Math.round(R(l).top)))].sort((x,y)=>x-y);if(tops.length===2){const bot=k=>Math.max(...ls.filter(l=>Math.round(R(l).top)===tops[k]).map(l=>R(l).bottom)),act=Math.min(R(document.getElementById('osave')).top,R(document.getElementById('fkseg')).top),A1=tops[0]-T,B1=tops[1]-bot(0),C1=act-bot(1),dl=(2/3)*((B1+C1)/2-A1)*Z;if(Math.abs(dl)>0.3&&Math.abs(dl)<20){f.style.marginTop=(parseFloat(f.style.marginTop)+dl)+'px';f.style.height=(parseFloat(f.style.height)-dl)+'px'}}}catch(x){}}}}if(!again)requestAnimationFrame(()=>{try{placeKseg(1)}catch(e){}})}
+function placeKseg(again){if(typeof BLD!=='undefined'){if(BLD.on()&&(document.querySelector('#chips .bk-saisie')||document.querySelector('.panel.sg-in'))){BLD.bar2();return}if(document.getElementById('fbar'))BLD.bar2()}const L=document.documentElement.classList,k=document.getElementById('fkseg'),f=document.getElementById('of'),act=f&&f.querySelector('.f-act');if(!k||!act)return;const cols=getComputedStyle(f).gridTemplateColumns.split(' ').length,want0=L.contains('accT')&&!L.contains('accX')&&cols>=4,want=want0||L.contains('accX');const o=document.getElementById('opt'),sv=document.getElementById('osave');if(want){if(k.parentElement!==act)act.insertBefore(k,act.firstChild);if(o&&sv){if(L.contains('accX')){if(o.parentElement!==f)f.insertBefore(o,act)}else if(o.parentElement!==act)act.insertBefore(o,sv)}}else{if(k.parentElement===act){const t=document.getElementById('ftitle');if(t)t.after(k)}if(o&&(o.parentElement===act||o.parentElement===f)){const fo=document.getElementById('ffold');fo&&fo.parentElement?fo.parentElement.insertBefore(o,fo):0}}L.toggle('ksd',want0&&k.parentElement===act);f.style.marginTop='';f.style.height='';f.style.alignContent='';f.style.rowGap='';if(L.contains('ksd')){const cs=[...document.querySelectorAll('#chips .ac:not(.add)')],tt=document.getElementById('ftitle'),h0=f.getBoundingClientRect().height,Z=h0>0?f.offsetHeight/h0:1;if(cs.length&&tt&&h0>0){const B=Math.max(...cs.map(c=>c.getBoundingClientRect().bottom)),T=tt.getBoundingClientRect().bottom,cst=getComputedStyle(f),S=cst.gridTemplateRows.split(' ').map(parseFloat).filter(x=>x>=0).reduce((a,b)=>a+b,0),pt=parseFloat(cst.paddingTop)||0,pb=parseFloat(cst.paddingBottom)||0,g=((B-T)*Z-S-pt-pb)/3;if(g>=6){f.style.rowGap='0px';f.style.marginTop=((T-f.getBoundingClientRect().top)*Z+g-pt)+'px';f.style.height=(S+2*g+pt+pb)+'px';f.style.alignContent='space-between';try{const R=e=>e.getBoundingClientRect(),ls=[...f.querySelectorAll('label.f:not([hidden])')],tops=[...new Set(ls.map(l=>Math.round(R(l).top)))].sort((x,y)=>x-y);if(tops.length===2){const bot=k=>Math.max(...ls.filter(l=>Math.round(R(l).top)===tops[k]).map(l=>R(l).bottom)),act=Math.min(R(document.getElementById('osave')).top,R(document.getElementById('fkseg')).top),A1=tops[0]-T,B1=tops[1]-bot(0),C1=act-bot(1),dl=(2/3)*((B1+C1)/2-A1)*Z;if(Math.abs(dl)>0.3&&Math.abs(dl)<20){f.style.marginTop=(parseFloat(f.style.marginTop)+dl)+'px';f.style.height=(parseFloat(f.style.height)-dl)+'px'}}}catch(x){}}}}if(!again)requestAnimationFrame(()=>{try{placeKseg(1)}catch(e){}})}
 function ensureRep(on){const pg=document.querySelector('.page.pcp');if(!pg)return;let p=pg.querySelector(':scope>#reppanel');if(!on){if(p)p.hidden=true;return}if(!p){p=document.createElement('div');p.className='panel';p.id='reppanel';pg.appendChild(p)}p.hidden=false;p.innerHTML=DB.reperes(accN()===1)}
 function ensureGrip(){const pg=document.querySelector('.page.pcp');if(!pg)return;const L=document.documentElement.classList,on=L.contains('accT');['p1grip','p3grip'].forEach(id=>{let g=pg.querySelector(':scope>#'+id);const want=on&&(id==='p1grip'||L.contains('accRep'));if(!want){if(g)g.hidden=true;return}if(!g)g=mkGrip(pg,id);g.hidden=false});if(window.ResizeObserver&&!pg._ro){pg._ro=new ResizeObserver(placeGrip);pg._ro.observe(pg)}placeGrip()}
 function mkGrip(pg,id){const g=document.createElement('div'),k=id==='p1grip'?'p1w':'p3w',rp=()=>{const r=document.getElementById('reppanel');return r&&!r.hidden?r:null};g.id=id;g.title='Glisser pour redimensionner · double-clic : taille automatique';pg.appendChild(g);
@@ -5599,7 +5605,7 @@ var BLD={
   en(){return bldEn()},
   on(){return BLD.en()&&!!document.querySelector('.page.pcp')},
   nid(){const b=BLD.d();b.n=(b.n||0)+1;return 'b'+b.n},
-  preset(){const o=[],V=visAcc();if(V.length>1)o.push({id:BLD.nid(),t:'acc',a:'',w:32,h:48});V.forEach(a=>o.push({id:BLD.nid(),t:'acc',a:a.id,w:32,h:48}));o.push({id:BLD.nid(),t:'saisie',w:96,h:60},{id:BLD.nid(),t:'solde',w:96,h:60});return o},
+  preset(){const o=[],V=visAcc();if(V.length>1)o.push({id:BLD.nid(),t:'acc',a:'',w:32,h:48});V.forEach(a=>o.push({id:BLD.nid(),t:'acc',a:a.id,w:32,h:48}));o.push({id:BLD.nid(),t:'solde',w:96,h:60});return o},
   save(){saveCfg();drawChips();try{drawOps()}catch(e){}},
   opts:{acc:[['det','Solde pointé / à pointer'],['prev','Prévisionnel'],['logo','Logo du compte'],['spk','Courbe d’évolution (si activée dans Réglages)']],saisie:[['hdr','Titre et aide']],solde:[['hh','Titre'],['kp','Repères chiffrés'],['vl','Valeurs sur la courbe']]},
   hid(bl){return Object.keys(bl.o||{}).filter(k=>bl.o[k]===0).join(' ')},
@@ -5642,7 +5648,7 @@ function applyAccPos(){
 function bldPark(){
   const pg=document.querySelector('.page.pcp');if(!pg)return;
   const of=document.getElementById('of'),sp=of&&of.closest('.panel'),pp=document.getElementById('p5panel');
-  if(sp&&sp.parentElement!==pg)pg.insertBefore(sp,pg.children[1]||null);
+  if(sp&&sp.parentElement!==pg)pg.insertBefore(sp,pg.children[1]||null);if(sp)sp.classList.remove('sg-in');
   if(pp&&pp.parentElement!==pg)pg.appendChild(pp);
 }
 function bldName(bl){return bl.t==='note'?'Notes & à faire':bl.t==='saisie'?'Saisie':bl.t==='solde'?'Solde cumulé':(bl.a?((accOf(bl.a)||{}).name||'Compte'):'Tous les comptes')}
@@ -5658,8 +5664,9 @@ function bldTb(bl){
 }
 function bldRender(){
   const L=document.documentElement.classList;
-  if(!BLD||!BLD.on()){L.remove('bld','bedit','btight');try{BLD.reg(false)}catch(e){}document.querySelectorAll('.bbar,.bk-pop').forEach(x=>x.remove());try{BLD.bar2()}catch(e){}const ff=document.getElementById('of');if(ff){ff.classList.remove('fcust');ff.querySelectorAll('[style]').forEach(x=>{['order','flex','min-width','width','justify-self'].forEach(p=>x.style.removeProperty(p))});ff.querySelectorAll('.fw-h,.fw-m').forEach(x=>x.remove())}return}
+  if(!BLD||!BLD.on()){try{bldPark()}catch(e){}L.remove('bld','bedit','btight');try{BLD.reg(false)}catch(e){}document.querySelectorAll('.bbar,.bk-pop').forEach(x=>x.remove());try{BLD.bar2()}catch(e){}const ff=document.getElementById('of');if(ff){ff.classList.remove('fcust');ff.querySelectorAll('[style]').forEach(x=>{['order','flex','min-width','width','justify-self'].forEach(p=>x.style.removeProperty(p))});ff.querySelectorAll('.fw-h,.fw-m').forEach(x=>x.remove())}return}
   const b=BLD.d(),ch=document.getElementById('chips'),of=document.getElementById('of'),pg=document.querySelector('.page.pcp');if(!ch||!of||!pg)return;
+  {const n0=b.blocks.length;b.blocks=b.blocks.filter(x=>x.t!=='saisie');if(b.blocks.length!==n0)saveCfg()}
   if(b.blocks.length&&b.g!==2){b.blocks.forEach(x=>{x.w=x.w*16;x.h=x.h*12;if(x.c>0&&x.r>0){x.c=(x.c-1)*16+1;x.r=(x.r-1)*12+1}});b.g=2;BLD.fit(b.blocks);saveCfg()}
   if(!b.blocks.length){b.g=2;b.blocks=BLD.preset();BLD.fit(b.blocks);saveCfg()}
   else if(b.blocks.some(x=>!(x.c>0&&x.r>0))){BLD.fit(b.blocks);saveCfg()}
@@ -5668,8 +5675,10 @@ function bldRender(){
   const sp=of.closest('.panel');let pp=document.getElementById('p5panel');
   if(!pp){pp=document.createElement('div');pp.className='panel';pp.id='p5panel';pg.appendChild(pp)}
   const p5=document.getElementById('p5');if(p5&&p5.parentElement!==pp)pp.appendChild(p5);
+  {const reg=pg.querySelector(':scope>.panel:has(#tw)'),lh0=reg&&reg.querySelector(':scope>.lhead');if(reg&&sp&&sp.parentElement!==reg)reg.insertBefore(sp,lh0?lh0.nextSibling:reg.firstChild);if(sp)sp.classList.add('sg-in')}
   ch.innerHTML='';
   b.blocks.slice().sort((x,y)=>x.r-y.r||x.c-y.c).forEach(bl=>{
+    if(bl.t==='saisie')return;
     const w=document.createElement('div');w.className='bk bk-'+bl.t;w.dataset.b=bl.id;w.dataset.hide=BLD.hid(bl);w.style.gridColumn=bl.c+' / span '+bl.w;w.style.gridRow=bl.r+' / span '+bl.h;
     if(bl.t==='saisie'&&(bl.o||{}).col===1)delete bl.o.col;
     if(false){w.dataset.col=BLD.colO?'open':'closed';if(!BLD.colO)w.style.gridRow=bl.r+' / span '+Math.min(bl.h,17)}
@@ -5689,7 +5698,7 @@ function bldBar(ch){
   const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
   const nm0=(b.L&&b.L.find(l=>l.id===b.cur)||{}).name||'';
   bar.className='bbar bbw'+(b.edit?' ed':'');
-  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
+  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
   pn.insertBefore(bar,ch);
   bar.onchange=e=>{const sl=e.target.closest('[data-bl]');if(sl)BLD.pick(sl.value)};
   bar.onclick=async e=>{
@@ -5907,7 +5916,7 @@ document.addEventListener('click',e=>{
 Object.assign(BLD,{bar2(){
   const ft=document.getElementById('ftitle'),k=document.getElementById('fkseg'),sv=document.getElementById('osave'),of=document.getElementById('of'),pn=of&&of.closest('.panel'),lh=pn&&pn.querySelector(':scope>.lhead');if(!ft||!k||!sv||!of||!lh)return;
   let fb=document.getElementById('fbar'),tt=document.getElementById('fttl'),hint=document.getElementById('fhint');
-  if(!BLD.on()||!document.querySelector('#chips .bk-saisie')){if(fb||tt){lh.prepend(ft);ft.after(k);if(hint)k.after(hint);if(fb)fb.remove();if(tt)tt.remove();const bk=document.getElementById('fbrk');if(bk)bk.remove();lh.classList.remove('lhx')}sv.removeAttribute('form');return}
+  if(!BLD.on()||!(document.querySelector('#chips .bk-saisie')||document.querySelector('.panel.sg-in'))){if(fb||tt){lh.prepend(ft);ft.after(k);if(hint)k.after(hint);if(fb)fb.remove();if(tt)tt.remove();const bk=document.getElementById('fbrk');if(bk)bk.remove();lh.classList.remove('lhx')}sv.removeAttribute('form');return}
   if(!tt){tt=document.createElement('span');tt.id='fttl';of.prepend(tt)}
   if(!fb){fb=document.createElement('span');fb.id='fbar';tt.after(fb)}
   if(!document.getElementById('fbrk')){const bk=document.createElement('span');bk.id='fbrk';bk.setAttribute('aria-hidden','true');fb.after(bk)}
@@ -5958,7 +5967,7 @@ function fitBig(force){if(!BLD.on())return;if(!cfg.bld389){cfg.bld389=1;try{dele
   const R=c1.getBoundingClientRect(),z=R.height/(c1.offsetHeight||1)||1,I=x=>x.firstElementChild.getBoundingClientRect();
   const g=20*z;
   const low=Math.max(...K.map(x=>I(x).bottom)),d=(low+g-R.bottom)/z;
-  if(Math.abs(d)<1.5)return;
+  if(Math.abs(d)<1.5)return;if(!sa&&d<0)return;/* v397 : sans bloc saisie, le gros bloc ne rétrécit plus (hauteur de l'utilisateur conservée), il grandit seulement si un bloc déborde */
   if(b.chA===0&&d<0&&!force)return;
   if(!force&&d<0&&document.documentElement.classList.contains('bedit')&&Date.now()>FBU)return;
   if(++FBN>6&&!force){clearTimeout(FBQ);FBQ=setTimeout(()=>{FBN=0;fitBigSoon()},2600);return}clearTimeout(FBQ);FBQ=setTimeout(()=>{FBN=0},2500);
