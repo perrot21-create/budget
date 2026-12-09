@@ -2349,7 +2349,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v350'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v351'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5479,7 +5479,7 @@ function bldBar(ch){
     if(k==='pop'){BLD.popO=!BLD.popO;const m=bar.querySelector('.bb-pop');m.hidden=!BLD.popO;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='edit'){BLD.popO=false;b.edit=!b.edit;BLD.save();return}
     if(k==='tight'){b.tight=!b.tight;BLD.save();return}
-    if(k==='reset'){b.fw={};b.fo=[];b.ch=0;b.tight=false;b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
+    if(k==='reset'){b.fw={};b.fo=[];b.fs={};b.ch=0;b.tight=false;b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
     if(k==='adopt'){BLD.popO=false;const ok=await confirmD('Adopter cette disposition','Cette disposition deviendra l’affichage permanent de l’onglet Comptes. Vous pourrez toujours la modifier, en créer d’autres, ou revenir à l’affichage normal via « — Affichage normal — » dans le sélecteur. Vos données ne sont pas modifiées.','Adopter');if(!ok)return;BLD.stash();b.adopted=true;b.on=true;b.edit=false;BLD.save();toast('Disposition adoptée.');return}
     if(k==='quit'){BLD.popO=false;b.on=false;b.edit=false;saveCfg();drawChips();try{drawOps()}catch(e){}toast('Mode construction désactivé. Votre disposition est conservée.')}
   };
@@ -5576,7 +5576,7 @@ function fwK(e){const c=e&&e.querySelector&&e.querySelector('input,select');retu
 function fwItems(f){return [...f.querySelectorAll(':scope>label.f,:scope>#opt'),...document.querySelectorAll('#fbar #fkseg>button,#fbar>#osave')]}
 function fwP(e){const k=fwK(e),b=BLD.d();return BLD.on()&&k&&b.fw&&b.fw[k]>0?b.fw[k]:0}
 function fwSpan(e){const p=fwP(e);return p?Math.max(1,Math.ceil(p*24/100)):0}
-function fwCust(){const b=BLD.d();return BLD.on()&&((b.fo||[]).length>0||Object.keys(b.fw||{}).some(k=>b.fw[k]>0))}
+function fwCust(){const b=BLD.d();return BLD.on()&&((b.fo||[]).length>0||Object.keys(b.fw||{}).some(k=>b.fw[k]>0)||Object.keys(b.fs||{}).some(k=>b.fs[k]>0))}
 const FW_DEF={k_dep:23,k_rev:23,k_xf:23,osave:23,opt:10,odate:12,oacc:17,oto:17,otier:17,ocat:17,osub:17,oamt:12,opay:15,ochq:10,onote:22};
 function fwApply(){
   const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',f.clientWidth+'px');
@@ -5585,12 +5585,12 @@ function fwApply(){
   const fb=document.getElementById('fbar');if(fb)fb.style.setProperty('--fw-w',fb.clientWidth+'px');
   fwItems(f).forEach((l,idx)=>{
     const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');if(!k)return;
-    ['flex','min-width','width','justify-self','order'].forEach(n=>l.style.removeProperty(n));
-    if(l.closest('#fbar')){const p=fwP(l),i=fo.indexOf(k);if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width','0')}else{S('flex','1 1 0');S('min-width','90px')}S('order',String(i<0?500+idx:i));return}
+    ['flex','min-width','width','justify-self','order','margin-left'].forEach(n=>l.style.removeProperty(n));const fso=((BLD.d().fs||{})[k])||0,FSM=()=>{if(fso>0)S('margin-left','calc(var(--fw-w,800px) * '+(fso/100)+')')};if(ed&&/^k_|^osave$/.test(k))l.title='Glisser pour déplacer (gauche/droite) · bord droit : largeur';
+    if(l.closest('#fbar')){const p=fwP(l),i=fo.indexOf(k);if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width','0')}else{S('flex','1 1 0');S('min-width','90px')}S('order',String(i<0?500+idx:i));FSM();return}
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width','0')}
       else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',/^k_|osave/.test(k)?'110px':'70px')}
-      S('order',String(i<0?500+idx:i));l.style.removeProperty('grid-column')}
+      S('order',String(i<0?500+idx:i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_|^osave$/.test(k))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
     if(ed&&!h){h=document.createElement('span');h.className='fw-h';h.title='Tirer pour régler la largeur · double-clic : largeur d’origine';l.appendChild(h)}else if(!ed&&h)h.remove();
@@ -5611,7 +5611,12 @@ document.addEventListener('pointerdown',e=>{
   const l=m?m.parentElement:B,f=document.getElementById('of'),b=BLD.d(),idOf=x=>fwK(x);
   if(!(b.fo&&b.fo.length))b.fo=fwItems(f).map(idOf).filter(Boolean);
   const me=idOf(l);l.style.opacity='.55';document.body.style.cursor='grabbing';
-  let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;fwItems(f).forEach(x=>{if((!!x.closest('#fbar'))!==(!!l.closest('#fbar')))return;if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
+  const x0=e.clientX,cont=l.closest('#fbar')||f,Wc=cont.getBoundingClientRect().width,fs0=(b.fs&&b.fs[me])||0;
+  let lp=null;const mv=ev=>{const own=l.getBoundingClientRect();
+    const sib=fwItems(f).filter(x=>x!==l&&(!!x.closest('#fbar'))===(!!l.closest('#fbar')));
+    const ov=sib.some(x=>{const r=x.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom});
+    if(!ov&&ev.clientY>=own.top-8&&ev.clientY<=own.bottom+8&&Math.abs(ev.clientX-x0)>6){const rw=sib.filter(x=>Math.abs(x.getBoundingClientRect().top-own.top)<8),used=rw.reduce((t,x)=>t+x.getBoundingClientRect().width+(parseFloat(getComputedStyle(x).marginLeft)||0)+10,0)+own.width+10-(parseFloat(getComputedStyle(l).marginLeft)||0)*0,mx=Math.max(0,Math.floor((Wc-used)/Wc*1000)/10+((parseFloat(getComputedStyle(l).marginLeft)||0)/Wc*100)-0.5);let v=Math.round((fs0+(ev.clientX-x0)/Wc*100)*2)/2;v=Math.max(0,Math.min(mx,v));b.fs=b.fs||{};if(v<1)delete b.fs[me];else b.fs[me]=v;fwApply();return}
+    if(ev.clientX>=own.left&&ev.clientX<=own.right&&ev.clientY>=own.top&&ev.clientY<=own.bottom)return;if(lp&&Math.hypot(ev.clientX-lp[0],ev.clientY-lp[1])<10)return;let t=null,bd=1e9;fwItems(f).forEach(x=>{if((!!x.closest('#fbar'))!==(!!l.closest('#fbar')))return;if(x===l||x.hidden||!x.offsetParent||!idOf(x))return;const r=x.getBoundingClientRect(),dx=Math.max(r.left-ev.clientX,0,ev.clientX-r.right),dy=Math.max(r.top-ev.clientY,0,ev.clientY-r.bottom),d=Math.hypot(dx,dy*1.6);if(d<bd){bd=d;t=x}});if(!t)return;
     const r=t.getBoundingClientRect(),after=ev.clientY>r.bottom||(ev.clientY>=r.top&&ev.clientX>r.left+r.width/2),k=idOf(t);if(!k)return;
     const o=b.fo.filter(x=>x!==me),i=o.indexOf(k);if(i<0)return;o.splice(after?i+1:i,0,me);if(o.join()!==b.fo.join()){b.fo=o;lp=[ev.clientX,ev.clientY];fwApply()}};
   const up=()=>{l.style.opacity='';document.body.style.cursor='';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);saveCfg()};
@@ -5622,7 +5627,7 @@ document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.clos
 
 /* ===== v338 · plusieurs dispositions enregistrées (cfg.build.L / cfg.build.cur) ===== */
 Object.assign(BLD,{
-  LK:['blocks','n','g','tight','ch','fw','fo'],
+  LK:['blocks','n','g','tight','ch','fw','fo','fs'],
   lay(){const b=BLD.d();if(!Array.isArray(b.L)||!b.L.length){b.L=[{id:'l1',name:'Principale',d:null}];b.cur='l1'}if(!b.L.some(x=>x.id===b.cur))b.cur=b.L[0].id;return b},
   cut(){const b=BLD.lay(),o={};BLD.LK.forEach(k=>{if(b[k]!==undefined)o[k]=JSON.parse(JSON.stringify(b[k]))});return o},
   stash(){const b=BLD.lay(),c=b.L.find(x=>x.id===b.cur);if(c)c.d=BLD.cut()},
