@@ -2527,7 +2527,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v385'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v386'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5918,8 +5918,7 @@ function fitBig(force){if(!BLD.on())return;if(!force&&document.documentElement.c
   if(b.chA===0)return;
   const K=[...chs.querySelectorAll(':scope>.bk')].filter(x=>x.firstElementChild);if(!K.length)return;
   const R=c1.getBoundingClientRect(),z=R.height/(c1.offsetHeight||1)||1,I=x=>x.firstElementChild.getBoundingClientRect();
-  let g=20*z;if(sa){const st=I(sa).top,up=K.filter(x=>x!==sa&&I(x).bottom<=st+1);if(up.length)g=st-Math.max(...up.map(x=>I(x).bottom))}
-  g=Math.max(8*z,Math.min(40*z,g));
+  const g=20*z;
   const low=Math.max(...K.map(x=>I(x).bottom)),d=(low+g-R.bottom)/z;
   if(Math.abs(d)<1.5)return;
   if(++FBN>6&&!force)return;clearTimeout(FBQ);FBQ=setTimeout(()=>{FBN=0},2500);
