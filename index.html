@@ -2347,6 +2347,10 @@ html.bld .panel.sg-in{position:relative;margin:0 0 14px!important;padding:12px 1
 html.bld .panel.sg-in #fbody{flex:none!important;height:auto!important;min-height:0!important}
 html.bld .panel.sg-in #of{height:auto!important;min-height:0!important;align-content:flex-start;padding-bottom:0!important}
 html[data-theme="dark"].bld .panel.sg-in{border-color:var(--line)!important}
+
+/* v398 : cellules de « Nouvelle opération » = fond des lignes du Registre (selon le thème) */
+html:root:root:root:root:root:root:root:root .panel.sg-in #of label.f.f.f,html:root:root:root:root:root:root:root:root .panel.sg-in #of .f-act>button:not(#osave){background:var(--row-tn2)!important}
+html:root:root:root:root:root:root:root:root .panel.sg-in{--fld-bg:var(--row-tn2)}
 </style>
 </head>
 <body>
@@ -2568,7 +2572,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v397'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v398'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
