@@ -2322,6 +2322,12 @@ html:root:root:root:root #of label.f:has(#ocat){min-width:190px!important}
 html:root:root:root:root #of label.f:has(#oacc),html:root:root:root:root #of label.f:has(#otier){min-width:170px!important}
 html:root:root:root:root #of .f-act{min-height:36px}
 html:root:root:root:root #of .f-act .btn{min-height:36px!important}
+
+/* v394 : valeurs à droite (sauf Note) */
+html:root:root:root:root #of label.f>input:not(#onote),html:root:root:root:root #of label.f>select{text-align:right!important;text-align-last:right!important}
+html:root:root:root:root #of label.f>input[type=date]::-webkit-datetime-edit{text-align:right}
+html:root:root:root:root #of label.f>select{padding-right:2px!important}
+html:root:root:root:root #of label.f>input#onote{text-align:left!important}
 </style>
 </head>
 <body>
@@ -2543,7 +2549,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v393'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v394'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
