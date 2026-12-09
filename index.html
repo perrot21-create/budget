@@ -2335,7 +2335,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v346'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v347'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5644,6 +5644,9 @@ Object.assign(BLD,{bar2(){
   if(k.parentElement!==fb)fb.appendChild(k);if(sv.parentElement!==fb)fb.appendChild(sv);sv.setAttribute('form','of')}});
 
 document.addEventListener('click',e=>{if(!BLD.popO)return;if(e.target.closest('.bbar .bb-tw'))return;BLD.popO=false;const m=document.querySelector('.bbar .bb-pop');if(m)m.hidden=true;const t=document.querySelector('.bbar .bb-ti');if(t)t.setAttribute('aria-expanded','false')},true);
+
+/* Au démarrage, go() s'exécute avant la définition de BLD : on réapplique le mode construction une fois tout chargé */
+try{if(typeof cur!=='undefined'&&cur==='comptes'&&cfg.build&&(cfg.build.on||cfg.build.adopted)&&!document.documentElement.classList.contains('bld'))drawChips()}catch(e){console.error(e)}
 </script>
 </body>
 </html>
