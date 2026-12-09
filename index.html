@@ -2299,6 +2299,13 @@ html:root:root:root:root:root:root.bld:not(.bedit) #of #fkseg>button[data-k=xf]:
 html:root:root:root:root:root:root #of #fkseg>button.sj{border-top-left-radius:0!important;border-bottom-left-radius:0!important}
 html:root:root:root:root:root:root #of #fkseg>button.sn{border-top-right-radius:0!important;border-bottom-right-radius:0!important}
 html:root:root:root:root:root:root #of #fkseg>button.on{position:relative;z-index:2}
+/* v382 : Ajouter plus sobre (80 %, contour fin) */
+html:root:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-dep) 80%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--k-dep) 80%,var(--panel))!important;box-shadow:none!important}
+html:root:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]):hover{background:var(--k-dep)!important;border-color:var(--k-dep)!important}
+html:root:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-rev) 80%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--k-rev) 80%,var(--panel))!important;box-shadow:none!important}
+html:root:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]):hover{background:var(--k-rev)!important;border-color:var(--k-rev)!important}
+html:root:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-xf) 80%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--k-xf) 80%,var(--panel))!important;box-shadow:none!important}
+html:root:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]):hover{background:var(--k-xf)!important;border-color:var(--k-xf)!important}
 </style>
 </head>
 <body>
@@ -2520,7 +2527,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v381'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v382'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
