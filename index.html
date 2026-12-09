@@ -2306,6 +2306,8 @@ html:root:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([dat
 html:root:root:root:root:root .panel:has(#fkseg [data-k=rev].on) #osave:not([data-edit]):hover{background:var(--k-rev)!important;border-color:var(--k-rev)!important}
 html:root:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]){background:color-mix(in srgb,var(--k-xf) 80%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--k-xf) 80%,var(--panel))!important;box-shadow:none!important}
 html:root:root:root:root:root .panel:has(#fkseg [data-k=xf].on) #osave:not([data-edit]):hover{background:var(--k-xf)!important;border-color:var(--k-xf)!important}
+/* v390 : pas de barre de défilement dans le gros bloc (évite les sauts de largeur) */
+html:root:root:root:root.bld .page.pcp>.panel:has(#chips){overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -2527,7 +2529,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v389'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v390'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5922,7 +5924,7 @@ function fitBig(force){if(!BLD.on())return;if(!cfg.bld389){cfg.bld389=1;try{dele
   if(Math.abs(d)<1.5)return;
   if(b.chA===0&&d<0&&!force)return;
   if(!force&&d<0&&document.documentElement.classList.contains('bedit')&&Date.now()>FBU)return;
-  if(++FBN>6&&!force)return;clearTimeout(FBQ);FBQ=setTimeout(()=>{FBN=0},2500);
+  if(++FBN>6&&!force){clearTimeout(FBQ);FBQ=setTimeout(()=>{FBN=0;fitBigSoon()},2600);return}clearTimeout(FBQ);FBQ=setTimeout(()=>{FBN=0},2500);
   b.ch=Math.max(60,Math.round(c1.offsetHeight+d-BLD.xtra(c1)));saveCfg();BLD.reg(true)}
 let FBT=0,FBO=null;
 function fitBigSoon(){clearTimeout(FBT);FBT=setTimeout(()=>{try{fitBig()}catch(e){}},120)}
