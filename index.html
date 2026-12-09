@@ -2130,6 +2130,18 @@ html.bedit #fbar #fkseg>button:hover,html.bedit #fbar>#osave:hover{box-shadow:in
 html.bld .lhead:has(#fbar) .sp,html.bld .lhead:has(#fbar) #ffold{display:none!important}
 html.bld #chips>.bk[data-col]>.panel .lhead{padding-right:130px}
 html.bld #of .f-act:not(:has(#fkseg)):not(:has(#osave)):not(:has(#oprev:not(:empty))):not(:has(#ocancel:not([hidden]))){display:none!important}
+.bbar.bbw{display:block;margin:0;padding:0;border:0;background:none;position:static}
+.bbar.bbw .bb-tw{position:absolute;right:16px;top:10px;z-index:40}
+.bbar .bb-ti{display:flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel));color:var(--accent);font-weight:700;font-size:13px;padding:6px 12px;border-radius:9px}
+.bbar .bb-ti .bb-ar{opacity:.7;font-size:11px}
+.bbar .bb-pop{position:absolute;right:0;top:calc(100% + 6px);width:300px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.bbar .bb-pop[hidden]{display:none}
+.bbar .bb-pl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:2px 4px 6px}
+.bbar .bb-pop .bb-lay{display:flex;width:100%;margin-bottom:8px}.bbar .bb-pop .bb-lay select{flex:1;max-width:none}
+.bbar .bb-pb{display:flex;flex-direction:column;gap:4px}
+.bbar .bb-pb>button{text-align:left;width:100%}.bbar .bb-pb>.bb-s{padding:4px 6px}
+.bbar .bb-ed{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:40px 0 10px;padding:7px 10px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.bbar .bb-ed .bb-g{flex:1}
 </style>
 </head>
 <body>
@@ -2323,7 +2335,7 @@ function demoSwitch(on){try{if(on)sessionStorage.setItem('mcb-demo','1');else se
 
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=P[e.dataset.i]);
 /* En-tête : nom, logo et sous-titre modifiables ici (un seul endroit) */
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v345'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v346'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5431,9 +5443,9 @@ function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
   const b=BLD.d(),bar=document.createElement('div');bar.className='bbar';
   const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
-  bar.innerHTML='<b>Mode construction</b><span class="bb-s">'+(b.edit?'Modification de la disposition':'Disposition enregistrée')+'</span><span class="bb-g"></span>'+BLD.layHtml()+
-    (b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+
-    '<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+(b.adopted?'<span class="bb-s" title="Cette disposition est l’affichage définitif de l’onglet Comptes">✓ Adoptée</span>':'<button type="button" data-bb="adopt" title="Rendre cette disposition définitive">✓ Adopter cette disposition</button><button type="button" data-bb="quit">Quitter le mode</button>');
+  const nm0=(b.L&&b.L.find(l=>l.id===b.cur)||{}).name||'';
+  bar.className='bbar bbw'+(b.edit?' ed':'');
+  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction">🛠 '+(b.adopted?'Disposition':'Mode construction')+(nm0?' · '+esc(nm0):'')+' <span class="bb-ar">▾</span></button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+(b.adopted?'<span class="bb-s" title="Cette disposition est l’affichage définitif de l’onglet Comptes">✓ Adoptée</span>':'<button type="button" data-bb="adopt" title="Rendre cette disposition définitive">✓ Adopter cette disposition</button><button type="button" data-bb="quit">Quitter le mode</button>')+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="saisie"'+(has('saisie')?' disabled':'')+'>Saisie des opérations</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="reset">↺ Disposition de départ</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
   pn.insertBefore(bar,ch);
   bar.onchange=e=>{const sl=e.target.closest('[data-bl]');if(sl)BLD.pick(sl.value)};
   bar.onclick=async e=>{
@@ -5443,11 +5455,12 @@ function bldBar(ch){
       b.blocks.push(t==='acc'||t==='liv'||t==='bq'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:t==='note'?{id:BLD.nid(),t:'note',w:40,h:24}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
     if(!bb)return;const k=bb.dataset.bb;
     if(k==='add'){const m=bar.querySelector('.bb-m:not(.bb-lay) .bb-menu');m.hidden=!m.hidden;bb.setAttribute('aria-expanded',String(!m.hidden));return}
-    if(k==='edit'){b.edit=!b.edit;BLD.save();return}
+    if(k==='pop'){BLD.popO=!BLD.popO;const m=bar.querySelector('.bb-pop');m.hidden=!BLD.popO;bb.setAttribute('aria-expanded',String(!m.hidden));return}
+    if(k==='edit'){BLD.popO=false;b.edit=!b.edit;BLD.save();return}
     if(k==='tight'){b.tight=!b.tight;BLD.save();return}
     if(k==='reset'){b.fw={};b.fo=[];b.ch=0;b.tight=false;b.blocks=BLD.preset();BLD.fit(b.blocks);BLD.save();toast('Disposition de départ rétablie.');return}
-    if(k==='adopt'){const ok=await confirmD('Adopter cette disposition','Cette disposition deviendra l’affichage permanent de l’onglet Comptes. Vous pourrez toujours la modifier, en créer d’autres, ou revenir à l’affichage normal via « — Affichage normal — » dans le sélecteur. Vos données ne sont pas modifiées.','Adopter');if(!ok)return;BLD.stash();b.adopted=true;b.on=true;b.edit=false;BLD.save();toast('Disposition adoptée.');return}
-    if(k==='quit'){b.on=false;b.edit=false;saveCfg();drawChips();try{drawOps()}catch(e){}toast('Mode construction désactivé. Votre disposition est conservée.')}
+    if(k==='adopt'){BLD.popO=false;const ok=await confirmD('Adopter cette disposition','Cette disposition deviendra l’affichage permanent de l’onglet Comptes. Vous pourrez toujours la modifier, en créer d’autres, ou revenir à l’affichage normal via « — Affichage normal — » dans le sélecteur. Vos données ne sont pas modifiées.','Adopter');if(!ok)return;BLD.stash();b.adopted=true;b.on=true;b.edit=false;BLD.save();toast('Disposition adoptée.');return}
+    if(k==='quit'){BLD.popO=false;b.on=false;b.edit=false;saveCfg();drawChips();try{drawOps()}catch(e){}toast('Mode construction désactivé. Votre disposition est conservée.')}
   };
 }
 function bldAct(id,act){
@@ -5629,6 +5642,8 @@ Object.assign(BLD,{bar2(){
   if(!BLD.on()||!document.querySelector('#chips .bk-saisie')){if(fb){if(k.parentElement===fb)ft.after(k);const act=document.querySelector('#of .f-act');if(act&&sv.parentElement===fb)act.appendChild(sv);sv.removeAttribute('form');fb.remove()}return}
   if(!fb){fb=document.createElement('span');fb.id='fbar';const h=document.getElementById('fhint');h?h.after(fb):lh.appendChild(fb)}
   if(k.parentElement!==fb)fb.appendChild(k);if(sv.parentElement!==fb)fb.appendChild(sv);sv.setAttribute('form','of')}});
+
+document.addEventListener('click',e=>{if(!BLD.popO)return;if(e.target.closest('.bbar .bb-tw'))return;BLD.popO=false;const m=document.querySelector('.bbar .bb-pop');if(m)m.hidden=true;const t=document.querySelector('.bbar .bb-ti');if(t)t.setAttribute('aria-expanded','false')},true);
 </script>
 </body>
 </html>
