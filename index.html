@@ -2328,6 +2328,11 @@ html:root:root:root:root #of label.f>input:not(#onote),html:root:root:root:root 
 html:root:root:root:root #of label.f>input[type=date]::-webkit-datetime-edit{text-align:right}
 html:root:root:root:root #of label.f>select{padding-right:2px!important}
 html:root:root:root:root #of label.f>input#onote{text-align:left!important}
+
+/* v395 : Solde cumulé — cadre blanc pour la courbe, vert réservé aux 2 chiffres clés */
+html:root:root:root:root[data-theme="light"] #p5 .pc{background:#fff!important;border:1px solid #cfe5de;border-radius:10px;padding:8px 10px;margin:4px 0 4px 10px}
+@media (prefers-color-scheme:light){html:root:root:root:root:not([data-theme]) #p5 .pc{background:#fff!important;border:1px solid #cfe5de;border-radius:10px;padding:8px 10px;margin:4px 0 4px 10px}}
+html:root:root:root:root #p5 .kp>div:not(.big):not(:last-child) b{color:var(--text)!important}
 </style>
 </head>
 <body>
@@ -2549,7 +2554,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v394'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v395'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
