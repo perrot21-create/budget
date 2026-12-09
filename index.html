@@ -2229,6 +2229,12 @@ html.bedit #of>#fttl,html.bedit #of>#fbar{outline:1px dashed color-mix(in srgb,v
 :root:root:root:root.bld #of #fkseg>button[data-k=xf].on{background:var(--k-xf)!important}
 :root:root:root:root.bld.bedit #of #fkseg>button{box-shadow:inset -4px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)!important;cursor:grab}
 :root:root:root:root.bld.bedit #of #fkseg>button.on{box-shadow:inset -4px 0 0 rgba(255,255,255,.7)!important}
+
+/* v367 : le bloc Saisie épouse son contenu (pas de marge basse inutile) */
+html.bld:not(.bedit) #chips>.bk-saisie{align-self:start}
+html.bld #chips>.bk-saisie>.panel{height:auto!important;min-height:0!important;align-self:start;padding-bottom:12px!important}
+html.bld #chips>.bk-saisie #fbody{flex:none!important;height:auto!important;min-height:0!important}
+html.bld #chips>.bk-saisie #of{height:auto!important;min-height:0!important;align-content:flex-start;padding-bottom:0!important}
 </style>
 </head>
 <body>
@@ -2450,7 +2456,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v365'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v367'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5489,7 +5495,7 @@ var BLD={
   nid(){const b=BLD.d();b.n=(b.n||0)+1;return 'b'+b.n},
   preset(){const o=[],V=visAcc();if(V.length>1)o.push({id:BLD.nid(),t:'acc',a:'',w:32,h:48});V.forEach(a=>o.push({id:BLD.nid(),t:'acc',a:a.id,w:32,h:48}));o.push({id:BLD.nid(),t:'saisie',w:96,h:60},{id:BLD.nid(),t:'solde',w:96,h:60});return o},
   save(){saveCfg();drawChips();try{drawOps()}catch(e){}},
-  opts:{acc:[['det','Solde pointé / à pointer'],['prev','Prévisionnel'],['logo','Logo du compte'],['spk','Courbe d’évolution (si activée dans Réglages)']],saisie:[['hdr','Titre et aide'],['col','Réduit : un bouton « + » ouvre la saisie']],solde:[['hh','Titre'],['kp','Repères chiffrés'],['vl','Valeurs sur la courbe']]},
+  opts:{acc:[['det','Solde pointé / à pointer'],['prev','Prévisionnel'],['logo','Logo du compte'],['spk','Courbe d’évolution (si activée dans Réglages)']],saisie:[['hdr','Titre et aide']],solde:[['hh','Titre'],['kp','Repères chiffrés'],['vl','Valeurs sur la courbe']]},
   hid(bl){return Object.keys(bl.o||{}).filter(k=>bl.o[k]===0).join(' ')},
   reg(on){const pg=document.querySelector('.page.pcp'),c1=pg&&pg.firstElementChild,rg=pg&&pg.querySelector(':scope>.panel:has(#tw)');if(!rg||!c1)return;const b=BLD.d();
     if(!on){c1.style.removeProperty('flex');rg.style.removeProperty('position');rg.querySelectorAll(':scope>.reg-rz').forEach(x=>x.remove());return}
@@ -5559,8 +5565,8 @@ function bldRender(){
   ch.innerHTML='';
   b.blocks.slice().sort((x,y)=>x.r-y.r||x.c-y.c).forEach(bl=>{
     const w=document.createElement('div');w.className='bk bk-'+bl.t;w.dataset.b=bl.id;w.dataset.hide=BLD.hid(bl);w.style.gridColumn=bl.c+' / span '+bl.w;w.style.gridRow=bl.r+' / span '+bl.h;
-    if(bl.t==='saisie'&&(bl.o||{}).col===1)w.dataset.colo='1';
-    if(bl.t==='saisie'&&(bl.o||{}).col===1&&!b.edit){w.dataset.col=BLD.colO?'open':'closed';if(!BLD.colO)w.style.gridRow=bl.r+' / span '+Math.min(bl.h,17)}
+    if(bl.t==='saisie'&&(bl.o||{}).col===1)delete bl.o.col;
+    if(false){w.dataset.col=BLD.colO?'open':'closed';if(!BLD.colO)w.style.gridRow=bl.r+' / span '+Math.min(bl.h,17)}
     if(bl.t==='acc'){const c=src[bl.a];if(c)w.appendChild(c.cloneNode(true));else{const e=document.createElement('div');e.className='bk-empty';e.textContent='Compte introuvable';w.appendChild(e)}}
     else if(bl.t==='saisie'&&sp)w.appendChild(sp);
     else if(bl.t==='solde')w.appendChild(pp);
@@ -5699,7 +5705,7 @@ function fwApply(){
   const f=document.getElementById('of');if(!f||!BLD.on())return;f.style.setProperty('--fw-w',fwCW(f)+'px');
   const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=fwNorm((BLD.d().fo||[]).slice());
   f.classList.toggle('fcust',cu);try{BLD.bar2()}catch(e){}
-  const fb=document.getElementById('fbar');if(fb)fb.style.removeProperty('--fw-w');{const bk=document.getElementById('fbrk');if(bk)bk.style.setProperty('order',String(fo.indexOf('brk')<0?-1:fo.indexOf('brk')),'important')}
+  const fb=document.getElementById('fbar');if(fb)fb.style.removeProperty('--fw-w');{const bk=document.getElementById('fbrk');if(bk)bk.style.setProperty('order',String(fo.indexOf('brk')<0?20:fo.indexOf('brk')),'important')}
   fwItems(f).forEach((l,idx)=>{
     const k=fwK(l),S=(n,v)=>l.style.setProperty(n,v,'important');if(!k)return;
     ['flex','min-width','width','justify-self','order','margin-left'].forEach(n=>l.style.removeProperty(n));const fso=((BLD.d().fs||{})[k])||0,FSM=()=>{if(fso>0)S('margin-left','calc(var(--fw-w,800px) * '+(fso/100)+')')};if(ed&&/^k_|^osave$/.test(k))l.title='Glisser pour déplacer (gauche/droite) · bord droit : largeur';
@@ -5709,7 +5715,7 @@ function fwApply(){
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
       else if(/^k_/.test(k)){S('flex','0 0 auto');S('min-width','0px')}
       else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
-      S('order',String(i<0?500+idx:i));FSM();l.style.removeProperty('grid-column')}
+      S('order',String(i<0?(/^k_/.test(k)?10+idx:500+idx):i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_/.test(k)||(k==='osave'&&fwG(l)))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
     if(ed&&!h){h=document.createElement('span');h.className='fw-h';h.title='Tirer pour régler la largeur · double-clic : largeur d’origine';l.appendChild(h)}else if(!ed&&h)h.remove();
@@ -5779,7 +5785,7 @@ Object.assign(BLD,{
 
 /* ===== v339 · bloc Saisie réductible (option du bloc) ===== */
 Object.assign(BLD,{colO:true,
-  colOn(){const b=BLD.d();return BLD.on()&&!b.edit&&b.blocks.some(x=>x.t==='saisie'&&(x.o||{}).col===1)},
+  colOn(){return false},
   colShow(){if(!BLD.colOn()||BLD.colO)return;BLD.colO=true;drawChips()},
   colClose(){if(!BLD.colOn()||!BLD.colO)return false;BLD.colO=false;drawChips();return true}});
 document.addEventListener('click',e=>{
