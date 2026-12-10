@@ -2598,7 +2598,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v406'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v407'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5858,6 +5858,23 @@ function fwSync(){const b=BLD.d(),g=(typeof FK!=='undefined'&&FK==='xf')?'xf':'d
   b.vk[cur]={fw:b.fw||{},fo:b.fo||[],fs:b.fs||{}};
   const nx=b.vk[g]||JSON.parse(JSON.stringify({fw:b.fw||{},fo:b.fo||[],fs:b.fs||{}}));
   b.fw=nx.fw;b.fo=nx.fo;b.fs=nx.fs;b._g=g;delete b.vk[g];saveCfg()}
+/* v407 : largeur par défaut des listes = texte le plus long enregistré (libellé + texte + flèche) */
+let FWCV=null;
+function fwTxt(k){const L=[];const nm=a=>a&&a.name?String(a.name):'';
+  if(k==='oacc'||k==='oto')(S.acc||[]).filter(a=>!a.arch).forEach(a=>L.push(nm(a)));
+  else if(k==='otier')(S.tiers||[]).forEach(t=>L.push(nm(t)));
+  else if(k==='ocat')(S.cats||[]).forEach(c=>L.push(nm(c)+(c.kind==='rev'?' (revenu)':'')));
+  else if(k==='osub')(S.cats||[]).forEach(c=>(c.subs||[]).forEach(x=>L.push(nm(x))));
+  else if(k==='opay'&&typeof PAYS!=='undefined')PAYS.forEach(p=>L.push(String(p)));
+  return L}
+function fwAutoPx(l,k){if(!/^(oacc|oto|otier|ocat|osub|opay)$/.test(k))return 0;
+  const sel=l.querySelector('select');if(!sel)return 0;
+  try{FWCV=FWCV||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(sel);FWCV.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    const zr=sel.getBoundingClientRect().width/(sel.offsetWidth||1)||1;
+    let m=0;fwTxt(k).forEach(t=>{const w=FWCV.measureText(t).width;if(w>m)m=w});
+    const lt=l.querySelector(':scope>.lt'),ltw=lt?lt.offsetWidth:0;
+    const px=Math.ceil(ltw+m+10+30+6),f=document.getElementById('of'),W=f?fwCW(f):0;
+    return Math.round(W>0?Math.min(px,W*0.6):px)}catch(e){return 0}}
 function fwApply(){
   const f=document.getElementById('of');if(!f||!BLD.on())return;try{fwSync()}catch(e){}f.style.setProperty('--fw-w',fwCW(f)+'px');
   const ed=document.documentElement.classList.contains('bedit'),cu=fwCust(),g=10,fo=fwNorm((BLD.d().fo||[]).slice());
@@ -5871,7 +5888,7 @@ function fwApply(){
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
       else if(/^k_/.test(k)){S('flex','0 0 auto');S('min-width','0px')}
-      else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}
+      else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
       S('order',String(i<0?(/^k_/.test(k)?10+idx:500+idx):i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_/.test(k)||(k==='osave'&&fwG(l)))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
@@ -5977,6 +5994,7 @@ try{if(typeof cur!=='undefined'&&cur==='comptes'&&BLD.en()&&!document.documentEl
 try{if(!cfg.bld358){cfg.bld358=1;const b=cfg.build;if(b){['fw','fo','fs'].forEach(k=>delete b[k]);(b.L||[]).forEach(l=>{if(l.d)['fw','fo','fs'].forEach(k=>delete l.d[k])})}saveCfg()}}catch(e){console.error(e)}
 function applyPgw(){const v=+cfg.pgw;document.documentElement.style.setProperty('--pgw',v>=60&&v<=100?v+'%':'80%')}
 try{applyPgw()}catch(e){}
+try{if(!cfg.bld407){cfg.bld407=1;const K=['oacc','oto','otier','ocat','osub','opay'],cl=o=>{if(o&&o.fw)K.forEach(k=>{delete o.fw[k]});if(o&&o.vk)Object.keys(o.vk).forEach(g=>cl(o.vk[g]))};const b=cfg.build;if(b){cl(b);(b.L||[]).forEach(x=>cl(x.d))}saveCfg()}}catch(e){}
 try{if(!cfg.bld363){cfg.bld363=1;const b=cfg.build;if(b){const fx=o=>{if(!o)return;if(o.fo&&o.fo.length)o.fo=fwNorm(o.fo.slice());['fw','fs'].forEach(q=>{if(o[q]){['k_dep','k_rev','k_xf','k_pill','ttl'].forEach(k=>delete o[q][k])}});delete o.kx};fx(b);(b.L||[]).forEach(l=>fx(l.d))}saveCfg()}}catch(e){console.error(e)}
 /* Au démarrage la vue est dessinée avant que tout le script soit chargé : on la redessine une fois prêt */
 try{if(cur&&cur!=='dashboard')go(cur)}catch(e){console.error(e)}
@@ -6015,7 +6033,7 @@ function fitBigSoon(){clearTimeout(FBT);FBT=setTimeout(()=>{try{fitBig()}catch(e
 function fbWatch(){const chs=document.getElementById('chips');if(!chs||typeof ResizeObserver!=='function')return;if(!FBO)FBO=new ResizeObserver(()=>fitBigSoon());try{FBO.observe(chs);const c1=chs.closest('.panel');c1&&FBO.observe(c1);chs.querySelectorAll(':scope>.bk').forEach(k=>{FBO.observe(k);k.firstElementChild&&FBO.observe(k.firstElementChild)})}catch(e){}}
 {const _sv=BLD.save;BLD.save=function(){FBU=Date.now()+2500;return _sv.apply(this,arguments)}}
 window.addEventListener('resize',()=>{requestAnimationFrame(()=>{try{fitBig()}catch(e){}})});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBigSoon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitBigSoon();try{fwApply()}catch(e){}});
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.reg-rz')){const b=BLD.d();delete b.chA;saveCfg();try{fitBig(true)}catch(x){}}});
 </script>
 </body>
