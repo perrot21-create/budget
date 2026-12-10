@@ -2643,7 +2643,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v417'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v418'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3527,8 +3527,8 @@ function opsTable(L,o){
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
 function sumReg(L){
-  const s=L.reduce((k,t)=>k+t.v,0),n=L.length;
-  return `<span class="ct"><b>${n}</b> opération${n>1?'s':''}</span><span class="tgx ${s<0?'neg':s>0?'pos':''}"><small>Total</small>${sg(s)}</span>`;
+  const s=L.reduce((k,t)=>k+t.v,0),n=L.length;let pt=0;try{pt=totals(A.acc).pt}catch(e){}
+  return `<span class="ct"><b>${n}</b> opération${n>1?'s':''}</span><span class="tgx ${s<0?'neg':s>0?'pos':''}"><small>Total</small>${sg(s)}</span><span class="tgx sp ${pt<0?'neg':''}" title="Solde pointé : ${A.acc?'de ce compte':'de tous les comptes du total'}"><small>Solde pointé</small>${eur(pt)}</span>`;
 }
 function sumLine(L){
   const s=L.reduce((k,t)=>k+t.v,0);
