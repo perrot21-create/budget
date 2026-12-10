@@ -903,6 +903,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .eg-t{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--row-tn2,var(--panel))}.eg-t .eg-r{flex-wrap:wrap;gap:8px}.eg-t .eg-n,.eg-t .eg-nt{display:none}.eg-t .eg-d{width:auto}.eg-t .eg-r .ab2-pill{min-width:0}
 .eg-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px;padding:10px 14px;border:1px solid color-mix(in srgb,#b8791a 40%,var(--line));border-radius:12px;background:color-mix(in srgb,#b8791a 8%,var(--panel));font-size:13px}.eg-s>b{color:#b8791a}
 .eg-c{border:1px solid var(--line);background:var(--panel);color:var(--c);font:inherit;font-size:12.5px;font-weight:600;border-radius:20px;padding:3px 11px;cursor:pointer}.eg-c:hover{border-color:var(--c)}
+html:root:root #engp{margin-top:16px}
 /* v470 : bloc Statistiques = « Où part l’argent ce mois-ci » (barre + cartes par catégorie) */
 html:root:root:root:root #chips>.bk-stat>.st5,html:root:root:root:root .st5{overflow:auto!important;display:flex!important;flex-direction:column;justify-content:flex-start;grid-template-rows:none!important;gap:0!important;padding:12px 14px!important}
 html:root:root:root:root .st5 .mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
@@ -2966,7 +2967,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v480'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v481'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
