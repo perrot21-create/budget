@@ -2921,7 +2921,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v472'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v473'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4779,9 +4779,6 @@ const val=(g,k)=>k==='dep'?g.d:k==='rev'?g.r:r2(g.r-g.d);
 const cls=(v,k)=>k==='dep'?'neg':k==='rev'?'pos':v>0?'pos':v<0?'neg':'';
 const shift=x=>{const d=pd(x);return iso(new Date(d.getFullYear()-1,d.getMonth(),d.getDate()))};
 const dot=id=>id&&catOf(id)?`<i class="cd" style="background:${esc(catCol(catOf(id)))}"></i>`:'';
-const CATSI={alimentation:'🍴',shopping:'🛍️',santé:'💓',sante:'💓',automobile:'🚗',transport:'🚗',abonnements:'💳',travail:'💼',logement:'🏠',enfants:'🧒',loisirs:'🎭',vacances:'🏖️',impôts:'🏛️',impots:'🏛️',cadeaux:'🎁',animaux:'🐾',autres:'•••'};
-function catGlyph(n,k){const c=k?catOf(k):null;return c&&c.ico?esc(c.ico):(CATSI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase()))}
-const logo=id=>{const c=id&&catOf(id);return c?`<i class="ci" style="--c:${esc(catCol(c))}">${catGlyph(c.name,c.id)}</i>`:''};
 function nbMonths(a,e){const A=pd(a),E=pd(e),m=(E.getFullYear()-A.getFullYear())*12+E.getMonth()-A.getMonth();
   const x=m===0?(E.getDate()-A.getDate()+1)/dim(E):(dim(A)-A.getDate()+1)/dim(A)+(m-1)+E.getDate()/dim(E);return Math.max(1,x)}
 function delta(c,p,k,lab){const d=r2(c-p);if(!d)return `<small>= ${lab}</small>`;
@@ -6306,6 +6303,9 @@ function bldWire(ch){
 const NT=()=>S.notes&&Array.isArray(S.notes.items)?S.notes:{items:[],free:''};
 function ntStat(){const L=NT().items.filter(x=>!x.done),t=today();return{n:L.length,late:L.filter(x=>x.d&&x.d<t).length}}
 /* v417 · bloc « Statistiques du mois » */
+const CATSI={alimentation:'🍴',shopping:'🛍️',santé:'💓',sante:'💓',automobile:'🚗',transport:'🚗',abonnements:'💳',travail:'💼',logement:'🏠',enfants:'🧒',loisirs:'🎭',vacances:'🏖️',impôts:'🏛️',impots:'🏛️',cadeaux:'🎁',animaux:'🐾',autres:'•••'};
+function catGlyph(n,k){const c=k?catOf(k):null;return c&&c.ico?esc(c.ico):(CATSI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase()))}
+const logo=id=>{const c=id&&catOf(id);return c?`<i class="ci" style="--c:${esc(catCol(c))}">${catGlyph(c.name,c.id)}</i>`:''};
 function statData(){
   const td=today(),ym=td.slice(0,7),dd=+td.slice(8,10),d0=new Date(+td.slice(0,4),+td.slice(5,7)-2,1),pm=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0');
   const ok=new Set(S.acc.filter(a=>!a.arch&&!a.xt&&!a.ep&&!a.bourse).map(a=>a.id));
