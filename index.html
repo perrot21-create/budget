@@ -863,12 +863,12 @@ html[data-t="L"] .btn.p,html[data-t="L"] button.p{box-shadow:inset 0 -3px 0 #fdb
 html:root:root:root:root #chips>.bk-stat>.st5,html:root:root:root:root .st5{overflow:auto!important;display:flex!important;flex-direction:column;justify-content:flex-start;grid-template-rows:none!important;gap:0!important;padding:12px 14px!important}
 html:root:root:root:root .st5 .mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
 html:root:root:root:root .st5 .mk-h b{font-size:15px}html:root:root:root:root .st5 .mk-h span{font-size:12.5px;color:var(--mute)}
-html:root:root:root:root .st5 .mk-bar{display:flex;height:30px;border-radius:15px;overflow:hidden;gap:2px;margin-bottom:10px}
+html:root:root:root:root .st5 .mk-bar{display:flex;flex:none;height:28px;border-radius:14px;overflow:hidden;gap:2px;margin-bottom:8px}html:root:root:root:root .st5 .mk-h,html:root:root:root:root .st5 .mk-g{flex:none}
 html:root:root:root:root .st5 .mk-bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:600;font-size:12.5px;min-width:3px;white-space:nowrap}
-html:root:root:root:root .st5 .mk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-html:root:root:root:root .st5 .mk-c{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--panel);min-width:0}
-html:root:root:root:root .st5 .mk-i{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--c) 72%,var(--text))}html:root:root:root:root .st5 .mk-i .cgs{width:18px;height:18px}
-html:root:root:root:root .st5 .mk-m{flex:1;min-width:0}html:root:root:root:root .st5 .mk-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}html:root:root:root:root .st5 .mk-t span{font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html:root:root:root:root .st5 .mk-t b{font-size:13px;font-weight:700;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+html:root:root:root:root .st5 .mk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+html:root:root:root:root .st5 .mk-c{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:5px 12px;background:var(--panel);min-width:0}
+html:root:root:root:root .st5 .mk-i{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--c) 72%,var(--text))}html:root:root:root:root .st5 .mk-i .cgs{width:22px;height:22px}
+html:root:root:root:root .st5 .mk-m{flex:1;min-width:0}html:root:root:root:root .st5 .mk-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}html:root:root:root:root .st5 .mk-t span{font-size:13.5px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html:root:root:root:root .st5 .mk-t b{font-size:13.5px;font-weight:700;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ci{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;margin-right:9px;vertical-align:middle;font-style:normal;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--c) 72%,var(--text));background:color-mix(in srgb,var(--c) 18%,var(--panel))}
 .ci .cgs{width:18px;height:18px}
 .cico{width:44px;height:34px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--fld,var(--panel));color:var(--text);font-size:17px;padding:0}
@@ -2922,7 +2922,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v474'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v475'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6340,6 +6340,17 @@ function statTile(){
   const go1=()=>{if(document.documentElement.classList.contains('bedit'))return;go('stats')};
   wrap.onclick=go1;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}};
   return wrap}
+/* v475 · logos de banque : recadrés sur leur contenu pour avoir tous la même taille apparente */
+(function(){const C={};
+  function trim(src,cb){if(C[src]){cb(C[src]);return}
+    const im=new Image();im.onload=()=>{let out=src;try{
+      const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw 0;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;
+      let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4;if(d[i+3]>24&&!(d[i]>240&&d[i+1]>240&&d[i+2]>240)){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}}
+      if(x1>=x0&&y1>=y0){const bw=x1-x0+1,bh=y1-y0+1;if(bw<w*.94||bh<h*.94){const S=Math.max(bw,bh)*1.06,o=document.createElement('canvas');o.width=o.height=128;const g=o.getContext('2d'),k=128/S;g.drawImage(c,x0,y0,bw,bh,(128-bw*k)/2,(128-bh*k)/2,bw*k,bh*k);out=o.toDataURL('image/png')}}
+    }catch(e){out=src}C[src]=out;cb(out)};im.onerror=()=>{C[src]=src};im.src=src}
+  let q=0;const run=()=>{q=0;document.querySelectorAll('img.lg,img.rgl').forEach(m=>{const s0=m.getAttribute('src')||'';if(m.dataset.tl||s0.slice(0,5)!=='data:')return;m.dataset.tl='1';trim(s0,r=>{if(r!==s0&&m.isConnected)m.src=r})})};
+  const sch=()=>{if(!q)q=requestAnimationFrame(run)};
+  try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});sch()}catch(e){}})();
 /* v454 · cartes de compte bicolores : coupure sous le montant principal (--sp), carte sélectionnée pleine */
 (function(){let q=0;const run=()=>{q=0;document.querySelectorAll('#chips .ac:not(.add)').forEach(a=>{const f=a.querySelector('.vl')||a.querySelector('.v');if(!f)return;const y=f.offsetTop-4;if(y>20&&a.style.getPropertyValue('--sp')!==y+'px')a.style.setProperty('--sp',y+'px')})};
   const sch=()=>{if(!q)q=requestAnimationFrame(run)};
