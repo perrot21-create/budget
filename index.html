@@ -2398,6 +2398,14 @@ html:root:root:root:root:root:root:root:root .panel:has(#of) #of label.f.f.f.f:h
 /* v411 : carte « Tous les comptes » aux couleurs du thème */
 html:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""]{--c:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--panel))!important;border-top:3px solid var(--accent)!important;box-shadow:none!important}
 html:root:root:root:root #chips#chips .ac[data-acc=""] .v{color:var(--text)!important}
+
+/* v414 : Solde cumulé sans colonne de gauche, horizon 5 / 10 ans */
+html:root:root #p5 .bd{display:flex!important;align-items:stretch}
+html:root:root #p5 .bd .pc{flex:1 1 auto;min-width:0;width:auto}
+#p5 .p5seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none!important}
+#p5 .p5seg button{border:0;background:var(--panel);color:var(--mute);font:inherit;font-size:12px;padding:3px 12px;cursor:pointer}
+#p5 .p5seg button.on{background:var(--accent);color:var(--on-accent,#fff);font-weight:700}
+#p5 .hh .lgd{margin-left:auto}
 </style>
 </head>
 <body>
@@ -2619,7 +2627,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v413'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v414'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5577,15 +5585,16 @@ function drawProj(){
   layP5();
   const el=document.getElementById('p5');if(!el)return;
   if(!document.documentElement.classList.contains('accX')){el.innerHTML='';return}
-  const D=DB.cum().slice(0,6);if(D.length<2){el.innerHTML='';return}
+  const ALL=DB.cum(),NY=cfg.p5n===10?10:5,D=ALL.slice(0,NY);if(D.length<2){el.innerHTML='';return}
+  const RST=ALL.slice(NY).filter(d=>d.b),FIN=RST.length?RST.reduce((a,d)=>d.v<a.v?d:a,RST[0]):null,fin=FIN&&FIN.v<Math.min(...D.map(d=>d.v))?FIN:null;
   const fe=a=>(Math.round(a)<0?'−':'')+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.abs(Math.round(a)))+' €',v=D.map(d=>d.v),sc=a=>a<0?'neg':'pos',
     imin=v.indexOf(Math.min(...v)),imax=v.indexOf(Math.max(...v)),neg=D.slice(1).filter(d=>d.v<0).length;
-  el.innerHTML=`<div class="hh"><b>Solde cumulé · 5 ans</b><span class="lgd"><i></i> budget non renseigné</span></div>
-<div class="bd"><div class="kp"><div class="big"><span>Fin ${D[0].y}</span><b class="${sc(v[0])}">${fe(v[0])}</b></div><div><span>Plus bas · ${D[imin].y}</span><b class="${sc(v[imin])}">${fe(v[imin])}</b></div><div><span>Plus haut · ${D[imax].y}</span><b class="${sc(v[imax])}">${fe(v[imax])}</b></div><div><span>Années négatives</span><b class="${neg?'neg':'pos'}">${neg} sur ${D.length-1}</b></div></div><div class="pc" id="p5c" role="img" aria-label="Courbe du solde cumulé budgétaire de ${D[0].y} à ${D[D.length-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."></div></div>`;
+  el.innerHTML=`<div class="hh"><b>Solde cumulé</b><span class="p5seg" role="group" aria-label="Horizon">${[5,10].map(n=>`<button type="button" data-p5n="${n}" class="${n===NY?'on':''}">${n} ans</button>`).join('')}</span><span class="lgd"><i></i> budget non renseigné</span></div>
+<div class="bd"><div class="pc" id="p5c" role="img" aria-label="Courbe du solde cumulé budgétaire de ${D[0].y} à ${D[D.length-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."></div></div>`;
   const paint=()=>{const c=document.getElementById('p5c');if(!c)return;const W=c.clientWidth,H=Math.max(118,c.clientHeight);if(W<160)return;
-    const n=D.length,L=54,R=W-30,T0=28,B=H-26;let hi=Math.max(0,...v),lo=Math.min(0,...v);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
+    const n=D.length,L=54,R=W-30,T0=28,B=H-26,vv=fin?v.concat(fin.v):v,RR=fin?R-Math.min(150,(R-L)*.2):R;let hi=Math.max(0,...vv),lo=Math.min(0,...vv);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
     const step=[500,1000,2000,2500,5000,10000,20000,50000].find(q=>(hi-lo)/q<=5)||100000;hi=Math.ceil(hi/step)*step;lo=Math.min(0,...v)<0?Math.floor(lo/step)*step:0;
-    const X=i=>L+i*(R-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
+    const X=i=>L+i*(RR-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
     const pts=v.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' '),area='M'+X(0)+','+z+' L'+pts.replace(/ /g,' L')+' L'+X(n-1)+','+z+' Z';
     let g=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="p5u"><rect x="0" y="0" width="${W}" height="${Math.max(0,z)}"/></clipPath><clipPath id="p5d"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,H-z)}"/></clipPath></defs>`;
     for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)g+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':''}/><text class="ax" x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t===0?'0':new Intl.NumberFormat('fr-FR').format(t)}</text>`;
@@ -5595,8 +5604,11 @@ function drawProj(){
     const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;g+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}">${txt}</text>`};
     g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:${v[0]<0?'var(--neg)':'var(--pos)'};stroke:var(--panel)" stroke-width="2"/>`;
     D.forEach((d,i)=>{const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-6:i===n-1?6:0;g+=`<text class="vl vl2" x="${x+dx}" y="${Y(d.v)+(d.v<0?22:-13)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'};font-size:${(R-L)/(n-1)<100?10.5:11.5}px">${fe(d.v)}</text>`});
+    if(fin){const sx=RR+(R-RR)*.35,fx=R-12,fy=Y(fin.v);
+      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-12}" y2="${B+4}" style="stroke:var(--mute);stroke-opacity:.8" stroke-dasharray="5 4"/><text class="ax" x="${sx}" y="${T0-16}" text-anchor="middle">suite du budget</text><polyline points="${X(n-1)},${Y(v[n-1])} ${sx},${(Y(v[n-1])+fy)/2} ${fx},${fy}" fill="none" style="stroke:var(--pos)" stroke-width="1.5" stroke-dasharray="2 4" stroke-opacity=".7"/><circle cx="${fx}" cy="${fy}" r="5.5" style="fill:var(--panel);stroke:var(--neg)" stroke-width="3"><title>${fin.y} : ${fe(fin.v)}</title></circle><text x="${fx}" y="${fy-13}" text-anchor="middle" style="fill:var(--neg);font-weight:700;font-size:11px">${fe(fin.v)}</text><text class="ax" x="${fx}" y="${H-6}" text-anchor="middle" style="fill:var(--neg);font-weight:700">${fin.y} · le + bas</text>`}
     c.innerHTML=g+'</svg>'};
   paint();
+  el.querySelectorAll('[data-p5n]').forEach(b=>b.onclick=()=>{cfg.p5n=+b.dataset.p5n;saveCfg();drawProj()});
   const c0=document.getElementById('p5c');
   c0.addEventListener('click',e=>{let best=null,bd=1e9;c0.querySelectorAll('circle').forEach(c=>{const t=c.querySelector('title'),m=t&&t.textContent.match(/^(\d{4}) :/);if(!m)return;const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=+m[1]}});
     if(best!==null&&bd<=22*(parseFloat(getComputedStyle(document.documentElement).zoom)||1)){BY=best;BCM={};if(BY===new Date().getFullYear())BCM[new Date().getMonth()]=true;go('budget')}});
