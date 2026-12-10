@@ -2355,6 +2355,17 @@ html:root:root:root:root:root:root:root:root #chips>.bk-note .nt2{background:var
 html:root:root:root:root:root:root:root:root #chips>.bk-note .nt2 .t,html:root:root:root:root:root:root:root:root #chips>.bk-note .nt2 .c{color:var(--text)!important}
 html:root:root:root:root:root:root:root:root #chips>.bk-note .nt2 .c small{color:var(--mute)!important}
 html[data-theme="dark"]:root:root:root:root:root:root:root:root #chips>.bk-note .nt2{border-color:var(--line)!important}
+
+/* v403 : cellules du formulaire — zone libellé teintée, valeur plus sobre, vide en gris, focus, flèche */
+html:root:root:root:root #of label.f{padding:0!important;gap:0!important;overflow:hidden;border-radius:8px!important}
+html:root:root:root:root #of label.f>.lt{align-self:stretch;display:flex;align-items:center;flex:none;padding:0 12px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-right:1px solid color-mix(in srgb,var(--accent) 22%,var(--panel));font-weight:500!important;font-size:11.5px;color:var(--mute);letter-spacing:.01em}
+html:root:root:root:root #of label.f>input,html:root:root:root:root #of label.f>select{font-size:13.5px!important;padding-left:10px!important;padding-right:12px!important;color:var(--text)}
+html:root:root:root:root #of label.f>select{appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23364451' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:12px!important}
+html[data-theme="dark"]:root:root:root:root #of label.f>select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23c5d0da' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+@media (prefers-color-scheme:dark){html:not([data-theme]):root:root:root:root #of label.f>select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23c5d0da' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}}
+html:root:root:root:root #of label.f>select:has(option:checked[value=""]){color:var(--mute)!important}
+html:root:root:root:root #of label.f:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--panel))!important}
+html:root:root:root:root #of label.f:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)!important}
 </style>
 </head>
 <body>
@@ -2576,7 +2587,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v402'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v403'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3096,16 +3107,16 @@ function drawAcc(){
   <div class="panel"><div class="lhead"><h3 id="ftitle">Nouvelle opération</h3><div class="kseg" id="fkseg" role="group" aria-label="Type d’opération"><button type="button" data-k="dep">Dépense</button><button type="button" data-k="rev">Revenu</button><button type="button" data-k="xf">Virement entre comptes</button></div><span class="hint fk" id="fhint" title="Entrée : enregistrer · Échap : annuler · N : nouvelle opération" tabindex="0">?</span><span class="sp"></span><button type="button" class="ptg" id="opt" aria-pressed="false">À pointer</button><button type="button" class="btn sm" id="ffold" aria-expanded="true" aria-controls="fbody">Réduire</button></div>
    <div id="fbody"><form id="of" class="af" novalidate>
     
-    <label class="f f-d">Date<input type="date" id="odate"></label>
-    <label class="f f-q" id="lacc"><span id="lacct">Compte</span><select id="oacc"></select></label>
-    <label class="f f-t" id="lto" hidden>Vers le compte<select id="oto"></select></label>
-    <label class="f f-t" id="ltier">Tiers<select id="otier"></select></label>
-    <label class="f f-c" id="lcat">Catégorie<select id="ocat"></select></label>
-    <label class="f f-s" id="lsub">Sous-catégorie<select id="osub"></select></label>
-    <label class="f f-q">Montant (€)<input id="oamt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
-    <label class="f f-t">Moyen de paiement<select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
-    <label class="f f-q" id="lchq" hidden>N° de chèque<input id="ochq" autocomplete="off"></label>
-    <label class="f f-n">Note<input id="onote" autocomplete="off" placeholder="Facultatif"></label>
+    <label class="f f-d"><span class="lt">Date</span><input type="date" id="odate"></label>
+    <label class="f f-q" id="lacc"><span id="lacct" class="lt">Compte</span><select id="oacc"></select></label>
+    <label class="f f-t" id="lto" hidden><span class="lt">Vers le compte</span><select id="oto"></select></label>
+    <label class="f f-t" id="ltier"><span class="lt">Tiers</span><select id="otier"></select></label>
+    <label class="f f-c" id="lcat"><span class="lt">Catégorie</span><select id="ocat"></select></label>
+    <label class="f f-s" id="lsub"><span class="lt">Sous-catégorie</span><select id="osub"></select></label>
+    <label class="f f-q"><span class="lt">Montant (€)</span><input id="oamt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    <label class="f f-t"><span class="lt">Moyen de paiement</span><select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
+    <label class="f f-q" id="lchq" hidden><span class="lt">N° de chèque</span><input id="ochq" autocomplete="off"></label>
+    <label class="f f-n"><span class="lt">Note</span><input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><span id="oprev" class="oprev" aria-live="polite"></span><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form><div id="fx" class="fx"><div id="fxt" class="fxt"></div><div id="fxr" class="fxr"></div></div><div id="p5" class="p5"></div></div></div>
   <div class="panel"><div class="lhead"><h3>Registre</h3><span class="fsum" id="fsum"></span><span class="sp"></span><button type="button" class="btn-rap" id="rrap" hidden><b aria-hidden="true">⇄</b> Rapprocher</button><span class="pgrp"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></span><span class="kinfo" tabindex="0" role="note" aria-label="Raccourcis : clic droit pour les options, double-clic pour modifier, Ctrl+clic pour sélectionner">i<span class="tip"><b>Clic droit</b> · options<br><b>Double-clic</b> · modifier<br><b>Ctrl+clic</b> · sélection</span></span><span id="cnt" hidden></span></div>
