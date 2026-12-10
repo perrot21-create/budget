@@ -2442,6 +2442,11 @@ html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:col
 html:root:root:root .st5 .stl b{font-weight:700}
 html:root:root:root .st5 .stl>span{flex:1 1 auto;white-space:nowrap}
 html:root:root:root .st5 .stl .ot{margin-left:0}
+/* v452 : micro-libellés plus lisibles */
+html:root:root:root:root #chips#chips .ac small,html:root:root:root:root #chips#chips .ac .fi small,html:root:root:root:root #chips#chips .ac .fi em,html:root:root:root:root #chips#chips .ac .hint2,html:root:root:root:root #chips#chips .ac .ln2 span{font-size:13.5px!important;font-weight:600!important;color:color-mix(in srgb,var(--text) 86%,var(--panel))!important}
+html:root:root:root:root .st5 .k small,html:root:root:root:root .st5 .k em,html:root:root:root:root .st5 .sl{font-size:13px!important;font-weight:600!important;color:color-mix(in srgb,var(--text) 86%,var(--panel))!important}
+html:root:root:root:root .st5 .stl{font-size:13px!important;font-weight:600!important;color:color-mix(in srgb,var(--text) 90%,var(--panel))}
+html:root:root:root:root .st5 .stl b{font-weight:700}
 html:root:root:root .panel:has(#fsum) .lhead>.sp{flex:0 0 0!important;min-width:0!important}
 html:root:root:root .lhead #fsum{margin:0 auto!important;gap:14px;font-size:15.5px}
 html:root:root:root #fsum .ct b{font-size:16.5px}
@@ -2802,7 +2807,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v451'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v452'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
