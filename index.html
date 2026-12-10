@@ -2532,21 +2532,25 @@ html:root:root:root:root:root:root .fmsw button{height:100%!important;padding-to
 html:root:root:root:root:root:root #of>#fttl{align-self:center!important}
 
 /* v434 : mode Filtrer en bleu dédié, Réinitialiser, point « filtre actif » */
-html:root:root:root:root:root .fmsw button[data-fm="1"].on{background:#2d57d6}
-html.fmode:root:root:root:root:root .fmsw{border-color:#2d57d6}
-html.fmode:root:root:root:root:root .fmsw button[data-fm="0"]{color:#2d57d6}
-html.fmode:root:root:root:root:root #osave{box-shadow:none!important;border-bottom-color:#2d57d6!important;background:#2d57d6!important;border-color:#2d57d6!important;color:#fff!important}
-html.fmode:root:root:root:root:root #ocancel{border:1px solid #2d57d6!important;color:#2d57d6!important;background:var(--panel)!important;font-weight:700}
+html:root:root:root:root:root .fmsw button[data-fm="1"].on{background:var(--fmc)}
+html.fmode:root:root:root:root:root .fmsw{border-color:var(--fmc)}
+html.fmode:root:root:root:root:root .fmsw button[data-fm="0"]{color:var(--fmc)}
+html.fmode:root:root:root:root:root #osave{box-shadow:none!important;border-bottom-color:var(--fmc)!important;background:var(--fmc)!important;border-color:var(--fmc)!important;color:#fff!important}
+html.fmode:root:root:root:root:root #ocancel{border:1px solid var(--fmc)!important;color:var(--fmc)!important;background:var(--panel)!important;font-weight:700}
 html.fmode:root:root:root:root:root #ocancel:disabled{opacity:.45;cursor:default}
-html.fmode:root:root:root:root:root .panel:has(#fmsw),html.fmode:root:root:root:root:root .panel.sg-in{border-color:#2d57d6!important}
-html.fmode:root:root:root:root:root #of label.f{border-color:#7d93d9!important}
-html.fmode:root:root:root:root:root #of label.f .lt{background:#dfe7fb!important;color:#1f3a8f!important}
-html[data-theme=dark].fmode:root:root:root:root:root #of label.f .lt{background:rgba(45,87,214,.28)!important;color:#c9d6ff!important}
+html.fmode:root:root:root:root:root .panel:has(#fmsw),html.fmode:root:root:root:root:root .panel.sg-in{border-color:var(--fmc)!important}
+html.fmode:root:root:root:root:root #of label.f{border-color:var(--fmc-b)!important}
+html.fmode:root:root:root:root:root #of label.f .lt{background:var(--fmc-l)!important;color:var(--fmc-t)!important}
+html[data-theme=dark].fmode:root:root:root:root:root #of label.f .lt{background:var(--fmc-a)!important;color:var(--fmc-d)!important}
 .fmsw.hasf button[data-fm="1"]::after{content:"";width:8px;height:8px;border-radius:50%;background:#f0a020;margin-left:7px;box-shadow:0 0 0 2px var(--panel);flex:none}
-html.fmode .fmsw.hasf button[data-fm="1"]::after{box-shadow:0 0 0 2px #2d57d6}
-.fch{border-color:#2d57d6!important;background:color-mix(in srgb,#2d57d6 10%,var(--panel))!important;color:#2d57d6!important}
-.fclr{color:#2d57d6!important}
-html[data-theme=dark] .fch,html[data-theme=dark] .fclr{color:#9db4ff!important;border-color:#5b7be0!important}
+html.fmode .fmsw.hasf button[data-fm="1"]::after{box-shadow:0 0 0 2px var(--fmc)}
+.fch{border-color:var(--fmc)!important;background:color-mix(in srgb,var(--fmc) 10%,var(--panel))!important;color:var(--fmc)!important}
+.fclr{color:var(--fmc)!important}
+html[data-theme=dark] .fch,html[data-theme=dark] .fclr{color:var(--fmc-d)!important;border-color:var(--fmc-d)!important}
+
+:root{--fmc:#2d57d6;--fmc-b:#7d93d9;--fmc-l:#dfe7fb;--fmc-t:#1f3a8f;--fmc-d:#9db4ff;--fmc-a:rgba(45,87,214,.28)}
+html[data-t="O"]{--fmc:#6a3fc4;--fmc-b:#a98ee0;--fmc-l:#ebe3fa;--fmc-t:#3f2380;--fmc-d:#c3a9ff;--fmc-a:rgba(106,63,196,.3)}
+html.fmode:root:root:root:root:root .panel:has(#fmsw),html.fmode:root:root:root:root:root .panel.sg-in{box-shadow:inset 0 0 0 1px var(--fmc)!important}
 </style>
 </head>
 <body>
@@ -2768,7 +2772,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v435'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v436'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
