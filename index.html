@@ -2682,8 +2682,9 @@ html.fmode:root:root:root:root:root .panel:has(#fmsw),html.fmode:root:root:root:
 
 <script>
 /* v462 : diagnostic — si une erreur interrompt le chargement, un bandeau rouge l'indique (clic pour fermer) */
+var BLD=new Proxy({d(){return {fw:{},fo:[],fs:{},vk:{},blocks:[],edit:false,on:true}},on(){return false},en(){return true}},{get(t,k){return k in t?t[k]:(()=>undefined)}}); /* v464 : valeur provisoire tant que le mode construction n'est pas chargé (évite une erreur au démarrage) */
 (function(){let shown=0;function show(msg){if(shown)return;shown=1;try{const d=document.createElement('div');d.id='mcb-err';d.setAttribute('style','position:fixed;left:8px;bottom:8px;max-width:70vw;z-index:2147483647;background:#b3261e;color:#fff;font:600 12px/1.35 system-ui,sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)');d.textContent='Erreur au chargement : '+msg;d.title='Cliquer pour fermer';d.onclick=()=>d.remove();(document.body||document.documentElement).appendChild(d)}catch(e){}}
-addEventListener('error',e=>{if(e&&e.message&&!/ResizeObserver/.test(e.message))show(e.message+(e.lineno?' (ligne '+e.lineno+')':''))});
+addEventListener('error',e=>{if(e&&e.message&&!/ResizeObserver/.test(e.message))show(e.message+(e.lineno?' (ligne '+e.lineno+':'+(e.colno||0)+')':'')+((e.error&&e.error.stack)?' | '+String(e.error.stack).split('\n').slice(1,4).map(x=>x.trim().replace(/^at\s+/,'').slice(0,90)).join(' < '):''))});
 addEventListener('unhandledrejection',e=>{const r=e&&e.reason;show('promesse : '+((r&&r.message)||r))})})();
 
 const P={
@@ -2850,7 +2851,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v463'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v464'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
