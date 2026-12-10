@@ -868,7 +868,8 @@ html:root:root:root:root .st5 .mk-bar i{display:flex;align-items:center;justify-
 html:root:root:root:root .st5 .mk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 html:root:root:root:root .st5 .mk-c{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--panel);min-width:0}
 html:root:root:root:root .st5 .mk-i{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--mute)}
-html:root:root:root:root .st5 .mk-m{flex:1;min-width:0}html:root:root:root:root .st5 .mk-m>b{font-size:13px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root:root:root:root .st5 .mk-m{flex:1;min-width:0}html:root:root:root:root .st5 .mk-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}html:root:root:root:root .st5 .mk-t span{font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html:root:root:root:root .st5 .mk-t b{font-size:13px;font-weight:700;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cico{width:44px;height:34px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--fld,var(--panel));color:var(--text);font-size:17px;padding:0}
 html:root:root:root:root .st5 .mk-p{display:flex;align-items:center;gap:8px;margin-top:5px}
 html:root:root:root:root .st5 .mk-pb{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 10%,var(--panel));overflow:hidden}html:root:root:root:root .st5 .mk-pb i{display:block;height:100%;border-radius:3px}
 html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:var(--mute);min-width:34px;text-align:right}
@@ -2919,7 +2920,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v470'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v471'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4354,7 +4355,7 @@ function tcatHtml(c){
   return `<details class="cx" data-cx="${esc(c.id)}"${TOPEN.has(c.id)?' open':''}>
   <summary><i class="cd" style="background:${esc(catCol(c))}"></i><span class="cxn">${esc(c.name)}</span><span class="hint">${n?n+' sous-cat.':'aucune sous-cat.'}</span></summary>
   <div class="cxb">
-    <div class="tl"><input data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><input type="color" class="ccol" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur de la catégorie" aria-label="Couleur de la catégorie"><button class="btn sm" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
+    <div class="tl"><input data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><input class="cico" data-cico="${esc(c.id)}" value="${esc(c.ico||'')}" maxlength="4" placeholder="🙂" title="Icône de la catégorie (un emoji)" aria-label="Icône de la catégorie"><input type="color" class="ccol" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur de la catégorie" aria-label="Couleur de la catégorie"><button class="btn sm" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
     ${c.subs.map(s=>`<div class="tl sb"><span class="ar">→</span><input data-ren="sub:${esc(c.id)}:${esc(s.id)}" value="${esc(s.name)}" aria-label="Renommer la sous-catégorie"><button class="btn sm" data-del="sub:${esc(c.id)}:${esc(s.id)}" title="Supprimer la sous-catégorie" aria-label="Supprimer la sous-catégorie">✕</button></div>`).join('')}
     <form class="tl sb" data-add="sub:${esc(c.id)}"><input name="n" placeholder="Nouvelle sous-catégorie" aria-label="Nouvelle sous-catégorie de ${esc(c.name)}" required><button class="btn sm" title="Ajouter la sous-catégorie" aria-label="Ajouter la sous-catégorie">＋</button></form>
   </div></details>`;
@@ -4385,6 +4386,7 @@ function drawTiers(){
     i.oninput=()=>{const c=catOf(i.dataset.ccol);if(!c)return;c.color=i.value;const dot=i.closest('details').querySelector('summary .cd');if(dot)dot.style.background=i.value};
     i.onchange=()=>{save()};
   });
+  v.querySelectorAll('[data-cico]').forEach(i=>{i.onchange=()=>{const c=catOf(i.dataset.cico);if(!c)return;c.ico=[...i.value.trim()].slice(0,2).join('');i.value=c.ico;save()}});
   v.querySelectorAll('[data-ren]').forEach(i=>i.onchange=()=>{
     const [k,a,b]=i.dataset.ren.split(':'),nv=i.value.trim();
     const cur=k==='tier'?tierOf(a):k==='cat'?catOf(a):(catOf(a)||{subs:[]}).subs.find(s=>s.id===b);
@@ -6319,15 +6321,15 @@ function statTile(){
   const tot=D.list.reduce((a,x)=>a+x.v,0),nm=k=>k?((catOf(k)||{}).name||'Sans catégorie'):'Sans catégorie',top=D.list[0];
   const kp=(l,v,sub,cls)=>'<div class="k"><small>'+l+'</small><b class="'+(cls||'')+'">'+v+'</b><em>'+sub+'</em></div>';
   const SI={alimentation:'🍴',shopping:'🛍️',santé:'💓',sante:'💓',automobile:'🚗',transport:'🚗',abonnements:'💳',travail:'💼',logement:'🏠',enfants:'🧒',loisirs:'🎭',vacances:'🏖️',impôts:'🏛️',impots:'🏛️',cadeaux:'🎁',animaux:'🐾',autres:'•••'};
-  const ic=n=>SI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase());
+  const ic=(n,k)=>{const c=k?catOf(k):null;return c&&c.ico?esc(c.ico):(SI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase()))};
   const hd='<div class="mk-h"><b>Où part l’argent ce mois-ci</b>'+(top&&tot>0?'<span>N°1 · '+esc(nm(top.k))+' ('+eur(top.v)+' · '+Math.round(top.v/tot*100)+' %)</span>':'<span>'+esc(mn)+'</span>')+'</div>';
   let h=hd;
   if(!(tot>0)){h+='<div class="se">Aucune dépense ce mois-ci.</div>'}
   else{
-    const pc=D.list.slice(0,7),rest=tot-pc.reduce((a,x)=>a+x.v,0),segs=pc.map(x=>({n:nm(x.k),v:x.v,c:x.k&&catOf(x.k)?catCol(catOf(x.k)):'#9aa7b4'}));if(rest>0.5)segs.push({n:'Autres',v:rest,c:'#cbd5d1',o:1});
+    const pc=D.list.slice(0,7),rest=tot-pc.reduce((a,x)=>a+x.v,0),segs=pc.map(x=>({k:x.k,n:nm(x.k),v:x.v,c:x.k&&catOf(x.k)?catCol(catOf(x.k)):'#9aa7b4'}));if(rest>0.5)segs.push({n:'Autres',v:rest,c:'#cbd5d1',o:1});
     const pr=x=>Math.round(x.v/tot*100);
     h+='<div class="mk-bar">'+segs.map(x=>'<i style="width:'+(x.v/tot*100).toFixed(2)+'%;background:'+x.c+(x.o?';color:#44505c':'')+'" title="'+esc(x.n)+' : '+eur(x.v)+'">'+(pr(x)>=5?pr(x)+' %':'')+'</i>').join('')+'</div>'
-     +'<div class="mk-g">'+segs.map(x=>'<div class="mk-c"><span class="mk-i" style="background:color-mix(in srgb,'+x.c+' 18%,var(--panel))">'+ic(x.n)+'</span><div class="mk-m"><b>'+esc(x.n)+' — '+eur(x.v)+'</b><div class="mk-p"><div class="mk-pb"><i style="width:'+(x.v/tot*100).toFixed(1)+'%;background:'+x.c+'"></i></div><em>'+pr(x)+' %</em></div></div></div>').join('')+'</div>'}
+     +'<div class="mk-g">'+segs.map(x=>'<div class="mk-c"><span class="mk-i" style="background:color-mix(in srgb,'+x.c+' 18%,var(--panel))">'+ic(x.n,x.k)+'</span><div class="mk-m"><div class="mk-t"><span>'+esc(x.n)+'</span><b>'+eur(x.v)+'</b></div><div class="mk-p"><div class="mk-pb"><i style="width:'+(x.v/tot*100).toFixed(1)+'%;background:'+x.c+'"></i></div><em>'+pr(x)+' %</em></div></div></div>').join('')+'</div>'}
   wrap.innerHTML=h;
   const go1=()=>{if(document.documentElement.classList.contains('bedit'))return;go('stats')};
   wrap.onclick=go1;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}};
