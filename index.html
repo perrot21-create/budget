@@ -2467,6 +2467,10 @@ html:root:root:root #chips .ac.bq2>.v{margin-top:14px!important}
 /* v424 : formulaire de saisie, hauteur et contraste (aucun changement de largeur ni de disposition) */
 html:root:root:root #of.af{row-gap:11px!important}
 html:root:root:root #of .f{height:34px!important;min-height:34px!important;border:1.5px solid #7f9c95!important;background:#fff!important;border-radius:9px!important;overflow:hidden}
+html:root:root:root:root:root:root:root .panel:has(#fkseg) #of label.f:has(#oamt),html:root:root:root:root:root:root:root #of label.f{border:1.5px solid #7f9c95!important;border-left-width:1.5px!important;box-shadow:none!important}
+html[data-theme=dark]:root:root:root:root:root:root:root .panel:has(#fkseg) #of label.f:has(#oamt),html[data-theme=dark]:root:root:root:root:root:root:root #of label.f{border-color:#6c8680!important}
+html.fmode:root:root:root:root:root:root:root .panel:has(#fkseg) #of label.f:has(#oamt),html.fmode:root:root:root:root:root:root:root #of label.f,html.fmode[data-theme=dark]:root:root:root:root:root:root:root .panel:has(#fkseg) #of label.f:has(#oamt),html.fmode[data-theme=dark]:root:root:root:root:root:root:root #of label.f{border-color:var(--fmc-b)!important}
+html:root:root:root:root:root:root:root #of label.f:focus-within,html.fmode:root:root:root:root:root:root:root #of label.f:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)!important}
 html:root:root:root #of .f .lt{font-size:12px!important;font-weight:600!important;color:#27413c!important;background:#dcebe7!important}
 html:root:root:root #of .f select,html:root:root:root #of .f input{font-size:13.5px!important;color:#1b2433!important;font-weight:500!important}
 html:root:root:root #of .f-act .btn,html:root:root:root #of [data-k]{height:38px!important}
@@ -2794,7 +2798,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v446'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v447'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
