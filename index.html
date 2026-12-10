@@ -859,6 +859,19 @@ html[data-t="L"]{--ocard:#c4b0e0;--tga:#3f1c6b;--tgv:#552583;--tgr:#fdb927}
 html:root:root:root:root:root:root[data-t="L"] .page .panel:not(:has(#chips)):not(:has(#tw)),html:root:root:root:root:root:root[data-t="L"] .page .panel.sg-in,html:root:root[data-t="L"] .panel.sg-in,html:root:root[data-t="L"] #p5,html:root:root[data-t="L"] #p5 .pc,html:root:root[data-t="L"] .nt2{border-color:color-mix(in srgb,var(--accent) 40%,var(--panel))!important}
 html:root:root[data-t="L"] #p5{background:color-mix(in srgb,var(--accent) 7%,var(--panel))!important}
 html[data-t="L"] .btn.p,html[data-t="L"] button.p{box-shadow:inset 0 -3px 0 #fdb927}
+/* v470 : bloc Statistiques = « Où part l’argent ce mois-ci » (barre + cartes par catégorie) */
+html:root:root:root:root #chips>.bk-stat>.st5,html:root:root:root:root .st5{overflow:auto!important;display:flex!important;flex-direction:column;justify-content:flex-start;grid-template-rows:none!important;gap:0!important;padding:12px 14px!important}
+html:root:root:root:root .st5 .mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
+html:root:root:root:root .st5 .mk-h b{font-size:15px}html:root:root:root:root .st5 .mk-h span{font-size:12.5px;color:var(--mute)}
+html:root:root:root:root .st5 .mk-bar{display:flex;height:30px;border-radius:15px;overflow:hidden;gap:2px;margin-bottom:10px}
+html:root:root:root:root .st5 .mk-bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:600;font-size:12.5px;min-width:3px;white-space:nowrap}
+html:root:root:root:root .st5 .mk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+html:root:root:root:root .st5 .mk-c{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--panel);min-width:0}
+html:root:root:root:root .st5 .mk-i{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--mute)}
+html:root:root:root:root .st5 .mk-m{flex:1;min-width:0}html:root:root:root:root .st5 .mk-m>b{font-size:13px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root:root:root:root .st5 .mk-p{display:flex;align-items:center;gap:8px;margin-top:5px}
+html:root:root:root:root .st5 .mk-pb{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 10%,var(--panel));overflow:hidden}html:root:root:root:root .st5 .mk-pb i{display:block;height:100%;border-radius:3px}
+html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:var(--mute);min-width:34px;text-align:right}
 /* Bourse : Achat et Revente fusionnés dans un seul bloc, opérations enregistrées en dessous */
 #acw .axmain{grid-template-columns:minmax(0,1fr)!important;gap:16px}
 #acw .axleft{gap:16px}
@@ -2906,7 +2919,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v469'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v470'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6305,17 +6318,16 @@ function statTile(){
   const dl=(a,b,goodUp)=>{if(!b)return'<span class="mu">—</span>';const p=Math.round((a-b)/b*100);if(!p)return'<span class="mu">= '+pn+' à date</span>';const good=goodUp?p>0:p<0;return'<span class="'+(good?'g':'b')+'">'+(p>0?'▲ ':'▼ ')+(Math.abs(p)>999?'> 999':Math.abs(p))+' % vs '+pn+' à date</span>'};
   const tot=D.list.reduce((a,x)=>a+x.v,0),nm=k=>k?((catOf(k)||{}).name||'Sans catégorie'):'Sans catégorie',top=D.list[0];
   const kp=(l,v,sub,cls)=>'<div class="k"><small>'+l+'</small><b class="'+(cls||'')+'">'+v+'</b><em>'+sub+'</em></div>';
-  let h='<div class="sh"><b>Statistiques · '+esc(mn)+'</b><span class="mu">Voir le détail ›</span></div>';
-  if(!c.dep&&!c.rev){h+='<div class="se">Aucune opération ce mois-ci.</div>'}
+  const SI={alimentation:'🍴',shopping:'🛍️',santé:'💓',sante:'💓',automobile:'🚗',transport:'🚗',abonnements:'💳',travail:'💼',logement:'🏠',enfants:'🧒',loisirs:'🎭',vacances:'🏖️',impôts:'🏛️',impots:'🏛️',cadeaux:'🎁',animaux:'🐾',autres:'•••'};
+  const ic=n=>SI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase());
+  const hd='<div class="mk-h"><b>Où part l’argent ce mois-ci</b>'+(top&&tot>0?'<span>N°1 · '+esc(nm(top.k))+' ('+eur(top.v)+' · '+Math.round(top.v/tot*100)+' %)</span>':'<span>'+esc(mn)+'</span>')+'</div>';
+  let h=hd;
+  if(!(tot>0)){h+='<div class="se">Aucune dépense ce mois-ci.</div>'}
   else{
-    const rv=c.rev-c.dep-D.eu,sig=c.rev>=300||c.rev>=0.5*c.dep,tx=sig?Math.round(ep/c.rev*100):null,fr=n=>new Intl.NumberFormat('fr-FR').format(n);
-    const rsub=D.en?'<span class="mu">dont '+eur(D.eu)+' d’échéances</span>':'<span class="mu">aucune échéance à venir</span>';
-    const gj=v=>'<div class="gj" title="Taux d’épargne"><i style="width:'+Math.max(0,Math.min(100,v))+'%"></i></div>';
-    const tk=sig?'<small>Taux d’épargne</small><b class="'+(tx<0?'neg':'pos')+'">'+(tx<0?'−':'')+fr(Math.abs(tx))+' %</b>'+gj(tx)+'<em>'+(ep<0?'<span class="b">Déficit de '+eur(Math.abs(ep))+'</span>':'<span class="mu">'+eur(ep)+' épargnés</span>')+'</em>'
-      :'<small>Taux d’épargne</small><b class="'+(ep<0?'neg':'')+'">'+(ep<0?'Déficit':'—')+'</b><em><span class="mu">'+(ep<0?'de '+eur(Math.abs(ep))+' · revenus faibles':'revenus du mois trop faibles')+'</span></em>';
-    h+='<div class="kg">'+kp('Dépenses',eur(c.dep),dl(c.dep,D.prv.dep,false),'neg')+kp('Revenus',eur(c.rev),dl(c.rev,D.prv.rev,true),'pos')+'<div class="k kv" title="Revenus du mois − dépenses déjà passées − échéances de dépense encore à venir ce mois-ci"><small>Reste à vivre</small><b class="'+(rv<0?'neg':'pos')+'">'+(rv<0?'−':'')+eur(Math.abs(rv))+'</b><em>'+rsub+'</em></div><div class="k ks">'+tk+'</div></div>';
-    if(tot>0){const pc=D.list.slice(0,6),rest=tot-pc.reduce((a,x)=>a+x.v,0),segs=pc.map(x=>({n:nm(x.k),v:x.v,c:x.k&&catOf(x.k)?catCol(catOf(x.k)):'#9aa7b4'}));if(rest>0.5)segs.push({n:'Autres',v:rest,c:'#cbd5d1'});
-      h+='<div class="sb"><div class="sl">Où part l’argent ce mois-ci'+(top?'<span class="n1">N°1 · '+esc(nm(top.k))+' <b>'+eur(top.v)+'</b> · '+Math.round(top.v/tot*100)+' %</span>':'')+'</div><div class="bar">'+segs.map(x=>'<i style="width:'+(x.v/tot*100).toFixed(2)+'%;background:'+x.c+'" title="'+esc(x.n)+' : '+eur(x.v)+'"></i>').join('')+'</div><div class="stl">'+segs.map(x=>'<span'+(x.n==='Autres'&&x.c==='#cbd5d1'?' class="ot"':'')+'><i style="background:'+x.c+'"></i>'+esc(x.n)+' <b>'+Math.round(x.v/tot*100)+' %</b></span>').join('')+'</div></div>'}}
+    const pc=D.list.slice(0,7),rest=tot-pc.reduce((a,x)=>a+x.v,0),segs=pc.map(x=>({n:nm(x.k),v:x.v,c:x.k&&catOf(x.k)?catCol(catOf(x.k)):'#9aa7b4'}));if(rest>0.5)segs.push({n:'Autres',v:rest,c:'#cbd5d1',o:1});
+    const pr=x=>Math.round(x.v/tot*100);
+    h+='<div class="mk-bar">'+segs.map(x=>'<i style="width:'+(x.v/tot*100).toFixed(2)+'%;background:'+x.c+(x.o?';color:#44505c':'')+'" title="'+esc(x.n)+' : '+eur(x.v)+'">'+(pr(x)>=5?pr(x)+' %':'')+'</i>').join('')+'</div>'
+     +'<div class="mk-g">'+segs.map(x=>'<div class="mk-c"><span class="mk-i" style="background:color-mix(in srgb,'+x.c+' 18%,var(--panel))">'+ic(x.n)+'</span><div class="mk-m"><b>'+esc(x.n)+' — '+eur(x.v)+'</b><div class="mk-p"><div class="mk-pb"><i style="width:'+(x.v/tot*100).toFixed(1)+'%;background:'+x.c+'"></i></div><em>'+pr(x)+' %</em></div></div></div>').join('')+'</div>'}
   wrap.innerHTML=h;
   const go1=()=>{if(document.documentElement.classList.contains('bedit'))return;go('stats')};
   wrap.onclick=go1;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}};
