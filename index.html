@@ -2798,7 +2798,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v447'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v448'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3750,7 +3750,19 @@ function fmInit(){
   new MutationObserver(()=>{if(!_r)_r=requestAnimationFrame(run)}).observe(document.documentElement,{childList:true,subtree:true})}
 
 /* v435 : espacement régulier entre les lignes du formulaire, quel que soit l'ordre choisi (les cellules d'une même ligne restent alignées) */
+function fmSpace(){
+  const G=24,of=fmG('of'),sw=fmG('fmsw'),la=fmG('lacc'),ti=fmG('ftitle'),hi=fmG('fhint');if(!of||!sw||!la||!ti)return;
+  const ks=[...of.querySelectorAll('#fkseg>button')].filter(e=>e.getClientRects().length);if(!ks.length)return;
+  const set=[sw,ks[0],la];set.forEach(e=>e.style.removeProperty('margin-left'));
+  const R=e=>e.getBoundingClientRect(),ob=R(of),z=(of.offsetWidth?ob.width/of.offsetWidth:1)||1,vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';
+  const te=vis(hi)?hi:ti,kL=ks[ks.length-1];
+  const row=[te,sw,ks[0],kL,la].map(e=>R(e).top);if(Math.max(...row)-Math.min(...row)>20)return;
+  const pairs=[[sw,R(te).right],[ks[0],R(sw).right],[la,R(kL).right]];
+  const adj=pairs.map(([e,edge])=>[e,(parseFloat(getComputedStyle(e).marginLeft)||0)+(G-(R(e).left-edge)/z)]);
+  adj.forEach(([e,m])=>e.style.setProperty('margin-left',m.toFixed(1)+'px','important'));
+}
 function fmLines(){
+  try{fmSpace()}catch(e){}
   const of=fmG('of');if(!of||!of.querySelector(':scope>#fbrk'))return;
   const L=[...of.children,fmG('osave'),fmG('ocancel'),fmG('opt')].filter((e,i,a)=>e&&a.indexOf(e)===i&&e.id!=='fbrk'&&e.id!=='fbar');
   L.forEach(e=>e.classList.remove('fm-l2'));
