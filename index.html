@@ -2521,8 +2521,8 @@ html:root:root:root:root:root .fmsw button{height:100%;padding:0 20px;font-size:
 
 /* v432 : espaces verticaux réguliers dans le bloc Nouvelle opération */
 html:root:root:root:root:root.bld #of:has(>#fbrk){row-gap:0!important}
-html:root:root:root:root:root.bld #of:has(>#fbrk)>:not(#fttl):not(#fbar):not(#fbrk){margin-top:11px!important}
-html:root:root:root:root:root.bld #of:has(>#fbrk) #osave,html:root:root:root:root:root.bld #of:has(>#fbrk) #ocancel{margin-top:11px!important}
+html:root:root:root:root:root.bld #of .fm-l2{margin-top:11px!important}
+html:root:root:root:root:root.bld #of #opt.fm-l2,html:root:root:root:root:root.bld #of #osave.fm-l2,html:root:root:root:root:root.bld #of #ocancel.fm-l2{margin-top:11px!important}
 html:root:root:root:root:root.bld .panel.sg-in{padding:9px 16px 11px!important}
 
 /* v433 : Dépense / Revenu / Virement et Saisir|Filtrer ne s'étirent plus, hauteur fixe 36 px comme les champs */
@@ -2768,7 +2768,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v434'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v435'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3718,6 +3718,23 @@ function fmInit(){
   if(sw.previousElementSibling!==a||sw.parentElement!==a.parentElement)a.after(sw);
   if(A.fm&&!document.documentElement.classList.contains('fmode'))fmPaint()}catch(e){}};
   new MutationObserver(()=>{if(!_r)_r=requestAnimationFrame(run)}).observe(document.documentElement,{childList:true,subtree:true})}
+
+/* v435 : espacement régulier entre les lignes du formulaire, quel que soit l'ordre choisi (les cellules d'une même ligne restent alignées) */
+function fmLines(){
+  const of=fmG('of');if(!of||!of.querySelector(':scope>#fbrk'))return;
+  const L=[...of.children,fmG('osave'),fmG('ocancel'),fmG('opt')].filter((e,i,a)=>e&&a.indexOf(e)===i&&e.id!=='fbrk'&&e.id!=='fbar');
+  L.forEach(e=>e.classList.remove('fm-l2'));
+  const vis=L.filter(e=>e.getClientRects().length&&getComputedStyle(e).display!=='contents');
+  if(!vis.length)return;
+  const tops=vis.map(e=>e.getBoundingClientRect().top),t0=Math.min(...tops),h=Math.max(...vis.map(e=>e.getBoundingClientRect().height));
+  vis.forEach((e,i)=>{if(tops[i]-t0>h*.5)e.classList.add('fm-l2')});
+}
+{let _q=0;const sched=()=>{if(_q)return;_q=requestAnimationFrame(()=>{_q=0;try{fmLines()}catch(e){}})};
+ window.addEventListener('resize',sched);
+ new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
+ try{const ro=new ResizeObserver(sched);const arm=()=>{const of=fmG('of');if(of&&!of._ro){of._ro=1;ro.observe(of)}};setInterval(arm,800)}catch(e){}
+ {const _fa=fwApply;fwApply=function(){const r=_fa.apply(this,arguments);sched();return r}}
+}
 function fmEnsure(){const sw=fmG('fmsw'),t=fmG('ftitle');if(!sw||!t)return;fmDot();const h=fmG('fhint'),a=h&&h.parentElement===t.parentElement?h:t;if(sw.previousElementSibling!==a||sw.parentElement!==a.parentElement)a.after(sw)}
 function fmActive(){return !!(A.kind||A.per!=='all'||A.tier||A.cat||A.sub||A.pay||A.amtq||A.note||A.q)}
 function fmDot(){const sw=fmG('fmsw');if(sw)sw.classList.toggle('hasf',fmActive())}
