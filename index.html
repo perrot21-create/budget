@@ -2442,15 +2442,14 @@ html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:col
 html:root:root:root .st5 .stl b{font-weight:700}
 html:root:root:root .st5 .stl>span{flex:1 1 auto;white-space:nowrap}
 html:root:root:root .st5 .stl .ot{margin-left:0}
-/* v456 (test) : cartes de compte = haut couleur de l'en-tête du registre (texte clair), bas sélectionné = ligne foncée du registre */
+/* v457 : cartes de compte = bandeau de titre couleur d'en-tête du registre (limite juste au-dessus du montant), corps blanc ; sélectionné = corps teinté ligne foncée du registre */
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.add){--hd:color-mix(in srgb,var(--c,var(--accent)) 62%,#17202e)}
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""]:not(.add){--hd:var(--th-bg,color-mix(in srgb,var(--c,var(--accent)) 62%,#17202e));--bd:var(--row-tn,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)))}
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add){background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),var(--panel) var(--sp,46%))!important}
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add):hover{background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 4%,var(--panel)) var(--sp,46%))!important}
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac.on:not(.add){background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),var(--bd,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel))) var(--sp,46%))!important}
-html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .nm,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .v,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .v.neg{color:var(--th-fg,#fff)!important}
-html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .gj{background:color-mix(in srgb,var(--th-fg,#fff) 30%,transparent)!important}
-html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .gj i{background:var(--th-fg,#fff)!important}
+html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .nm,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .rb,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .bq{color:var(--th-fg,#fff)!important}
+html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .bq{background:color-mix(in srgb,var(--th-fg,#fff) 20%,transparent)!important}
 /* v453 : statistiques — reste à vivre, taux d'épargne, évolution */
 html:root:root:root .st5 .k.kv,html:root:root:root .st5 .k.ks{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
 html:root:root:root .st5 .k b{font-size:19px}
@@ -2827,7 +2826,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v456'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v457'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6237,7 +6236,7 @@ function statTile(){
   wrap.onclick=go1;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}};
   return wrap}
 /* v454 · cartes de compte bicolores : coupure sous le montant principal (--sp), carte sélectionnée pleine */
-(function(){let q=0;const run=()=>{q=0;document.querySelectorAll('#chips .ac:not(.add)').forEach(a=>{const f=a.querySelector('.fg')||a.querySelector('.ln2');if(!f)return;const y=f.offsetTop-4;if(y>20&&a.style.getPropertyValue('--sp')!==y+'px')a.style.setProperty('--sp',y+'px')})};
+(function(){let q=0;const run=()=>{q=0;document.querySelectorAll('#chips .ac:not(.add)').forEach(a=>{const f=a.querySelector('.vl')||a.querySelector('.v');if(!f)return;const y=f.offsetTop-4;if(y>20&&a.style.getPropertyValue('--sp')!==y+'px')a.style.setProperty('--sp',y+'px')})};
   const sch=()=>{if(!q)q=requestAnimationFrame(run)};
   try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',sch);sch()}catch(e){}})();
 function ntTile(){
