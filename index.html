@@ -865,11 +865,19 @@ html:root:root:root:root:root:root #chips#chips .ac .fi b{font-weight:600!import
 html:root:root:root:root:root:root #chips#chips .ac .fi b.neg{color:var(--neg)!important}html:root:root:root:root:root:root #chips#chips .ac .fi b.pos{color:var(--pos)!important}
 html:root:root:root:root:root:root #chips#chips .ac .fi b.cn{font-weight:500!important;color:var(--mute)!important}
 html:root:root:root:root:root:root .ac .spkw svg path[fill^="url"]{stroke:none!important}
+/* v478 : bloc Statistiques, tailles fluides : tout s'aère tout seul quand on agrandit le bloc (unités cqh) */
+html:root:root:root:root .st5{container-type:size}
+html:root:root:root:root .st5 .mk-h{margin-bottom:clamp(8px,2.6cqh,16px)}html:root:root:root:root .st5 .mk-h b{font-size:clamp(15px,3.8cqh,18px)}html:root:root:root:root .st5 .mk-h span{font-size:clamp(12.5px,3cqh,14px)}
+html:root:root:root:root .st5 .mk-bar{height:clamp(28px,10.5cqh,50px);border-radius:30px;margin-bottom:clamp(8px,3cqh,18px);font-size:clamp(12.5px,3cqh,14.5px)}html:root:root:root:root .st5 .mk-bar i{font-size:inherit}
+html:root:root:root:root .st5 .mk-g{flex:1 1 auto;min-height:0;gap:clamp(8px,2.8cqh,16px);grid-auto-rows:minmax(46px,150px);align-content:start}
+html:root:root:root:root .st5 .mk-c{padding:clamp(5px,2cqh,13px) clamp(10px,2.4cqh,16px);gap:clamp(10px,2.6cqh,14px)}
+html:root:root:root:root .st5 .mk-i{width:clamp(32px,9cqh,48px);height:clamp(32px,9cqh,48px);border-radius:clamp(9px,2.6cqh,14px)}html:root:root:root:root .st5 .mk-i .cgs{width:clamp(18px,5.2cqh,27px);height:clamp(18px,5.2cqh,27px)}
+html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{font-size:clamp(13px,3.1cqh,15.5px)}html:root:root:root:root .st5 .mk-pb{height:clamp(6px,1.6cqh,9px)}html:root:root:root:root .st5 .mk-p{margin-top:clamp(5px,1.8cqh,10px)}html:root:root:root:root .st5 .mk-p em{font-size:clamp(12px,2.8cqh,13.5px)}
 /* v470 : bloc Statistiques = « Où part l’argent ce mois-ci » (barre + cartes par catégorie) */
 html:root:root:root:root #chips>.bk-stat>.st5,html:root:root:root:root .st5{overflow:auto!important;display:flex!important;flex-direction:column;justify-content:flex-start;grid-template-rows:none!important;gap:0!important;padding:12px 14px!important}
 html:root:root:root:root .st5 .mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
 html:root:root:root:root .st5 .mk-h b{font-size:15px}html:root:root:root:root .st5 .mk-h span{font-size:12.5px;color:var(--mute)}
-html:root:root:root:root .st5 .mk-bar{display:flex;flex:none;height:28px;border-radius:14px;overflow:hidden;gap:2px;margin-bottom:8px}html:root:root:root:root .st5 .mk-h,html:root:root:root:root .st5 .mk-g{flex:none}
+html:root:root:root:root .st5 .mk-bar{display:flex;flex:none;height:28px;border-radius:14px;overflow:hidden;gap:2px;margin-bottom:8px}html:root:root:root:root .st5 .mk-h{flex:none}
 html:root:root:root:root .st5 .mk-bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:600;font-size:12.5px;min-width:3px;white-space:nowrap}
 html:root:root:root:root .st5 .mk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 html:root:root:root:root .st5 .mk-c{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--panel);min-width:0}
@@ -2928,7 +2936,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v477'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v478'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
