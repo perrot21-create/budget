@@ -869,6 +869,7 @@ html:root:root:root:root .st5 .mk-g{display:grid;grid-template-columns:repeat(au
 html:root:root:root:root .st5 .mk-c{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--panel);min-width:0}
 html:root:root:root:root .st5 .mk-i{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--mute)}
 html:root:root:root:root .st5 .mk-m{flex:1;min-width:0}html:root:root:root:root .st5 .mk-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}html:root:root:root:root .st5 .mk-t span{font-size:13px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html:root:root:root:root .st5 .mk-t b{font-size:13px;font-weight:700;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ci{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;margin-right:8px;vertical-align:middle;font-style:normal;font-size:13px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--c) 18%,var(--panel))}
 .cico{width:44px;height:34px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--fld,var(--panel));color:var(--text);font-size:17px;padding:0}
 html:root:root:root:root .st5 .mk-p{display:flex;align-items:center;gap:8px;margin-top:5px}
 html:root:root:root:root .st5 .mk-pb{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 10%,var(--panel));overflow:hidden}html:root:root:root:root .st5 .mk-pb i{display:block;height:100%;border-radius:3px}
@@ -2920,7 +2921,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v471'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v472'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4778,6 +4779,9 @@ const val=(g,k)=>k==='dep'?g.d:k==='rev'?g.r:r2(g.r-g.d);
 const cls=(v,k)=>k==='dep'?'neg':k==='rev'?'pos':v>0?'pos':v<0?'neg':'';
 const shift=x=>{const d=pd(x);return iso(new Date(d.getFullYear()-1,d.getMonth(),d.getDate()))};
 const dot=id=>id&&catOf(id)?`<i class="cd" style="background:${esc(catCol(catOf(id)))}"></i>`:'';
+const CATSI={alimentation:'🍴',shopping:'🛍️',santé:'💓',sante:'💓',automobile:'🚗',transport:'🚗',abonnements:'💳',travail:'💼',logement:'🏠',enfants:'🧒',loisirs:'🎭',vacances:'🏖️',impôts:'🏛️',impots:'🏛️',cadeaux:'🎁',animaux:'🐾',autres:'•••'};
+function catGlyph(n,k){const c=k?catOf(k):null;return c&&c.ico?esc(c.ico):(CATSI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase()))}
+const logo=id=>{const c=id&&catOf(id);return c?`<i class="ci" style="--c:${esc(catCol(c))}">${catGlyph(c.name,c.id)}</i>`:''};
 function nbMonths(a,e){const A=pd(a),E=pd(e),m=(E.getFullYear()-A.getFullYear())*12+E.getMonth()-A.getMonth();
   const x=m===0?(E.getDate()-A.getDate()+1)/dim(E):(dim(A)-A.getDate()+1)/dim(A)+(m-1)+E.getDate()/dim(E);return Math.max(1,x)}
 function delta(c,p,k,lab){const d=r2(c-p);if(!d)return `<small>= ${lab}</small>`;
@@ -4819,7 +4823,7 @@ function calc(){const s=S2(),{a,b}=period(s);
   }else{c.PG=new Map();c.pops=[]}
   return c}
 const nameOf=(by,id)=>by==='cat'?(id==='_'?'Sans catégorie':(catOf(id)||{name:'Catégorie supprimée'}).name):(id==='_'?'Sans tiers':(tierOf(id)||{name:'Tiers supprimé'}).name);
-const nameHtml=(by,id)=>by==='cat'&&id!=='_'&&catOf(id)?dot(id)+esc(nameOf(by,id)):esc(nameOf(by,id));
+const nameHtml=(by,id)=>by==='cat'&&id!=='_'&&catOf(id)?logo(id)+esc(nameOf(by,id)):esc(nameOf(by,id));
 const op2=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
 function menu(key,label,allTxt,sel,items){
   const list=items.filter(x=>x[0][0]!=='#'),txt=!sel.length?allTxt:sel.length===1?((list.find(x=>x[0]===sel[0])||[0,'1 sélectionné'])[1]):sel.length+' sélectionnés';
@@ -4878,7 +4882,7 @@ function modal(title,inside,onclick,onkey){
 function showOps(title,sets){
   const tbl=ops=>{const g=agg(ops),k=kindG(g);return `<p class="hint">${ops.length} opération(s) · Total : <b>${eur(val(g,k))}</b></p><div class="sv-tw"><table class="ot"><thead><tr><th>Date</th><th>Compte</th><th>Tiers</th><th>Catégorie</th><th class="r">Montant</th><th class="c">Pointée</th></tr></thead><tbody>${ops.map(t=>{
     const c=catOf(t.cat),sb=c&&c.subs.find(x=>x.id===t.sub),ti=tierOf(t.tier),ac=accOf(t.acc);
-    return `<tr><td>${fdate(t.date)}</td><td>${ac?esc(ac.name):''}</td><td>${ti?esc(ti.name):''}</td><td>${c?dot(c.id)+esc(c.name)+(sb?' → '+esc(sb.name):''):'Sans catégorie'}</td><td class="r">${t.v>0?'+':'−'}${eur(Math.abs(t.v))}</td><td class="c">${t.p?'✓':'○'}</td></tr>`}).join('')}</tbody></table></div>`};
+    return `<tr><td>${fdate(t.date)}</td><td>${ac?esc(ac.name):''}</td><td>${ti?esc(ti.name):''}</td><td>${c?logo(c.id)+esc(c.name)+(sb?' → '+esc(sb.name):''):'Sans catégorie'}</td><td class="r">${t.v>0?'+':'−'}${eur(Math.abs(t.v))}</td><td class="c">${t.p?'✓':'○'}</td></tr>`}).join('')}</tbody></table></div>`};
   modal(esc(title),sets.map(([l,ops])=>(sets.length>1?`<h4 class="gh">${esc(l)}</h4>`:'')+(ops.length?tbl(ops):`<p class="hint">Aucune opération.</p>`)).join(''))}
 function openSubs(key,c){
   const id=key.slice(4),type=key.slice(0,3),cat=catOf(id),nm=nameOf('cat',id),g=c.G.get(key),p=c.PG.get(key),M=new Map();
@@ -4892,7 +4896,7 @@ function openSubs(key,c){
     return `<tr class="sv-r" data-sub="${esc(r.id)}" tabindex="0" title="Voir les opérations"><td>${esc(sn(r.id))}</td><td class="r">${r.n}</td><td class="r ${cl}">${eur(r.v)}</td><td class="r">${r.v>0?Math.round(r.v/sum*100)+' %':'–'}</td>${c.cmp?`<td class="r">${eur(r.pv)}</td><td class="r ${d?good(d)?'pos':'neg':''}">${d?sgn(d)+eur(Math.abs(d))+(pc===null?'':' ('+sgn(pc)+Math.abs(pc)+' %)'):'='}</td>`:''}</tr>`}).join('');
   const open=tr=>{const r=M.get(tr.dataset.sub);if(!r)return;
     const sets=[['Période : '+fdate(c.a)+' → '+fdate(c.e),r.o]];if(c.cmp)sets.push(['Comparaison : '+fdate(c.ca)+' → '+fdate(c.ce),r.po]);showOps(nm+' › '+sn(r.id),sets)};
-  modal(dot(id)+esc(nm),`<p class="hint">${fdate(c.a)} → ${fdate(c.e)} · Total : <b>${eur(tot)}</b>${c.cmp?' (comparaison : '+eur(ptot)+')':''} · Cliquez sur une sous-catégorie pour voir ses opérations.</p>
+  modal(logo(id)+esc(nm),`<p class="hint">${fdate(c.a)} → ${fdate(c.e)} · Total : <b>${eur(tot)}</b>${c.cmp?' (comparaison : '+eur(ptot)+')':''} · Cliquez sur une sous-catégorie pour voir ses opérations.</p>
   ${R.length?`<div class="sv-tw"><table class="ot" aria-label="Sous-catégories"><thead><tr><th>Sous-catégorie</th><th class="r">Op.</th><th class="r">Période</th><th class="r">Part</th>${c.cmp?`<th class="r">Comparaison</th><th class="r">Écart</th>`:''}</tr></thead><tbody>${body}</tbody></table></div>`:`<p class="hint">Aucune opération.</p>`}`,
     e=>{const tr=e.target.closest('tr[data-sub]');if(tr)open(tr)},
     e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr[data-sub]')){e.preventDefault();open(e.target)}})}
@@ -6320,8 +6324,7 @@ function statTile(){
   const dl=(a,b,goodUp)=>{if(!b)return'<span class="mu">—</span>';const p=Math.round((a-b)/b*100);if(!p)return'<span class="mu">= '+pn+' à date</span>';const good=goodUp?p>0:p<0;return'<span class="'+(good?'g':'b')+'">'+(p>0?'▲ ':'▼ ')+(Math.abs(p)>999?'> 999':Math.abs(p))+' % vs '+pn+' à date</span>'};
   const tot=D.list.reduce((a,x)=>a+x.v,0),nm=k=>k?((catOf(k)||{}).name||'Sans catégorie'):'Sans catégorie',top=D.list[0];
   const kp=(l,v,sub,cls)=>'<div class="k"><small>'+l+'</small><b class="'+(cls||'')+'">'+v+'</b><em>'+sub+'</em></div>';
-  const SI={alimentation:'🍴',shopping:'🛍️',santé:'💓',sante:'💓',automobile:'🚗',transport:'🚗',abonnements:'💳',travail:'💼',logement:'🏠',enfants:'🧒',loisirs:'🎭',vacances:'🏖️',impôts:'🏛️',impots:'🏛️',cadeaux:'🎁',animaux:'🐾',autres:'•••'};
-  const ic=(n,k)=>{const c=k?catOf(k):null;return c&&c.ico?esc(c.ico):(SI[String(n).toLowerCase()]||esc(String(n).trim().charAt(0).toUpperCase()))};
+  const ic=(n,k)=>catGlyph(n,k);
   const hd='<div class="mk-h"><b>Où part l’argent ce mois-ci</b>'+(top&&tot>0?'<span>N°1 · '+esc(nm(top.k))+' ('+eur(top.v)+' · '+Math.round(top.v/tot*100)+' %)</span>':'<span>'+esc(mn)+'</span>')+'</div>';
   let h=hd;
   if(!(tot>0)){h+='<div class="se">Aucune dépense ce mois-ci.</div>'}
