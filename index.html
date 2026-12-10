@@ -2732,7 +2732,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v429'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v430'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3656,7 +3656,7 @@ const fmVals=()=>{const o={};fmIds.forEach(i=>{const e=fmG(i);if(e)o[i]=e.value}
 const fmSetV=o=>{fmIds.forEach(i=>{const e=fmG(i);if(e&&o&&o[i]!=null)e.value=o[i]})};
 function fmPerLabel(){if(A.per==='c'){const d=x=>x?x.split('-').reverse().join('/'):'…';return 'Du '+d(A.d1)+' au '+d(A.d2)}return(FMPER.find(p=>p[0]===A.per)||[0,''])[1]}
 function fmInit(){
-  const of=fmG('of');if(!of||of._fm)return;of._fm=1;
+  const of=fmG('of');if(!of)return;
   const t=fmG('ftitle');
   if(t&&!fmG('fmsw')){const sw=document.createElement('span');sw.id='fmsw';sw.className='fmsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Mode du formulaire');
     sw.innerHTML='<button type="button" data-fm="0" class="on">Saisir</button><button type="button" data-fm="1">Filtrer</button>';t.after(sw);
@@ -3667,15 +3667,21 @@ function fmInit(){
   if(fb&&!fmG('fchips')){const d=document.createElement('div');d.id='fchips';d.className='fchips';d.hidden=true;fb.after(d);
     d.onclick=e=>{const b=e.target.closest('[data-x]');if(b)fmClr(b.dataset.x)}}
   const pn=of.closest('.panel')||of.parentElement;
+  if(pn._fmL){fmEnsure();if(A.fm&&!document.documentElement.classList.contains('fmode'))fmPaint();return}pn._fmL=1;
   pn.addEventListener('change',e=>{if(!A.fm)return;e.stopPropagation();if(e.target.id==='ocat')fmSubs('');if(e.target.id==='fl_per')fmPer()},true);
   pn.addEventListener('input',e=>{if(A.fm)e.stopPropagation()},true);
   pn.addEventListener('click',e=>{if(!A.fm)return;
     if(e.target.closest('#ocancel')){e.stopPropagation();e.preventDefault();fmClr('all');return}
     const k=e.target.closest('#fkseg button');if(k){e.stopPropagation();e.preventDefault();FMK=FMK===k.dataset.k?'':k.dataset.k;fmKseg()}},true);
-  try{new MutationObserver(()=>fmEnsure()).observe(pn,{childList:true,subtree:true})}catch(e){}
   fmEnsure();
   if(A.fm)fmPaint();
 }
+{let _r=0;const run=()=>{_r=0;try{const of=fmG('of');if(!of)return;const pn=of.closest('.panel')||of.parentElement;
+  const ft=fmG('ftitle'),sw=fmG('fmsw'),h=fmG('fhint'),a=ft&&h&&h.parentElement===ft.parentElement?h:ft;
+  if(!sw||!fmG('fl_per')||!pn._fmL||(document.querySelector('.panel:has(#tw) .fbar')&&!fmG('fchips'))){fmInit();return}
+  if(sw.previousElementSibling!==a||sw.parentElement!==a.parentElement)a.after(sw);
+  if(A.fm&&!document.documentElement.classList.contains('fmode'))fmPaint()}catch(e){}};
+  new MutationObserver(()=>{if(!_r)_r=requestAnimationFrame(run)}).observe(document.documentElement,{childList:true,subtree:true})}
 function fmEnsure(){const sw=fmG('fmsw'),t=fmG('ftitle');if(!sw||!t)return;const h=fmG('fhint'),a=h&&h.parentElement===t.parentElement?h:t;if(sw.previousElementSibling!==a||sw.parentElement!==a.parentElement)a.after(sw)}
 function fmKseg(){document.querySelectorAll('#fkseg button').forEach(b=>{const on=b.dataset.k===FMK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
 function fmSw(){const sw=fmG('fmsw');if(sw)sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.fm==='1')===A.fm))}
