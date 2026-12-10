@@ -2592,7 +2592,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v404'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v405'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2604,7 +2604,7 @@ $('#nav').innerHTML=NAV.reduce((h,n)=>{
 },'<div class="sec">')+'</div>';
 
 /* Onglets */
-function go(id){
+function go(id){try{if(id!=='comptes'&&cfg.build&&cfg.build.edit){cfg.build.edit=false;saveCfg()}}catch(e){}
   if(!TITLES[id]||cfg.hidden[id])id='dashboard';
   if(id==='recherche'&&cur!=='recherche')prevTab=cur;
   cur=id;markOn();
@@ -5695,6 +5695,8 @@ function bldRender(){
   if(b.blocks.length&&b.g!==2){b.blocks.forEach(x=>{x.w=x.w*16;x.h=x.h*12;if(x.c>0&&x.r>0){x.c=(x.c-1)*16+1;x.r=(x.r-1)*12+1}});b.g=2;BLD.fit(b.blocks);saveCfg()}
   if(!b.blocks.length){b.g=2;b.blocks=BLD.preset();BLD.fit(b.blocks);saveCfg()}
   else if(b.blocks.some(x=>!(x.c>0&&x.r>0))){BLD.fit(b.blocks);saveCfg()}
+  /* v405 : le mode « Modifier la disposition » ne reste jamais actif d'une session à l'autre */
+  if(!BLD._ed0){BLD._ed0=1;if(b.edit){b.edit=false;saveCfg()}}
   L.toggle('bedit',!!b.edit);L.toggle('btight',!!b.tight);
   const src={};ch.querySelectorAll('.ac[data-acc]').forEach(c=>{src[c.dataset.acc]=c});
   const sp=of.closest('.panel');let pp=document.getElementById('p5panel');
