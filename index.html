@@ -2377,6 +2377,12 @@ html[data-theme="light"]:root:root:root:root:root:root #of label.f>.lt{backgroun
 
 /* v408 : numéro de chèque saisi dans la cellule Paiement */
 .ot td .cin-chq{margin-top:4px;width:100%}
+
+/* v409 : n° de chèque dans la cellule Paiement */
+html:root:root:root:root:root:root:root:root .panel:has(#of) #of label.f.f.f.f:has(#ochq:not([hidden])){flex:1 1 300px!important;min-width:300px!important;max-width:none!important}
+#of label.f #opay{flex:1 1 90px;min-width:0}
+#of label.f #ochq.chq-in{flex:0 0 120px;width:120px;min-width:0;border-left:1px solid var(--line)!important;text-align:left!important;margin-left:4px;padding-left:8px}
+#of label.f #ochq[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2598,7 +2604,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v408'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v409'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3125,8 +3131,7 @@ function drawAcc(){
     <label class="f f-c" id="lcat"><span class="lt">Catégorie</span><select id="ocat"></select></label>
     <label class="f f-s" id="lsub"><span class="lt">Sous-catégorie</span><select id="osub"></select></label>
     <label class="f f-q"><span class="lt">Montant (€)</span><input id="oamt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
-    <label class="f f-t"><span class="lt">Paiement</span><select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
-    <label class="f f-q" id="lchq" hidden><span class="lt">N° de chèque</span><input id="ochq" autocomplete="off"></label>
+    <label class="f f-t"><span class="lt">Paiement</span><select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select><input id="ochq" class="chq-in" autocomplete="off" placeholder="N° du chèque" maxlength="20" hidden></label>
     <label class="f f-n"><span class="lt">Note</span><input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><span id="oprev" class="oprev" aria-live="polite"></span><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form><div id="fx" class="fx"><div id="fxt" class="fxt"></div><div id="fxr" class="fxr"></div></div><div id="p5" class="p5"></div></div></div>
@@ -3327,7 +3332,7 @@ function memTier(id){
   if(!$('#ocat').value&&catOf(L.cat)){$('#ocat').value=L.cat;fillSubs();$('#osub').value=L.sub||''}
   if(!$('#opay').value&&L.pay){$('#opay').value=L.pay;togChq()}
 }
-function togChq(){$('#lchq').hidden=$('#opay').value!=='Chèque'}
+function togChq(){const h=$('#opay').value!=='Chèque';$('#ochq').hidden=h;if(h)$('#ochq').value='';try{fwApply()}catch(e){}}
 /* Aides à la saisie (disposition « deux rangées ») : tiers fréquents, aperçu du solde, dernières saisies */
 const r2f=n=>Math.round(n*100)/100;
 function updPrev(){const e=document.getElementById('oprev');if(!e)return;if(!document.documentElement.classList.contains('accX')){e.textContent='';return}
@@ -5892,7 +5897,7 @@ function fwApply(){
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
       else if(/^k_/.test(k)){S('flex','0 0 auto');S('min-width','0px')}
-      else if(k==='onote'){S('flex','1 1 100px');S('min-width','100px');S('max-width','none')}else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
+      else if(k==='opay'&&!$('#ochq').hidden){S('flex','0 1 300px');S('min-width','260px');S('max-width','none')}else if(k==='onote'){S('flex','1 1 100px');S('min-width','100px');S('max-width','none')}else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
       S('order',String(i<0?(/^k_/.test(k)?10+idx:500+idx):i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_/.test(k)||(k==='osave'&&fwG(l)))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
