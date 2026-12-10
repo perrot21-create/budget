@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mes comptes & mon Budget</title>
+<title>Escarcelle</title>
 <style>
 :root{
   --bg:#f3f5f8;--panel:#ffffff;--side:#1b2433;--side-2:#243047;--side-line:#33415a;
@@ -2619,7 +2619,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v412'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v413'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -2703,7 +2703,7 @@ let amode='in';
 function showAuth(m){amode=m;drawAuth();$('#auth').classList.add('show');$('#a-e').focus()}
 function drawAuth(){
   const reg=amode==='up';
-  $('#auth').innerHTML=`<div class="abox"><div class="logo">${P.wallet}</div><h2>${reg?'Créer mon compte':'Connexion'}</h2><p class="sub">Mes comptes &amp; mon Budget</p><form id="af" novalidate>${reg?'<label>Prénom<input id="a-n" autocomplete="given-name"></label>':''}<label>Adresse e-mail<input id="a-e" type="email" autocomplete="email"></label><label>Mot de passe<input id="a-p" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>${reg?'':'<div class="arow"><span></span><button type="button" class="alink">Mot de passe oublié ?</button></div>'}<button class="btn p" type="submit">${reg?'Créer mon compte':'Se connecter'}</button></form><div class="aswitch">${reg?'Déjà inscrit ?':'Pas encore de compte ?'} <button class="alink" id="sw">${reg?'Se connecter':'Créer un compte'}</button></div><div class="ahint">Maquette : aucune vérification réelle n’est effectuée.</div><div class="aswitch"><button class="alink" id="ac">Fermer</button></div></div>`;
+  $('#auth').innerHTML=`<div class="abox"><div class="logo">${P.wallet}</div><h2>${reg?'Créer mon compte':'Connexion'}</h2><p class="sub">Escarcelle</p><form id="af" novalidate>${reg?'<label>Prénom<input id="a-n" autocomplete="given-name"></label>':''}<label>Adresse e-mail<input id="a-e" type="email" autocomplete="email"></label><label>Mot de passe<input id="a-p" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>${reg?'':'<div class="arow"><span></span><button type="button" class="alink">Mot de passe oublié ?</button></div>'}<button class="btn p" type="submit">${reg?'Créer mon compte':'Se connecter'}</button></form><div class="aswitch">${reg?'Déjà inscrit ?':'Pas encore de compte ?'} <button class="alink" id="sw">${reg?'Se connecter':'Créer un compte'}</button></div><div class="ahint">Maquette : aucune vérification réelle n’est effectuée.</div><div class="aswitch"><button class="alink" id="ac">Fermer</button></div></div>`;
   $('#sw').onclick=()=>{amode=reg?'in':'up';drawAuth();$('#a-e').focus()};
   $('#ac').onclick=()=>$('#auth').classList.remove('show');
   $('#af').onsubmit=e=>{
@@ -3764,7 +3764,7 @@ function parseBk(txt){
   let o;try{o=JSON.parse(txt)}catch(e){return{err:'Ce contenu n’est pas un fichier JSON valide.'}}
   let lay0=null;if(o&&o.data&&typeof o.data==='object'&&!Array.isArray(o.data)){if(o.layout&&typeof o.layout==='object'&&!Array.isArray(o.layout)&&Array.isArray(o.layout.blocks||[]))lay0=o.layout;o=o.data}
   if(!o||typeof o!=='object'||Array.isArray(o)||!Array.isArray(o.acc)||!Array.isArray(o.tx))
-    return{err:'Ce fichier ne ressemble pas à une sauvegarde de « Mes comptes & mon Budget ».'};
+    return{err:'Ce fichier ne ressemble pas à une sauvegarde de « Escarcelle ».'};
   let bad=0;
   o.tx.forEach(t=>{if(!t||typeof t.date!=='string'||!/^\d{4}-\d{2}-\d{2}/.test(t.date)||!isFinite(Number(t.v)))bad++;else{t.v=Number(t.v);if(!t.id)t.id=uid();t.p=!!t.p}});
   if(bad)return{err:bad+' opération(s) de ce fichier sont illisibles (date ou montant manquant). Import annulé pour ne rien perdre.'};
