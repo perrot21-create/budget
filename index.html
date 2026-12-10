@@ -2970,7 +2970,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v482'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v483'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4420,8 +4420,8 @@ function drawTiers(){
   $('#view').innerHTML=`<div class="page"><div class="lstg"><div class="lcol">
   <div class="panel"><h3>Tiers <span class="hint">(${T.length})</span></h3>
     <form class="tl" data-add="tier" style="margin-top:12px"><input name="n" placeholder="Nouveau tiers" aria-label="Nouveau tiers" required><button class="btn p sm">Ajouter</button></form>
-    ${T.length?`<label class="lsel"><span class="hint">Modifier ou supprimer un tiers</span><select id="lsel" aria-label="Choisir un tiers"><option value="">Choisir un tiers…</option>${T.map(x=>`<option value="${esc(x.id)}"${x.id===TSEL?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-    ${sel?`<div class="tl"><input data-ren="tier:${esc(sel.id)}" value="${esc(sel.name)}" aria-label="Renommer le tiers"><button class="btn sm" data-del="tier:${esc(sel.id)}" title="Supprimer le tiers" aria-label="Supprimer le tiers">✕</button></div>`:'<p class="hint">Choisissez un tiers dans la liste pour le renommer ou le supprimer.</p>'}${sel?aboTierBlock(sel):''}`
+    ${T.length?`<label class="lsel"><span class="hint">Rechercher un tiers</span><select id="lsel" aria-label="Choisir un tiers"><option value="">Choisir un tiers…</option>${T.map(x=>`<option value="${esc(x.id)}"${x.id===TSEL?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+    ${sel?`<div class="tl" style="justify-content:space-between;align-items:center"><span>Voulez-vous supprimer ce tiers ?</span><button class="btn sm" data-del="tier:${esc(sel.id)}" aria-label="Supprimer le tiers">Supprimer</button></div>`:'<p class="hint">Choisissez un tiers dans la liste pour le supprimer.</p>'}${sel?aboTierBlock(sel):''}`
     :'<p class="hint" style="margin-top:12px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en ci-dessus pour retrouver vos opérations plus facilement.</p>'}
   </div>${aboPanel()}</div>
   <div class="panel"><h3>Catégories et sous-catégories</h3>
