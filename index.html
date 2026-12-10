@@ -2732,7 +2732,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v428'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v429'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3672,8 +3672,11 @@ function fmInit(){
   pn.addEventListener('click',e=>{if(!A.fm)return;
     if(e.target.closest('#ocancel')){e.stopPropagation();e.preventDefault();fmClr('all');return}
     const k=e.target.closest('#fkseg button');if(k){e.stopPropagation();e.preventDefault();FMK=FMK===k.dataset.k?'':k.dataset.k;fmKseg()}},true);
+  try{new MutationObserver(()=>fmEnsure()).observe(pn,{childList:true,subtree:true})}catch(e){}
+  fmEnsure();
   if(A.fm)fmPaint();
 }
+function fmEnsure(){const sw=fmG('fmsw'),t=fmG('ftitle');if(!sw||!t)return;const h=fmG('fhint'),a=h&&h.parentElement===t.parentElement?h:t;if(sw.previousElementSibling!==a||sw.parentElement!==a.parentElement)a.after(sw)}
 function fmKseg(){document.querySelectorAll('#fkseg button').forEach(b=>{const on=b.dataset.k===FMK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
 function fmSw(){const sw=fmG('fmsw');if(sw)sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.fm==='1')===A.fm))}
 function fmSubs(v){const c=catOf(fmG('ocat').value);fillSel(fmG('osub'),opt('','Toutes')+(c?c.subs.map(x=>opt(x.id,x.name)).join(''):''));fmG('osub').value=c&&v?v:''}
