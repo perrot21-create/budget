@@ -1392,7 +1392,7 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 /* v227 registre et formulaire plus aérés, textes secondaires plus discrets */
 .ot tbody td{padding-top:11px;padding-bottom:11px}
 .view.fit .ot tbody td{padding-top:8px;padding-bottom:8px}
-.ot tbody td[data-f="note"],.ot tbody td[data-f="chq"]{font-size:12.5px;color:var(--mute)}
+.ot tbody td[data-f="note"]{font-size:12.5px;color:var(--mute)}
 .panel:has(#tw) .lhead{margin-bottom:18px!important}
 .fbar{margin-bottom:12px!important;gap:10px!important}
 .panel:has(.af) .lhead{margin-bottom:16px!important}
@@ -2373,10 +2373,10 @@ html[data-theme="light"]:root:root:root:root:root:root #of label.f>.lt{backgroun
 @media (prefers-color-scheme:light){html:not([data-theme]):root:root:root:root:root:root #of label.f>.lt{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;border-right-color:color-mix(in srgb,var(--accent) 38%,var(--panel))!important}}
 
 /* v406 : colonne N° chèque compacte, pastille quand un numéro est renseigné */
-.ot th.chqc,.ot td.chqc{width:44px;max-width:44px;padding-left:2px!important;padding-right:2px!important;text-align:center!important;overflow:visible!important}
-.ot td.chqc{position:relative}
-.ot td.chqc input{position:absolute;right:0;top:50%;transform:translateY(-50%);width:120px;z-index:6}
 .chq-b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:12px;font-weight:700;cursor:default}
+
+/* v408 : numéro de chèque saisi dans la cellule Paiement */
+.ot td .cin-chq{margin-top:4px;width:100%}
 </style>
 </head>
 <body>
@@ -2598,7 +2598,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v407'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v408'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3125,7 +3125,7 @@ function drawAcc(){
     <label class="f f-c" id="lcat"><span class="lt">Catégorie</span><select id="ocat"></select></label>
     <label class="f f-s" id="lsub"><span class="lt">Sous-catégorie</span><select id="osub"></select></label>
     <label class="f f-q"><span class="lt">Montant (€)</span><input id="oamt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
-    <label class="f f-t"><span class="lt">Moyen de paiement</span><select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
+    <label class="f f-t"><span class="lt">Paiement</span><select id="opay"><option value="">—</option>${PAYS.map(p=>opt(p,p)).join('')}</select></label>
     <label class="f f-q" id="lchq" hidden><span class="lt">N° de chèque</span><input id="ochq" autocomplete="off"></label>
     <label class="f f-n"><span class="lt">Note</span><input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><span id="oprev" class="oprev" aria-live="polite"></span><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
@@ -3439,11 +3439,11 @@ function listOps(){
   else if(SK[k])L.sort((x,y)=>{const a=SK[k](x),b=SK[k](y);return d*(k==='amt'?a-b:String(a).localeCompare(String(b),'fr'))});
   return{L,bm};
 }
-const COLDEF=['pt','date','acc','tier','note','cat','sub','pay','chq','amt','bal'];
+const COLDEF=['pt','date','acc','tier','note','cat','sub','pay','amt','bal'];
 const COLLAB={pt:'Pointé',date:'Date',acc:'Compte',tier:'Tiers / note',note:'Note',cat:'Catégorie',sub:'Sous-catégorie',pay:'Paiement',chq:'N° chèque',amt:'Montant',bal:'Solde'};
 function colOrder(o){
   const vis=new Set(['pt','date','tier','cat','sub','pay','amt']);
-  if(o.acc)vis.add('acc');if(o.x){vis.add('note');vis.add('chq')}if(o.bal)vis.add('bal');
+  if(o.acc)vis.add('acc');if(o.x){vis.add('note')}if(o.bal)vis.add('bal');
   let full=Array.isArray(cfg.acc.cols)?cfg.acc.cols.filter(k=>COLDEF.includes(k)):[];
   COLDEF.forEach(k=>{if(!full.includes(k)){const di=COLDEF.indexOf(k);let at=full.length;for(let q=di+1;q<COLDEF.length;q++){const f=full.indexOf(COLDEF[q]);if(f>=0){at=f;break}}full.splice(at,0,k)}});
   return{full,show:full.filter(k=>vis.has(k))};
@@ -3462,8 +3462,7 @@ function row(t,o){
    note:`<td class="nw" data-f="note" ${ed}>${t.note?esc(t.note):dash}</td>`,
    cat:`<td ${t.xf?'':`data-f="cat" ${ed}`}>${cc}</td>`,
    sub:`<td ${t.xf?'':`data-f="cat" ${ed}`}>${s&&!t.xf?esc(s.name):dash}</td>`,
-   pay:`<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq&&!o.x?' n° '+esc(t.chq):''}${!t.pay&&(o.x||!t.chq)?dash:''}</td>`,
-   chq:`<td class="chqc" data-f="chq" ${ed}>${t.chq?`<span class="chq-b" title="Chèque n° ${esc(t.chq)} · double-clic pour modifier">✓</span>`:''}</td>`,
+   pay:`<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq?' n° '+esc(t.chq):''}${!t.pay&&!t.chq?dash:''}</td>`,
    amt:`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`,
    bal:o.bm&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:'<td></td>'};
   return `<tr data-id="${esc(t.id)}" style="--ra:${a?accCol(a):'var(--accent)'}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''} ${t.xf?'kx':t.v<0?'kd':'kr'}">`+o.cols.map(k=>C[k]).join('')+
@@ -3602,12 +3601,17 @@ function cellEdit(td,t){
     else if(f==='note'||f==='chq'){ls.forEach(x=>{if(f==='note'||x===t)x[f]=v.trim()});if(f==='chq'&&v.trim()&&!t.pay)t.pay='Chèque'}
     else if(f==='tier')t.tier=v;
     else if(f==='cat'){const[c,sb]=v.split('|');t.cat=c;t.sub=sb||''}
-    else{t.pay=v;if(v!=='Chèque')t.chq=''}
+    else{t.pay=v;const ci=td.querySelector('.cin-chq');t.chq=v==='Chèque'?(ci?ci.value.trim():(t.chq||'')):''}
     save();afterData();toast('Opération modifiée.',s);
   };
   el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}};
   el.onblur=()=>fin(true);
   if(el.tagName==='SELECT')el.onchange=()=>fin(true);
+  if(f==='pay'){const inp=document.createElement('input');inp.className='cin cin-chq';inp.placeholder='N° de chèque';inp.maxLength=20;inp.value=t.chq||'';inp.setAttribute('aria-label','N° de chèque');
+    const show=()=>{inp.hidden=el.value!=='Chèque'};show();td.append(inp);
+    el.onchange=()=>{show();if(el.value==='Chèque')inp.focus();else fin(true)};
+    const out=e=>{if(!td.contains(e.relatedTarget))fin(true)};el.onblur=out;inp.onblur=out;
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}}}
 }
 /* Clics dans un tableau d’opérations (registre et résultats) */
 function bindOps(root,vis){
@@ -5888,7 +5892,7 @@ function fwApply(){
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
       else if(/^k_/.test(k)){S('flex','0 0 auto');S('min-width','0px')}
-      else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
+      else if(k==='onote'){S('flex','1 1 100px');S('min-width','100px');S('max-width','none')}else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
       S('order',String(i<0?(/^k_/.test(k)?10+idx:500+idx):i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_/.test(k)||(k==='osave'&&fwG(l)))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
@@ -5995,6 +5999,7 @@ try{if(!cfg.bld358){cfg.bld358=1;const b=cfg.build;if(b){['fw','fo','fs'].forEac
 function applyPgw(){const v=+cfg.pgw;document.documentElement.style.setProperty('--pgw',v>=60&&v<=100?v+'%':'80%')}
 try{applyPgw()}catch(e){}
 try{if(!cfg.bld407){cfg.bld407=1;const K=['oacc','oto','otier','ocat','osub','opay'],cl=o=>{if(o&&o.fw)K.forEach(k=>{delete o.fw[k]});if(o&&o.vk)Object.keys(o.vk).forEach(g=>cl(o.vk[g]))};const b=cfg.build;if(b){cl(b);(b.L||[]).forEach(x=>cl(x.d))}saveCfg()}}catch(e){}
+try{if(!cfg.bld408){cfg.bld408=1;const cl=o=>{if(o&&o.fw)delete o.fw.onote;if(o&&o.vk)Object.keys(o.vk).forEach(g=>cl(o.vk[g]))};const b=cfg.build;if(b){cl(b);(b.L||[]).forEach(x=>cl(x.d))}saveCfg()}}catch(e){}
 try{if(!cfg.bld363){cfg.bld363=1;const b=cfg.build;if(b){const fx=o=>{if(!o)return;if(o.fo&&o.fo.length)o.fo=fwNorm(o.fo.slice());['fw','fs'].forEach(q=>{if(o[q]){['k_dep','k_rev','k_xf','k_pill','ttl'].forEach(k=>delete o[q][k])}});delete o.kx};fx(b);(b.L||[]).forEach(l=>fx(l.d))}saveCfg()}}catch(e){console.error(e)}
 /* Au démarrage la vue est dessinée avant que tout le script soit chargé : on la redessine une fois prêt */
 try{if(cur&&cur!=='dashboard')go(cur)}catch(e){console.error(e)}
