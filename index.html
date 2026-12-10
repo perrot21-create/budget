@@ -2511,6 +2511,13 @@ html:root:root:root .panel:has(#tw) .fbar{display:none!important}
 .fch button{border:0;background:none;color:inherit;cursor:pointer;opacity:.7;padding:0 4px;font-size:12px}
 .fch button:hover{opacity:1}
 .fclr{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:4px}
+
+/* v431 : toutes les cellules du bloc Nouvelle opération ont la même hauteur (36 px) */
+html:root:root:root:root:root #of label.f{height:36px!important;min-height:36px!important}
+html:root:root:root:root:root #fkseg button,html:root:root:root:root:root #of .f-act .btn,html:root:root:root:root:root #opt,html:root:root:root:root:root #osave,html:root:root:root:root:root #ocancel{height:36px!important;min-height:36px!important;box-sizing:border-box}
+html:root:root:root:root:root.bld #of>.f-act>#osave,html:root:root:root:root:root.bld #of>#opt,html:root:root:root:root:root.bld #of>.f-act>#ocancel{height:36px!important;min-height:36px!important}
+html:root:root:root:root:root .fmsw{height:36px;box-sizing:border-box;align-items:stretch;border-radius:9px;margin:0 8px}
+html:root:root:root:root:root .fmsw button{height:100%;padding:0 20px;font-size:13.5px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -2732,7 +2739,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v430'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v431'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
