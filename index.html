@@ -2431,6 +2431,16 @@ html:root:root #p5 .bd .pc{flex:1 1 auto;min-width:0;width:auto}
 .st5 .k{justify-content:center}
 .st5 .sb{min-height:0;margin:0;display:flex;flex-direction:column;justify-content:center}
 .st5 .se{grid-row:2 / span 2}
+
+/* v422 : micro-libellés plus lisibles (taille, graisse, contraste) */
+html:root:root:root #chips#chips .ac small,html:root:root:root #chips#chips .ac .fi small,html:root:root:root #chips#chips .ac .fi em,html:root:root:root #chips#chips .ac .hint2,html:root:root:root #chips#chips .ac .ln2 span{font-size:13px!important;font-weight:500!important;color:color-mix(in srgb,var(--text) 78%,var(--panel))!important;opacity:1!important}
+html:root:root:root #chips#chips .ac .fi b{font-size:14.5px!important}
+html:root:root:root .st5 .k small,html:root:root:root .st5 .k em,html:root:root:root .st5 .sl{font-size:12.5px!important;font-weight:500!important;color:color-mix(in srgb,var(--text) 78%,var(--panel))!important}
+html:root:root:root .st5 .k em .g{color:var(--pos)!important;font-weight:700}
+html:root:root:root .st5 .k em .b{color:var(--neg)!important;font-weight:700}
+html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:color-mix(in srgb,var(--text) 85%,var(--panel))}
+html:root:root:root .st5 .stl b{font-weight:700}
+html:root:root:root .st5 .sh .mu{font-size:12.5px!important}
 </style>
 </head>
 <body>
@@ -2652,7 +2662,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v421'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v422'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
