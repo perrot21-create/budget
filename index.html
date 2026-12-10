@@ -2440,6 +2440,7 @@ html:root:root:root .st5 .k em .g{color:var(--pos)!important;font-weight:700}
 html:root:root:root .st5 .k em .b{color:var(--neg)!important;font-weight:700}
 html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:color-mix(in srgb,var(--text) 85%,var(--panel))}
 html:root:root:root .st5 .stl b{font-weight:700}
+html:root:root:root .st5 .stl .ot{margin-left:auto}
 html:root:root:root .st5 .sh .mu{font-size:12.5px!important}
 
 /* v423 : en-têtes des cartes de comptes harmonisés (logos, coches, valeurs) */
@@ -2776,7 +2777,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v438'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v439'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6159,8 +6160,8 @@ function statTile(){
   if(!c.dep&&!c.rev){h+='<div class="se">Aucune opération ce mois-ci.</div>'}
   else{
     h+='<div class="kg">'+kp('Dépenses',eur(c.dep),dl(c.dep,D.prv.dep,false),'neg')+kp('Revenus',eur(c.rev),dl(c.rev,D.prv.rev,true),'pos')+kp('Épargne',(ep<0?'−':'')+eur(Math.abs(ep)),c.rev>0?'<span class="mu">'+(ep<0?'−':'')+new Intl.NumberFormat('fr-FR').format(Math.abs(Math.round(ep/c.rev*100)))+' % des revenus</span>':'<span class="mu">—</span>',ep<0?'neg':'')+kp('N°1 des dépenses',top?esc(nm(top.k)):'—',top?'<span class="mu">'+eur(top.v)+' · '+Math.round(top.v/tot*100)+' %</span>':'<span class="mu">—</span>','tx')+'</div>';
-    if(tot>0){const pc=D.list.slice(0,5),rest=tot-pc.reduce((a,x)=>a+x.v,0),segs=pc.map(x=>({n:nm(x.k),v:x.v,c:x.k&&catOf(x.k)?catCol(catOf(x.k)):'#9aa7b4'}));if(rest>0.5)segs.push({n:'Autres',v:rest,c:'#cbd5d1'});
-      h+='<div class="sb"><div class="sl">Où part l’argent ce mois-ci</div><div class="bar">'+segs.map(x=>'<i style="width:'+(x.v/tot*100).toFixed(2)+'%;background:'+x.c+'" title="'+esc(x.n)+' : '+eur(x.v)+'"></i>').join('')+'</div><div class="stl">'+segs.map(x=>'<span><i style="background:'+x.c+'"></i>'+esc(x.n)+' <b>'+Math.round(x.v/tot*100)+' %</b></span>').join('')+'</div></div>'}}
+    if(tot>0){const pc=D.list.slice(0,6),rest=tot-pc.reduce((a,x)=>a+x.v,0),segs=pc.map(x=>({n:nm(x.k),v:x.v,c:x.k&&catOf(x.k)?catCol(catOf(x.k)):'#9aa7b4'}));if(rest>0.5)segs.push({n:'Autres',v:rest,c:'#cbd5d1'});
+      h+='<div class="sb"><div class="sl">Où part l’argent ce mois-ci</div><div class="bar">'+segs.map(x=>'<i style="width:'+(x.v/tot*100).toFixed(2)+'%;background:'+x.c+'" title="'+esc(x.n)+' : '+eur(x.v)+'"></i>').join('')+'</div><div class="stl">'+segs.map(x=>'<span'+(x.n==='Autres'&&x.c==='#cbd5d1'?' class="ot"':'')+'><i style="background:'+x.c+'"></i>'+esc(x.n)+' <b>'+Math.round(x.v/tot*100)+' %</b></span>').join('')+'</div></div>'}}
   wrap.innerHTML=h;
   const go1=()=>{if(document.documentElement.classList.contains('bedit'))return;go('stats')};
   wrap.onclick=go1;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}};
