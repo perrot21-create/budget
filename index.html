@@ -2518,6 +2518,12 @@ html:root:root:root:root:root #fkseg button,html:root:root:root:root:root #of .f
 html:root:root:root:root:root.bld #of>.f-act>#osave,html:root:root:root:root:root.bld #of>#opt,html:root:root:root:root:root.bld #of>.f-act>#ocancel{height:36px!important;min-height:36px!important}
 html:root:root:root:root:root .fmsw{height:36px;box-sizing:border-box;align-items:stretch;border-radius:9px;margin:0 8px}
 html:root:root:root:root:root .fmsw button{height:100%;padding:0 20px;font-size:13.5px;display:inline-flex;align-items:center}
+
+/* v432 : espaces verticaux réguliers dans le bloc Nouvelle opération */
+html:root:root:root:root:root.bld #of:has(>#fbrk){row-gap:0!important}
+html:root:root:root:root:root.bld #of:has(>#fbrk)>:not(#fttl):not(#fbar):not(#fbrk){margin-top:11px!important}
+html:root:root:root:root:root.bld #of:has(>#fbrk) #osave,html:root:root:root:root:root.bld #of:has(>#fbrk) #ocancel{margin-top:11px!important}
+html:root:root:root:root:root.bld .panel.sg-in{padding:9px 16px 11px!important}
 </style>
 </head>
 <body>
@@ -2739,7 +2745,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v431'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v432'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
