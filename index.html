@@ -2442,16 +2442,15 @@ html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:col
 html:root:root:root .st5 .stl b{font-weight:700}
 html:root:root:root .st5 .stl>span{flex:1 1 auto;white-space:nowrap}
 html:root:root:root .st5 .stl .ot{margin-left:0}
-/* v455 : cartes de compte bicolores = teintes des lignes du registre (haut = ligne foncée 13 %, bas sélectionné = ligne claire 6 %) ; « Tous les comptes » : haut en couleur du thème soutenue */
-html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add){background:linear-gradient(to bottom,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)) 0,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)) var(--sp,46%),var(--panel) var(--sp,46%))!important}
-html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add):hover{background:linear-gradient(to bottom,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)) 0,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 4%,var(--panel)) var(--sp,46%))!important}
-html:root:root:root:root:root:root #chips#chips#chips .ac.ac.on:not(.add){background:linear-gradient(to bottom,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)) 0,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 6%,var(--panel)) var(--sp,46%))!important}
-html:root:root:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""]:not(.add){background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 82%,var(--text)) 0,color-mix(in srgb,var(--accent) 82%,var(--text)) var(--sp,46%),var(--panel) var(--sp,46%))!important;border-color:color-mix(in srgb,var(--accent) 82%,var(--text))!important}
-html:root:root:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""]:not(.add):hover{background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 82%,var(--text)) 0,color-mix(in srgb,var(--accent) 82%,var(--text)) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 4%,var(--panel)) var(--sp,46%))!important}
-html:root:root:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""].on:not(.add){background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 82%,var(--text)) 0,color-mix(in srgb,var(--accent) 82%,var(--text)) var(--sp,46%),var(--row-tn2,color-mix(in srgb,var(--c,var(--accent)) 6%,var(--panel))) var(--sp,46%))!important}
-html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac[data-acc=""] .n,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac[data-acc=""] .nm,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac[data-acc=""] .v,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac[data-acc=""] .v.neg{color:var(--on-accent,#fff)!important}
-html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac[data-acc=""] .gj{background:color-mix(in srgb,var(--on-accent,#fff) 35%,transparent)!important}
-html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac[data-acc=""] .gj i{background:var(--on-accent,#fff)!important}
+/* v456 (test) : cartes de compte = haut couleur de l'en-tête du registre (texte clair), bas sélectionné = ligne foncée du registre */
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.add){--hd:color-mix(in srgb,var(--c,var(--accent)) 62%,#17202e)}
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""]:not(.add){--hd:var(--th-bg,color-mix(in srgb,var(--c,var(--accent)) 62%,#17202e));--bd:var(--row-tn,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel)))}
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add){background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),var(--panel) var(--sp,46%))!important}
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add):hover{background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 4%,var(--panel)) var(--sp,46%))!important}
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac.on:not(.add){background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),var(--bd,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel))) var(--sp,46%))!important}
+html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .nm,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .v,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .v.neg{color:var(--th-fg,#fff)!important}
+html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .gj{background:color-mix(in srgb,var(--th-fg,#fff) 30%,transparent)!important}
+html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .gj i{background:var(--th-fg,#fff)!important}
 /* v453 : statistiques — reste à vivre, taux d'épargne, évolution */
 html:root:root:root .st5 .k.kv,html:root:root:root .st5 .k.ks{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
 html:root:root:root .st5 .k b{font-size:19px}
@@ -2828,7 +2827,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v455'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v456'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
