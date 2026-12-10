@@ -2409,19 +2409,19 @@ html:root:root #p5 .bd .pc{flex:1 1 auto;min-width:0;width:auto}
 
 /* v417 : bloc Statistiques du mois */
 #chips>.bk-stat{display:flex}
-#chips>.bk-stat>.st5{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px 16px;cursor:pointer;background:var(--row-tn2,var(--panel))!important;border:1px solid var(--ocard,color-mix(in srgb,var(--accent) 45%,var(--panel)))!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden;box-sizing:border-box;margin:0}
+#chips>.bk-stat>.st5{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:9px 14px;cursor:pointer;overflow:hidden!important;background:var(--row-tn2,var(--panel))!important;border:1px solid var(--ocard,color-mix(in srgb,var(--accent) 45%,var(--panel)))!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden;box-sizing:border-box;margin:0}
 .st5 .sh{display:flex;align-items:baseline;gap:10px}.st5 .sh b{font-size:15px}.st5 .sh .mu{margin-left:auto;font-size:12px;color:var(--mute)}
 .st5 .se{color:var(--mute);font-size:13px;padding:14px 0}
 .st5 .kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.st5 .k{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.st5 .k{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 10px;min-width:0;display:flex;flex-direction:column;gap:1px}
 :root[data-theme="dark"] .st5 .k,:root[data-theme="dark"] .st5 .sb{background:var(--panel)}
-.st5 .k small{font-size:11.5px;color:var(--mute)}.st5 .k b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st5 .k b.neg{color:var(--neg)}.st5 .k b.pos{color:var(--pos)}.st5 .k b.tx{font-size:17px}
-.st5 .k em{font-style:normal;font-size:11.5px;font-weight:600}.st5 .k em .g{color:var(--pos)}.st5 .k em .b{color:var(--neg)}.st5 .k em .mu{color:var(--mute);font-weight:500}
-.st5 .sb{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.st5 .sl{font-size:12px;color:var(--mute);margin-bottom:6px}
-.st5 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.st5 .bar i{display:block;min-width:2px}
-.st5 .stl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:11.5px}.st5 .stl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.st5 .k small{font-size:11px;color:var(--mute);line-height:1.2}.st5 .k b{font-size:17px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st5 .k b.neg{color:var(--neg)}.st5 .k b.pos{color:var(--pos)}.st5 .k b.tx{font-size:15.5px}
+.st5 .k em{font-style:normal;font-size:11px;font-weight:600;line-height:1.2}.st5 .k em .g{color:var(--pos)}.st5 .k em .b{color:var(--neg)}.st5 .k em .mu{color:var(--mute);font-weight:500}
+.st5 .sb{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.st5 .sl{font-size:11.5px;color:var(--mute);margin-bottom:4px;line-height:1.2}
+.st5 .bar{display:flex;height:11px;border-radius:6px;overflow:hidden;gap:2px}.st5 .bar i{display:block;min-width:2px}
+.st5 .stl{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;font-size:11px;line-height:1.25}.st5 .stl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 </style>
 </head>
 <body>
@@ -2643,7 +2643,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v418'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v419'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5621,7 +5621,7 @@ function drawProj(){
     g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:${v[0]<0?'var(--neg)':'var(--pos)'};stroke:var(--panel)" stroke-width="2"/>`;
     D.forEach((d,i)=>{const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-6:i===n-1?6:0;g+=`<text class="vl vl2" x="${x+dx}" y="${Y(d.v)+(d.v<0?22:-13)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'};font-size:${(R-L)/(n-1)<100?10.5:11.5}px">${fe(d.v)}</text>`});
     if(fin){const sx=RR+(R-RR)*.35,fx=R-12,fy=Y(fin.v),fc=fin.v<Math.min(...v)?'var(--neg)':'var(--pos)';
-      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-12}" y2="${B+4}" style="stroke:var(--mute);stroke-opacity:.8" stroke-dasharray="5 4"/><text class="ax" x="${sx}" y="${T0-16}" text-anchor="middle">suite du budget</text><polyline points="${X(n-1)},${Y(v[n-1])} ${sx},${(Y(v[n-1])+fy)/2} ${fx},${fy}" fill="none" style="stroke:var(--pos)" stroke-width="1.5" stroke-dasharray="2 4" stroke-opacity=".7"/><circle cx="${fx}" cy="${fy}" r="5.5" style="fill:var(--panel);stroke:${fc}" stroke-width="3"><title>${fin.y} : ${fe(fin.v)}</title></circle><text x="${fx}" y="${fy-13}" text-anchor="middle" style="fill:${fc};font-weight:700;font-size:11px">${fe(fin.v)}</text><text class="ax" x="${fx}" y="${H-6}" text-anchor="middle" style="fill:${fc};font-weight:700">${fin.y} · ${fc==='var(--neg)'?'le + bas':'min. après '+D[n-1].y}</text>`}
+      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-12}" y2="${B+4}" style="stroke:var(--mute);stroke-opacity:.8" stroke-dasharray="5 4"/><text class="ax" x="${sx+8}" y="${T0-17}" text-anchor="start">suite du budget</text><text class="ax" x="${sx+8}" y="${T0-4}" text-anchor="start" style="fill:${fc};font-weight:700">min. après ${D[n-1].y}</text><polyline points="${X(n-1)},${Y(v[n-1])} ${sx},${(Y(v[n-1])+fy)/2} ${fx},${fy}" fill="none" style="stroke:var(--pos)" stroke-width="1.5" stroke-dasharray="2 4" stroke-opacity=".7"/><circle cx="${fx}" cy="${fy}" r="5.5" style="fill:var(--panel);stroke:${fc}" stroke-width="3"><title>${fin.y} : ${fe(fin.v)}</title></circle><text x="${fx}" y="${fy-13}" text-anchor="middle" style="fill:${fc};font-weight:700;font-size:11px">${fe(fin.v)}</text><text class="ax" x="${fx}" y="${H-6}" text-anchor="middle" style="fill:${fc};font-weight:700">${fin.y}</text>`}
     c.innerHTML=g+'</svg>'};
   paint();
   el.querySelectorAll('[data-p5n]').forEach(b=>b.onclick=()=>{cfg.p5n=+b.dataset.p5n;saveCfg();drawProj()});
