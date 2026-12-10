@@ -2525,6 +2525,9 @@ html:root:root:root:root:root.bld #of .fm-l2{margin-top:11px!important}
 html:root:root:root:root:root.bld #of #opt.fm-l2,html:root:root:root:root:root.bld #of #osave.fm-l2,html:root:root:root:root:root.bld #of #ocancel.fm-l2{margin-top:11px!important}
 html:root:root:root:root:root.bld .panel.sg-in{padding:9px 16px 11px!important}
 html:root:root.bld .panel:has(#tw):has(>.panel.sg-in)>.lhead{margin-bottom:14px!important}
+html:root:root:root:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:#c24a31!important;border-color:#c24a31!important}
+html:root:root:root:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]):hover{background:#a93d27!important;border-color:#a93d27!important}
+html.fmode:root:root:root:root:root:root:root .panel:has(#fkseg [data-k=dep].on) #osave:not([data-edit]){background:var(--fmc)!important;border-color:var(--fmc)!important}
 
 /* v433 : Dépense / Revenu / Virement et Saisir|Filtrer ne s'étirent plus, hauteur fixe 36 px comme les champs */
 html:root:root:root:root:root:root #of #fkseg>button,html:root:root:root:root:root:root #fkseg>button,html:root:root:root:root:root:root .f-act #fkseg button{height:36px!important;min-height:36px!important;max-height:36px!important;align-self:center!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;line-height:1.1!important;white-space:nowrap}
@@ -2773,7 +2776,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v437'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v438'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
