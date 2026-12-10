@@ -2564,6 +2564,10 @@ html.fmode:root:root:root:root:root .fmsw button[data-fm="0"]{color:var(--fmc)}
 html.fmode:root:root:root:root:root #osave{box-shadow:none!important;border-bottom-color:var(--fmc)!important;background:var(--fmc)!important;border-color:var(--fmc)!important;color:#fff!important}
 html.fmode:root:root:root:root:root #ocancel{border:1px solid var(--fmc)!important;color:var(--fmc)!important;background:var(--panel)!important;font-weight:700}
 html.fmode:root:root:root:root:root #ocancel:disabled{opacity:.45;cursor:default}
+html.fmode:root:root:root:root:root:root #ocancel{border:1.5px solid var(--fmc)!important;background:color-mix(in srgb,var(--fmc) 8%,var(--panel))!important;color:var(--fmc)!important;font-weight:700!important}
+html.fmode:root:root:root:root:root:root #ocancel:hover:not(:disabled){background:color-mix(in srgb,var(--fmc) 14%,var(--panel))!important}
+html.fmode[data-theme=dark]:root:root:root:root:root:root #ocancel{color:var(--fmc-d)!important;border-color:var(--fmc-b)!important}
+html.fmode:root:root:root:root:root:root #ocancel:disabled{opacity:.55;border-color:color-mix(in srgb,var(--fmc) 45%,var(--panel))!important}
 html.fmode:root:root:root:root:root .panel:has(#fmsw),html.fmode:root:root:root:root:root .panel.sg-in{border-color:var(--fmc)!important}
 html.fmode:root:root:root:root:root #of label.f{border-color:var(--fmc-b)!important}
 html.fmode:root:root:root:root:root #of label.f .lt{background:var(--fmc-l)!important;color:var(--fmc-t)!important}
@@ -2798,7 +2802,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v450'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v451'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
