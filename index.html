@@ -2442,6 +2442,10 @@ html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:col
 html:root:root:root .st5 .stl b{font-weight:700}
 html:root:root:root .st5 .stl>span{flex:1 1 auto;white-space:nowrap}
 html:root:root:root .st5 .stl .ot{margin-left:0}
+/* v454 : cartes de compte bicolores */
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add){background:linear-gradient(to bottom,color-mix(in srgb,var(--c,var(--accent)) 10%,var(--panel)) 0,color-mix(in srgb,var(--c,var(--accent)) 10%,var(--panel)) var(--sp,46%),var(--panel) var(--sp,46%))!important}
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add):hover{background:linear-gradient(to bottom,color-mix(in srgb,var(--c,var(--accent)) 10%,var(--panel)) 0,color-mix(in srgb,var(--c,var(--accent)) 10%,var(--panel)) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 4%,var(--panel)) var(--sp,46%))!important}
+html:root:root:root:root:root:root #chips#chips#chips .ac.ac.on:not(.add){background:color-mix(in srgb,var(--c,var(--accent)) 14%,var(--panel))!important}
 /* v453 : statistiques — reste à vivre, taux d'épargne, évolution */
 html:root:root:root .st5 .k.kv,html:root:root:root .st5 .k.ks{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
 html:root:root:root .st5 .k b{font-size:19px}
@@ -2818,7 +2822,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v453'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v454'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6227,6 +6231,10 @@ function statTile(){
   const go1=()=>{if(document.documentElement.classList.contains('bedit'))return;go('stats')};
   wrap.onclick=go1;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}};
   return wrap}
+/* v454 · cartes de compte bicolores : coupure sous le montant principal (--sp), carte sélectionnée pleine */
+(function(){let q=0;const run=()=>{q=0;document.querySelectorAll('#chips .ac:not(.add)').forEach(a=>{const f=a.querySelector('.fg')||a.querySelector('.ln2');if(!f)return;const y=f.offsetTop-4;if(y>20&&a.style.getPropertyValue('--sp')!==y+'px')a.style.setProperty('--sp',y+'px')})};
+  const sch=()=>{if(!q)q=requestAnimationFrame(run)};
+  try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',sch);sch()}catch(e){}})();
 function ntTile(){
   const st=ntStat(),d=document.createElement('div');d.className='nt2';d.tabIndex=0;d.setAttribute('role','button');d.title='Ouvrir Notes & à faire';
   d.innerHTML=(st.late?'<span class="dot" title="'+st.late+' en retard">'+st.late+'</span>':'')+'<div class="t"><i>📝</i><span>Notes &amp; à faire</span></div><div class="c">'+st.n+'<small>à faire</small></div>';
