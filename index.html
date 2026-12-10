@@ -2366,6 +2366,11 @@ html[data-theme="dark"]:root:root:root:root #of label.f>select{background-image:
 html:root:root:root:root #of label.f>select:has(option:checked[value=""]){color:var(--mute)!important}
 html:root:root:root:root #of label.f:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--panel))!important}
 html:root:root:root:root #of label.f:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)!important}
+
+/* v404 : zone de titre plus marquée en thème clair ; Montant : fond du titre complet (partie blanche inchangée) */
+html:root:root:root:root:root:root:root:root:root:root .panel:has(#of) #of label.f.f.f.f:has(#oamt){padding-left:0!important;box-shadow:none!important}
+html[data-theme="light"]:root:root:root:root:root:root #of label.f>.lt{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;border-right-color:color-mix(in srgb,var(--accent) 38%,var(--panel))!important}
+@media (prefers-color-scheme:light){html:not([data-theme]):root:root:root:root:root:root #of label.f>.lt{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;border-right-color:color-mix(in srgb,var(--accent) 38%,var(--panel))!important}}
 </style>
 </head>
 <body>
@@ -2587,7 +2592,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v403'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v404'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
