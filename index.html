@@ -2497,6 +2497,20 @@ html:root:root:root .acxadd:hover,html:root:root:root .bbar .bb-ti:hover{backgro
 
 html:root:root:root .panel:has(#tw) .fbar select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23364451' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:12px!important;appearance:none;-webkit-appearance:none;padding-right:30px!important}
 html[data-theme=dark]:root:root:root .panel:has(#tw) .fbar select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23cfd8dc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+
+/* v428 : mode Filtrer du formulaire */
+.fmsw{display:inline-flex;margin:0 6px;border:1px solid var(--accent);border-radius:8px;overflow:hidden;flex:none}
+.fmsw button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;cursor:pointer}
+.fmsw button.on{background:var(--accent);color:#fff}
+html.fmode #fhint,html.fmode #opt,html.fmode #oprev,html.fmode #odate{display:none!important}
+html:not(.fmode) #fl_per{display:none!important}
+html.fmode:root:root:root:root #osave{background:var(--accent)!important;border-color:var(--accent)!important}
+html:root:root:root .panel:has(#tw) .fbar{display:none!important}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px;font-size:13px}
+.fch{display:inline-flex;gap:6px;align-items:center;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent);padding:3px 6px 3px 11px;border-radius:99px;font-weight:700}
+.fch button{border:0;background:none;color:inherit;cursor:pointer;opacity:.7;padding:0 4px;font-size:12px}
+.fch button:hover{opacity:1}
+.fclr{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:4px}
 </style>
 </head>
 <body>
@@ -2718,7 +2732,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v427'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v428'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3095,7 +3109,7 @@ async function askName(title,label){
 /* =====================================================================
    ONGLET COMPTES
    ===================================================================== */
-const A={acc:'',q:'',cat:'',tier:'',pay:'',per:'all',d1:'',d2:'',sort:{k:'date',d:-1},edit:null,lastAcc:'',showArch:false,showP:cfg.acc.showP,showU:cfg.acc.showU};
+const A={acc:'',q:'',cat:'',tier:'',pay:'',sub:'',kind:'',note:'',amtq:'',_amt:null,_min:null,_max:null,fm:false,per:'all',d1:'',d2:'',sort:{k:'date',d:-1},edit:null,lastAcc:'',showArch:false,showP:cfg.acc.showP,showU:cfg.acc.showU};
 let FP=false,FK='dep',KT=false,VIS=[],LASTPT=null,LASTSEL=null;const SEL=new Set(),MAXR=500;
 const visAcc=()=>S.acc.filter(a=>!a.arch||A.showArch||A.acc===a.id);
 const totAcc=()=>visAcc().filter(a=>!a.xt);
@@ -3300,7 +3314,7 @@ function drawAcc(){
   $('#opay').onchange=togChq;
   $('#opt').onclick=()=>setPt(!FP);
   $('#ocancel').onclick=()=>resetForm();
-  $('#of').onsubmit=submitOp;
+  $('#of').onsubmit=e=>A.fm?fmSubmit(e):submitOp(e);try{fmInit()}catch(err){console.error(err)}
   $('#of').onkeydown=e=>{if(e.key==='Escape'&&A.edit){e.preventDefault();resetForm()}};
   $('#ffold').onclick=()=>{cfg.acc.fold=!cfg.acc.fold;saveCfg();applyFold()};
   $('#oq').oninput=e=>{A.q=e.target.value;drawOps()};
@@ -3530,6 +3544,9 @@ function matchQ(t,f){
   if(f.cat&&t.cat!==f.cat)return false;
   if(f.tier&&t.tier!==f.tier)return false;
   if(f.pay&&(t.pay||'')!==f.pay)return false;
+  if(f.sub&&t.sub!==f.sub)return false;
+  if(f.kind&&(t.xf?'xf':t.v<0?'dep':'rev')!==f.kind)return false;
+  if(f.note&&!norm1(t.note||'').includes(norm1(f.note.trim())))return false;
   if(f.date&&t.date!==f.date)return false;
   if(f.from&&t.date<f.from)return false;
   if(f.to&&t.date>f.to)return false;
@@ -3552,7 +3569,7 @@ function listOps(){
   S.acc.forEach(a=>run[a.id]=a.open);
   asc.forEach(t=>{if(t.acc in run){run[t.acc]+=t.v;bm[t.id]=run[t.acc]}});
   const[d1,d2]=perRange(),ok=new Set((A.acc?visAcc():totAcc()).map(a=>a.id));
-  const f={text:A.q,cat:A.cat,tier:A.tier,pay:A.pay,acc:A.acc,from:d1,to:d2};
+  const f={text:A.q,cat:A.cat,tier:A.tier,pay:A.pay,acc:A.acc,from:d1,to:d2,sub:A.sub,kind:A.kind,note:A.note,amt:A._amt,min:A._min,max:A._max};
   const L=asc.filter(t=>ok.has(t.acc)&&(t.p?A.showP:A.showU)&&matchQ(t,f)).reverse();
   const k=A.sort.k,d=A.sort.d;
   if(k==='date'){if(d>0)L.reverse()}
@@ -3629,6 +3646,121 @@ function paintReg(){
     ch.innerHTML=dot+(rc==='0'?'':lg)+'<span class="rgn">'+esc(nm)+'</span>'+(rc==='3'?'<b class="rgb">'+eur(totals(A.acc).cur)+'</b>':'');
   }else if(ch)ch.remove();
 }
+
+/* v428 : le formulaire de saisie peut aussi filtrer le registre (mode « Filtrer ») */
+const FMPER=[['all','Toute la période'],['m','Ce mois-ci'],['pm','Mois dernier'],['y','Cette année'],['py','Année dernière'],['c','Personnalisée…']];
+let FMK='',FMS=null,FMD={a:'',b:''},FMPV='all';
+const fmG=id=>document.getElementById(id);
+const fmIds=['oacc','otier','ocat','osub','opay','oamt','onote','fl_per'];
+const fmVals=()=>{const o={};fmIds.forEach(i=>{const e=fmG(i);if(e)o[i]=e.value});return o};
+const fmSetV=o=>{fmIds.forEach(i=>{const e=fmG(i);if(e&&o&&o[i]!=null)e.value=o[i]})};
+function fmPerLabel(){if(A.per==='c'){const d=x=>x?x.split('-').reverse().join('/'):'…';return 'Du '+d(A.d1)+' au '+d(A.d2)}return(FMPER.find(p=>p[0]===A.per)||[0,''])[1]}
+function fmInit(){
+  const of=fmG('of');if(!of||of._fm)return;of._fm=1;
+  const t=fmG('ftitle');
+  if(t&&!fmG('fmsw')){const sw=document.createElement('span');sw.id='fmsw';sw.className='fmsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Mode du formulaire');
+    sw.innerHTML='<button type="button" data-fm="0" class="on">Saisir</button><button type="button" data-fm="1">Filtrer</button>';t.after(sw);
+    sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.fm==='1'?fmEnter():fmExit()}}
+  const lab=fmG('odate').closest('label');
+  if(lab&&!fmG('fl_per')){const sel=document.createElement('select');sel.id='fl_per';sel.setAttribute('aria-label','Période');sel.innerHTML=FMPER.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');lab.append(sel)}
+  const fb=document.querySelector('.panel:has(#tw) .fbar');
+  if(fb&&!fmG('fchips')){const d=document.createElement('div');d.id='fchips';d.className='fchips';d.hidden=true;fb.after(d);
+    d.onclick=e=>{const b=e.target.closest('[data-x]');if(b)fmClr(b.dataset.x)}}
+  const pn=of.closest('.panel')||of.parentElement;
+  pn.addEventListener('change',e=>{if(!A.fm)return;e.stopPropagation();if(e.target.id==='ocat')fmSubs('');if(e.target.id==='fl_per')fmPer()},true);
+  pn.addEventListener('input',e=>{if(A.fm)e.stopPropagation()},true);
+  pn.addEventListener('click',e=>{if(!A.fm)return;
+    if(e.target.closest('#ocancel')){e.stopPropagation();e.preventDefault();fmClr('all');return}
+    const k=e.target.closest('#fkseg button');if(k){e.stopPropagation();e.preventDefault();FMK=FMK===k.dataset.k?'':k.dataset.k;fmKseg()}},true);
+  if(A.fm)fmPaint();
+}
+function fmKseg(){document.querySelectorAll('#fkseg button').forEach(b=>{const on=b.dataset.k===FMK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+function fmSw(){const sw=fmG('fmsw');if(sw)sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.fm==='1')===A.fm))}
+function fmSubs(v){const c=catOf(fmG('ocat').value);fillSel(fmG('osub'),opt('','Toutes')+(c?c.subs.map(x=>opt(x.id,x.name)).join(''):''));fmG('osub').value=c&&v?v:''}
+function fmPer(){const sel=fmG('fl_per');if(sel.value!=='c'){FMPV=sel.value;return}
+  dlg('Période personnalisée',`<label>Du<input type="date" id="pd1" value="${esc(FMD.a||A.d1||'')}"></label><label>Au<input type="date" id="pd2" value="${esc(FMD.b||A.d2||'')}"></label>`,{ok:'Appliquer',get:o=>({a:o.querySelector('#pd1').value,b:o.querySelector('#pd2').value})}).then(r=>{
+    if(!r){sel.value=FMPV;return}FMD=r;FMPV='c';const o=[...sel.options].find(x=>x.value==='c');const d=x=>x?x.split('-').reverse().join('/'):'…';o.textContent='Du '+d(r.a)+' au '+d(r.b);sel.value='c'})}
+function fmPaint(){
+  if(!A.fm||!fmG('of'))return;
+  document.documentElement.classList.add('fmode');fmSw();
+  fmG('ftitle').textContent='Filtrer les opérations';
+  fmG('lto').hidden=true;['ltier','lcat','lsub'].forEach(i=>fmG(i).hidden=false);fmG('lacct').textContent='Compte';
+  fillSel(fmG('oacc'),opt('','Tous les comptes')+S.acc.filter(a=>!a.arch||A.showArch||a.id===A.acc).map(a=>opt(a.id,accD(a))).join(''));
+  fillSel(fmG('otier'),opt('','Tous les tiers')+S.tiers.slice().sort(byName).map(x=>opt(x.id,x.name)).join(''));
+  fillSel(fmG('ocat'),opt('','Toutes les catégories')+S.cats.map(c=>opt(c.id,c.name+(c.kind==='rev'?' (revenu)':''))).join(''));
+  fmSubs('');
+  const pay=fmG('opay');pay.options[0].textContent='Tous';fmG('ochq').hidden=true;
+  const po=[...fmG('fl_per').options].find(x=>x.value==='c');if(po)po.textContent=A.per==='c'?fmPerLabel():'Personnalisée…';
+  fmG('oamt').placeholder='ex. 50-100';fmG('onote').placeholder='Contient…';
+  osSet(fmG('osave'),'Filtrer');const oc=fmG('ocancel');oc.hidden=false;oc.textContent='Effacer';
+  try{fwApply()}catch(e){}fmKseg();
+}
+function fmEnter(){
+  if(A.fm)return;if(A.edit)resetForm();
+  FMS={...fmVals(),odate:fmG('odate').value,ochq:fmG('ochq').value,fk:FK,to:fmG('oto').value};
+  A.fm=true;FMK=A.kind;FMD={a:A.d1,b:A.d2};FMPV=A.per;
+  fmPaint();
+  fmSetV({oacc:A.acc||'',otier:A.tier,ocat:A.cat,opay:A.pay,oamt:A.amtq,onote:A.note,fl_per:A.per});fmSubs(A.sub);
+  const f=fmG('otier');if(f)f.focus();
+}
+function fmExit(){
+  if(!A.fm)return;A.fm=false;document.documentElement.classList.remove('fmode');fmSw();
+  fmG('ftitle').textContent='Nouvelle opération';fmG('ocancel').hidden=true;fmG('ocancel').textContent='Annuler';
+  osSet(fmG('osave'),'Ajouter l’opération');
+  fmG('oamt').placeholder='0,00';fmG('onote').placeholder='Facultatif';fmG('opay').options[0].textContent='—';
+  fillForm();setKind(FK,false);
+  if(FMS&&!A.edit){const o=FMS;fmG('odate').value=o.odate;fmG('oacc').value=o.oacc;fmG('otier').value=o.otier;fmG('ocat').value=o.ocat;fillSubs();fmG('osub').value=o.osub;fmG('oamt').value=o.oamt;fmG('opay').value=o.opay;togChq();fmG('ochq').value=o.ochq;fmG('onote').value=o.onote}
+  try{fwApply()}catch(e){}
+}
+function fmAmt(s){A._amt=A._min=A._max=null;s=(s||'').trim();if(!s)return true;
+  const m=s.match(/^([\d\s.,]+?)\s*(?:-|–|à)\s*([\d\s.,]+)$/);
+  if(m){let a=Math.abs(num(m[1])),b=Math.abs(num(m[2]));if(isNaN(a)||isNaN(b))return false;if(a>b){const x=a;a=b;b=x}A._min=a;A._max=b;return true}
+  const n=Math.abs(num(s));if(isNaN(n))return false;A._amt=n;return true}
+function fmSubmit(e){
+  e.preventDefault();
+  if(!fmAmt(fmG('oamt').value)){fmG('oamt').focus();return toast('Montant : saisissez 50 ou 50-100.')}
+  A.amtq=fmG('oamt').value.trim();
+  const acc=fmG('oacc').value;const accCh=acc!==A.acc;A.acc=acc;
+  A.tier=fmG('otier').value;A.cat=fmG('ocat').value;A.sub=fmG('osub').value;A.pay=fmG('opay').value;A.note=fmG('onote').value.trim();A.kind=FMK;
+  A.per=fmG('fl_per').value;if(A.per==='c'){A.d1=FMD.a;A.d2=FMD.b}else{A.d1='';A.d2=''}
+  fillFilters();if(accCh){drawChips();drawBal()}drawOps();
+}
+function fmClr(k){
+  const all=k==='all';
+  if(all||k==='kind'){A.kind='';FMK=''}
+  if(all||k==='per'){A.per='all';A.d1=A.d2='';FMD={a:'',b:''};FMPV='all'}
+  if(all||k==='tier')A.tier='';
+  if(all||k==='cat'){A.cat='';A.sub=''}
+  if(all||k==='sub')A.sub='';
+  if(all||k==='pay')A.pay='';
+  if(all||k==='amt'){A.amtq='';A._amt=A._min=A._max=null}
+  if(all||k==='note')A.note='';
+  if(all||k==='q'){A.q='';const q=fmG('oq');if(q)q.value=''}
+  fillFilters();
+  if(A.fm){fmSetV({otier:A.tier,ocat:A.cat,opay:A.pay,oamt:A.amtq,onote:A.note,fl_per:A.per});fmSubs(A.sub);fmKseg()}
+  drawOps();
+}
+function fmChips(){
+  const el=fmG('fchips');if(!el)return;const ch=[];
+  const add=(k,t)=>ch.push(`<span class="fch">${esc(t)}<button type="button" data-x="${k}" aria-label="Retirer ce filtre">✕</button></span>`);
+  if(A.kind)add('kind','Type : '+({dep:'Dépense',rev:'Revenu',xf:'Virement'})[A.kind]);
+  if(A.per!=='all')add('per','Période : '+fmPerLabel());
+  if(A.tier)add('tier','Tiers : '+((tierOf(A.tier)||{}).name||''));
+  if(A.cat){const c=catOf(A.cat);add('cat','Catégorie : '+(c?c.name:''))}
+  if(A.sub){const c=catOf(A.cat),sb=c&&c.subs.find(x=>x.id===A.sub);if(sb)add('sub','Sous-catégorie : '+sb.name)}
+  if(A.pay)add('pay','Paiement : '+A.pay);
+  if(A.amtq)add('amt','Montant : '+A.amtq+' €');
+  if(A.note)add('note','Note : '+A.note);
+  if(A.q)add('q','Recherche : '+A.q);
+  if(!ch.length){el.hidden=true;el.innerHTML='';return}
+  const okA=new Set((A.acc?visAcc():totAcc()).map(a=>a.id)),tot=S.tx.filter(t=>okA.has(t.acc)&&(!A.acc||t.acc===A.acc)&&(t.p?A.showP:A.showU)).length;
+  el.hidden=false;el.innerHTML=`<b>${VIS.length}</b> sur ${tot} opérations`+ch.join('')+`<button type="button" class="fclr" data-x="all">Tout effacer</button>`;
+}
+{const _ff=fillForm;fillForm=function(){const k=A.fm?fmVals():null;_ff.apply(this,arguments);if(A.fm){fmPaint();fmSetV(k);fmSubs(k&&k.osub)}}}
+{const _do=drawOps;drawOps=function(){_do.apply(this,arguments);try{fmChips()}catch(e){}}}
+{const _le=loadEdit;loadEdit=function(){if(A.fm)fmExit();return _le.apply(this,arguments)}}
+{const _rf=resetForm;resetForm=function(){const r=_rf.apply(this,arguments);if(A.fm)fmPaint();return r}}
+
 function drawOps(){
   paintReg();document.documentElement.classList.toggle('oneacc',!!A.acc||visAcc().length===1);
   const{L,bm}=listOps();VIS=L;
