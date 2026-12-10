@@ -2383,6 +2383,10 @@ html:root:root:root:root:root:root:root:root .panel:has(#of) #of label.f.f.f.f:h
 #of label.f #opay{flex:1 1 90px;min-width:0}
 #of label.f #ochq.chq-in{flex:0 0 120px;width:120px;min-width:0;border-left:1px solid var(--line)!important;text-align:left!important;margin-left:4px;padding-left:8px}
 #of label.f #ochq[hidden]{display:none!important}
+
+/* v411 : carte « Tous les comptes » aux couleurs du thème */
+html:root:root:root:root #chips#chips#chips .ac.ac[data-acc=""]{--c:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--panel))!important;border-top:3px solid var(--accent)!important;box-shadow:none!important}
+html:root:root:root:root #chips#chips .ac[data-acc=""] .v{color:var(--text)!important}
 </style>
 </head>
 <body>
@@ -2604,7 +2608,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v410'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v411'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
