@@ -2449,6 +2449,7 @@ html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add){
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac:not(.on):not(.add):hover{background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),color-mix(in srgb,var(--c,var(--accent)) 4%,var(--panel)) var(--sp,46%))!important}
 html:root:root:root:root:root:root #chips#chips#chips .ac.ac.on:not(.add){background:linear-gradient(to bottom,var(--hd) 0,var(--hd) var(--sp,46%),var(--bd,color-mix(in srgb,var(--c,var(--accent)) 13%,var(--panel))) var(--sp,46%))!important}
 html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .nm,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .rb,html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .bq{color:var(--th-fg,#fff)!important}
+html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .xtn{color:var(--th-fg,#fff)!important;opacity:.92}
 html:root:root:root:root:root:root:root:root #chips#chips#chips#chips .ac.ac:not(.add) .n .bq{background:color-mix(in srgb,var(--th-fg,#fff) 20%,transparent)!important}
 /* v458 : statistiques plus aérées, titres des 4 mini-cartes alignés */
 html:root:root:root:root .st5 .k{padding:10px 12px!important;gap:4px!important;justify-content:flex-start!important}
@@ -2833,7 +2834,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v458'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v459'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
