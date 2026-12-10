@@ -924,7 +924,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-mw{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
 .tq-tb,.tq-sd{margin-bottom:0}.tq-tb{padding:0;overflow:hidden}
 .tq-fl{display:flex;gap:10px;padding:12px}.tq-fl input,.tq-fl select{height:36px;border:1px solid var(--fld-b,var(--line));border-radius:9px;padding:0 10px;background:var(--fld,var(--bg));color:var(--text);font:inherit}.tq-fl input{flex:1;min-width:0}
-.tq-sc{overflow:auto}.tq-t{width:100%;border-collapse:collapse}
+.tq-sc{overflow:auto;max-height:560px}.tq-t thead th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line)}.tq-t{width:100%;border-collapse:collapse}
 .tq-t th{text-align:left;font-size:12.5px;padding:8px 14px;background:color-mix(in srgb,var(--text) 5%,transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
 .tq-th{border:0;background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer;padding:0}.tq-th span{color:var(--mute);font-size:11px}
 .tq-t td{padding:6px 14px;border-bottom:1px solid var(--line);height:50px;vertical-align:middle}.tq-t tr[draggable]{cursor:grab}.tq-t tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
@@ -3011,7 +3011,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v485'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v486'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4479,7 +4479,7 @@ function drawTiers(){
   const kk=t=>TSORT.k==='cat'?(defs[t.id]?(catOf(defs[t.id].cat)||{name:''}).name:'￿'):TSORT.k==='end'?((urg(byT[t.id])||{}).end||'9999'):t.name;
   L.sort((a,b)=>String(kk(a)).localeCompare(String(kk(b)),'fr')*TSORT.d||byName(a,b));
   const pages=Math.max(1,Math.ceil(L.length/TPS));if(TPG>=pages)TPG=pages-1;if(TPG<0)TPG=0;
-  const rows=L.slice(TPG*TPS,TPG*TPS+TPS);
+  const rows=L;
   const th=(k,l)=>`<th><button type="button" class="tq-th" data-tsort="${k}">${l} <span>${TSORT.k===k?(TSORT.d>0?'▲':'▼'):'⇅'}</span></button></th>`;
   const row=t=>{const d=defs[t.id],a=urg(byT[t.id]),st=a?aboSt(a):null,n=(byT[t.id]||[]).length;
     return `<tr draggable="true" data-tid="${esc(t.id)}"><td><button type="button" class="tq-nm" data-tren="${esc(t.id)}" title="Renommer">${esc(t.name)}</button></td>
@@ -4497,10 +4497,11 @@ function drawTiers(){
   <div class="tq-ks">${kc('','👥',T.length,'Tiers'+(nRank?` · ${nRank} à ranger`:''),false)}${kc('cat','🏷',S.cats.length,'Catégories · '+nSub+' sous-catégories',TPAN==='cat')}${kc('eng','⏰',nSuivre,'Engagements à suivre',TPAN==='eng',' style="background:color-mix(in srgb,#b8791a 18%,transparent);color:#b8791a"')}</div>${pan}
   <div class="tq-mw"><div class="panel tq-tb"><div class="tq-fl"><input type="search" id="tq-q" placeholder="Rechercher un tiers…" value="${esc(TQ)}" aria-label="Rechercher un tiers" autocomplete="off"><select id="tq-fc" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option><option value="__none"${TFC==='__none'?' selected':''}>À ranger (${nRank})</option>${S.cats.slice().sort(byName).map(c=>`<option value="${esc(c.id)}"${TFC===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select><select id="tq-fe" aria-label="Filtrer par engagement"><option value="">Tous les engagements</option><option value="with"${TFE==='with'?' selected':''}>Avec engagement</option><option value="soon"${TFE==='soon'?' selected':''}>À surveiller</option><option value="none"${TFE==='none'?' selected':''}>Sans engagement</option></select></div>
   ${T.length?`<div class="tq-sc"><table class="tq-t"><thead><tr>${th('name','Tiers')}${th('cat','Catégorie')}<th>Sous-catégorie</th>${th('end','Fin d’engagement')}<th>Échéance</th><th></th></tr></thead><tbody>${rows.map(row).join('')||'<tr><td colspan="6" class="hint" style="padding:18px">Aucun tiers ne correspond.</td></tr>'}</tbody></table></div>
-  <div class="tq-pg"><span class="hint">${L.length?`Affichage de ${TPG*TPS+1} à ${Math.min(L.length,TPG*TPS+TPS)} sur ${L.length} tiers`:'0 tiers'}</span><span>${pages>1?`<button type="button" data-tpg="${TPG-1}"${TPG?'':' disabled'} aria-label="Page précédente">‹</button>${Array.from({length:pages},(_,k)=>`<button type="button" data-tpg="${k}"${k===TPG?' class="on"':''}>${k+1}</button>`).join('')}<button type="button" data-tpg="${TPG+1}"${TPG<pages-1?'':' disabled'} aria-label="Page suivante">›</button>`:''}</span></div>`
+  <div class="tq-pg"><span class="hint">${L.length===T.length?`${T.length} tiers`:`${L.length} tiers sur ${T.length}`}</span></div>`
   :'<p class="hint" style="padding:16px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en un avec « ＋ Ajouter un tiers ».</p>'}</div>
   <div class="panel tq-sd"><h3>⚡ Raccourcis</h3><button type="button" class="tq-sh" data-newtier>👤 Créer un tiers <span>›</span></button><button type="button" class="tq-sh" data-tpan="cat">🏷 Gérer les catégories <span>›</span></button><button type="button" class="tq-sh" data-go="echeances">📅 Voir les échéances <span>›</span></button><button type="button" class="tq-sh" data-tpan="eng">⏰ Fins d’engagement <span>›</span></button><p class="tq-tip">Glissez un tiers du tableau sur une catégorie (panneau « Catégories » ouvert) pour le ranger.</p></div></div></div>`;
   const v=$('#view');
+  const fitSc=()=>{const sc=v.querySelector('.tq-sc');if(!sc)return;const z=ZOOM||1;sc.style.maxHeight=Math.max(320,(innerHeight-sc.getBoundingClientRect().top-56)/z)+'px'};fitSc();if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
   const re=()=>{const y=v.querySelector('.tq-sc');const sy=y?y.scrollTop:0;drawTiers();const n=v.querySelector('.tq-sc');if(n)n.scrollTop=sy};
   v.querySelectorAll('[data-tpan]').forEach(b=>b.onclick=()=>{const k=b.dataset.tpan;TPAN=TPAN===k?'':k;drawTiers()});
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
