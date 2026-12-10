@@ -2834,7 +2834,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v459'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v460'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3212,6 +3212,11 @@ async function askName(title,label){
    ONGLET COMPTES
    ===================================================================== */
 const A={acc:'',q:'',cat:'',tier:'',pay:'',sub:'',kind:'',note:'',amtq:'',_amt:null,_min:null,_max:null,fm:false,per:'all',d1:'',d2:'',sort:{k:'date',d:-1},edit:null,lastAcc:'',showArch:false,showP:cfg.acc.showP,showU:cfg.acc.showU};
+/* v460 : à l'actualisation (F5 / Ctrl+F5), on retrouve la même vue : compte, filtres, tri, mode Filtrer ; une ouverture neuve repart de la vue par défaut */
+const SKEYS=['acc','q','cat','tier','pay','sub','kind','note','amtq','_amt','_min','_max','fm','per','d1','d2','sort','showArch','showP','showU'];
+(function(){try{const nv=performance.getEntriesByType('navigation')[0];if(!nv||nv.type!=='reload')return;const j=JSON.parse(sessionStorage.getItem('mcb-view')||'null');if(!j||typeof j!=='object')return;SKEYS.forEach(k=>{if(k in j)A[k]=j[k]});if(A.acc&&!accOf(A.acc))A.acc='';if(!A.sort||typeof A.sort.k!=='string')A.sort={k:'date',d:-1}}catch(e){}})();
+function saveView(){try{const o={};SKEYS.forEach(k=>o[k]=A[k]);sessionStorage.setItem('mcb-view',JSON.stringify(o))}catch(e){}}
+addEventListener('pagehide',saveView);addEventListener('beforeunload',saveView);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveView()});
 let FP=false,FK='dep',KT=false,VIS=[],LASTPT=null,LASTSEL=null;const SEL=new Set(),MAXR=500;
 const visAcc=()=>S.acc.filter(a=>!a.arch||A.showArch||A.acc===a.id);
 const totAcc=()=>visAcc().filter(a=>!a.xt);
