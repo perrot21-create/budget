@@ -2447,9 +2447,9 @@ html:root:root:root .lhead #fsum{margin:0 auto!important;gap:14px;font-size:15.5
 html:root:root:root #fsum .ct b{font-size:16.5px}
 html:root:root:root #fsum .tgx{padding:7px 16px;gap:9px;font-size:15.5px}
 html:root:root:root #fsum .tgx small{font-size:12.5px}
-html:root:root:root .panel:has(#fsum) .lhead .pgrp .chip,html:root:root:root .panel:has(#fsum) .lhead #rrap,html:root:root:root .panel:has(#fsum) .lhead .kinfo{border-color:color-mix(in srgb,var(--accent) 45%,var(--panel))!important}
-html:root:root:root .panel:has(#fsum) .lhead .pgrp .chip:has(input:checked){background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important;border-color:color-mix(in srgb,var(--accent) 70%,var(--panel))!important}
-html:root:root:root .panel:has(#fsum) .lhead .pgrp .chip:hover,html:root:root:root .panel:has(#fsum) .lhead #rrap:hover,html:root:root:root .panel:has(#fsum) .lhead .kinfo:hover{border-color:var(--accent)!important}
+html:root:root:root .panel:has(#fsum) .lhead .pgrp .chip,html:root:root:root .panel:has(#fsum) .lhead #rrap,html:root:root:root .panel:has(#fsum) .lhead .kinfo{border-color:color-mix(in srgb,var(--fcol,var(--accent)) 45%,var(--panel))!important}
+html:root:root:root .panel:has(#fsum) .lhead .pgrp .chip:has(input:checked){background:color-mix(in srgb,var(--fcol,var(--accent)) 9%,var(--panel))!important;border-color:color-mix(in srgb,var(--fcol,var(--accent)) 70%,var(--panel))!important}
+html:root:root:root .panel:has(#fsum) .lhead .pgrp .chip:hover,html:root:root:root .panel:has(#fsum) .lhead #rrap:hover,html:root:root:root .panel:has(#fsum) .lhead .kinfo:hover{border-color:var(--fcol,var(--accent))!important}
 html:root:root:root .st5 .sh .mu{font-size:12.5px!important}
 
 /* v423 : en-têtes des cartes de comptes harmonisés (logos, coches, valeurs) */
@@ -2792,7 +2792,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v443'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v444'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
