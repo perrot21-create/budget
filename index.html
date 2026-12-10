@@ -2440,7 +2440,8 @@ html:root:root:root .st5 .k em .g{color:var(--pos)!important;font-weight:700}
 html:root:root:root .st5 .k em .b{color:var(--neg)!important;font-weight:700}
 html:root:root:root .st5 .stl{font-size:12px!important;font-weight:500;color:color-mix(in srgb,var(--text) 85%,var(--panel))}
 html:root:root:root .st5 .stl b{font-weight:700}
-html:root:root:root .st5 .stl .ot{margin-left:auto}
+html:root:root:root .st5 .stl>span{flex:1 1 auto;white-space:nowrap}
+html:root:root:root .st5 .stl .ot{margin-left:0}
 html:root:root:root .st5 .sh .mu{font-size:12.5px!important}
 
 /* v423 : en-têtes des cartes de comptes harmonisés (logos, coches, valeurs) */
@@ -2783,7 +2784,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v440'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v441'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
