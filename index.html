@@ -2451,6 +2451,17 @@ html:root:root:root #chips .ac>.n>.lg.mono{font-size:15px!important;padding:0!im
 html:root:root:root #chips .ac>.n>.tgi{width:22px!important;height:22px!important;flex:none}
 html:root:root:root #chips .ac.bq2>.vl{position:absolute;right:14px;top:57px;margin:0;font-size:12px}
 html:root:root:root #chips .ac.bq2>.v{margin-top:14px!important}
+
+/* v424 : formulaire de saisie, hauteur et contraste (aucun changement de largeur ni de disposition) */
+html:root:root:root #of.af{row-gap:11px!important}
+html:root:root:root #of .f{height:34px!important;min-height:34px!important;border:1.5px solid #7f9c95!important;background:#fff!important;border-radius:9px!important;overflow:hidden}
+html:root:root:root #of .f .lt{font-size:12px!important;font-weight:600!important;color:#27413c!important;background:#dcebe7!important}
+html:root:root:root #of .f select,html:root:root:root #of .f input{font-size:13.5px!important;color:#1b2433!important;font-weight:500!important}
+html:root:root:root #of .f-act .btn,html:root:root:root #of [data-k]{height:38px!important}
+html:root:root:root #osave{height:38px!important;font-size:14.5px!important;font-weight:700!important;background:#c24a31!important;border-color:#c24a31!important;color:#fff!important;border-radius:9px!important}
+html[data-theme=dark]:root:root:root #of .f{background:rgba(255,255,255,.06)!important;border-color:#6c8680!important}
+html[data-theme=dark]:root:root:root #of .f .lt{background:rgba(255,255,255,.1)!important;color:#d5e4e0!important}
+html[data-theme=dark]:root:root:root #of .f select,html[data-theme=dark]:root:root:root #of .f input{color:#e8eeee!important}
 </style>
 </head>
 <body>
@@ -2672,7 +2683,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v423'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v424'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
