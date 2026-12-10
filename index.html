@@ -2371,6 +2371,12 @@ html:root:root:root:root #of label.f:focus-within{border-color:var(--accent)!imp
 html:root:root:root:root:root:root:root:root:root:root .panel:has(#of) #of label.f.f.f.f:has(#oamt){padding-left:0!important;box-shadow:none!important}
 html[data-theme="light"]:root:root:root:root:root:root #of label.f>.lt{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;border-right-color:color-mix(in srgb,var(--accent) 38%,var(--panel))!important}
 @media (prefers-color-scheme:light){html:not([data-theme]):root:root:root:root:root:root #of label.f>.lt{background:color-mix(in srgb,var(--accent) 16%,var(--panel))!important;border-right-color:color-mix(in srgb,var(--accent) 38%,var(--panel))!important}}
+
+/* v406 : colonne N° chèque compacte, pastille quand un numéro est renseigné */
+.ot th.chqc,.ot td.chqc{width:44px;max-width:44px;padding-left:2px!important;padding-right:2px!important;text-align:center!important;overflow:visible!important}
+.ot td.chqc{position:relative}
+.ot td.chqc input{position:absolute;right:0;top:50%;transform:translateY(-50%);width:120px;z-index:6}
+.chq-b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:12px;font-weight:700;cursor:default}
 </style>
 </head>
 <body>
@@ -2592,7 +2598,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v405'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v406'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3457,7 +3463,7 @@ function row(t,o){
    cat:`<td ${t.xf?'':`data-f="cat" ${ed}`}>${cc}</td>`,
    sub:`<td ${t.xf?'':`data-f="cat" ${ed}`}>${s&&!t.xf?esc(s.name):dash}</td>`,
    pay:`<td data-f="pay" ${ed}>${esc(t.pay||'')}${t.chq&&!o.x?' n° '+esc(t.chq):''}${!t.pay&&(o.x||!t.chq)?dash:''}</td>`,
-   chq:`<td data-f="chq" ${ed}>${t.chq?esc(t.chq):dash}</td>`,
+   chq:`<td class="chqc" data-f="chq" ${ed}>${t.chq?`<span class="chq-b" title="Chèque n° ${esc(t.chq)} · double-clic pour modifier">✓</span>`:''}</td>`,
    amt:`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`,
    bal:o.bm&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:'<td></td>'};
   return `<tr data-id="${esc(t.id)}" style="--ra:${a?accCol(a):'var(--accent)'}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''} ${t.xf?'kx':t.v<0?'kd':'kr'}">`+o.cols.map(k=>C[k]).join('')+
@@ -3466,14 +3472,14 @@ function row(t,o){
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
   o.cols=colOrder(o).show;
-  let cw=cfg.acc.cw||{};if(cw.act>110&&!cfg.rz401){cfg.rz401=1;cw.act=88;cfg.acc.cw=cw;saveCfg()}if(o.sort&&!L.length&&!(o.cols.some(k=>cw[k])||cw.act)&&window.LASTW)cw=Object.assign({},window.LASTW);const fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
+  let cw=cfg.acc.cw||{};if(cw.chq>60&&!cfg.chq406){cfg.chq406=1;cw.chq=44;cfg.acc.cw=cw;saveCfg()}if(cw.act>110&&!cfg.rz401){cfg.rz401=1;cw.act=88;cfg.acc.cw=cw;saveCfg()}if(o.sort&&!L.length&&!(o.cols.some(k=>cw[k])||cw.act)&&window.LASTW)cw=Object.assign({},window.LASTW);const fx=o.sort&&(o.cols.some(k=>cw[k])||cw.act),gr=o.sort?'<i class="rz" data-rz title="Glisser pour redimensionner · double-clic : largeurs d’origine"></i>':'';
   const th=k=>{
-    const l=o.x&&k==='tier'?'Tiers':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':'',dr=o.sort?' draggable="true" title="Glisser pour déplacer la colonne"':'';
+    const cq=k==='chq',l=o.x&&k==='tier'?'Tiers':cq?'N°':COLLAB[k],cls=k==='amt'||k==='bal'?'r':k==='pt'?'c':cq?'chqc':'',dr=o.sort?' draggable="true" title="'+(cq?'N° de chèque · ':'')+'Glisser pour déplacer la colonne"':(cq?' title="N° de chèque"':'');
     if(o.sort&&k!=='pt'&&k!=='bal')return `<th class="sortable ${cls}" data-col="${k}" data-sort="${k}"${dr} aria-sort="${A.sort.k===k?(A.sort.d>0?'ascending':'descending'):'none'}">${l}${A.sort.k===k?(A.sort.d>0?' ▲':' ▼'):''}${gr}</th>`;
     return `<th class="${cls}" data-col="${k}"${dr}>${l}${gr}</th>`;
   };
   const shown=L.slice(0,MAXR);
-  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||(k==='acc'?cw.bal:k==='bal'?cw.acc:0)||140}px">`).join('')}<col data-col="act" style="width:${cw.act||96}px"></colgroup>`:'';
+  const cg=fx?`<colgroup>${o.cols.map(k=>`<col data-col="${k}" style="width:${cw[k]||(k==='acc'?cw.bal:k==='bal'?cw.acc:0)||(k==='chq'?44:140)}px">`).join('')}<col data-col="act" style="width:${cw.act||96}px"></colgroup>`:'';
   return `<table class="ot${fx?' fx':''}">${cg}<thead><tr>${o.cols.map(th).join('')}<th data-col="act" class="actth">${gr}</th></tr></thead><tbody>${L.length?shown.map(t=>row(t,o)).join(''):`<tr><td class="empty" colspan="14">${o.empty}</td></tr>`}</tbody></table>`+
    (L.length>MAXR?`<p class="hint" style="margin:10px 0 0">${MAXR} premières opérations affichées sur ${L.length} : affinez les filtres pour voir les autres.</p>`:'');
 }
@@ -3612,7 +3618,7 @@ function bindOps(root,vis){
     const th=g.parentNode,k=th.dataset.col,tb=root.querySelector('table.ot');if(!tb)return;
     if(!tb.classList.contains('fx')){
       const cw={};tb.querySelectorAll('thead th[data-col]').forEach(t=>cw[t.dataset.col]=t.offsetWidth);
-      if(!cw.acc&&cw.bal)cw.acc=cw.bal;if(!cw.bal&&cw.acc)cw.bal=cw.acc;COLDEF.forEach(c=>{if(!cw[c])cw[c]=140});cfg.acc.cw=cw;
+      if(!cw.acc&&cw.bal)cw.acc=cw.bal;if(!cw.bal&&cw.acc)cw.bal=cw.acc;COLDEF.forEach(c=>{if(!cw[c])cw[c]=c==='chq'?44:140});cfg.acc.cw=cw;
       const cg=document.createElement('colgroup');
       tb.querySelectorAll('thead th').forEach(t=>{const c=document.createElement('col');if(t.dataset.col){c.dataset.col=t.dataset.col;c.style.width=cw[t.dataset.col]+'px'}else c.style.width='116px';cg.append(c)});
       tb.prepend(cg);tb.classList.add('fx');
