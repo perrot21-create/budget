@@ -2627,7 +2627,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v415'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v416'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5604,8 +5604,8 @@ function drawProj(){
     const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;g+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}">${txt}</text>`};
     g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:${v[0]<0?'var(--neg)':'var(--pos)'};stroke:var(--panel)" stroke-width="2"/>`;
     D.forEach((d,i)=>{const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-6:i===n-1?6:0;g+=`<text class="vl vl2" x="${x+dx}" y="${Y(d.v)+(d.v<0?22:-13)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'};font-size:${(R-L)/(n-1)<100?10.5:11.5}px">${fe(d.v)}</text>`});
-    if(fin){const sx=RR+(R-RR)*.35,fx=R-12,fy=Y(fin.v);
-      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-12}" y2="${B+4}" style="stroke:var(--mute);stroke-opacity:.8" stroke-dasharray="5 4"/><text class="ax" x="${sx}" y="${T0-16}" text-anchor="middle">suite du budget</text><polyline points="${X(n-1)},${Y(v[n-1])} ${sx},${(Y(v[n-1])+fy)/2} ${fx},${fy}" fill="none" style="stroke:var(--pos)" stroke-width="1.5" stroke-dasharray="2 4" stroke-opacity=".7"/><circle cx="${fx}" cy="${fy}" r="5.5" style="fill:var(--panel);stroke:var(--neg)" stroke-width="3"><title>${fin.y} : ${fe(fin.v)}</title></circle><text x="${fx}" y="${fy-13}" text-anchor="middle" style="fill:var(--neg);font-weight:700;font-size:11px">${fe(fin.v)}</text><text class="ax" x="${fx}" y="${H-6}" text-anchor="middle" style="fill:var(--neg);font-weight:700">${fin.y} · le + bas</text>`}
+    if(fin){const sx=RR+(R-RR)*.35,fx=R-12,fy=Y(fin.v),fc=fin.v<Math.min(...v)?'var(--neg)':'var(--pos)';
+      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-12}" y2="${B+4}" style="stroke:var(--mute);stroke-opacity:.8" stroke-dasharray="5 4"/><text class="ax" x="${sx}" y="${T0-16}" text-anchor="middle">suite du budget</text><polyline points="${X(n-1)},${Y(v[n-1])} ${sx},${(Y(v[n-1])+fy)/2} ${fx},${fy}" fill="none" style="stroke:var(--pos)" stroke-width="1.5" stroke-dasharray="2 4" stroke-opacity=".7"/><circle cx="${fx}" cy="${fy}" r="5.5" style="fill:var(--panel);stroke:${fc}" stroke-width="3"><title>${fin.y} : ${fe(fin.v)}</title></circle><text x="${fx}" y="${fy-13}" text-anchor="middle" style="fill:${fc};font-weight:700;font-size:11px">${fe(fin.v)}</text><text class="ax" x="${fx}" y="${H-6}" text-anchor="middle" style="fill:${fc};font-weight:700">${fin.y} · ${fc==='var(--neg)'?'le + bas':'min. après '+D[n-1].y}</text>`}
     c.innerHTML=g+'</svg>'};
   paint();
   el.querySelectorAll('[data-p5n]').forEach(b=>b.onclick=()=>{cfg.p5n=+b.dataset.p5n;saveCfg();drawProj()});
