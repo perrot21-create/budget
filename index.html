@@ -859,6 +859,12 @@ html[data-t="L"]{--ocard:#c4b0e0;--tga:#3f1c6b;--tgv:#552583;--tgr:#fdb927}
 html:root:root:root:root:root:root[data-t="L"] .page .panel:not(:has(#chips)):not(:has(#tw)),html:root:root:root:root:root:root[data-t="L"] .page .panel.sg-in,html:root:root[data-t="L"] .panel.sg-in,html:root:root[data-t="L"] #p5,html:root:root[data-t="L"] #p5 .pc,html:root:root[data-t="L"] .nt2{border-color:color-mix(in srgb,var(--accent) 40%,var(--panel))!important}
 html:root:root[data-t="L"] #p5{background:color-mix(in srgb,var(--accent) 7%,var(--panel))!important}
 html[data-t="L"] .btn.p,html[data-t="L"] button.p{box-shadow:inset 0 -3px 0 #fdb927}
+/* v477 : cartes de compte, hiérarchie des textes (libellés gris, montants semi-gras, compteur discret) */
+html:root:root:root:root:root:root #chips#chips .ac .fi small,html:root:root:root:root:root:root #chips#chips .ac .fi em{color:var(--mute)!important;font-weight:500!important}
+html:root:root:root:root:root:root #chips#chips .ac .fi b{font-weight:600!important;color:color-mix(in srgb,var(--text) 90%,var(--panel))}
+html:root:root:root:root:root:root #chips#chips .ac .fi b.neg{color:var(--neg)!important}html:root:root:root:root:root:root #chips#chips .ac .fi b.pos{color:var(--pos)!important}
+html:root:root:root:root:root:root #chips#chips .ac .fi b.cn{font-weight:500!important;color:var(--mute)!important}
+html:root:root:root:root:root:root .ac .spkw svg path[fill^="url"]{stroke:none!important}
 /* v470 : bloc Statistiques = « Où part l’argent ce mois-ci » (barre + cartes par catégorie) */
 html:root:root:root:root #chips>.bk-stat>.st5,html:root:root:root:root .st5{overflow:auto!important;display:flex!important;flex-direction:column;justify-content:flex-start;grid-template-rows:none!important;gap:0!important;padding:12px 14px!important}
 html:root:root:root:root .st5 .mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
@@ -2922,7 +2928,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v476'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v477'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3558,7 +3564,7 @@ function drawChips(){
     const ln=(col,lab,val,tip)=>`<span class="ln"${tip?` title="${tip}"`:''}><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
     return `<button class="ac${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}"${id?' title="Clic droit : options du compte"':''}><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${a&&a.bourse?'<em class="bq">Bourse</em>':''}${a?'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>':''}</span><span class="v${od?' neg':''}">${eur(t.cur)}</span>`+
     (id?'':`<span class="gj" title="${pc} % des opérations pointées${t.un?' · '+t.un+' à pointer':''}"><i style="width:${pc}%"></i></span>`)+`<span class="fg" title="${t.fut?'Prévisionnel : dont '+t.fut+' opération(s) à venir':''}">`+(id?fi('Solde pointé',`<b>${eur(t.pt)}</b>`)+
-    (t.un?fi('À pointer',`<b>${t.un} opération${t.un>1?'s':''}</b>`):fi('À pointer','<b class="pos">✓ Tout pointé</b>')):fi('Pointé',`<b>${eur(t.pt)}</b>`)+fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`))+
+    (t.un?fi('À pointer',`<b class="cn">${t.un} opération${t.un>1?'s':''}</b>`):fi('À pointer','<b class="pos">✓ Tout pointé</b>')):fi('Pointé',`<b>${eur(t.pt)}</b>`)+fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`))+
     fi('Prévisionnel',`<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b>`)+`</span>`+
     (on&&a&&rs?`<span class="rline">${rs}</span>`:'')+`</button>`};
   const cnt={};S.acc.forEach(a=>cnt[a.name]=(cnt[a.name]||0)+1);const seen={};
