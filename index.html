@@ -2114,7 +2114,7 @@ html.bld #chips>.bk .col-t:hover{background:color-mix(in srgb,var(--accent) 20%,
 html.bld #chips>.bk .col-t b{font-size:17px;line-height:1}
 #of.fcust>.f-act,#of.fcust>.f-act #fkseg{display:contents!important}
 #of.fcust .f-act #oprev{flex:1 1 100%;order:1001}#of.fcust .f-act #oprev:empty{display:none}
-#of.fcust .f-act #ocancel{order:1000;flex:none}
+#of.fcust .f-act #ocancel{order:1000;flex:none;padding-left:12px;padding-right:12px}
 #of.fcust>#opt,#of.fcust .f-act #fkseg>button,#of.fcust .f-act>#osave{box-sizing:border-box;margin:0}
 html.bedit #fbar #fkseg>button,html.bedit #fbar>#osave{position:relative}
 html.bedit #fbar #fkseg>button>.fw-h,html.bedit #fbar>#osave>.fw-h{display:block;position:absolute;top:4px;bottom:4px;right:0;width:9px;cursor:ew-resize;z-index:5;touch-action:none}
@@ -2604,7 +2604,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){const o=cfg.build&&cfg.build.on;return o===undefined||o===null||!!o||!!(cfg.build&&cfg.build.adopted)}
-const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v409'};
+const BRAND={n1:'Mes comptes',n2:'& mon Budget',sub:'Budget familial · v410'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3378,7 +3378,7 @@ function loadEdit(){
   if(isX){setKind('xf',true);$('#oto').value=inn.acc;$('#otier').value='';$('#ocat').value='';}
   else{setKind(t.v>0?'rev':'dep',true);$('#otier').value=t.tier||'';$('#ocat').value=t.cat||'';fillSubs();$('#osub').value=t.sub||''}
   $('#oamt').value=String(Math.abs(t.v)).replace('.',',');$('#opay').value=t.pay||'';togChq();$('#ochq').value=t.chq||'';$('#onote').value=t.note||'';setPt(t.p);
-  $('#ftitle').textContent=isX?'Modifier le virement':'Modifier l’opération';$('#ocancel').hidden=false;osSet($('#osave'),'Enregistrer');
+  $('#ftitle').textContent=isX?'Modifier le virement':'Modifier l’opération';$('#ocancel').hidden=false;osSet($('#osave'),'Enregistrer');try{fwApply()}catch(e){}
   try{BLD.colShow()}catch(e){}$('#of').scrollIntoView({block:'nearest'});try{updPrev()}catch(e){}$('#oamt').focus();
 }
 function submitOp(e){
@@ -5897,7 +5897,8 @@ function fwApply(){
     if(cu){const p=fwP(l),i=fo.indexOf(k);
       if(p){S('flex','0 0 calc(var(--fw-w,800px) * '+(p/100)+' - '+(g*p/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px')}
       else if(/^k_/.test(k)){S('flex','0 0 auto');S('min-width','0px')}
-      else if(k==='opay'&&!$('#ochq').hidden){S('flex','0 1 300px');S('min-width','260px');S('max-width','none')}else if(k==='onote'){S('flex','1 1 100px');S('min-width','100px');S('max-width','none')}else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
+      else if(k==='opay'&&!$('#ochq').hidden){S('flex','0 1 250px');S('min-width','230px');S('max-width','none')}else if(k==='onote'){S('flex','1 1 100px');S('min-width','100px');S('max-width','none')}else{const ap=fwAutoPx(l,k);if(ap){S('flex','0 1 '+ap+'px');S('min-width',Math.min(FW_MIN[k]||70,ap)+'px');S('max-width','none')}else{const d=FW_DEF[k]||15;S('flex','1 1 calc(var(--fw-w,800px) * '+(d/100)+' - '+(g*d/100).toFixed(2)+'px)');S('min-width',(FW_MIN[k]||70)+'px');if(/^(odate|oacc|oto|otier|ocat|osub|oamt|opay|ochq)$/.test(k))S('max-width','280px')}}
+      if(k==='osave'&&!p){const cb=document.getElementById('ocancel');if(cb&&!cb.hidden){S('flex','1 1 90px');S('min-width','90px')}}
       S('order',String(i<0?(/^k_/.test(k)?10+idx:500+idx):i));FSM();l.style.removeProperty('grid-column')}
     if(/^k_/.test(k)||(k==='osave'&&fwG(l)))return;
     let h=l.querySelector(':scope>.fw-h'),m=l.querySelector(':scope>.fw-m');
