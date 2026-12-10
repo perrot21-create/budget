@@ -873,6 +873,29 @@ html:root:root:root:root .st5 .mk-g{flex:1 1 auto;min-height:0;gap:clamp(8px,2.8
 html:root:root:root:root .st5 .mk-c{padding:clamp(5px,2cqh,13px) clamp(10px,2.4cqh,16px);gap:clamp(10px,2.6cqh,14px)}
 html:root:root:root:root .st5 .mk-i{width:clamp(32px,9cqh,48px);height:clamp(32px,9cqh,48px);border-radius:clamp(9px,2.6cqh,14px)}html:root:root:root:root .st5 .mk-i .cgs{width:clamp(18px,5.2cqh,27px);height:clamp(18px,5.2cqh,27px)}
 html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{font-size:clamp(13px,3.1cqh,15.5px)}html:root:root:root:root .st5 .mk-pb{height:clamp(6px,1.6cqh,9px)}html:root:root:root:root .st5 .mk-p{margin-top:clamp(5px,1.8cqh,10px)}html:root:root:root:root .st5 .mk-p em{font-size:clamp(12px,2.8cqh,13.5px)}
+/* v479 : onglet Abonnements, 3 présentations (A cartes, B liste par urgence, C chronologie) */
+.ab2-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.ab2-h h3{margin:0;font-size:18px}.ab2-h .hint{flex:1;min-width:0}.ab2-hr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ab2-set{position:relative}.ab2-lk{border:0;background:transparent;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px}.ab2-lk:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ab2-menu{position:absolute;right:0;top:100%;z-index:30;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(20,30,50,.18);padding:6px;display:flex;flex-direction:column}.ab2-menu[hidden]{display:none}
+.ab2-menu button{border:0;background:transparent;text-align:left;padding:9px 12px;border-radius:8px;font-size:13.5px;color:var(--text);cursor:pointer}.ab2-menu button:hover,.ab2-menu button.on{background:color-mix(in srgb,var(--accent) 12%,transparent)}.ab2-menu button.on{font-weight:700}
+.ab2-pill{font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel))}
+.ab2-tile{flex:none;width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;margin-right:0}
+.ab2-nm{flex:1;min-width:0;display:flex;flex-direction:column}.ab2-nm b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ab2-nm span{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab2-act{display:inline-flex;gap:4px}.ab2-act button{border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:14px;width:26px;height:26px;border-radius:7px}.ab2-act button:hover{background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.ab2-kp{display:flex;gap:12px;margin-bottom:16px}.ab2-kp>div{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--row-tn2,var(--panel))}.ab2-kp small{display:block;color:var(--mute);font-size:12.5px}.ab2-kp b{font-size:24px}
+.ab2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ab2-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);display:flex;flex-direction:column;gap:10px}.ab2-top{display:flex;align-items:center;gap:12px}
+.ab2-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}.ab2-row>span{color:var(--mute)}
+.ab2-pb{height:7px;border-radius:4px;background:color-mix(in srgb,var(--text) 10%,var(--panel));overflow:hidden}.ab2-pb i{display:block;height:100%;border-radius:4px}
+.ab2-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;border:1px dashed var(--fld-b,var(--line));border-radius:12px;background:var(--row-tn2,var(--panel))}.ab2-bar select,.ab2-bar input{height:38px;padding:0 12px;border:1px solid var(--fld-b,var(--line));border-radius:9px;background:var(--inp,var(--panel));color:var(--text);font:inherit;font-size:14px;flex:1 1 160px;min-width:0}.ab2-bar input[type=text]{flex:2 1 220px}.ab2-bar .btn{flex:none}
+.ab2-gt{margin:18px 0 8px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.ab2-list{display:flex;flex-direction:column;gap:8px}
+.ab2-line{display:flex;align-items:center;gap:16px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--panel)}.ab2-fin{width:150px;font-size:13px}.ab2-fin span{color:var(--mute)}.ab2-cd{width:180px;text-align:right;font-weight:700;font-size:15px}
+.ab2-tl{position:relative;height:150px;border:1px solid var(--line);border-radius:12px;background:var(--row-tn2,var(--panel));overflow:hidden}
+.ab2-m{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}.ab2-m span{position:absolute;top:6px;left:6px;font-size:12px;color:var(--mute)}
+.ab2-today{position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--accent)}.ab2-today span{position:absolute;bottom:6px;left:6px;font-size:11px;font-weight:700;color:var(--accent)}
+.ab2-pt{position:absolute;display:flex;align-items:center;gap:6px;white-space:nowrap;transform:translateX(-6px)}.ab2-pt.rev{flex-direction:row-reverse;transform:translateX(calc(-100% + 6px))}.ab2-pt i{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--c)}.ab2-pt b{font-size:13px}.ab2-pt span{font-size:12px;color:var(--mute)}
+.ab2-cap{font-size:12px;color:var(--mute);margin:6px 0 14px}
+.ab2-t{width:100%;border-collapse:collapse;font-size:14px}.ab2-t th{text-align:left;font-size:12px;color:var(--mute);padding:6px 8px;font-weight:600}.ab2-t td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}.ab2-nc{display:inline-flex;align-items:center;gap:10px}.ab2-t td.r{text-align:right}.ab2-t .mu{color:var(--mute)}
 /* v470 : bloc Statistiques = « Où part l’argent ce mois-ci » (barre + cartes par catégorie) */
 html:root:root:root:root #chips>.bk-stat>.st5,html:root:root:root:root .st5{overflow:auto!important;display:flex!important;flex-direction:column;justify-content:flex-start;grid-template-rows:none!important;gap:0!important;padding:12px 14px!important}
 html:root:root:root:root .st5 .mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
@@ -2936,7 +2959,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v478'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v479'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5760,14 +5783,58 @@ const aboDays=d=>{const[y,m,j]=d.split('-').map(Number),n=new Date();return Math
 const aboOpts=sel=>`<option value="">— Choisir un tiers —</option>`+[...S.tiers].sort(byName).map(t=>`<option value="${esc(t.id)}"${t.id===sel?' selected':''}>${esc(t.name)}</option>`).join('');
 const aboStat=d=>{if(!d)return`<span class="hint">Sans date de fin</span>`;const n=aboDays(d);
   return n<0?`<b class="ab-late">Terminé depuis ${-n} j</b>`:n===0?`<b class="ab-soon">Se termine aujourd’hui</b>`:n<=60?`<b class="ab-soon">Dans ${n} j</b>`:`<span class="hint">Dans ${n} j</span>`};
+const aboV=()=>['A','B','C'].includes(cfg.aboV)?cfg.aboV:'B';
+const aboCol=a=>{const t=tierOf(a.tier),n=t?t.name:'?';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const aboNm=a=>{const t=tierOf(a.tier);return t?t.name:'Abonnement'};
+function aboSt(a){if(!a.end)return{k:'none',n:null,l:'Sans date',t:'Sans date de fin',c:'var(--mute)'};const n=aboDays(a.end);
+  if(n<0)return{k:'late',n,l:'Terminé',t:'Terminé depuis '+(-n)+' j',c:'var(--neg)'};
+  if(n===0)return{k:'soon',n,l:'Bientôt',t:'Se termine aujourd’hui',c:'#b8791a'};
+  if(n<=60)return{k:'soon',n,l:'Bientôt',t:'Dans '+n+' j',c:'#b8791a'};
+  return{k:'ok',n,l:'En cours',t:'Dans '+n+' j',c:'var(--pos)'}}
+const aboPill=st=>`<span class="ab2-pill" style="--c:${st.c}">${st.l}</span>`;
+const aboTile=(a,sz)=>`<span class="ab2-tile" style="--c:${aboCol(a)};${sz?`width:${sz}px;height:${sz}px;`:''}">${esc(aboNm(a).trim().charAt(0).toUpperCase()||'?')}</span>`;
+const aboAct=a=>`<span class="ab2-act"><button type="button" data-abo-edit="${esc(a.id)}" title="Modifier" aria-label="Modifier">✎</button><button type="button" data-abodel="${esc(a.id)}" title="Supprimer" aria-label="Supprimer">✕</button></span>`;
+function aboList2(){const td=today(),gr=a=>!a.end?2:a.end>=td?0:1;return[...aboList()].sort((a,b)=>gr(a)-gr(b)||(gr(a)===1?b.end.localeCompare(a.end):(a.end||'').localeCompare(b.end||'')))}
+function aboViewA(L){
+  const cards=L.map(a=>{const st=aboSt(a),pg=st.n==null?0:Math.max(0,Math.min(100,(st.n>0?st.n:0)/730*100));
+    return `<div class="ab2-card">${'<div class="ab2-top">'}${aboTile(a,40)}<div class="ab2-nm"><b>${esc(aboNm(a))}</b><span>${a.note?esc(a.note):'Aucune note'}</span></div>${aboPill(st)}</div><div class="ab2-row"><span>Fin d’engagement</span><b>${a.end?fdate(a.end):'—'}</b></div><div class="ab2-pb"><i style="width:${pg}%;background:${st.c}"></i></div><div class="ab2-row"><b style="color:${st.k==='ok'||st.k==='none'?'var(--text)':st.c}">${st.t}</b>${aboAct(a)}</div></div>`}).join('');
+  return `<div class="ab2-grid">${cards}</div>`}
+function aboViewB(L){
+  const row=a=>{const st=aboSt(a);return `<div class="ab2-line" style="--c:${st.c}">${aboTile(a,36)}<div class="ab2-nm"><b>${esc(aboNm(a))}</b><span>${a.note?esc(a.note):'—'}</span></div><div class="ab2-fin"><span>Fin</span> <b>${a.end?fdate(a.end):'—'}</b></div><div class="ab2-cd" style="color:${st.c}">${st.t}</div>${aboAct(a)}</div>`};
+  const grp=(t,c,f)=>{const it=L.filter(f);return it.length?`<div class="ab2-gt" style="color:${c}">${t} · ${it.length}</div><div class="ab2-list">${it.map(row).join('')}</div>`:''};
+  const form=S.tiers.length?`<form id="abof" class="ab2-bar"><select name="t" required aria-label="Tiers">${aboOpts('')}</select><input type="date" name="d" aria-label="Fin d’engagement"><input type="text" name="n" placeholder="Note…" aria-label="Note"><button class="btn p">Ajouter</button></form>`:'';
+  return form+grp('À surveiller','#b8791a',a=>aboSt(a).k==='soon')+grp('En cours','var(--pos)',a=>aboSt(a).k==='ok')+grp('Terminés','var(--neg)',a=>aboSt(a).k==='late')+grp('Sans date de fin','var(--mute)',a=>aboSt(a).k==='none')}
+function aboViewC(L){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d0=Date.UTC(y,m,now.getDate()),MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  let grid='';for(let i=1;i<=12;i++){const dt=new Date(y,m+i,1),n=Math.round((Date.UTC(dt.getFullYear(),dt.getMonth(),1)-d0)/864e5);grid+=`<div class="ab2-m" style="left:${n/365*100}%"><span>${MN[dt.getMonth()]}</span></div>`}
+  const pts=L.filter(a=>a.end).map(a=>({a,n:aboDays(a.end)})).filter(x=>x.n>=-30&&x.n<=365).sort((p,q)=>p.n-q.n),far=L.filter(a=>a.end&&aboDays(a.end)>365).length;
+  const mk=pts.map((x,k)=>{const st=aboSt(x.a),pos=Math.max(0,Math.min(100,x.n/365*100)),rev=pos>78;
+    return `<div class="ab2-pt${rev?' rev':''}" style="left:${pos}%;top:${30+(k%3)*34}px;--c:${st.c}" title="${esc(aboNm(x.a))} · ${fdate(x.a.end)}"><i></i><b>${esc(aboNm(x.a))}</b><span>${x.a.end.slice(8)+'/'+x.a.end.slice(5,7)}</span></div>`}).join('');
+  const rows=L.map(a=>{const st=aboSt(a);return `<tr><td><span class="ab2-nc">${aboTile(a,28)}<b>${esc(aboNm(a))}</b></span></td><td class="mu">${a.note?esc(a.note):'—'}</td><td>${a.end?fdate(a.end):'—'}</td><td><span class="ab2-pill" style="--c:${st.c}">${st.t}</span></td><td class="r">${aboAct(a)}</td></tr>`}).join('');
+  return `<div class="ab2-tl">${grid}${mk}<div class="ab2-today"><span>Aujourd’hui</span></div></div><div class="ab2-cap">12 prochains mois${far?` · ${far} fin(s) au-delà`:''}</div><div class="ab-tw"><table class="ab2-t"><thead><tr><th>Tiers</th><th>Note</th><th>Fin d’engagement</th><th>Échéance</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`}
 function drawAbo(){
-  const td=today(),gr=a=>!a.end?2:a.end>=td?0:1,L=[...aboList()].sort((a,b)=>gr(a)-gr(b)||(gr(a)===1?b.end.localeCompare(a.end):(a.end||'').localeCompare(b.end||'')));
-  const n30=L.filter(a=>a.end&&aboDays(a.end)>=0&&aboDays(a.end)<=30).length,nEnd=L.filter(a=>a.end&&a.end<td).length;
-  const rows=L.map(a=>`<tr><td><select data-abo="${esc(a.id)}:tier" aria-label="Tiers">${aboOpts(a.tier)}</select></td><td><input type="date" data-abo="${esc(a.id)}:end" value="${esc(a.end||'')}" aria-label="Date de fin d’engagement"></td><td>${aboStat(a.end)}</td><td><input type="text" data-abo="${esc(a.id)}:note" value="${esc(a.note||'')}" placeholder="Note…" aria-label="Note"></td><td class="x"><button type="button" data-abodel="${esc(a.id)}" title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`).join('');
-  const form=S.tiers.length?`<form id="abof" class="ab-f"><label>Tiers<select name="t" required>${aboOpts('')}</select></label><label>Fin d’engagement<input type="date" name="d"></label><label>Note<input type="text" name="n" placeholder="Note…"></label><button class="btn p">Ajouter</button></form>`
-    :`<p class="hint">Ajoutez d’abord vos tiers dans l’onglet « Tiers et catégories ».</p>`;
-  $('#view').innerHTML=`<div class="page ab-root"><section class="panel"><div class="ab-h"><h3>Suivi des abonnements</h3><span class="hint">${L.length} suivi(s)${n30?` · <b class="ab-soon">${n30} se termine(nt) sous 30 jours</b>`:''}${nEnd?` · ${nEnd} terminé(s)`:''}</span></div>${form}${L.length?`<div class="ab-tw"><table class="ot ab-t"><thead><tr><th>Tiers</th><th>Fin d’engagement</th><th>Échéance</th><th>Note</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="hint">Aucun abonnement suivi pour l’instant.</p>`}</section></div>`;
+  const L=aboList2(),v=aboV(),td=today();
+  const nSoon=L.filter(a=>aboSt(a).k==='soon').length,nEnd=L.filter(a=>aboSt(a).k==='late').length;
+  const kp=v==='A'?`<div class="ab2-kp"><div><small>Suivis</small><b>${L.length}</b></div><div><small>Se terminent sous 60 jours</small><b style="color:#b8791a">${nSoon}</b></div><div><small>Terminés</small><b style="color:var(--neg)">${nEnd}</b></div></div>`:'';
+  const body=!L.length?`<p class="hint">Aucun abonnement suivi pour l’instant.</p>`:v==='A'?aboViewA(L):v==='C'?aboViewC(L):aboViewB(L);
+  const add=S.tiers.length?(v==='B'&&!L.length?'':(v==='B'?'':`<button type="button" class="btn p" data-abo-edit="">+ Ajouter</button>`)):'';
+  const empty=!L.length&&S.tiers.length&&v!=='B'?'':'';
+  const bform=!L.length&&v==='B'&&S.tiers.length?aboViewB([]):'';
+  const hint=S.tiers.length?'':`<p class="hint">Ajoutez d’abord vos tiers dans l’onglet « Tiers et catégories ».</p>`;
+  const menu=`<span class="ab2-set"><button type="button" class="ab2-lk" data-abomenu="1" aria-haspopup="true" aria-expanded="false">⚙ Affichage</button><div class="ab2-menu" hidden role="menu">${[['A','Cartes'],['B','Liste par urgence'],['C','Chronologie']].map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${v===k}" data-abov="${k}"${v===k?' class="on"':''}>${v===k?'✓ ':''}${l}</button>`).join('')}</div></span>`;
+  $('#view').innerHTML=`<div class="page ab-root"><section class="panel"><div class="ab2-h"><h3>Suivi des abonnements</h3><span class="hint">${L.length} suivi(s)${nSoon?` · <b class="ab-soon">${nSoon} se termine(nt) sous 60 jours</b>`:''}${nEnd?` · ${nEnd} terminé(s)`:''}</span><span class="ab2-hr">${add}${menu}</span></div>${hint}${kp}${bform}${L.length?body:(v==='B'?'':body)}</section></div>`;
 }
+async function aboEdit(id){
+  const a=id?aboList().find(x=>x.id===id):null;
+  const r=await dlg(a?'Modifier l’abonnement':'Nouvel abonnement',`<label>Tiers<select id="abt" required>${aboOpts(a?a.tier:'')}</select></label><label>Fin d’engagement<input type="date" id="abd" value="${esc(a&&a.end||'')}"></label><label>Note<input type="text" id="abn" value="${esc(a&&a.note||'')}" placeholder="Note…" autocomplete="off"></label>`,{ok:a?'Enregistrer':'Ajouter',get:o=>{const t=o.querySelector('#abt').value;if(!t){o.querySelector('#abt').focus();return false}return{t,d:o.querySelector('#abd').value||'',n:o.querySelector('#abn').value.trim()}}});
+  if(!r)return;const sn=snap();
+  if(a){a.tier=r.t;a.end=r.d;a.note=r.n}else aboList().push({id:uid(),tier:r.t,end:r.d,note:r.n});
+  save();drawAbo();toast(a?'Abonnement modifié':'Abonnement ajouté',sn)}
+document.addEventListener('click',e=>{if(cur!=='abonnements')return;
+  const ed=e.target.closest('[data-abo-edit]');if(ed){aboEdit(ed.dataset.aboEdit||'');return}
+  const mb=e.target.closest('[data-abomenu]');if(mb){const m=mb.parentElement.querySelector('.ab2-menu');m.hidden=!m.hidden;mb.setAttribute('aria-expanded',String(!m.hidden));return}
+  const vb=e.target.closest('[data-abov]');if(vb){cfg.aboV=vb.dataset.abov;saveCfg();drawAbo();return}
+  if(!e.target.closest('.ab2-set')){document.querySelectorAll('.ab2-menu').forEach(m=>m.hidden=true)}});
 document.addEventListener('submit',e=>{const fm=e.target;if(fm.id!=='abof')return;e.preventDefault();const t=fm.elements.t.value;if(!t)return;
   const sn=snap();aboList().push({id:uid(),tier:t,end:fm.elements.d.value||'',note:fm.elements.n.value.trim()});save();drawAbo();toast('Abonnement ajouté',sn)});
 document.addEventListener('change',e=>{if(cur!=='abonnements')return;const el=e.target;if(!el.dataset||!el.dataset.abo)return;
