@@ -943,12 +943,12 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-t .tq-sel{appearance:none;-webkit-appearance:none;border-color:transparent;background:transparent;padding:0 4px;height:28px;cursor:pointer;max-width:100%}
 .tq-t tbody tr:hover .tq-sel:not(:disabled),.tq-t .tq-sel:focus{border-color:var(--fld-b,var(--line));background:var(--fld,var(--bg));appearance:auto;-webkit-appearance:auto}
 :root[data-theme="dark"] .panel .tq-t .tq-sel,:root[data-theme="dark"] .panel .tq-t .tq-ob{border-color:transparent}:root[data-theme="dark"] .panel .tq-t tbody tr:hover .tq-sel:not(:disabled),:root[data-theme="dark"] .panel .tq-t .tq-sel:focus,:root[data-theme="dark"] .panel .tq-t .tq-ob:hover,:root[data-theme="dark"] .panel .tq-t .tq-ob:focus{border-color:#4a5663}
-.tq-t .tq-sel.tq-un{color:#b8791a;font-style:italic}.tq-t .tq-sel.tq-em{color:var(--mute)}.tq-t .tq-sel:disabled{opacity:.45}
+.tq-t .tq-sel.tq-un{color:#b8791a;font-style:italic}.tq-t .tq-sel.tq-em,.tq-t .tq-sel:disabled{color:var(--neg)}.tq-t .tq-sel:disabled{opacity:.7}
 .tq-t .tq-pl{opacity:0}.tq-t tr:hover .tq-pl,.tq-t .tq-pl:focus{opacity:1}
 .tq-t tr.tq-sl td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .tq-gh td{height:26px!important;background:color-mix(in srgb,var(--text) 4%,transparent);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .tq-nr td{background:color-mix(in srgb,var(--accent) 5%,transparent)}.tq-nr input{width:100%;height:28px;border:0;background:transparent;color:var(--text);font:inherit;padding:0 4px}.tq-nr input:focus{outline:none}.tq-nr input::placeholder{color:var(--accent);font-weight:600}
-.tq-unu{float:right;display:inline-block;font-size:10.5px;font-weight:600;color:var(--mute);background:color-mix(in srgb,var(--text) 8%,transparent);border-radius:99px;padding:1px 8px;margin:6px 0 0 6px}
+.tq-unu{float:right;display:inline-block;font-size:10.5px;font-weight:600;color:#b8791a;background:color-mix(in srgb,#e0a030 20%,transparent);border-radius:99px;padding:1px 8px;margin:6px 0 0 6px}
 .tq-bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border-top:1px solid var(--line)}.tq-bulk select{height:30px;border:1px solid var(--fld-b,var(--line));border-radius:8px;background:var(--fld,var(--bg));color:var(--text);font:inherit;padding:0 8px}.tq-bulk .tq-cl{margin-left:auto}
 /* v480 : fins d'engagement rattachées aux tiers (liste dans Tiers et catégories, rappels dans Échéances) */
 .eg-l{display:flex;flex-direction:column}.eg-r{display:flex;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--line);min-width:0}.eg-r:first-child{border-top:0}
@@ -3024,7 +3024,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v496'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v497'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
