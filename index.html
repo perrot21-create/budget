@@ -924,7 +924,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-mw{display:block}
 .tq-tb,.tq-sd{margin-bottom:0}.tq-tb{padding:0;overflow:hidden}
 .tq-fl{display:flex;gap:10px;padding:12px}.tq-fl input,.tq-fl select{height:36px;border:1px solid var(--fld-b,var(--line));border-radius:9px;padding:0 10px;background:var(--fld,var(--bg));color:var(--text);font:inherit}.tq-fl input{flex:1;min-width:0}
-.tq-sc{overflow:auto;max-height:560px}.tq-t thead th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line)}.tq-t{width:100%;border-collapse:collapse}
+.tq-sc{overflow:auto;max-height:560px}.tq-t td+td,.tq-t th+th{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}.tq-t td.tq-ck+td,.tq-t th.tq-ck+th,.tq-gh td+td,.tq-nr td+td{border-left:0}.tq-t thead th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line)}.tq-t{width:100%;border-collapse:collapse}
 .tq-t th{text-align:left;font-size:12.5px;padding:8px 14px;background:color-mix(in srgb,var(--text) 5%,transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
 .tq-th{border:0;background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer;padding:0}.tq-th span{color:var(--mute);font-size:11px}
 .tq-t td{padding:6px 14px;border-bottom:1px solid var(--line);height:50px;vertical-align:middle}.tq-t tr[draggable]{cursor:grab}.tq-t tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
@@ -3023,7 +3023,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v492'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v493'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4524,7 +4524,7 @@ function drawTiers(){
   :'<p class="hint" style="padding:16px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en un avec « ＋ Ajouter un tiers ».</p>'}</div>
   </div></div>`;
   const v=$('#view');
-  const fitSc=()=>{const sc=v.querySelector('.tq-sc');if(!sc)return;const z=ZOOM||1;sc.style.maxHeight=Math.max(320,(innerHeight-sc.getBoundingClientRect().top-56)/z)+'px'};fitSc();if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
+  const fitSc=()=>{const sc=v.querySelector('.tq-sc'),tb=v.querySelector('.tq-tb');if(!sc||!tb)return;sc.style.maxHeight='none';const k=(sc.offsetHeight?sc.getBoundingClientRect().height/sc.offsetHeight:1)||1,over=tb.getBoundingClientRect().bottom-(innerHeight-18);sc.style.maxHeight=Math.max(260,sc.offsetHeight-over/k)+'px'};fitSc();requestAnimationFrame(fitSc);setTimeout(fitSc,150);if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
   const re=()=>{const y=v.querySelector('.tq-sc');const sy=y?y.scrollTop:0;drawTiers();const n=v.querySelector('.tq-sc');if(n)n.scrollTop=sy};
   v.querySelectorAll('[data-tpan]').forEach(b=>b.onclick=()=>{const k=b.dataset.tpan;if(k==='soon'){TFE=TFE==='soon'?'':'soon';TPAN=TPAN==='eng'?'':TPAN;TPG=0;if(TFE){TSORT={k:'end',d:1};TFC='';TQ=''}}else TPAN=TPAN===k?'':k;drawTiers()});
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
