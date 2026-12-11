@@ -3572,7 +3572,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v568'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v569'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5290,14 +5290,20 @@ function drawTiers(){
 }
 function tqHide(ids,h){const sn=snap();ids.forEach(id=>{const t=tierOf(id);if(t){if(h)t.hid=true;else delete t.hid}TSELS.delete(id)});save();afterData();toast(ids.length>1?`${ids.length} tiers ${h?'masqués':'réaffichés'}.`:`Tiers ${h?'masqué':'réaffiché'}.`,sn);drawTiers()}
 async function tqNewDlg(){
-  const body=`<label>Nom du tiers<input id="nt-n" autocomplete="off" maxlength="60"></label><label>Catégorie<select id="nt-c">${tqCatOpts('').replace('>À ranger<','>À définir<')}</select></label><label>Sous-catégorie<select id="nt-s" disabled>${tqSubOpts('','').replace('>—<','>À définir<')}</select></label><label>Paiement<select id="nt-p"><option value="">À définir</option>${PAYS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label><label>Fin d’engagement <span class="hint">(facultatif)</span><input type="date" id="nt-d"></label>`;
-  const pr=dlg('Nouveau tiers',body,{ok:'Ajouter',get:o=>{const i=o.querySelector('#nt-n'),n=i.value.trim();if(!n){i.focus();return false}if(S.tiers.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');i.focus();return false}return{n,c:o.querySelector('#nt-c').value,s:o.querySelector('#nt-s').value,p:o.querySelector('#nt-p').value,d:o.querySelector('#nt-d').value}}});
+  const body=`<label>Nom du tiers<input id="nt-n" autocomplete="off" maxlength="60"></label><label>Catégorie<select id="nt-c">${tqCatOpts('').replace('>À ranger<','>À définir<')}</select></label><label>Sous-catégorie<select id="nt-s" disabled>${tqSubOpts('','').replace('>—<','>À définir<')}</select></label><label>Paiement<select id="nt-p"><option value="">À définir</option>${PAYS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label><div class="nt-q" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px"><b>Ce tiers a-t-il un abonnement ?</b><label style="flex-direction:row;gap:6px;align-items:center;display:inline-flex"><input type="radio" name="nt-ab" value="0" checked> Non</label><label style="flex-direction:row;gap:6px;align-items:center;display:inline-flex"><input type="radio" name="nt-ab" value="1"> Oui</label></div><div id="nt-abx" style="display:none;flex-direction:column;gap:10px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px"><label>Compte débité<select id="nt-ac">${S.acc.filter(a=>!a.arch).map(a=>opt(a.id,accD(a))).join('')}</select></label><label>Montant (€) <span class="hint">(0 si vous ne le connaissez pas encore)</span><input id="nt-am" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Fréquence<select id="nt-af">${Object.keys(FREQ).map(k=>opt(k,FREQ[k][0],k==='m')).join('')}</select></label><label>Prochaine échéance<input type="date" id="nt-an" value="${esc(today())}"></label><label>Fin d’engagement <span class="hint">(facultatif)</span><input type="date" id="nt-d"></label></div>`;
+  const pr=dlg('Nouveau tiers',body,{ok:'Ajouter',get:o=>{const i=o.querySelector('#nt-n'),n=i.value.trim();if(!n){i.focus();return false}if(S.tiers.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');i.focus();return false}
+    const ab=o.querySelector('input[name=nt-ab]:checked').value==='1';let x={};
+    if(ab){const ac=o.querySelector('#nt-ac').value,nx=o.querySelector('#nt-an').value;if(!ac){toast('Créez d’abord un compte.');return false}if(!nx){toast('Indiquez la date de la prochaine échéance.');o.querySelector('#nt-an').focus();return false}
+      x={ab:true,ac,am:Math.abs(num(o.querySelector('#nt-am').value)||0),af:o.querySelector('#nt-af').value,an:nx,d:o.querySelector('#nt-d').value}}
+    return{n,c:o.querySelector('#nt-c').value,s:o.querySelector('#nt-s').value,p:o.querySelector('#nt-p').value,...x}}});
+  document.querySelectorAll('input[name=nt-ab]').forEach(i=>i.onchange=()=>{const y=document.querySelector('input[name=nt-ab]:checked').value==='1',bx=document.getElementById('nt-abx');if(bx)bx.style.display=y?'flex':'none'});
   const c=document.getElementById('nt-c'),sb=document.getElementById('nt-s');
   if(c&&sb)c.onchange=()=>{sb.innerHTML=tqSubOpts(c.value,'').replace('>—<','>À définir<');sb.disabled=!c.value};
   const r=await pr;if(!r)return;
   const sn=snap(),t={id:uid(),name:r.n};if(r.c){t.cat=r.c;if(r.s)t.sub=r.s}if(r.p)t.pay=r.p;
-  S.tiers.push(t);if(r.d)aboList().push({id:uid(),tier:t.id,end:r.d,note:''});
-  save();afterData();toast('Tiers ajouté.',sn);TQ=r.n;TFC='';TFE='';TPG=0;drawTiers()}
+  S.tiers.push(t);
+  if(r.ab){S.ech.push({id:'e'+uid(),acc:r.ac,tier:t.id,cat:t.cat||'',sub:t.sub||'',pay:t.pay||'',note:'',v:-r.am,freq:r.af,next:r.an,day:+r.an.slice(8,10),end:''});if(r.d)aboList().push({id:uid(),tier:t.id,end:r.d,note:''})}
+  save();afterData();toast(r.ab?'Tiers ajouté avec son abonnement.':'Tiers ajouté.',sn);TQ=r.n;TFC='';TFE='';TPG=0;drawTiers()}
 async function tqRename(id){const t=tierOf(id);if(!t)return;
   const n=await dlg('Renommer le tiers',`<label>Nom<input id="dn" autocomplete="off" value="${esc(t.name)}"></label>`,{ok:'Renommer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return n}});
   if(!n||n===t.name)return;if(S.tiers.some(x=>x!==t&&cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');return}
