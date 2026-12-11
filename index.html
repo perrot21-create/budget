@@ -970,6 +970,7 @@ html:root:root:root .lhead .pseg{height:36px;border-radius:10px}html:root:root:r
 html:root:root #rgchip{flex:none;max-width:none;margin-right:0}
 html:root:root #rgchip.rgchip:not(.rc1):not(.rc2):not(.rc3){font-size:14px;font-weight:700;color:var(--text);background:color-mix(in srgb,var(--rc) 14%,var(--panel));border:1.5px solid var(--rc);padding:4px 14px 4px 10px;gap:8px}
 html:root:root #rgchip.rgchip:not(.rc1):not(.rc2):not(.rc3) .rgd{width:11px;height:11px}
+html:root:root:root:root:root #of#of.rst-ico #ocancel{font-size:0!important;padding:0!important;width:38px!important;min-width:38px!important;flex:0 0 38px!important}html:root:root:root:root:root #of#of.rst-ico #ocancel::before{content:'↺';font-size:16px;line-height:1}
 .zq-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-right:8px;font-size:12px}.zq-swl{padding:3px 8px;color:var(--mute);background:color-mix(in srgb,var(--text) 5%,transparent)}.zq-sw button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:3px 9px;cursor:pointer}html.entwin .zq-sw [data-ent=win],html.entbar .zq-sw [data-ent=bar]{background:var(--accent);color:var(--on-accent,#fff)}html.entbar .zq-open{display:none!important}
 .zq-fs{display:none;align-items:stretch;height:32px;border:1px solid var(--accent);border-radius:9px;overflow:hidden;flex:none;margin-right:4px}html.entwin .zq-fs{display:inline-flex}.zq-fs button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:13px;font-weight:700;padding:0 16px;cursor:pointer}.zq-fs [data-zqfs="0"]{background:var(--accent);color:#fff}html.fmode .zq-fs{border-color:var(--fmc,var(--accent))}html.fmode .zq-fs [data-zqfs="0"]{background:transparent;color:var(--fmc,var(--accent))}html.fmode .zq-fs [data-zqfs="1"]{background:var(--fmc,var(--accent));color:#fff}.panel:has(.fmsw.hasf) .zq-fs [data-zqfs="1"]::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f0a020;margin-left:7px;vertical-align:middle}
 html.entwin:root:root:root:root:root:root:root .fmsw{display:none!important}
@@ -3083,7 +3084,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v522'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v523'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6861,6 +6862,12 @@ function fwAutoPx(l,k){if(!/^(oacc|oto|otier|ocat|osub|opay)$/.test(k))return 0;
     const lt=l.querySelector(':scope>.lt'),ltw=lt?lt.offsetWidth:0;
     const px=Math.ceil(ltw+m+10+30+6),f=document.getElementById('of'),W=f?fwCW(f):0;
     return Math.round(W>0?Math.min(px,W*0.6):px)}catch(e){return 0}}
+function fwFitRst(){
+  const f=document.getElementById('of'),c=document.getElementById('ocancel'),sv=document.getElementById('osave');if(!f||!c||!sv)return;
+  c.title='Réinitialiser les filtres';f.classList.remove('rst-ico');
+  if(c.hidden||!c.offsetWidth||!sv.offsetWidth)return;
+  if(c.getBoundingClientRect().top>sv.getBoundingClientRect().top+4)f.classList.add('rst-ico');
+}
 function FL1W(){const b=document.getElementById('fbody');return !b||b.getBoundingClientRect().width>=1150}
 function FL1ON(){return !!((A.fm||A.edit||(cfg.acc&&cfg.acc.entry==='bar'))&&cfg.acc&&cfg.acc.fline==='1'&&FL1W()&&!document.documentElement.classList.contains('bedit'))}
 function fwApply(){
@@ -6886,6 +6893,7 @@ function fwApply(){
     if(ed&&!m){m=document.createElement('span');m.className='fw-m';m.textContent='⠿';m.title='Glisser pour déplacer la cellule';l.appendChild(m)}else if(!ed&&m)m.remove()});
   if(!f._fwmo&&typeof MutationObserver==='function'){f._fwmo=1;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(document.documentElement.classList.contains('bedit')&&fwItems(f).some(x=>!x.querySelector(':scope>.fw-m')))try{fwApply()}catch(e){}})}).observe(f,{childList:true,subtree:true})}
   try{BLD.kxApply()}catch(e){}
+  try{fwFitRst()}catch(e){}
   try{fitForm()}catch(e){}try{BLD.colAlign()}catch(e){}
   try{segJoin()}catch(e){}
   try{fitBig();fbWatch();fitBigSoon();setTimeout(fitBigSoon,600);setTimeout(fitBigSoon,1800)}catch(e){}
