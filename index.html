@@ -34,7 +34,7 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* Barre latérale */
 .side{position:relative;width:var(--sw);min-width:200px;max-width:520px;background:var(--side);color:var(--side-text);
   display:flex;flex-direction:column;height:100%;flex:none;z-index:20}
-.thname{position:absolute;top:3px;right:8px;z-index:3;font-size:9px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--side-mute);opacity:.6;pointer-events:none;white-space:nowrap}
+.thname{position:absolute;top:3px;right:8px;z-index:3;font-size:9px;line-height:1;letter-spacing:.02em;color:var(--side-mute);opacity:.6;pointer-events:none;white-space:nowrap}
 .brand{display:flex;gap:13px;align-items:center;padding:clamp(10px,1.5vh,22px) 18px;background:var(--side-2);border-bottom:1px solid var(--side-line)}
 .logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .logo svg{width:32px;height:32px}
@@ -3351,7 +3351,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v526'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v527'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3457,7 +3457,7 @@ applyBrand();
 function applySbh(){const r=document.documentElement;r.dataset.sbh=cfg.sbh||'3';r.dataset.sbc=cfg.sbc||'c'}
 applySbh();
 const TH_NAMES={"": "Origine", "M": "Menthe", "O": "Océan", "V": "Mauve & Jaune", "S": "Suns", "P": "Spurs", "C": "Celtics", "D": "Pistons", "K": "Knicks", "L": "Lakers", "ATL": "Hawks", "BKN": "Nets", "CHA": "Hornets", "CHI": "Bulls", "CLE": "Cavaliers", "DAL": "Mavericks", "DEN": "Nuggets", "GSW": "Warriors", "HOU": "Rockets", "IND": "Pacers", "LAC": "Clippers", "MEM": "Grizzlies", "MIA": "Heat", "MIL": "Bucks", "MIN": "Timberwolves", "NOP": "Pelicans", "OKC": "Thunder", "ORL": "Magic", "PHI": "76ers", "POR": "Trail Blazers", "SAC": "Kings", "TOR": "Raptors", "UTA": "Jazz", "WAS": "Wizards"};
-function applyTc(){const r=document.documentElement;if(cfg.tc)r.dataset.t=cfg.tc;else r.removeAttribute('data-t');const e=document.getElementById('thname');if(e)e.textContent=TH_NAMES[cfg.tc||'']||''}
+function applyTc(){const r=document.documentElement;if(cfg.tc)r.dataset.t=cfg.tc;else r.removeAttribute('data-t');const e=document.getElementById('thname');if(e){const n=TH_NAMES[cfg.tc||'']||'';e.textContent=n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}}
 applyTc();
 var SYNC=null,SUPCLICK=0;
 const touch=()=>{store.set('mcb-ts',String(Date.now()));if(SYNC&&SYNC.push)SYNC.push()};
