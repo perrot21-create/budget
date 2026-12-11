@@ -3434,6 +3434,13 @@ html .ot.ec-t td.ec-nt{max-width:170px}
 .ec-sq svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none}
 .ec-sq input{width:100%;height:36px;box-sizing:border-box;padding:0 10px 0 34px;border:1.5px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-size:13px}
 html:root:root:root .ec-sq input{border-radius:10px!important;border:1.5px solid var(--accent)}
+.modal.ecw{max-width:760px}
+.ecw .ecg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;align-items:start}
+@media (max-width:420px){.ecw .ecg{grid-template-columns:minmax(0,1fr)}}
+.ecw .ecg>label{margin:0}
+.ecw .ecg>.seg,.ecw .ecg>.hint,.ecw .ecg>.ec-w,.ecw .ecg>#eerr{grid-column:1/-1}
+.ecw .ecg>.hint{margin:-6px 0 0!important}
+.ecw .ecg>#eerr{min-height:0!important}
 .ec-sq input:focus{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .eg-lh .ec-q:hover,.eg-lh .ec-q:focus-visible{color:var(--text);border-color:var(--mute)}
 .eg-lh .ec-q .tip{display:none;position:absolute;left:0;top:26px;z-index:30;width:340px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(10,16,28,.2);color:var(--text);font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;cursor:default}
@@ -3685,7 +3692,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v616'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v617'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4049,7 +4056,7 @@ function afterData(){
 function dlg(title,body,o={}){
   return new Promise(res=>{
     const el=document.createElement('div');el.className='ov show';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
-    el.innerHTML=`<div class="modal sm"><div class="mh"><h3>${esc(title)}</h3><button class="x" type="button" aria-label="Fermer">✕</button></div><form class="form1" novalidate>${body}<div class="mf" style="padding:6px 0 0;border:0"><button type="button" class="btn" data-c>${o.cancel||'Annuler'}</button><button class="btn ${o.danger?'danger':'p'}" type="submit">${o.ok||'Valider'}</button></div></form></div>`;
+    el.innerHTML=`<div class="modal sm${o.cls?' '+o.cls:''}"><div class="mh"><h3>${esc(title)}</h3><button class="x" type="button" aria-label="Fermer">✕</button></div><form class="form1" novalidate>${body}<div class="mf" style="padding:6px 0 0;border:0"><button type="button" class="btn" data-c>${o.cancel||'Annuler'}</button><button class="btn ${o.danger?'danger':'p'}" type="submit">${o.ok||'Valider'}</button></div></form></div>`;
     const back=document.activeElement;
     const done=v=>{el.remove();document.removeEventListener('keydown',kd,true);if(back&&back.focus&&document.contains(back))back.focus();res(v)};
     const kd=e=>{if(e.key==='Escape'){e.stopPropagation();done(null)}};
@@ -5203,7 +5210,7 @@ async function echDlg(e,title,ab){
   const cv=e.cat?(e.cat+(e.sub?'|'+e.sub:'')):'',dep=!(e.v>0);
   const sel=(id,l,o)=>`<label>${l}<select id="${id}">${o}</select></label>`;
   const r=await dlg(title||'Échéance',
-   `<div class="seg" style="display:flex;gap:6px;margin-bottom:2px"><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="dep" ${dep?'checked':''}> Dépense</label><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="rev" ${dep?'':'checked'}> Revenu</label></div>`+
+   `<div class="ecg"><div class="seg" style="display:flex;gap:6px;margin-bottom:2px"><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="dep" ${dep?'checked':''}> Dépense</label><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="rev" ${dep?'':'checked'}> Revenu</label></div>`+
    sel('eacc','Compte',S.acc.filter(a=>!a.arch||a.id===e.acc).map(a=>opt(a.id,accD(a),a.id===e.acc)).join(''))+
    sel('etier','Tiers',opt('','— aucun —',!e.tier)+S.tiers.slice().sort(byName).map(x=>opt(x.id,x.name,x.id===e.tier)).join(''))+
    sel('ecat','Catégorie',opt('','—',!e.cat)+S.cats.map(c=>opt(c.id,c.name,c.id===e.cat)).join(''))+sel('esub','Sous-catégorie',ecSubOpts(e.cat,e.sub))+
@@ -5211,8 +5218,8 @@ async function echDlg(e,title,ab){
    sel('enat','Nature de la dépense (facultatif)',opt('','Non précisée',!e.nat)+opt('fixe','Charge fixe (loyer, crédit, énergie…)',e.nat==='fixe')+opt('resil','Abonnement résiliable (streaming, sport…)',e.nat==='resil'))+
    `<label>Montant (€)<input id="eamt" inputmode="decimal" autocomplete="off" value="${e.v?String(Math.abs(e.v)).replace('.',','):''}"></label>`+
    sel('efr','Fréquence',Object.keys(FREQ).map(k=>opt(k,FREQ[k][0],k===e.freq)).join(''))+
-   `<label>Prochaine échéance<input id="enx" type="date" value="${esc(e.next||today())}"></label><label>Dernière échéance (facultatif)<input id="een" type="date" value="${esc(e.end||'')}"></label><label>Note<input id="eno" autocomplete="off" value="${esc(e.note||'')}"></label>${ab===undefined?'':`<label>Fin d’engagement (facultatif)<input id="eeg" type="date" value="${esc(ab?ab.end||'':'')}"></label><div class="hint" style="margin-top:-4px">Videz la date pour supprimer l’engagement.</div><label style="flex-direction:row;gap:8px;align-items:center;justify-content:flex-start;color:var(--text);font-weight:500"><input type="checkbox" id="eneg" style="width:16px;height:16px;flex:none;padding:0;margin:0" ${e.noeng&&!ab?'checked':''}> Aucun engagement sur cette ligne</label>`}<div id="eerr" class="neg" role="alert" style="min-height:1.2em;font-size:12.5px"></div>`,
-   {ok:'Enregistrer',get:o=>{
+   `<label>Prochaine échéance<input id="enx" type="date" value="${esc(e.next||today())}"></label><label>Dernière échéance (facultatif)<input id="een" type="date" value="${esc(e.end||'')}"></label><label>Note<input id="eno" autocomplete="off" value="${esc(e.note||'')}"></label>${ab===undefined?'':`<label>Fin d’engagement (facultatif)<input id="eeg" type="date" value="${esc(ab?ab.end||'':'')}"></label><div class="hint" style="margin-top:-4px">Videz la date pour supprimer l’engagement.</div><label class="ec-w" style="flex-direction:row;gap:8px;align-items:center;justify-content:flex-start;color:var(--text);font-weight:500"><input type="checkbox" id="eneg" style="width:16px;height:16px;flex:none;padding:0;margin:0" ${e.noeng&&!ab?'checked':''}> Aucun engagement sur cette ligne</label>`}<div id="eerr" class="neg" role="alert" style="min-height:1.2em;font-size:12.5px"></div></div>`,
+   {ok:'Enregistrer',cls:'ecw',get:o=>{
      const a=Math.abs(num(o.querySelector('#eamt').value)),nx=o.querySelector('#enx').value,er=o.querySelector('#eerr');
      if(!(a>0)){er.textContent='Indiquez un montant.';o.querySelector('#eamt').focus();return false}
      if(!nx){er.textContent='Indiquez la date de la prochaine échéance.';return false}
