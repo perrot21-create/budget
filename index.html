@@ -3435,6 +3435,10 @@ html .ot.ec-t td.ec-nt{max-width:170px}
 .ec-sq input{width:100%;height:36px;box-sizing:border-box;padding:0 10px 0 34px;border:1.5px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-size:13px}
 html:root:root:root .ec-sq input{border-radius:10px!important;border:1.5px solid var(--accent)}
 .modal.ecw{max-width:760px}
+.ecm th,.ecm td{padding:7px 9px;white-space:nowrap}
+.sv-c.ec-tile{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.sv-c.ec-tile:hover,.sv-c.ec-tile:focus-visible{background:color-mix(in srgb,var(--accent) 12%,var(--panel));outline:0}
+.sv-c.ec-tile:focus-visible{box-shadow:0 0 0 2px var(--accent)}
 .ecw .ecg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;align-items:start}
 @media (max-width:420px){.ecw .ecg{grid-template-columns:minmax(0,1fr)}}
 .ecw .ecg>label{margin:0}
@@ -3692,7 +3696,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v617'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v618'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5950,13 +5954,21 @@ function ecoPanel(){
   const T=G.reduce((q,g)=>q+g.v,0)||1,rev=R.reduce((q,e)=>q+ecMo(e),0),set=G[0].L.length+G[1].L.length;
   const pc=x=>Math.round(x/T*100)+' %',nm=e=>{const t=tierOf(e.tier);return t?t.name:(e.note||'—')};
   const sb=e=>{const c=catOf(e.cat),x=c&&c.subs.find(y=>y.id===e.sub);return x?x.name:(c?c.name:'')};
-  const tiles=G.map(g=>`<div class="sv-c"><span class="hint">${g.l}</span><b class="v">${eur(g.v)}</b><small>par mois${g.k==='resil'&&g.v>0?` · ${eur(g.v*12)} par an`:''} · ${g.L.length} ligne${g.L.length>1?'s':''} · ${g.v>0?pc(g.v):'0 %'}</small><div class="sv-pb"><i style="width:${Math.round(g.v/T*100)}%;background:${g.c}"></i></div></div>`).join('');
-  const rs=G[1].L.slice().sort((a,b)=>ecMo(a)-ecMo(b)),top=rs.slice(0,8);
-  const list=rs.length?`<div class="sv-tw" style="margin-top:14px"><table class="ot" aria-label="Abonnements résiliables"><thead><tr><th>Tiers</th><th>Sous-catégorie</th><th class="r">Par mois</th><th class="r">Par an</th></tr></thead><tbody>${top.map(e=>`<tr><td>${esc(nm(e))}</td><td>${esc(sb(e))}</td><td class="r neg">${eur(-ecMo(e))}</td><td class="r neg">${eur(-ecMo(e)*12)}</td></tr>`).join('')}${rs.length>top.length?`<tr><td colspan="4" class="hint">+ ${rs.length-top.length} autre${rs.length-top.length>1?'s':''} ligne${rs.length-top.length>1?'s':''}</td></tr>`:''}</tbody></table></div>`:'';
+  const tiles=G.map(g=>`<${g.L.length?`button type="button" data-eco="${g.k||'_'}" title="Voir les ${g.L.length} ligne${g.L.length>1?'s':''}"`:'div'} class="sv-c${g.L.length?' ec-tile':''}"><span class="hint">${g.l}</span><b class="v">${eur(g.v)}</b><small>par mois${g.k==='resil'&&g.v>0?` · ${eur(g.v*12)} par an`:''} · ${g.L.length} ligne${g.L.length>1?'s':''} · ${g.v>0?pc(g.v):'0 %'}</small><div class="sv-pb"><i style="width:${Math.round(g.v/T*100)}%;background:${g.c}"></i></div></${g.L.length?'button':'div'}>`).join('');
   const note=!set?`<p class="hint" style="margin:12px 0 0">Aucune dépense n’est encore qualifiée. Dans <b>Échéances</b>, modifiez une ligne (crayon) et choisissez sa « Nature de la dépense » : charge fixe ou abonnement résiliable.</p>`
     :(G[2].L.length?`<p class="hint" style="margin:12px 0 0">${G[2].L.length} ligne${G[2].L.length>1?'s':''} sans nature (${eur(G[2].v)} par mois) : à qualifier dans Échéances.</p>`:'');
   const ratio=rev>0&&G[0].v>0?`<p class="hint" style="margin:12px 0 0">Les charges fixes représentent <b>${Math.round(G[0].v/rev*100)} %</b> de vos revenus récurrents (${eur(rev)} par mois).</p>`:'';
-  return `<section class="panel"><div class="sv-h2"><h3>Charges récurrentes</h3><span class="sv-info">d’après vos échéances · montants lissés par mois, hors période choisie ci-dessus</span><div class="sv-act"><button type="button" class="btn sm" data-ecogo="1">Voir les échéances</button></div></div><div class="sv-k">${tiles}</div>${list}${ratio}${note}</section>`}
+  return `<section class="panel"><div class="sv-h2"><h3>Charges récurrentes</h3><span class="sv-info">d’après vos échéances · montants lissés par mois, hors période choisie ci-dessus</span><div class="sv-act"><button type="button" class="btn sm" data-ecogo="1">Voir les échéances</button></div></div><div class="sv-k">${tiles}</div>${ratio}${note}</section>`}
+function ecoOpen(k){
+  const key=k==='_'?'':k,names={fixe:'Charges fixes',resil:'Abonnements résiliables','':'Non précisées'},
+    L=S.ech.filter(e=>e.v<0&&(e.nat||'')===key).sort((a,b)=>ecMo(a)-ecMo(b));
+  if(!L.length)return;
+  const nm=e=>{const t=tierOf(e.tier);return t?t.name:(e.note||'—')},sbn=e=>{const c=catOf(e.cat),x=c&&c.subs.find(y=>y.id===e.sub);return x?x.name:(c?c.name:'')},
+    tm=-L.reduce((q,e)=>q+ecMo(e),0);
+  const rows=L.map(e=>`<tr class="sv-r" data-eq="${esc(nm(e))}" tabindex="0" title="Voir dans Échéances"><td>${esc(nm(e))}</td><td>${esc((accOf(e.acc)||{}).name||'?')}</td><td>${esc(sbn(e))}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}</td><td class="r neg">${eur(e.v)}</td><td class="r neg">${eur(-ecMo(e))}</td><td class="r neg">${eur(-ecMo(e)*12)}</td></tr>`).join('');
+  modal(esc(names[key]),`<p class="hint">${L.length} ligne${L.length>1?'s':''} · <b>${eur(tm)}</b> par mois · <b>${eur(tm*12)}</b> par an · Cliquez sur une ligne pour la retrouver dans Échéances.</p><div class="sv-tw"><table class="ot ecm" aria-label="${esc(names[key])}"><thead><tr><th>Tiers</th><th>Compte</th><th>Sous-catégorie</th><th>Fréquence</th><th class="r">Montant</th><th class="r">Par mois</th><th class="r">Par an</th></tr></thead><tbody>${rows}</tbody></table></div>`,
+    e=>{const tr=e.target.closest('tr[data-eq]');if(!tr)return;EQ=tr.dataset.eq;ECF=0;const o=document.querySelector('.ov.show');if(o)o.remove();go('echeances')},
+    e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr[data-eq]')){e.preventDefault();e.target.click()}})}
 function rerender(){const el=document.getElementById('sv2');if(!el)return;
   const ae=document.activeElement,vw=$('#view'),st=vw.scrollTop;let q=null;
   if(ae&&el.contains(ae)){const d=ae.dataset||{};q=d.sv?`[data-sv="${d.sv}"]`:d.svs?`[data-svs="${d.svs}"]`:d.svall?`[data-svall="${d.svall}"]`:null}
@@ -5999,7 +6011,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||d.dataset
   else if(OPEN===d.dataset.svdd)OPEN=null},true);
 document.addEventListener('click',e=>{if(cur!=='stats')return;
   if(!(e.target.closest&&e.target.closest('details.sv-dd')))document.querySelectorAll('#sv2 details.sv-dd[open]').forEach(o=>o.open=false);
-  if(!e.target.closest('#sv2'))return;const b=e.target.closest('button,tr[data-svrow]');if(!b)return;if(b.dataset.ecogo){go('echeances');return}const D=b.dataset,s=S2();
+  if(!e.target.closest('#sv2'))return;const b=e.target.closest('button,tr[data-svrow]');if(!b)return;if(b.dataset.ecogo){go('echeances');return}if(b.dataset.eco!==undefined){ecoOpen(b.dataset.eco);return}const D=b.dataset,s=S2();
   if(D.svby){s.by=D.svby;save()}
   else if(D.svmore){MORE[D.svmore]=!MORE[D.svmore]}
   else if(D.svreset){s.cats=[];s.tiers=[];s.accs=[];save()}
