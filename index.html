@@ -1218,7 +1218,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-cn{flex:1;min-width:0;border:1px solid transparent;background:transparent;color:var(--text);font:inherit;font-weight:700;padding:3px 4px;border-radius:6px}.tq-cn:hover,.tq-cn:focus{border-color:var(--line);background:var(--panel)}
 .tq-ico{width:34px;text-align:center;border:1px solid transparent;background:transparent;border-radius:6px;font:inherit;padding:3px 0}.tq-ico:hover,.tq-ico:focus{border-color:var(--line);background:var(--panel)}
 .tq-x,.tq-chip button{border:0;background:none;color:var(--mute);cursor:pointer;padding:0 3px;font:inherit}.tq-x:hover,.tq-chip button:hover{color:var(--neg)}
-.tq-sb{display:flex;flex-wrap:wrap;gap:5px}
+.tq-sb{display:flex;flex-wrap:wrap;gap:5px}.tq-cc:not(.open) .tq-sb{display:none}.tq-cc:not(.open) .tq-ch{margin-bottom:0}.tq-tg{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:12px;padding:2px 4px;border-radius:6px}.tq-tg:hover{background:var(--panel);color:var(--text)}.tq-chv{display:inline-block;transition:transform .15s}.tq-cc.open .tq-chv{transform:rotate(90deg)}.tq-cnt{min-width:18px;text-align:center;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:11px;padding:0 5px;line-height:17px}
 .tq-chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:1px 6px 1px 4px;background:var(--panel);font-size:12.5px}
 .tq-chip input{border:0;background:transparent;color:var(--text);font:inherit;font-size:12.5px;padding:2px 4px;min-width:3ch;max-width:200px}
 .tq-add{border:1px dashed var(--accent);background:none;color:var(--accent);border-radius:99px;padding:2px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
@@ -3391,7 +3391,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v530'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v531'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4974,7 +4974,7 @@ function tcatHtml(c){
     <form class="tl sb" data-add="sub:${esc(c.id)}"><input name="n" placeholder="Nouvelle sous-catégorie" aria-label="Nouvelle sous-catégorie de ${esc(c.name)}" required><button class="btn sm" title="Ajouter la sous-catégorie" aria-label="Ajouter la sous-catégorie">＋</button></form>
   </div></details>`;
 }
-let TSELS=new Set(),TEXP='',TPAN='',TQ='',TFC='',TFE='',TPG=0,TLC='',TSORT={k:'name',d:1};const TPS=10;
+let TCO=new Set(),TSELS=new Set(),TEXP='',TPAN='',TQ='',TFC='',TFE='',TPG=0,TLC='',TSORT={k:'name',d:1};const TPS=10;
 const tqGlyph=(t)=>{let h=0;for(const c of t.name)h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 function tqDefs(){ /* catégorie par défaut d’un tiers : réglée à la main, sinon celle de sa dernière opération */
   const L={};S.tx.forEach(t=>{if(t.tier&&!t.xf&&!t.bq&&t.cat&&(!L[t.tier]||t.date>=L[t.tier].date))L[t.tier]=t});
@@ -4984,7 +4984,7 @@ function tqCatOpts(sel){const g=k=>S.cats.filter(c=>c.kind===k).sort(byName).map
   return `<option value="">À ranger</option><optgroup label="Dépenses">${g('dep')}</optgroup><optgroup label="Revenus">${g('rev')}</optgroup>`}
 function tqSubOpts(cid,sel){const c=catOf(cid);return `<option value="">—</option>`+(c?c.subs.slice().sort(byName).map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join(''):'')}
 function tqCard(c){
-  return `<div class="tq-cc" data-drop="${esc(c.id)}"><div class="tq-ch"><input type="color" class="tq-dot" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur" aria-label="Couleur de la catégorie"><input class="tq-cn" data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><input class="tq-ico" data-cico="${esc(c.id)}" value="${esc(c.ico||'')}" maxlength="4" placeholder="🙂" title="Icône (emoji)" aria-label="Icône"><button type="button" class="tq-x" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
+  const op=TCO.has(c.id);return `<div class="tq-cc${op?' open':''}" data-drop="${esc(c.id)}"><div class="tq-ch"><button type="button" class="tq-tg" data-tcc="${esc(c.id)}" aria-expanded="${op}" title="${op?'Replier':'Déplier'} les sous-catégories"><span class="tq-chv">▸</span><span class="tq-cnt">${c.subs.length}</span></button><input type="color" class="tq-dot" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur" aria-label="Couleur de la catégorie"><input class="tq-cn" data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><button type="button" class="tq-x" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
   <div class="tq-sb">${c.subs.map(x=>`<span class="tq-chip" data-drop="${esc(c.id)}:${esc(x.id)}"><input data-ren="sub:${esc(c.id)}:${esc(x.id)}" value="${esc(x.name)}" size="${Math.max(3,x.name.length)}" aria-label="Renommer la sous-catégorie"><button type="button" data-del="sub:${esc(c.id)}:${esc(x.id)}" title="Supprimer" aria-label="Supprimer la sous-catégorie">✕</button></span>`).join('')}<button type="button" class="tq-add" data-addsub="${esc(c.id)}" title="Ajouter une sous-catégorie">+ sous-cat.</button></div></div>`}
 function drawTiers(){
   if(TSEL){const t=tierOf(TSEL);TQ=t?t.name:'';TFC='';TFE='';TPG=0;TSEL=''}
@@ -5079,7 +5079,8 @@ function drawTiers(){
     const r=await dlg('Nouvelle catégorie',`<label>Nom<input id="dn" autocomplete="off"></label><label>Type<select id="dk"><option value="dep">Dépense</option><option value="rev">Revenu</option></select></label>`,{ok:'Créer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return{n,k:o.querySelector('#dk').value}}});
     if(!r)return;if(S.cats.some(x=>x.kind===r.k&&cmp(x.name)===cmp(r.n))){toast('« '+r.n+' » existe déjà.');return}
     const sn=snap();S.cats.push({id:uid(),name:r.n,kind:r.k,subs:[]});save();afterData();toast('Catégorie ajoutée.',sn);drawTiers()});
-  v.querySelectorAll('[data-addsub]').forEach(b=>b.onclick=async()=>{const c=catOf(b.dataset.addsub);if(!c)return;const n=await askName('Nouvelle sous-catégorie de « '+c.name+' »','Nom');if(!n)return;
+  v.querySelectorAll('[data-tcc]').forEach(b=>b.onclick=()=>{const id=b.dataset.tcc,pn=v.querySelector('.tq-bc'),sy=pn?pn.scrollTop:0;if(TCO.has(id))TCO.delete(id);else TCO.add(id);drawTiers();const n=v.querySelector('.tq-bc');if(n)n.scrollTop=sy});
+  v.querySelectorAll('[data-addsub]').forEach(b=>b.onclick=async()=>{const c=catOf(b.dataset.addsub);if(!c)return;TCO.add(c.id);const n=await askName('Nouvelle sous-catégorie de « '+c.name+' »','Nom');if(!n)return;
     if(c.subs.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');return}const sn=snap();c.subs.push({id:uid(),name:n});save();afterData();toast('Sous-catégorie ajoutée.',sn);drawTiers()});
   v.querySelectorAll('[data-ccol]').forEach(i=>{i.oninput=()=>{const c=catOf(i.dataset.ccol);if(c)c.color=i.value};i.onchange=()=>{save();afterData()}});
   v.querySelectorAll('[data-cico]').forEach(i=>{i.onchange=()=>{const c=catOf(i.dataset.cico);if(!c)return;c.ico=[...i.value.trim()].slice(0,2).join('');i.value=c.ico;save()}});
