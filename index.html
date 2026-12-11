@@ -3354,7 +3354,8 @@ html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-n
 .eg-ab{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,#b8791a 55%,var(--line));background:color-mix(in srgb,#b8791a 12%,var(--panel));color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .eg-ab:hover{background:color-mix(in srgb,#b8791a 20%,var(--panel))}
 .eg-ab .eg-w{color:#b8791a}.eg-ab .eg-v{color:var(--muted,var(--text));opacity:.75;font-size:12px;margin-left:4px}
-.eg-al #engp{margin-top:8px;padding:2px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.eg-al{position:relative}
+.eg-al #engp{position:absolute;left:0;right:0;top:36px;z-index:20;padding:2px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .eg-al #engp .eg-r{cursor:pointer}
 </style>
 </head>
@@ -3584,7 +3585,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v575'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v576'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
