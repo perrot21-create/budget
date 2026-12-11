@@ -946,6 +946,13 @@ html.fl1 #of>label.f>span:first-child{display:none!important}
 html.fl1 #of #osave,html.fl1 #of #ocancel{flex:none!important;min-width:0!important;padding:0 12px!important;width:auto!important;grid-column:auto!important}
 html.fl1 #of #opt{flex:none!important}
 html.fl1 #fttl{font-size:13px!important;white-space:nowrap}html.fl1 #of>label.f>:is(select,input){min-width:0!important;width:0!important;flex:1 1 0!important}html.fl1 #of>label.f{min-width:64px!important;overflow:hidden}html.fl1:root:root:root:root:root #of#of#of>label.f{min-width:64px!important;max-width:none!important}html.fl1:root:root:root:root:root #of#of#of #osave{flex:0 0 76px!important;width:76px!important;max-width:76px!important}html.fl1:root:root:root:root:root #of#of#of #ocancel{flex:0 0 36px!important;width:36px!important;padding:0!important}html.fl1:root:root:root:root:root #of#of#of>label.f:has(#odate){flex-grow:1.5!important}html.fl1 #of #ocancel{font-size:0!important;padding:0 11px!important}html.fl1 #of #ocancel::before{content:'↺';font-size:15px;line-height:1}
+
+.lhead .pgrp{display:none!important}
+.pseg{display:inline-flex;border:1.5px solid var(--fcol,var(--accent));border-radius:9px;overflow:hidden;height:32px;flex:none}.pseg button{border:0;background:var(--panel);color:var(--fcol,var(--accent));font:inherit;font-size:13px;font-weight:600;padding:0 13px;cursor:pointer}.pseg button.on{background:var(--fcol,var(--accent));color:#fff}
+.cfgw{position:relative;flex:none}.cfgbtn{height:32px;width:32px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);font-size:15px;cursor:pointer}.cfgbtn:hover{color:var(--text)}
+.cfgpop{position:absolute;right:0;top:38px;z-index:40;min-width:360px;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(20,30,50,.18);padding:12px 14px;display:flex;flex-direction:column;gap:12px}.cfgpop[hidden]{display:none}.cfgr{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13px}.cfgr .zq-sw{margin:0}.cfgr [data-fl]{}html:not(.flon) .cfgr [data-fl="2"],html.flon .cfgr [data-fl="1"]{background:var(--accent);color:var(--on-accent,#fff)}
+#fsum .spill{display:inline-flex;align-items:center;gap:12px;border:1.5px solid color-mix(in srgb,var(--fcol,var(--accent)) 75%,var(--panel));border-radius:999px;height:34px;padding:0 18px;font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}#fsum .spill i{width:1px;height:16px;background:var(--line)}#fsum .spill b{font-weight:800}#fsum .spill .neg b{color:var(--neg)}#fsum .spill .pos b{color:var(--pos)}#fsum .spill .ct{color:var(--text)}
+html:root:root:root .lhead #fsum{margin:0 auto 0 0!important}
 .zq-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-right:8px;font-size:12px}.zq-swl{padding:3px 8px;color:var(--mute);background:color-mix(in srgb,var(--text) 5%,transparent)}.zq-sw button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:3px 9px;cursor:pointer}html.entwin .zq-sw [data-ent=win],html.entbar .zq-sw [data-ent=bar]{background:var(--accent);color:var(--on-accent,#fff)}html.entbar .zq-open{display:none!important}
 .zq-fs{display:none;align-items:stretch;height:32px;border:1px solid var(--accent);border-radius:9px;overflow:hidden;flex:none;margin-right:4px}html.entwin .zq-fs{display:inline-flex}.zq-fs button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:13px;font-weight:700;padding:0 16px;cursor:pointer}.zq-fs [data-zqfs="0"]{background:var(--accent);color:#fff}html.fmode .zq-fs{border-color:var(--fmc,var(--accent))}html.fmode .zq-fs [data-zqfs="0"]{background:transparent;color:var(--fmc,var(--accent))}html.fmode .zq-fs [data-zqfs="1"]{background:var(--fmc,var(--accent));color:#fff}.panel:has(.fmsw.hasf) .zq-fs [data-zqfs="1"]::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f0a020;margin-left:7px;vertical-align:middle}
 html.entwin:root:root:root:root:root:root:root .fmsw{display:none!important}
@@ -3058,7 +3065,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v515'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v516'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3595,7 +3602,7 @@ function drawAcc(){
     <label class="f f-n"><span class="lt">Note</span><input id="onote" autocomplete="off" placeholder="Facultatif"></label>
     <div class="f-act"><span id="oprev" class="oprev" aria-live="polite"></span><button type="button" class="btn" id="ocancel" hidden>Annuler</button><button class="btn p" type="submit" id="osave">Ajouter l’opération</button></div>
    </form><div id="fx" class="fx"><div id="fxt" class="fxt"></div><div id="fxr" class="fxr"></div></div><div id="p5" class="p5"></div></div></div>
-  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="zq-sw" role="group" aria-label="Mode de saisie"><span class="zq-swl">Saisie</span><button type="button" data-ent="win" title="Saisie dans une fenêtre">Fenêtre</button><button type="button" data-ent="bar" title="Saisie dans le bandeau">Bandeau</button></span><span class="zq-fs" role="group" aria-label="Saisir ou filtrer"><button type="button" data-zqfs="0">Saisir</button><button type="button" data-zqfs="1">Filtrer</button></span><button type="button" id="flbtn" class="flbtn" title="Afficher le filtre sur une ou deux lignes"></button><span class="fsum" id="fsum"></span><span class="sp"></span><button type="button" class="btn-rap" id="rrap" hidden><b aria-hidden="true">⇄</b> Rapprocher</button><span class="pgrp"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></span><span class="kinfo" tabindex="0" role="note" aria-label="Raccourcis : clic droit pour les options, double-clic pour modifier, Ctrl+clic pour sélectionner">i<span class="tip"><b>Clic droit</b> · options<br><b>Double-clic</b> · modifier<br><b>Ctrl+clic</b> · sélection</span></span><span id="cnt" hidden></span></div>
+  <div class="panel"><div class="lhead"><h3>Registre</h3><span class="zq-fs" role="group" aria-label="Saisir ou filtrer"><button type="button" data-zqfs="0">Saisir</button><button type="button" data-zqfs="1">Filtrer</button></span><span class="fsum" id="fsum"></span><span class="sp"></span><button type="button" class="btn-rap" id="rrap" hidden><b aria-hidden="true">⇄</b> Rapprocher</button><span class="pgrp"><label class="chip"><input type="checkbox" id="fp"> Pointées</label><label class="chip"><input type="checkbox" id="fu"> Non pointées</label></span><span class="pseg" id="pseg" role="group" aria-label="Opérations affichées"><button type="button" data-ps="all">Toutes</button><button type="button" data-ps="p">Pointées</button><button type="button" data-ps="u">Non pointées</button></span><span class="cfgw"><button type="button" id="cfgbtn" class="cfgbtn" title="Réglages de saisie et de filtre" aria-haspopup="true" aria-expanded="false">⚙</button><div class="cfgpop" id="cfgpop" hidden><div class="cfgr"><b>Saisie des opérations</b><span class="zq-sw" role="group"><button type="button" data-ent="win">Fenêtre</button><button type="button" data-ent="bar">Bandeau</button></span></div><div class="cfgr"><b>Filtre (mode Fenêtre)</b><span class="zq-sw" role="group"><button type="button" data-fl="2">2 lignes</button><button type="button" data-fl="1">1 ligne</button></span></div></div></span><span class="kinfo" tabindex="0" role="note" aria-label="Raccourcis : clic droit pour les options, double-clic pour modifier, Ctrl+clic pour sélectionner">i<span class="tip"><b>Clic droit</b> · options<br><b>Double-clic</b> · modifier<br><b>Ctrl+clic</b> · sélection</span></span><span id="cnt" hidden></span></div>
    <div class="fbar"><input type="search" id="oq" placeholder="Filtrer : tiers, note, montant…" aria-label="Filtrer le registre" value="${esc(A.q)}"><select id="fper" aria-label="Période"><option value="all">Toute la période</option><option value="m">Ce mois-ci</option><option value="pm">Mois dernier</option><option value="y">Cette année</option><option value="py">Année dernière</option><option value="c">Dates personnalisées…</option></select><input type="date" id="fd1" aria-label="Du" hidden><input type="date" id="fd2" aria-label="Au" hidden><select id="fc" aria-label="Catégorie"></select><select id="ft" aria-label="Tiers"></select><select id="fy" aria-label="Moyen de paiement"></select></div>
    <div class="bulk" id="bulk" hidden></div><div class="tw" id="tw"></div></div></div>`;
   /* événements */
@@ -4067,7 +4074,7 @@ function opsTable(L,o){
 }
 function sumReg(L){
   const s=L.reduce((k,t)=>k+t.v,0),n=L.length;let pt=0;try{pt=totals(A.acc).pt}catch(e){}
-  return `<span class="ct"><b>${n}</b> opération${n>1?'s':''}</span><span class="tgx ${s<0?'neg':s>0?'pos':''}"><small>Total</small>${sg(s)}</span><span class="tgx sp ${pt<0?'neg':''}" title="Solde pointé : ${A.acc?'de ce compte':'de tous les comptes du total'}"><small>Solde pointé</small>${eur(pt)}</span>`;
+  return `<span class="spill"><span class="ct"><b>${n}</b> opération${n>1?'s':''}</span><i></i><span class="sx ${s<0?'neg':s>0?'pos':''}">Total <b>${sg(s)}</b></span><i></i><span class="sx ${pt<0?'neg':''}" title="Solde pointé : ${A.acc?'de ce compte':'de tous les comptes du total'}">Solde pointé <b>${eur(pt)}</b></span></span>`;
 }
 function sumLine(L){
   const s=L.reduce((k,t)=>k+t.v,0);
@@ -4191,13 +4198,20 @@ function applyFl(){
     else if(e.options&&e.options[0]){const o=e.options[0];if(on){if(o.dataset.fo===undefined)o.dataset.fo=o.textContent;o.textContent=T[k]}else if(o.dataset.fo!==undefined){o.textContent=o.dataset.fo;delete o.dataset.fo}}}
   const xb=document.querySelector('#fkseg [data-k=xf]');
   if(xb)xb.childNodes.forEach(n=>{if(n.nodeType===3&&/Virement/.test(n.textContent)){if(on){if(xb.dataset.fo===undefined)xb.dataset.fo=n.textContent;n.textContent='Virement'}else if(xb.dataset.fo!==undefined){n.textContent=xb.dataset.fo;delete xb.dataset.fo}}});
-  const bt=document.getElementById('flbtn');if(bt){bt.textContent=cfg.acc.fline==='1'?'⇅ 2 lignes':'⇆ 1 ligne';bt.title=cfg.acc.fline==='1'?'Remettre le filtre sur deux lignes':'Mettre le filtre sur une seule ligne'}
+  document.documentElement.classList.toggle('flon',cfg.acc.fline==='1');
   const sel=document.getElementById('flsel');if(sel)sel.value=cfg.acc.fline==='1'?'1':'2';
   try{fwApply()}catch(e){}
 }
 let _flw=0;window.addEventListener('resize',()=>{clearTimeout(_flw);_flw=setTimeout(()=>{if(A.fm)try{applyFl()}catch(e){}},120)});
 function setFl(v){cfg.acc.fline=v==='1'?'1':'2';saveCfg();applyFl()}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#flbtn'))setFl(cfg.acc.fline==='1'?'2':'1')});
+document.addEventListener('click',e=>{const t=e.target,c=t.closest?t.closest.bind(t):null;if(!c)return;
+  const fl=c('[data-fl]');if(fl){setFl(fl.dataset.fl);return}
+  const ps=c('[data-ps]');if(ps){const v=ps.dataset.ps;A.showP=v!=='u';A.showU=v!=='p';const cp=document.getElementById('fp'),cu=document.getElementById('fu');if(cp)cp.checked=A.showP;if(cu)cu.checked=A.showU;drawOps();return}
+  const g=c('#cfgbtn'),pop=document.getElementById('cfgpop');if(g&&pop){pop.hidden=!pop.hidden;g.setAttribute('aria-expanded',String(!pop.hidden));return}
+  if(pop&&!pop.hidden&&!c('#cfgpop')){pop.hidden=true;const b=document.getElementById('cfgbtn');if(b)b.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const pop=document.getElementById('cfgpop');if(pop&&!pop.hidden){pop.hidden=true;e.stopPropagation()}}},true);
+function syncPseg(){const sg=document.getElementById('pseg');if(!sg)return;const v=A.showP&&A.showU?'all':A.showP?'p':A.showU?'u':'';sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.ps===v))}
+{const _d2=drawOps;drawOps=function(){const r=_d2.apply(this,arguments);try{syncPseg()}catch(e){}return r}}
 let FMPU=null;
 function fmEnter(){
   if(A.fm)return;if(A.edit)resetForm();
