@@ -921,7 +921,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-ov{outline:2px dashed var(--accent);outline-offset:1px;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
 .tq-er{display:flex;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--line);min-width:0}.tq-er:first-of-type{border-top:0}
 .tq-en{width:200px!important}.tq-et{flex:1;min-width:0;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tq-mw{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
+.tq-mw{display:block}
 .tq-tb,.tq-sd{margin-bottom:0}.tq-tb{padding:0;overflow:hidden}
 .tq-fl{display:flex;gap:10px;padding:12px}.tq-fl input,.tq-fl select{height:36px;border:1px solid var(--fld-b,var(--line));border-radius:9px;padding:0 10px;background:var(--fld,var(--bg));color:var(--text);font:inherit}.tq-fl input{flex:1;min-width:0}
 .tq-sc{overflow:auto;max-height:560px}.tq-t thead th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line)}.tq-t{width:100%;border-collapse:collapse}
@@ -3011,7 +3011,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v489'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v490'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4504,7 +4504,7 @@ function drawTiers(){
   ${T.length?`<div class="tq-sc"><table class="tq-t"><thead><tr>${th('name','Tiers')}${th('cat','Catégorie')}<th>Sous-catégorie</th><th>Paiement</th>${th('end','Fin d’engagement')}<th>Échéance</th><th></th></tr></thead><tbody>${rows.map(row).join('')||'<tr><td colspan="7" class="hint" style="padding:18px">Aucun tiers ne correspond.</td></tr>'}</tbody></table></div>
   <div class="tq-pg"><span class="hint">${L.length===T.length?`${T.length} tier${T.length>1?'s':''}`:`${L.length} tier${L.length>1?'s':''} sur ${T.length}`}</span></div>`
   :'<p class="hint" style="padding:16px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en un avec « ＋ Ajouter un tiers ».</p>'}</div>
-  <div class="panel tq-sd"><h3>⚡ Raccourcis</h3><button type="button" class="tq-sh" data-newtier>👤 Créer un tiers <span>›</span></button><button type="button" class="tq-sh" data-tpan="cat">🏷 Gérer les catégories <span>›</span></button><button type="button" class="tq-sh" data-go="echeances">📅 Voir les échéances <span>›</span></button><button type="button" class="tq-sh" data-tpan="soon">⏰ Fins d’engagement <span>›</span></button><p class="tq-tip">Glissez un tiers du tableau sur une catégorie (panneau « Catégories » ouvert) pour le ranger.</p></div></div></div>`;
+  </div></div>`;
   const v=$('#view');
   const fitSc=()=>{const sc=v.querySelector('.tq-sc');if(!sc)return;const z=ZOOM||1;sc.style.maxHeight=Math.max(320,(innerHeight-sc.getBoundingClientRect().top-56)/z)+'px'};fitSc();if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
   const re=()=>{const y=v.querySelector('.tq-sc');const sy=y?y.scrollTop:0;drawTiers();const n=v.querySelector('.tq-sc');if(n)n.scrollTop=sy};
