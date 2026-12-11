@@ -3383,6 +3383,11 @@ html.noabo .tq-ex,html.noabo .tq-ba,html.noabo .tq-xr,html.noabo .cmenu [data-k=
 .ot td.ec-nt{color:var(--mute);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ot th.eg-c2,.ot td.eg-c2{width:150px;max-width:150px}
 .ot td.eg-c2 .ab2-pill{font-size:11px;padding-left:7px;padding-right:7px}
+
+/* v586 : échéances, alternance de couleurs des lignes comme dans les comptes */
+.ot tbody tr.ec-a td{background:var(--row-tn)}
+.ot tbody tr.ec-b td{background:var(--row-tn2)}
+.ot tbody tr.ec-a:hover td,.ot tbody tr.ec-b:hover td{background:var(--row-h)}
 </style>
 </head>
 <body>
@@ -3611,7 +3616,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v585'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v586'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5157,9 +5162,9 @@ let ECF=0,ENO=false;
 function drawEch(){
   const L=S.ech.slice().sort((a,b)=>a.next<b.next?-1:1),td=today(),late=L.filter(e=>e.next<=td).length;
   const AO=aboOn();if(!AO&&ECF>2)ECF=0;const AB=AO?aboList2():[],abFor=e=>AB.find(a=>a.tier===e.tier&&a.sub&&a.sub===e.sub&&(!a.cat||a.cat===e.cat))||AB.find(a=>a.tier===e.tier&&!a.sub),LF=L.filter(e=>{const a=abFor(e);return ECF===0||(ECF===1&&e.v>0)||(ECF===2&&e.v<=0)||(ECF===3&&a)||(ECF===4&&a&&aboSt(a).k==='soon')}),orph=AB.filter(a=>!L.some(e=>abFor(e)===a));
-  const rowH=e=>{
+  const rowH=(e,ri)=>{
     const a=accOf(e.acc),ti=tierOf(e.tier),c=catOf(e.cat),late=e.next<=td,ab=abFor(e),st=ab?aboSt(ab):null,sbc=c&&c.subs.find(x=>x.id===e.sub);
-    return `<tr data-eid="${esc(e.id)}"><td>${fdate(e.next)}${late?' <span class="fb" style="color:var(--neg);border-color:var(--neg)">à saisir</span>':''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}</td><td class="ec-nt">${e.note?esc(e.note):'<span class="hint">—</span>'}</td><td${c?` title="${esc(c.name)}"`:''}>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(sbc?sbc.name:c.name)}`:'<span class="hint">—</span>'}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${e.v===0?'<span class="hint">à renseigner</span> ':''}${sg(e.v)}</td>${AO?`<td class="eg-c2">${ab?`<button type="button" class="eg-b" data-abo-edit="${esc(ab.id)}" title="Modifier l’engagement"><span class="ab2-pill" style="--c:${st.c}">${st.t}${ab.end?' · '+fdate(ab.end):''}</span></button>`:'<span class="hint">—</span>'}</td>`:''}<td class="act"><button data-eenter class="${e.next>td?'fut':''}" title="${e.next>td?'Échéance à venir : saisie anticipée (confirmation demandée)':'Saisir cette échéance maintenant'}" aria-label="Saisir">✓</button><button data-eed title="Modifier" aria-label="Modifier">✎</button><button data-edel title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`};
+    return `<tr data-eid="${esc(e.id)}" class="${ri%2?'ec-b':'ec-a'}"><td>${fdate(e.next)}${late?' <span class="fb" style="color:var(--neg);border-color:var(--neg)">à saisir</span>':''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}</td><td class="ec-nt">${e.note?esc(e.note):'<span class="hint">—</span>'}</td><td${c?` title="${esc(c.name)}"`:''}>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(sbc?sbc.name:c.name)}`:'<span class="hint">—</span>'}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${e.v===0?'<span class="hint">à renseigner</span> ':''}${sg(e.v)}</td>${AO?`<td class="eg-c2">${ab?`<button type="button" class="eg-b" data-abo-edit="${esc(ab.id)}" title="Modifier l’engagement"><span class="ab2-pill" style="--c:${st.c}">${st.t}${ab.end?' · '+fdate(ab.end):''}</span></button>`:'<span class="hint">—</span>'}</td>`:''}<td class="act"><button data-eenter class="${e.next>td?'fut':''}" title="${e.next>td?'Échéance à venir : saisie anticipée (confirmation demandée)':'Saisir cette échéance maintenant'}" aria-label="Saisir">✓</button><button data-eed title="Modifier" aria-label="Modifier">✎</button><button data-edel title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`};
   const mo=e=>e.freq==='w'?e.v*52/12:e.v/((FREQ[e.freq]||FREQ.m)[1]),tot=l=>l.reduce((q,e)=>q+mo(e),0);
   const sec=(ti,l)=>l.length?`<tr class="ec-sec"><td colspan="9"><b>${ti}</b> <span class="hint">· ${l.length} ligne(s) · ${sg(tot(l))} par mois</span></td></tr>`+l.map(rowH).join(''):'';
   const rows=sec('Revenus récurrents',LF.filter(e=>e.v>0))+sec('Dépenses récurrentes',LF.filter(e=>e.v<=0)),net=tot(L);
