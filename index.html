@@ -3350,7 +3350,7 @@ html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-n
 /* v570 : échéances séparées en revenus et dépenses */
 .ot tr.ec-sec td{background:color-mix(in srgb,var(--accent) 8%,var(--panel));padding:7px 10px;font-size:12.5px;border-left:0}
 .ot tr.ec-sec b{font-weight:700}
-.ec-net{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--row-tn2,var(--panel));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:14px}
+.ec-net{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--row-tn,var(--panel));display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 16px;font-size:14px}
 .ec-net b{font-weight:700}
 .ec-net .ec-op{color:var(--mute);font-weight:600}
 .ec-net .ec-res{font-size:16px}
@@ -3358,7 +3358,7 @@ html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-n
 .ec-net .ec-res small{font-size:12px;color:var(--mute);font-weight:400}
 .ec-net .ec-i{position:relative;align-self:center;flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:12px;font-weight:600;line-height:1;cursor:help;padding:0}
 .ec-net .ec-i:hover,.ec-net .ec-i:focus-visible{color:var(--text);border-color:var(--mute)}
-.ec-net .ec-i .tip{display:none;position:absolute;left:0;bottom:26px;z-index:30;width:340px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(10,16,28,.2);color:var(--text);font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;cursor:default}
+.ec-net .ec-i .tip{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:26px;z-index:30;width:340px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(10,16,28,.2);color:var(--text);font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;cursor:default}
 .ec-net .ec-i:hover .tip,.ec-net .ec-i:focus .tip{display:block}
 
 /* v575 : alerte engagements sans échéance */
@@ -3685,7 +3685,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v613'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v614'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
