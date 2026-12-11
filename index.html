@@ -3384,7 +3384,8 @@ html.reduced .view.efit>.page{width:100%!important}
 /* v583 : ✓ grisé pour une échéance à venir */
 html:root:root:root:root .ot td.act button.fut:not(:hover){opacity:.3!important}
 html:root:root:root:root .ot.ec-t td.act button{color:var(--mute);display:inline-flex;align-items:center;justify-content:center}
-html:root:root:root:root .ot.ec-t td.act button svg{display:block;pointer-events:none}
+html:root:root:root:root .ot.ec-t td.act button svg{display:block;pointer-events:none;width:17px;height:17px}
+.ic{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.18em;pointer-events:none;flex:none}
 html:root:root:root:root .ot.ec-t td.act button[data-eenter]:hover{color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,transparent)}
 html:root:root:root:root .ot.ec-t td.act button[data-eed]:hover{color:var(--accent-2);background:color-mix(in srgb,var(--accent) 16%,transparent)}
 html:root:root:root:root .ot.ec-t td.act button[data-edel]:hover{color:var(--neg);background:color-mix(in srgb,var(--neg) 14%,transparent)}
@@ -3663,7 +3664,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v604'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v605'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3989,6 +3990,7 @@ addEventListener('resize',()=>{applyZoom();reflow();fitSide()});
 setTimeout(fitSide,0);addEventListener('load',fitSide);
 
 const nf2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const IC={ok:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>',ed:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/></svg>',del:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></svg>'};
 const eur=n=>nf2.format(Math.round(n*100)/100+0)+' €';
 const sg=n=>(n>0.004?'+':n<-0.004?'−':'')+eur(Math.abs(n));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -4659,7 +4661,7 @@ function row(t,o){
    amt:`<td class="r a ${t.v<0?'neg':'pos'}" data-f="amt" ${ed}>${sg(t.v)}</td>`,
    bal:o.bm&&o.bm[t.id]!=null?`<td class="r">${eur(o.bm[t.id])}</td>`:'<td></td>'};
   return `<tr data-id="${esc(t.id)}" style="--ra:${a?accCol(a):'var(--accent)'}" class="${t.p?'':'tn'}${fut?' fut':''}${sl?' sl':''} ${t.xf?'kx':t.v<0?'kd':'kr'}">`+o.cols.map(k=>C[k]).join('')+
-   `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">✎</button><button data-mn title="Autres actions" aria-label="Autres actions" aria-haspopup="menu">⋯</button><button class="hx" data-du tabindex="-1" aria-hidden="true">⧉</button><button class="hx" data-ec tabindex="-1" aria-hidden="true">↻</button><button class="hx" data-de tabindex="-1" aria-hidden="true">✕</button></td></tr>`;
+   `<td class="act"><button data-ed title="Modifier" aria-label="Modifier">${IC.ed}</button><button data-mn title="Autres actions" aria-label="Autres actions" aria-haspopup="menu">⋯</button><button class="hx" data-du tabindex="-1" aria-hidden="true">⧉</button><button class="hx" data-ec tabindex="-1" aria-hidden="true">↻</button><button class="hx" data-de tabindex="-1" aria-hidden="true">${IC.del}</button></td></tr>`;
 }
 function opsTable(L,o){
   const xm={};S.tx.forEach(x=>{if(x.xf)(xm[x.xf]=xm[x.xf]||[]).push(x)});o.xm=xm;o.x=isX();lastX=o.x;
@@ -5217,7 +5219,7 @@ function drawEch(){
   const AO=aboOn();if(!AO&&ECF>2)ECF=0;const HN=L.some(e=>e.note&&e.note.trim()&&e.note.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()!=='echeance'),CS=7+(HN?1:0)+(AO?1:0);if(!HN&&ESORT.k==='note')ESORT={k:'next',d:1};const AB=AO?aboList2():[],abFor=e=>AB.find(a=>a.tier===e.tier&&a.sub&&a.sub===e.sub&&(!a.cat||a.cat===e.cat))||AB.find(a=>a.tier===e.tier&&!a.sub),LF=L.filter(e=>{const a=abFor(e);return ECF===0||(ECF===1&&e.v>0)||(ECF===2&&e.v<=0)||(ECF===3&&a)||(ECF===4&&a&&aboSt(a).k==='soon')||(ECF===5&&!a&&!e.noeng)}),orph=AB.filter(a=>!L.some(e=>abFor(e)===a));
   const rowH=(e,ri)=>{
     const a=accOf(e.acc),ti=tierOf(e.tier),c=catOf(e.cat),late=e.next<=td,ab=abFor(e),st=ab?aboSt(ab):null,sbc=c&&c.subs.find(x=>x.id===e.sub);
-    return `<tr data-eid="${esc(e.id)}" class="${ri%2?'ec-b':'ec-a'}"><td>${fdate(e.next)}${late?(()=>{const j=-aboDays(e.next),c=j>0?'var(--neg)':'#b8791a';return ` <span class="fb" style="color:${c};border-color:${c}" title="${j>0?j+' j de retard':'À saisir aujourd’hui'}">à saisir</span>`})():''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}</td>${HN?`<td class="ec-nt">${e.note&&e.note.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()!=='echeance'?esc(e.note):'<span class="hint">—</span>'}</td>`:''}<td${c?` title="${esc(c.name)}"`:''}>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(sbc?sbc.name:c.name)}`:'<span class="hint">—</span>'}</td><td class="ec-fr">${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${e.v===0?'<span class="hint">à renseigner</span> ':''}${sg(e.v)}</td>${AO?`<td class="eg-c2">${ab?`<button type="button" class="eg-b" data-abo-edit="${esc(ab.id)}" title="Modifier l’engagement"><span class="ab2-pill" style="--c:${st.c}">${st.t}${ab.end?' · '+fdate(ab.end):''}</span></button>`:e.noeng?'<span class="hint">Sans engagement</span>':'<span class="hint">—</span>'}</td>`:''}<td class="act"><button data-eenter class="${e.next>td?'fut':''}" title="${e.next>td?'Échéance à venir : saisie anticipée (confirmation demandée)':'Saisir l’opération (la prochaine date avancera)'}" aria-label="Saisir l’opération"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg></button><button data-eed title="Modifier l’échéance" aria-label="Modifier l’échéance"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/></svg></button><button data-edel title="Supprimer l’échéance" aria-label="Supprimer l’échéance"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></svg></button></td></tr>`};
+    return `<tr data-eid="${esc(e.id)}" class="${ri%2?'ec-b':'ec-a'}"><td>${fdate(e.next)}${late?(()=>{const j=-aboDays(e.next),c=j>0?'var(--neg)':'#b8791a';return ` <span class="fb" style="color:${c};border-color:${c}" title="${j>0?j+' j de retard':'À saisir aujourd’hui'}">à saisir</span>`})():''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}</td>${HN?`<td class="ec-nt">${e.note&&e.note.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()!=='echeance'?esc(e.note):'<span class="hint">—</span>'}</td>`:''}<td${c?` title="${esc(c.name)}"`:''}>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(sbc?sbc.name:c.name)}`:'<span class="hint">—</span>'}</td><td class="ec-fr">${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${e.v===0?'<span class="hint">à renseigner</span> ':''}${sg(e.v)}</td>${AO?`<td class="eg-c2">${ab?`<button type="button" class="eg-b" data-abo-edit="${esc(ab.id)}" title="Modifier l’engagement"><span class="ab2-pill" style="--c:${st.c}">${st.t}${ab.end?' · '+fdate(ab.end):''}</span></button>`:e.noeng?'<span class="hint">Sans engagement</span>':'<span class="hint">—</span>'}</td>`:''}<td class="act"><button data-eenter class="${e.next>td?'fut':''}" title="${e.next>td?'Échéance à venir : saisie anticipée (confirmation demandée)':'Saisir l’opération (la prochaine date avancera)'}" aria-label="Saisir l’opération">${IC.ok}</button><button data-eed title="Modifier l’échéance" aria-label="Modifier l’échéance">${IC.ed}</button><button data-edel title="Supprimer l’échéance" aria-label="Supprimer l’échéance">${IC.del}</button></td></tr>`};
   const mo=e=>e.freq==='w'?e.v*52/12:e.v/((FREQ[e.freq]||FREQ.m)[1]),tot=l=>l.reduce((q,e)=>q+mo(e),0);
   const sec=(ti,l)=>l.length?`<tr class="ec-sec ${ti[0]==='R'?'ec-sr':'ec-sd'}"><td colspan="${CS}"><span class="${ti[0]==='R'?'pos':'neg'}"><span class="ec-ar" aria-hidden="true">${ti[0]==='R'?'↙':'↗'}</span> <b>${ti}</b></span> <span class="hint">· ${l.length} ligne(s) ·</span> <b class="${ti[0]==='R'?'pos':'neg'}">${sg(tot(l))} par mois</b></td></tr>`+l.map(rowH).join(''):'';
   const subNm=e=>{const c=catOf(e.cat),x=c&&c.subs.find(y=>y.id===e.sub);return x?x.name:(c?c.name:'')},
@@ -5275,8 +5277,8 @@ function tcatHtml(c){
   return `<details class="cx" data-cx="${esc(c.id)}"${TOPEN.has(c.id)?' open':''}>
   <summary><i class="cd" style="background:${esc(catCol(c))}"></i><span class="cxn">${esc(c.name)}</span><span class="hint">${n?n+' sous-cat.':'aucune sous-cat.'}</span></summary>
   <div class="cxb">
-    <div class="tl"><input data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><input class="cico" data-cico="${esc(c.id)}" value="${esc(c.ico||'')}" maxlength="4" placeholder="🙂" title="Icône de la catégorie (un emoji)" aria-label="Icône de la catégorie"><input type="color" class="ccol" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur de la catégorie" aria-label="Couleur de la catégorie"><button class="btn sm" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
-    ${c.subs.map(s=>`<div class="tl sb"><span class="ar">→</span><input data-ren="sub:${esc(c.id)}:${esc(s.id)}" value="${esc(s.name)}" aria-label="Renommer la sous-catégorie"><button class="btn sm" data-del="sub:${esc(c.id)}:${esc(s.id)}" title="Supprimer la sous-catégorie" aria-label="Supprimer la sous-catégorie">✕</button></div>`).join('')}
+    <div class="tl"><input data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><input class="cico" data-cico="${esc(c.id)}" value="${esc(c.ico||'')}" maxlength="4" placeholder="🙂" title="Icône de la catégorie (un emoji)" aria-label="Icône de la catégorie"><input type="color" class="ccol" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur de la catégorie" aria-label="Couleur de la catégorie"><button class="btn sm" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">'+IC.del+'</button></div>
+    ${c.subs.map(s=>`<div class="tl sb"><span class="ar">→</span><input data-ren="sub:${esc(c.id)}:${esc(s.id)}" value="${esc(s.name)}" aria-label="Renommer la sous-catégorie"><button class="btn sm" data-del="sub:${esc(c.id)}:${esc(s.id)}" title="Supprimer la sous-catégorie" aria-label="Supprimer la sous-catégorie">${IC.del}</button></div>`).join('')}
     <form class="tl sb" data-add="sub:${esc(c.id)}"><input name="n" placeholder="Nouvelle sous-catégorie" aria-label="Nouvelle sous-catégorie de ${esc(c.name)}" required><button class="btn sm" title="Ajouter la sous-catégorie" aria-label="Ajouter la sous-catégorie">＋</button></form>
   </div></details>`;
 }
@@ -5290,8 +5292,8 @@ function tqCatOpts(sel){const g=k=>S.cats.filter(c=>c.kind===k).sort(byName).map
   return `<option value="">À ranger</option><optgroup label="Dépenses">${g('dep')}</optgroup><optgroup label="Revenus">${g('rev')}</optgroup>`}
 function tqSubOpts(cid,sel){const c=catOf(cid);return `<option value="">—</option>`+(c?c.subs.slice().sort(byName).map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join(''):'')}
 function tqCard(c){
-  const op=TCO.has(c.id);return `<div class="tq-cc${op?' open':''}" data-drop="${esc(c.id)}"><div class="tq-ch"><button type="button" class="tq-tg" data-tcc="${esc(c.id)}" aria-expanded="${op}" title="${op?'Replier':'Déplier'} les sous-catégories"><span class="tq-chv">▸</span><span class="tq-cnt">${c.subs.length}</span></button><input type="color" class="tq-dot" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur" aria-label="Couleur de la catégorie"><input class="tq-cn" data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><button type="button" class="tq-x" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">✕</button></div>
-  <div class="tq-sb">${c.subs.map(x=>`<span class="tq-chip" data-drop="${esc(c.id)}:${esc(x.id)}"><input data-ren="sub:${esc(c.id)}:${esc(x.id)}" value="${esc(x.name)}" size="${Math.max(3,x.name.length)}" aria-label="Renommer la sous-catégorie"><button type="button" data-del="sub:${esc(c.id)}:${esc(x.id)}" title="Supprimer" aria-label="Supprimer la sous-catégorie">✕</button></span>`).join('')}<button type="button" class="tq-add" data-addsub="${esc(c.id)}" title="Ajouter une sous-catégorie">+ sous-cat.</button></div></div>`}
+  const op=TCO.has(c.id);return `<div class="tq-cc${op?' open':''}" data-drop="${esc(c.id)}"><div class="tq-ch"><button type="button" class="tq-tg" data-tcc="${esc(c.id)}" aria-expanded="${op}" title="${op?'Replier':'Déplier'} les sous-catégories"><span class="tq-chv">▸</span><span class="tq-cnt">${c.subs.length}</span></button><input type="color" class="tq-dot" data-ccol="${esc(c.id)}" value="${esc(catCol(c))}" title="Couleur" aria-label="Couleur de la catégorie"><input class="tq-cn" data-ren="cat:${esc(c.id)}" value="${esc(c.name)}" aria-label="Renommer la catégorie"><button type="button" class="tq-x" data-del="cat:${esc(c.id)}" title="Supprimer la catégorie" aria-label="Supprimer la catégorie">${IC.del}</button></div>
+  <div class="tq-sb">${c.subs.map(x=>`<span class="tq-chip" data-drop="${esc(c.id)}:${esc(x.id)}"><input data-ren="sub:${esc(c.id)}:${esc(x.id)}" value="${esc(x.name)}" size="${Math.max(3,x.name.length)}" aria-label="Renommer la sous-catégorie"><button type="button" data-del="sub:${esc(c.id)}:${esc(x.id)}" title="Supprimer" aria-label="Supprimer la sous-catégorie">${IC.del}</button></span>`).join('')}<button type="button" class="tq-add" data-addsub="${esc(c.id)}" title="Ajouter une sous-catégorie">+ sous-cat.</button></div></div>`}
 function drawTiers(){
   if(TSEL){const t=tierOf(TSEL);TQ=t?t.name:'';TFC='';TFE='';TPG=0;TSEL=''}
   if(cur!==TLC){TLC=cur;TPAN='';if(cur==='abonnements'){TFE='with';TSORT={k:'end',d:1};TQ='';TFC=''}else{TFE='';if(TSORT.k==='end')TSORT={k:'name',d:1}}}
@@ -5696,7 +5698,7 @@ function pqHist(){const el=$('#pqhl');if(!el)return;const{list,bal}=pqRows(),G=p
   el.innerHTML=list.length?`<p class="hint">${list.length} opération(s) · flux net : <b class="${tot>0?'pq-pos':tot<0?'pq-neg':''}">${pqSg(tot)}</b></p><ul class="pq-l">${list.map(o=>{const t=PRT[o.k],out=!!t.out,g=G.find(z=>z.key===prKey(o.who));
     const open=g&&g.bal&&((g.bal>0&&o.k==='pret')||(g.bal<0&&o.k==='emp'));
     const det=[o.note||'',o.ac?'via '+prAcc(o.ac):'',PQF.w?'solde : '+pqSg(bal[o.id]):''].filter(Boolean).join(' · ');
-    return `<li class="pq-r ${out?'out':'in'}"><span class="pq-d">${fdate(o.date)}</span><div class="pq-m"><b>${esc(o.who)}</b><span class="pq-bd ${out?'o':'i'}">${out?'▲':'▼'} ${t.l}</span><span class="pq-nc">${det?`<small title="${esc(det)}">${esc(det)}</small>`:''}${open&&o.due?pqDue(o.due):''}</span></div><span class="pq-a ${out?'pq-neg':'pq-pos'}">${out?'−':'+'}${eur(o.v)}</span><span class="pq-x"><button type="button" data-pq-e="${esc(o.id)}" aria-label="Modifier" title="Modifier">✎</button><button type="button" data-pq-del="${esc(o.id)}" aria-label="Supprimer" title="Supprimer">✕</button></span></li>`}).join('')}</ul>`:`<p class="hint">${PR().ops.length?'Aucune opération avec ces filtres.':'Rien à afficher pour l’instant.'}</p>`}
+    return `<li class="pq-r ${out?'out':'in'}"><span class="pq-d">${fdate(o.date)}</span><div class="pq-m"><b>${esc(o.who)}</b><span class="pq-bd ${out?'o':'i'}">${out?'▲':'▼'} ${t.l}</span><span class="pq-nc">${det?`<small title="${esc(det)}">${esc(det)}</small>`:''}${open&&o.due?pqDue(o.due):''}</span></div><span class="pq-a ${out?'pq-neg':'pq-pos'}">${out?'−':'+'}${eur(o.v)}</span><span class="pq-x"><button type="button" data-pq-e="${esc(o.id)}" aria-label="Modifier" title="Modifier">${IC.ed}</button><button type="button" data-pq-del="${esc(o.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></li>`}).join('')}</ul>`:`<p class="hint">${PR().ops.length?'Aucune opération avec ces filtres.':'Rien à afficher pour l’instant.'}</p>`}
 function drawPrets(){
   const P=PR(),ops=P.ops,G=prGroups(),ed=PQE&&ops.find(o=>o.id===PQE);if(PQE&&!ed)PQE=null;
   if(PQF.w&&!G.some(g=>g.key===PQF.w))PQF.w='';
@@ -6205,7 +6207,7 @@ function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function dys(l){return Math.max(0,Math.round((Date.parse(l.sale.d)-Date.parse(l.d))/864e5))}
 function sg(n){return(n>0?"+":"")+eur(n)}
 function dTo(a,b){return Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5))}
-function xAct(k){return'<button type="button" data-ax-xed="'+k+'" aria-label="Modifier le virement" title="Modifier">✎</button><button type="button" data-ax-xdup="'+k+'" aria-label="Dupliquer le virement" title="Dupliquer">⧉</button><button type="button" data-ax-xdel="'+k+'" aria-label="Supprimer le virement" title="Supprimer">✕</button>'}
+function xAct(k){return'<button type="button" data-ax-xed="'+k+'" aria-label="Modifier le virement" title="Modifier">'+IC.ed+'</button><button type="button" data-ax-xdup="'+k+'" aria-label="Dupliquer le virement" title="Dupliquer">⧉</button><button type="button" data-ax-xdel="'+k+'" aria-label="Supprimer le virement" title="Supprimer">'+IC.del+'</button>'}
 function xfWin(){
   var a=curAcc();if(!a)return;
   var L=S.tx.filter(function(x){return x.acc===a.id&&x.xf}).sort(function(x,y){return y.date<x.date?-1:y.date>x.date?1:0}),tin=0,tout=0;
@@ -6496,7 +6498,7 @@ function applySale(l,v){
 function tierRows(){
   var rows=cfg().tiers.map(function(t,i){
     var inp=function(k,v,l){return'<td><input class="axin" data-ax-t="'+i+':'+k+'" inputmode="decimal" autocomplete="off" value="'+ns(v)+'" aria-label="Tranche '+(i+1)+' : '+l+'"></td>'};
-    return'<tr data-ax-r="'+i+'">'+inp("min",t.min,"de (€)")+inp("max",t.max,"à (€)")+inp("fee",t.fee,"frais")+'<td><select class="axin" data-ax-t="'+i+':u" aria-label="Tranche '+(i+1)+' : unité des frais"><option value="e"'+(t.u==="p"?"":" selected")+'>€</option><option value="p"'+(t.u==="p"?" selected":"")+'>% du montant</option></select></td><td><button type="button" data-ax-tdel="'+i+'" aria-label="Supprimer la tranche '+(i+1)+'">✕</button></td></tr>'
+    return'<tr data-ax-r="'+i+'">'+inp("min",t.min,"de (€)")+inp("max",t.max,"à (€)")+inp("fee",t.fee,"frais")+'<td><select class="axin" data-ax-t="'+i+':u" aria-label="Tranche '+(i+1)+' : unité des frais"><option value="e"'+(t.u==="p"?"":" selected")+'>€</option><option value="p"'+(t.u==="p"?" selected":"")+'>% du montant</option></select></td><td><button type="button" data-ax-tdel="'+i+'" aria-label="Supprimer la tranche '+(i+1)+'">'+IC.del+'</button></td></tr>'
       +'<tr class="axerr" data-ax-e="'+i+'" hidden><td colspan="5" class="axn" role="alert"></td></tr>'
   }).join("")||'<tr><td colspan="5" class="hint">Aucune tranche : aucun frais n’est appliqué.</td></tr>';
   $("ax_tb").innerHTML=rows;
@@ -6508,7 +6510,7 @@ function recRows(){
     var inp=function(k,v,t,l){return'<td><input class="axin" data-ax-f="'+i+':'+k+'"'+(t?' type="'+t+'"':'')+' autocomplete="off" value="'+String(v).replace(/"/g,"&quot;")+'" aria-label="'+l+'"></td>'};
     return'<tr>'+inp("name",f.name,"","Libellé du frais")+inp("amt",ns(f.amt),"","Montant")
      +'<td><select class="axin" data-ax-f="'+i+':per" aria-label="Périodicité">'+Object.keys(PERL).map(function(k){return'<option value="'+k+'"'+(f.per===k?" selected":"")+'>'+PERL[k]+'</option>'}).join("")+'</select></td>'
-     +inp("d",f.d,"date","Date du premier prélèvement")+'<td><button type="button" data-ax-rdel="'+i+'" aria-label="Supprimer ce frais">✕</button></td></tr>'
+     +inp("d",f.d,"date","Date du premier prélèvement")+'<td><button type="button" data-ax-rdel="'+i+'" aria-label="Supprimer ce frais">'+IC.del+'</button></td></tr>'
   }).join("")||'<tr><td colspan="5" class="hint">Aucun autre frais.</td></tr>';
 }
 function fillSet(){
@@ -6792,7 +6794,7 @@ function aboSt(a){if(!a.end)return{k:'none',n:null,l:'Sans date',t:'Sans date de
   return{k:'ok',n,l:'En cours',t:'Dans '+n+' j',c:'var(--pos)'}}
 const aboPill=st=>`<span class="ab2-pill" style="--c:${st.c}">${st.l}</span>`;
 const aboTile=(a,sz)=>`<span class="ab2-tile" style="--c:${aboCol(a)};${sz?`width:${sz}px;height:${sz}px;`:''}">${esc(aboNm(a).trim().charAt(0).toUpperCase()||'?')}</span>`;
-const aboAct=a=>`<span class="ab2-act"><button type="button" data-abo-edit="${esc(a.id)}" title="Modifier" aria-label="Modifier">✎</button><button type="button" data-abodel="${esc(a.id)}" title="Supprimer" aria-label="Supprimer">✕</button></span>`;
+const aboAct=a=>`<span class="ab2-act"><button type="button" data-abo-edit="${esc(a.id)}" title="Modifier" aria-label="Modifier">${IC.ed}</button><button type="button" data-abodel="${esc(a.id)}" title="Supprimer" aria-label="Supprimer">${IC.del}</button></span>`;
 function aboList2(){const td=today(),gr=a=>!a.end?2:a.end>=td?0:1;return[...aboList()].sort((a,b)=>gr(a)-gr(b)||(gr(a)===1?b.end.localeCompare(a.end):(a.end||'').localeCompare(b.end||'')))}
 const aboRows=L=>L.map(a=>{const st=aboSt(a);return `<div class="eg-r">${aboTile(a,26)}<button type="button" class="eg-n" data-tsel="${esc(a.tier)}" title="Ouvrir la fiche du tiers"><b>${esc(aboNm(a))}</b></button><span class="eg-nt">${a.note?esc(a.note):''}</span><span class="eg-d">${a.end?fdate(a.end):'—'}</span><span class="ab2-pill" style="--c:${st.c}">${st.t}</span>${aboAct(a)}</div>`}).join('');
 function aboPanel(){const L=aboList2(),nS=L.filter(a=>aboSt(a).k==='soon').length,nE=L.filter(a=>aboSt(a).k==='late').length;
@@ -7313,7 +7315,7 @@ function bldTb(bl){
   else h+='<span class="bt-t">'+(bl.t==='note'?'Notes & à faire':bl.t==='saisie'?'Saisie des opérations':bl.t==='stat'?'Statistiques du mois':'Solde cumulé budgétaire')+'</span>';
   h+='<button type="button" data-ba="opt" title="Options du bloc" aria-label="Options du bloc">⚙</button>';
   if(bl.t==='acc')h+='<button type="button" data-ba="dup" title="Dupliquer" aria-label="Dupliquer">⧉</button>';
-  h+='<button type="button" data-ba="del" title="Supprimer" aria-label="Supprimer le bloc">✕</button>';
+  h+='<button type="button" data-ba="del" title="Supprimer" aria-label="Supprimer le bloc">'+IC.del+'</button>';
   t.innerHTML=h;return t;
 }
 function bldRender(){
@@ -7492,7 +7494,7 @@ function ntOpen(){
   const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
   el.querySelector('.x').onclick=close;el.addEventListener('mousedown',e=>{if(e.target===el)close()});
   const fr=d=>d?d.split('-').reverse().join('/'):'';
-  const row=x=>{const late=!x.done&&x.d&&x.d<today();return '<li class="nti'+(x.done?' dn':'')+'" data-i="'+esc(x.id)+'"><input type="checkbox" '+(x.done?'checked ':'')+'aria-label="Fait"><span class="ntt">'+esc(x.t)+'</span>'+(x.d?'<span class="ntd'+(late?' late':'')+'">'+(late?'En retard · ':'')+fr(x.d)+'</span>':'')+'<button type="button" class="ntx" aria-label="Supprimer" title="Supprimer">✕</button></li>'};
+  const row=x=>{const late=!x.done&&x.d&&x.d<today();return '<li class="nti'+(x.done?' dn':'')+'" data-i="'+esc(x.id)+'"><input type="checkbox" '+(x.done?'checked ':'')+'aria-label="Fait"><span class="ntt">'+esc(x.t)+'</span>'+(x.d?'<span class="ntd'+(late?' late':'')+'">'+(late?'En retard · ':'')+fr(x.d)+'</span>':'')+'<button type="button" class="ntx" aria-label="Supprimer" title="Supprimer">'+IC.del+'</button></li>'};
   const draw=()=>{
     const N=NT(),A=N.items.filter(x=>!x.done).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:a.at-b.at),D=N.items.filter(x=>x.done).sort((a,b)=>b.at-a.at);
     const tab=(k,l)=>'<button type="button" data-tab="'+k+'" class="ntk'+(NTTAB===k?' on':'')+'">'+l+'</button>';
