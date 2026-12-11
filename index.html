@@ -3391,7 +3391,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v533'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v534'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4988,7 +4988,7 @@ function tqCard(c){
   <div class="tq-sb">${c.subs.map(x=>`<span class="tq-chip" data-drop="${esc(c.id)}:${esc(x.id)}"><input data-ren="sub:${esc(c.id)}:${esc(x.id)}" value="${esc(x.name)}" size="${Math.max(3,x.name.length)}" aria-label="Renommer la sous-catégorie"><button type="button" data-del="sub:${esc(c.id)}:${esc(x.id)}" title="Supprimer" aria-label="Supprimer la sous-catégorie">✕</button></span>`).join('')}<button type="button" class="tq-add" data-addsub="${esc(c.id)}" title="Ajouter une sous-catégorie">+ sous-cat.</button></div></div>`}
 function drawTiers(){
   if(TSEL){const t=tierOf(TSEL);TQ=t?t.name:'';TFC='';TFE='';TPG=0;TSEL=''}
-  if(cur!==TLC){TLC=cur;TPAN='';if(cur==='abonnements'){TFE='with';TSORT={k:'end',d:1};TQ='';TFC=''}}
+  if(cur!==TLC){TLC=cur;TPAN='';if(cur==='abonnements'){TFE='with';TSORT={k:'end',d:1};TQ='';TFC=''}else{TFE='';if(TSORT.k==='end')TSORT={k:'name',d:1}}}
   const TA=S.tiers.slice(),nHid=TA.filter(t=>t.hid).length;if(TFC==='__hidden'&&!nHid)TFC='';const T=TA.filter(t=>TFC==='__hidden'?t.hid:!t.hid),defs=tqDefs(),EL=aboList2(),byT={};
   EL.forEach(a=>(byT[a.tier]=byT[a.tier]||[]).push(a));
   const urg=L=>{if(!L||!L.length)return null;const td=today();const fut=L.filter(a=>a.end&&a.end>=td).sort((a,b)=>a.end.localeCompare(b.end));return fut[0]||L.filter(a=>a.end).sort((a,b)=>b.end.localeCompare(a.end))[0]||L[0]};
