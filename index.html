@@ -930,7 +930,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-t td{padding:6px 14px;border-bottom:1px solid var(--line);height:50px;vertical-align:middle}.tq-t tr[draggable]{cursor:grab}.tq-t tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .tq-av{width:30px;height:30px;border-radius:99px;display:inline-grid;place-items:center;background:var(--c);color:#fff;font-weight:700;margin-right:10px;vertical-align:middle}
 .tq-nm{border:0;background:none;color:var(--text);font:inherit;font-weight:650;cursor:text;padding:0;text-align:left;vertical-align:middle}.tq-nm:hover{text-decoration:underline dotted}
-.tq-sel{height:32px;max-width:200px;width:100%;border:1px solid var(--fld-b,var(--line));border-radius:8px;padding:0 8px;background:var(--fld,var(--bg));color:var(--text);font:inherit}.tq-sel.tq-un{color:var(--mute);border-style:dashed}.tq-sel:disabled{opacity:.5}
+.tq-sel{height:32px;max-width:170px;width:100%;border:1px solid var(--fld-b,var(--line));border-radius:8px;padding:0 8px;background:var(--fld,var(--bg));color:var(--text);font:inherit}.tq-sel.tq-un{color:var(--mute);border-style:dashed}.tq-sel:disabled{opacity:.5}
 .tq-lk{border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0}.tq-lk:hover{text-decoration:underline}.tq-pl{color:var(--accent);font-weight:600}
 .tq-r{text-align:right;width:44px}.tq-mn{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;padding:0 6px;line-height:1}.tq-mn:hover{color:var(--text)}
 .tq-pg{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}.tq-pg button{min-width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;cursor:pointer;margin-left:4px}.tq-pg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}.tq-pg button:disabled{opacity:.35;cursor:default}
@@ -3011,7 +3011,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v487'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v488'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3578,6 +3578,7 @@ function drawAcc(){
       fillForm();fillFilters();$('#otier').value=t.id;memTier(t.id);
     }else memTier(e.target.value);
   };
+  $('#opay').addEventListener('change',()=>{AUTOP=false});
   $('#ocat').onchange=async e=>{
     AUTOC=false;
     if(e.target.value==='__new'){
@@ -3738,9 +3739,10 @@ function setKind(k,touch){
   try{fwApply()}catch(e){}
 }
 /* Mémoire du tiers : reprend catégorie, paiement et sens de sa dernière opération */
-let AUTOC=false; /* vrai tant que la catégorie du formulaire vient du rangement du tiers (et non d’un choix manuel) */
+let AUTOC=false,AUTOP=false; /* vrai tant que la catégorie du formulaire vient du rangement du tiers (et non d’un choix manuel) */
 function memTier(id){
   if(!id||A.edit)return;
+  {const tp=tierOf(id);if(tp&&tp.pay&&PAYS.includes(tp.pay)&&(!$('#opay').value||AUTOP)){$('#opay').value=tp.pay;AUTOP=true;togChq()}}
   {const td=tierOf(id);if(td&&td.cat&&catOf(td.cat)){if(!KT)setKind(catOf(td.cat).kind==='rev'?'rev':'dep',false);if(!$('#ocat').value||AUTOC){$('#ocat').value=td.cat;fillSubs();$('#osub').value=td.sub||'';AUTOC=true;return afterMem(id)}}}
   let L=null;S.tx.forEach(t=>{if(t.tier===id&&!t.xf&&!t.bq&&t.cat&&(!L||t.date>=L.date))L=t});
   if(!L)return;
@@ -3778,7 +3780,7 @@ function resetForm(){
   fillForm();
   const fa=formAccs('');
   $('#oacc').value=A.acc&&fa.some(a=>a.id===A.acc)?A.acc:(fa.some(a=>a.id===A.lastAcc)?A.lastAcc:(fa[0]||S.acc[0]).id);
-  AUTOC=false;$('#otier').value='';$('#ocat').value='';setKind('dep',false);$('#oamt').value='';$('#opay').value='';togChq();$('#ochq').value='';$('#onote').value='';setPt(false);
+  AUTOC=false;AUTOP=false;$('#otier').value='';$('#ocat').value='';setKind('dep',false);$('#oamt').value='';$('#opay').value='';togChq();$('#ochq').value='';$('#onote').value='';setPt(false);
   $('#ftitle').textContent='Nouvelle opération';$('#ocancel').hidden=true;osSet($('#osave'),'Ajouter l’opération');
   try{drawFx()}catch(e){}
 }
@@ -4488,6 +4490,7 @@ function drawTiers(){
     return `<tr draggable="true" data-tid="${esc(t.id)}"><td><button type="button" class="tq-nm" data-tren="${esc(t.id)}" title="Renommer">${esc(t.name)}</button></td>
     <td><select class="tq-sel${d?'':' tq-un'}" data-tcat="${esc(t.id)}" aria-label="Catégorie de ${esc(t.name)}">${tqCatOpts(d?d.cat:'')}</select></td>
     <td><select class="tq-sel${d&&!d.sub?' tq-un':''}" data-tsub="${esc(t.id)}" aria-label="Sous-catégorie de ${esc(t.name)}"${d?'':' disabled'}>${tqSubOpts(d?d.cat:'',d?d.sub:'')}</select></td>
+    <td><select class="tq-sel${t.pay?'':' tq-un'}" data-tpay="${esc(t.id)}" aria-label="Moyen de paiement de ${esc(t.name)}"><option value="">—</option>${PAYS.map(x=>`<option value="${esc(x)}"${t.pay===x?' selected':''}>${esc(x)}</option>`).join('')}</select></td>
     <td>${a&&a.end?`<button type="button" class="tq-lk" data-abo-edit="${esc(a.id)}">${fdate(a.end)}</button>${n>1?` <span class="hint">+${n-1}</span>`:''}`:`<button type="button" class="tq-lk tq-pl" data-abo-edit="" data-abo-tier="${esc(t.id)}">+ Ajouter</button>`}</td>
     <td>${st?`<span class="ab2-pill" style="--c:${st.c}">${st.t}</span>`:''}</td>
     <td class="tq-r"><button type="button" class="tq-mn" data-tmenu="${esc(t.id)}" title="Actions" aria-label="Actions pour ${esc(t.name)}">⋯</button></td></tr>`};
@@ -4499,7 +4502,7 @@ function drawTiers(){
   $('#view').innerHTML=`<div class="page tq"><div class="tq-hd"><div><h2>Tiers et catégories</h2><p class="hint">Rangez vos tiers par catégorie et suivez la fin de vos engagements.</p></div><button type="button" class="btn p" data-newtier>＋ Ajouter un tiers</button></div>
   <div class="tq-ks">${kc('','👥',T.length,'Tiers'+(nRank?` · ${nRank} à ranger`:''),false)}${kc('cat','🏷',S.cats.length,'Catégories · '+nSub+' sous-catégories',TPAN==='cat')}${kc('eng','⏰',nSuivre,'Engagements à suivre',TPAN==='eng',' style="background:color-mix(in srgb,#b8791a 18%,transparent);color:#b8791a"')}</div>${pan}
   <div class="tq-mw"><div class="panel tq-tb"><div class="tq-fl"><input type="search" id="tq-q" placeholder="Rechercher un tiers…" value="${esc(TQ)}" aria-label="Rechercher un tiers" autocomplete="off"><select id="tq-fc" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option><option value="__none"${TFC==='__none'?' selected':''}>À ranger (${nRank})</option>${S.cats.slice().sort(byName).map(c=>`<option value="${esc(c.id)}"${TFC===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select><select id="tq-fe" aria-label="Filtrer par engagement"><option value="">Tous les engagements</option><option value="with"${TFE==='with'?' selected':''}>Avec engagement</option><option value="soon"${TFE==='soon'?' selected':''}>À surveiller</option><option value="none"${TFE==='none'?' selected':''}>Sans engagement</option></select></div>
-  ${T.length?`<div class="tq-sc"><table class="tq-t"><thead><tr>${th('name','Tiers')}${th('cat','Catégorie')}<th>Sous-catégorie</th>${th('end','Fin d’engagement')}<th>Échéance</th><th></th></tr></thead><tbody>${rows.map(row).join('')||'<tr><td colspan="6" class="hint" style="padding:18px">Aucun tiers ne correspond.</td></tr>'}</tbody></table></div>
+  ${T.length?`<div class="tq-sc"><table class="tq-t"><thead><tr>${th('name','Tiers')}${th('cat','Catégorie')}<th>Sous-catégorie</th><th>Paiement</th>${th('end','Fin d’engagement')}<th>Échéance</th><th></th></tr></thead><tbody>${rows.map(row).join('')||'<tr><td colspan="7" class="hint" style="padding:18px">Aucun tiers ne correspond.</td></tr>'}</tbody></table></div>
   <div class="tq-pg"><span class="hint">${L.length===T.length?`${T.length} tiers`:`${L.length} tiers sur ${T.length}`}</span></div>`
   :'<p class="hint" style="padding:16px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en un avec « ＋ Ajouter un tiers ».</p>'}</div>
   <div class="panel tq-sd"><h3>⚡ Raccourcis</h3><button type="button" class="tq-sh" data-newtier>👤 Créer un tiers <span>›</span></button><button type="button" class="tq-sh" data-tpan="cat">🏷 Gérer les catégories <span>›</span></button><button type="button" class="tq-sh" data-go="echeances">📅 Voir les échéances <span>›</span></button><button type="button" class="tq-sh" data-tpan="eng">⏰ Fins d’engagement <span>›</span></button><p class="tq-tip">Glissez un tiers du tableau sur une catégorie (panneau « Catégories » ouvert) pour le ranger.</p></div></div></div>`;
@@ -4515,6 +4518,7 @@ function drawTiers(){
   const fe=$('#tq-fe');if(fe)fe.onchange=()=>{TFE=fe.value;TPG=0;drawTiers()};
   v.querySelectorAll('[data-tcat]').forEach(sl=>sl.onchange=()=>{const t=tierOf(sl.dataset.tcat);if(!t)return;t.cat=sl.value;t.sub='';save();re()});
   v.querySelectorAll('[data-tsub]').forEach(sl=>sl.onchange=()=>{const t=tierOf(sl.dataset.tsub);if(!t)return;t.sub=sl.value;if(!t.cat){const d=tqDefs()[t.id];if(d)t.cat=d.cat}save();re()});
+  v.querySelectorAll('[data-tpay]').forEach(sl=>sl.onchange=()=>{const t=tierOf(sl.dataset.tpay);if(!t)return;t.pay=sl.value;save();re()});
   v.querySelectorAll('[data-tren]').forEach(b=>b.onclick=()=>tqRename(b.dataset.tren));
   v.querySelectorAll('[data-tmenu]').forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect();tqMenu(tierOf(b.dataset.tmenu),r.right,r.bottom)});
   v.querySelectorAll('[data-newtier]').forEach(b=>b.onclick=async()=>{const n=await askName('Nouveau tiers','Nom du tiers');if(!n)return;if(S.tiers.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');return}const sn=snap(),t={id:uid(),name:n};S.tiers.push(t);save();afterData();toast('Tiers ajouté.',sn);TQ=n;TFC='';TFE='';TPG=0;drawTiers()});
