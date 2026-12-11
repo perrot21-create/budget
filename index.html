@@ -3685,7 +3685,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v615'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v616'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5906,7 +5906,8 @@ function tableHtml(c,type,lbl){
   const body=show.map(r=>{const d=r2(r.v-r.pv),pc=r.pv?Math.round(d/Math.abs(r.pv)*100):null;
     return `<tr class="sv-r" data-svrow="${type}|${esc(r.id)}" tabindex="0" title="Voir les opérations"><td>${nameHtml(by,r.id)}<div class="sv-pb"><i style="width:${Math.max(0,r.v/mx*100).toFixed(1)}%"></i></div></td><td class="r">${r.n}</td><td class="r ${cl}">${eur(r.v)}</td><td class="r">${r.v>0?Math.round(r.v/sum*100)+' %':'–'}</td>${c.cmp?`<td class="r">${eur(r.pv)}</td><td class="r ${d?good(d)?'pos':'neg':''}">${d?sgn(d)+eur(Math.abs(d))+(pc===null?'':' ('+sgn(pc)+Math.abs(pc)+' %)'):'='}</td>`:''}</tr>`}).join('');
   return `<section class="panel"><div class="sv-h2"><h3>${lbl} <span class="hint">· ${eur(tot)}${c.cmp?' (comparaison : '+eur(ptot)+')':''}</span></h3></div>${R.length?`<div class="sv-tw"><table class="ot" aria-label="${lbl}"><thead><tr><th>${by==='cat'?'Catégorie':'Tiers'}</th><th class="r">Op.</th><th class="r">Période</th><th class="r">Part</th>${c.cmp?`<th class="r">Comparaison</th><th class="r">Écart</th>`:''}</tr></thead><tbody>${body}</tbody></table></div>${R.length>8?`<div class="sv-bar"><button type="button" class="btn sm" data-svmore="${type}">${MORE[type]?'Réduire':'Tout afficher ('+R.length+')'}</button></div>`:''}`:`<p class="hint">Aucune opération.</p>`}</section>`}
-function inner(){
+function inner(){return inner0()+ecoPanel()}
+function inner0(){
   const c=calc(),s=c.s,ys=(()=>{const y=new Set([new Date().getFullYear(),+s.y1,+s.y2]);S.tx.forEach(t=>y.add(+t.date.slice(0,4)));return[...y].filter(Boolean).sort((a,b)=>a-b)})(),yo=v=>ys.map(y=>op2(y,y,v)).join('');
   const cats=[['#r','Revenus'],...S.cats.filter(x=>x.kind==='rev').map(x=>[x.id,x.name,catCol(x)]),['#d','Dépenses'],...S.cats.filter(x=>x.kind==='dep').map(x=>[x.id,x.name,catCol(x)])];
   const tiers=[['_','Sans tiers'],...[...S.tiers].sort(byName).map(t=>[t.id,t.name])];
@@ -5933,6 +5934,22 @@ ${s.per==='dates'?`<label class="sv-lb">Du<input type="date" data-sv="d1" value=
     return `<tr><td><i class="cd" style="background:${esc(accCol(a))}"></i>${esc(a.name)}</td><td class="r">${o.length}</td><td class="r ${cls(v,k)}">${eur(v)}</td>${c.cmp?`<td class="r">${eur(val(agg(p),k))}</td>`:''}<td class="r">${pcT(g.d,c.g.d)}</td><td class="r">${pcT(g.r,c.g.r)}</td></tr>`}).join('');
   const acc=ar?`<section class="panel"><div class="sv-h2"><h3>Par compte</h3></div><div class="sv-tw"><table class="ot" aria-label="Par compte"><thead><tr><th>Compte</th><th class="r">Op.</th><th class="r">Période</th>${c.cmp?`<th class="r">Comparaison</th>`:''}<th class="r">% des dépenses</th><th class="r">% des revenus</th></tr></thead><tbody>${ar}</tbody></table></div></section>`:'';
   return panel+kpi+`<div class="sv-2">${tabs}</div>`+acc}
+const ecMo=e=>e.freq==='w'?e.v*52/12:e.v/((FREQ[e.freq]||FREQ.m)[1]);
+function ecoPanel(){
+  const D=S.ech.filter(e=>e.v<0),R=S.ech.filter(e=>e.v>0);
+  if(!D.length)return '';
+  const grp=k=>D.filter(e=>(e.nat||'')===k),sum=l=>-l.reduce((q,e)=>q+ecMo(e),0);
+  const G=[['fixe','Charges fixes','loyer, crédit, énergie…','var(--accent)'],['resil','Abonnements résiliables','streaming, sport…','var(--neg)'],['','Non précisées','à qualifier dans Échéances','var(--mute)']].map(([k,l,h,c])=>({k,l,h,c,L:grp(k),v:sum(grp(k))}));
+  const T=G.reduce((q,g)=>q+g.v,0)||1,rev=R.reduce((q,e)=>q+ecMo(e),0),set=G[0].L.length+G[1].L.length;
+  const pc=x=>Math.round(x/T*100)+' %',nm=e=>{const t=tierOf(e.tier);return t?t.name:(e.note||'—')};
+  const sb=e=>{const c=catOf(e.cat),x=c&&c.subs.find(y=>y.id===e.sub);return x?x.name:(c?c.name:'')};
+  const tiles=G.map(g=>`<div class="sv-c"><span class="hint">${g.l}</span><b class="v">${eur(g.v)}</b><small>par mois${g.k==='resil'&&g.v>0?` · ${eur(g.v*12)} par an`:''} · ${g.L.length} ligne${g.L.length>1?'s':''} · ${g.v>0?pc(g.v):'0 %'}</small><div class="sv-pb"><i style="width:${Math.round(g.v/T*100)}%;background:${g.c}"></i></div></div>`).join('');
+  const rs=G[1].L.slice().sort((a,b)=>ecMo(a)-ecMo(b)),top=rs.slice(0,8);
+  const list=rs.length?`<div class="sv-tw" style="margin-top:14px"><table class="ot" aria-label="Abonnements résiliables"><thead><tr><th>Tiers</th><th>Sous-catégorie</th><th class="r">Par mois</th><th class="r">Par an</th></tr></thead><tbody>${top.map(e=>`<tr><td>${esc(nm(e))}</td><td>${esc(sb(e))}</td><td class="r neg">${eur(-ecMo(e))}</td><td class="r neg">${eur(-ecMo(e)*12)}</td></tr>`).join('')}${rs.length>top.length?`<tr><td colspan="4" class="hint">+ ${rs.length-top.length} autre${rs.length-top.length>1?'s':''} ligne${rs.length-top.length>1?'s':''}</td></tr>`:''}</tbody></table></div>`:'';
+  const note=!set?`<p class="hint" style="margin:12px 0 0">Aucune dépense n’est encore qualifiée. Dans <b>Échéances</b>, modifiez une ligne (crayon) et choisissez sa « Nature de la dépense » : charge fixe ou abonnement résiliable.</p>`
+    :(G[2].L.length?`<p class="hint" style="margin:12px 0 0">${G[2].L.length} ligne${G[2].L.length>1?'s':''} sans nature (${eur(G[2].v)} par mois) : à qualifier dans Échéances.</p>`:'');
+  const ratio=rev>0&&G[0].v>0?`<p class="hint" style="margin:12px 0 0">Les charges fixes représentent <b>${Math.round(G[0].v/rev*100)} %</b> de vos revenus récurrents (${eur(rev)} par mois).</p>`:'';
+  return `<section class="panel"><div class="sv-h2"><h3>Charges récurrentes</h3><span class="sv-info">d’après vos échéances · montants lissés par mois, hors période choisie ci-dessus</span><div class="sv-act"><button type="button" class="btn sm" data-ecogo="1">Voir les échéances</button></div></div><div class="sv-k">${tiles}</div>${list}${ratio}${note}</section>`}
 function rerender(){const el=document.getElementById('sv2');if(!el)return;
   const ae=document.activeElement,vw=$('#view'),st=vw.scrollTop;let q=null;
   if(ae&&el.contains(ae)){const d=ae.dataset||{};q=d.sv?`[data-sv="${d.sv}"]`:d.svs?`[data-svs="${d.svs}"]`:d.svall?`[data-svall="${d.svall}"]`:null}
@@ -5975,7 +5992,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||d.dataset
   else if(OPEN===d.dataset.svdd)OPEN=null},true);
 document.addEventListener('click',e=>{if(cur!=='stats')return;
   if(!(e.target.closest&&e.target.closest('details.sv-dd')))document.querySelectorAll('#sv2 details.sv-dd[open]').forEach(o=>o.open=false);
-  if(!e.target.closest('#sv2'))return;const b=e.target.closest('button,tr[data-svrow]');if(!b)return;const D=b.dataset,s=S2();
+  if(!e.target.closest('#sv2'))return;const b=e.target.closest('button,tr[data-svrow]');if(!b)return;if(b.dataset.ecogo){go('echeances');return}const D=b.dataset,s=S2();
   if(D.svby){s.by=D.svby;save()}
   else if(D.svmore){MORE[D.svmore]=!MORE[D.svmore]}
   else if(D.svreset){s.cats=[];s.tiers=[];s.accs=[];save()}
