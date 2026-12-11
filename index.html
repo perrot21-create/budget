@@ -931,7 +931,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-av{width:30px;height:30px;border-radius:99px;display:inline-grid;place-items:center;background:var(--c);color:#fff;font-weight:700;margin-right:10px;vertical-align:middle}
 .tq-nm{border:0;background:none;color:var(--text);font:inherit;font-weight:650;cursor:text;padding:0;text-align:left;vertical-align:middle}.tq-nm:hover{text-decoration:underline dotted}
 .tq-sel{height:32px;max-width:170px;width:100%;border:1px solid var(--fld-b,var(--line));border-radius:8px;padding:0 8px;background:var(--fld,var(--bg));color:var(--text);font:inherit}.tq-sel.tq-un{color:var(--mute);border-style:dashed}.tq-sel:disabled{opacity:.5}
-.tq-lk{border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0}.tq-lk:hover{text-decoration:underline}.tq-pl{color:var(--accent);font-weight:600}
+.tq-nt{margin-left:8px;font-size:12px}.tq-lk{border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:0}.tq-lk:hover{text-decoration:underline}.tq-pl{color:var(--accent);font-weight:600}
 .tq-r{text-align:right;width:44px}.tq-mn{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;padding:0 6px;line-height:1}.tq-mn:hover{color:var(--text)}
 .tq-pg{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}.tq-pg button{min-width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;cursor:pointer;margin-left:4px}.tq-pg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}.tq-pg button:disabled{opacity:.35;cursor:default}
 .tq-sd h3{margin:0 0 10px}.tq-sh{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--panel);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-align:left}.tq-sh span{margin-left:auto;color:var(--mute)}.tq-sh:hover{border-color:var(--accent)}
@@ -3011,7 +3011,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v488'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v489'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4473,7 +4473,7 @@ function tqCard(c){
   <div class="tq-sb">${c.subs.map(x=>`<span class="tq-chip" data-drop="${esc(c.id)}:${esc(x.id)}"><input data-ren="sub:${esc(c.id)}:${esc(x.id)}" value="${esc(x.name)}" size="${Math.max(3,x.name.length)}" aria-label="Renommer la sous-catégorie"><button type="button" data-del="sub:${esc(c.id)}:${esc(x.id)}" title="Supprimer" aria-label="Supprimer la sous-catégorie">✕</button></span>`).join('')}<button type="button" class="tq-add" data-addsub="${esc(c.id)}" title="Ajouter une sous-catégorie">+ sous-cat.</button></div></div>`}
 function drawTiers(){
   if(TSEL){const t=tierOf(TSEL);TQ=t?t.name:'';TFC='';TFE='';TPG=0;TSEL=''}
-  if(cur!==TLC){TLC=cur;if(cur==='abonnements')TPAN='eng'}
+  if(cur!==TLC){TLC=cur;TPAN='';if(cur==='abonnements'){TFE='with';TSORT={k:'end',d:1};TQ='';TFC=''}}
   const T=S.tiers.slice(),defs=tqDefs(),EL=aboList2(),byT={};
   EL.forEach(a=>(byT[a.tier]=byT[a.tier]||[]).push(a));
   const urg=L=>{if(!L||!L.length)return null;const td=today();const fut=L.filter(a=>a.end&&a.end>=td).sort((a,b)=>a.end.localeCompare(b.end));return fut[0]||L.filter(a=>a.end).sort((a,b)=>b.end.localeCompare(a.end))[0]||L[0]};
@@ -4491,25 +4491,24 @@ function drawTiers(){
     <td><select class="tq-sel${d?'':' tq-un'}" data-tcat="${esc(t.id)}" aria-label="Catégorie de ${esc(t.name)}">${tqCatOpts(d?d.cat:'')}</select></td>
     <td><select class="tq-sel${d&&!d.sub?' tq-un':''}" data-tsub="${esc(t.id)}" aria-label="Sous-catégorie de ${esc(t.name)}"${d?'':' disabled'}>${tqSubOpts(d?d.cat:'',d?d.sub:'')}</select></td>
     <td><select class="tq-sel${t.pay?'':' tq-un'}" data-tpay="${esc(t.id)}" aria-label="Moyen de paiement de ${esc(t.name)}"><option value="">—</option>${PAYS.map(x=>`<option value="${esc(x)}"${t.pay===x?' selected':''}>${esc(x)}</option>`).join('')}</select></td>
-    <td>${a&&a.end?`<button type="button" class="tq-lk" data-abo-edit="${esc(a.id)}">${fdate(a.end)}</button>${n>1?` <span class="hint">+${n-1}</span>`:''}`:`<button type="button" class="tq-lk tq-pl" data-abo-edit="" data-abo-tier="${esc(t.id)}">+ Ajouter</button>`}</td>
+    <td>${a&&a.end?`<button type="button" class="tq-lk" data-abo-edit="${esc(a.id)}" title="${esc(a.note||'Modifier l’engagement')}">${fdate(a.end)}</button>${a.note?` <span class="hint tq-nt">${esc(a.note)}</span>`:''}${n>1?` <button type="button" class="tq-lk tq-more" data-tmore="${esc(t.id)}" title="Autres engagements">+${n-1}</button>`:''}`:`<button type="button" class="tq-lk tq-pl" data-abo-edit="" data-abo-tier="${esc(t.id)}">+ Ajouter</button>`}</td>
     <td>${st?`<span class="ab2-pill" style="--c:${st.c}">${st.t}</span>`:''}</td>
     <td class="tq-r"><button type="button" class="tq-mn" data-tmenu="${esc(t.id)}" title="Actions" aria-label="Actions pour ${esc(t.name)}">⋯</button></td></tr>`};
   const kc=(id,ic,n,l,open,extra)=>`<button type="button" class="tq-k${open?' on':''}" data-tpan="${id}" aria-expanded="${!!open}"><span class="tq-ki"${extra||''}>${ic}</span><span><b>${n}</b><span>${l}</span></span><span class="tq-ar">${id?(open?'⌃':'⌄'):''}</span></button>`;
   const catSec=(k,l)=>{const C=S.cats.filter(c=>c.kind===k).sort(byName);return C.length?`<div class="tq-gt">${l} (${C.length})</div><div class="tq-cg">${C.map(tqCard).join('')}</div>`:''};
   let pan='';
   if(TPAN==='cat')pan=`<div class="tq-pn tq-a"><div class="tq-pt"><b>Catégories et sous-catégories</b><span><button type="button" class="btn sm" data-newcat>＋ Catégorie</button> <button type="button" class="tq-cl" data-tpan="cat">Fermer ⌃</button></span></div>${S.cats.length?catSec('dep','Dépenses')+catSec('rev','Revenus'):'<p class="hint">Aucune catégorie pour l’instant.</p>'}<p class="hint" style="margin:10px 0 0">Astuce : glissez un tiers du tableau sur une catégorie ou une sous-catégorie pour le ranger.</p></div>`;
-  if(TPAN==='eng')pan=`<div class="tq-pn tq-b"><div class="tq-pt"><b>Fins d’engagement</b><span>${nSoon?`<span class="ab-soon" style="font-weight:600">${nSoon} sous 60 jours</span> · `:''}${nLate?`${nLate} terminé(s) · `:''}<button type="button" class="btn sm" data-abo-edit=""${T.length?'':' disabled'}>＋ Engagement</button> <button type="button" class="tq-cl" data-tpan="eng">Fermer ⌃</button></span></div>${EL.length?EL.map(a=>{const st=aboSt(a);return `<div class="tq-er"><button type="button" class="eg-n tq-en" data-tsel="${esc(a.tier)}" title="Voir ce tiers dans la liste"><b>${esc(aboNm(a))}</b></button><span class="tq-et">${a.note?esc(a.note):''}</span><span class="eg-d">${a.end?fdate(a.end):'—'}</span><span class="ab2-pill" style="--c:${st.c}">${st.t}</span>${aboAct(a)}</div>`}).join(''):'<p class="hint">Aucun engagement suivi. Ajoutez-en un avec « ＋ Engagement », ou depuis la liste des tiers.</p>'}</div>`;
   $('#view').innerHTML=`<div class="page tq"><div class="tq-hd"><div><h2>Tiers et catégories</h2><p class="hint">Rangez vos tiers par catégorie et suivez la fin de vos engagements.</p></div><button type="button" class="btn p" data-newtier>＋ Ajouter un tiers</button></div>
-  <div class="tq-ks">${kc('','👥',T.length,'Tiers'+(nRank?` · ${nRank} à ranger`:''),false)}${kc('cat','🏷',S.cats.length,'Catégories · '+nSub+' sous-catégories',TPAN==='cat')}${kc('eng','⏰',nSuivre,'Engagements à suivre',TPAN==='eng',' style="background:color-mix(in srgb,#b8791a 18%,transparent);color:#b8791a"')}</div>${pan}
+  <div class="tq-ks">${kc('','👥',T.length,'Tiers'+(nRank?` · ${nRank} à ranger`:''),false)}${kc('cat','🏷',S.cats.length,'Catégories · '+nSub+' sous-catégories',TPAN==='cat')}${kc('soon','⏰',nSuivre,'Engagements à suivre'+(TFE==='soon'?' · filtre actif':''),TFE==='soon',' style="background:color-mix(in srgb,#b8791a 18%,transparent);color:#b8791a"')}</div>${pan}
   <div class="tq-mw"><div class="panel tq-tb"><div class="tq-fl"><input type="search" id="tq-q" placeholder="Rechercher un tiers…" value="${esc(TQ)}" aria-label="Rechercher un tiers" autocomplete="off"><select id="tq-fc" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option><option value="__none"${TFC==='__none'?' selected':''}>À ranger (${nRank})</option>${S.cats.slice().sort(byName).map(c=>`<option value="${esc(c.id)}"${TFC===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select><select id="tq-fe" aria-label="Filtrer par engagement"><option value="">Tous les engagements</option><option value="with"${TFE==='with'?' selected':''}>Avec engagement</option><option value="soon"${TFE==='soon'?' selected':''}>À surveiller</option><option value="none"${TFE==='none'?' selected':''}>Sans engagement</option></select></div>
   ${T.length?`<div class="tq-sc"><table class="tq-t"><thead><tr>${th('name','Tiers')}${th('cat','Catégorie')}<th>Sous-catégorie</th><th>Paiement</th>${th('end','Fin d’engagement')}<th>Échéance</th><th></th></tr></thead><tbody>${rows.map(row).join('')||'<tr><td colspan="7" class="hint" style="padding:18px">Aucun tiers ne correspond.</td></tr>'}</tbody></table></div>
-  <div class="tq-pg"><span class="hint">${L.length===T.length?`${T.length} tiers`:`${L.length} tiers sur ${T.length}`}</span></div>`
+  <div class="tq-pg"><span class="hint">${L.length===T.length?`${T.length} tier${T.length>1?'s':''}`:`${L.length} tier${L.length>1?'s':''} sur ${T.length}`}</span></div>`
   :'<p class="hint" style="padding:16px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en un avec « ＋ Ajouter un tiers ».</p>'}</div>
-  <div class="panel tq-sd"><h3>⚡ Raccourcis</h3><button type="button" class="tq-sh" data-newtier>👤 Créer un tiers <span>›</span></button><button type="button" class="tq-sh" data-tpan="cat">🏷 Gérer les catégories <span>›</span></button><button type="button" class="tq-sh" data-go="echeances">📅 Voir les échéances <span>›</span></button><button type="button" class="tq-sh" data-tpan="eng">⏰ Fins d’engagement <span>›</span></button><p class="tq-tip">Glissez un tiers du tableau sur une catégorie (panneau « Catégories » ouvert) pour le ranger.</p></div></div></div>`;
+  <div class="panel tq-sd"><h3>⚡ Raccourcis</h3><button type="button" class="tq-sh" data-newtier>👤 Créer un tiers <span>›</span></button><button type="button" class="tq-sh" data-tpan="cat">🏷 Gérer les catégories <span>›</span></button><button type="button" class="tq-sh" data-go="echeances">📅 Voir les échéances <span>›</span></button><button type="button" class="tq-sh" data-tpan="soon">⏰ Fins d’engagement <span>›</span></button><p class="tq-tip">Glissez un tiers du tableau sur une catégorie (panneau « Catégories » ouvert) pour le ranger.</p></div></div></div>`;
   const v=$('#view');
   const fitSc=()=>{const sc=v.querySelector('.tq-sc');if(!sc)return;const z=ZOOM||1;sc.style.maxHeight=Math.max(320,(innerHeight-sc.getBoundingClientRect().top-56)/z)+'px'};fitSc();if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
   const re=()=>{const y=v.querySelector('.tq-sc');const sy=y?y.scrollTop:0;drawTiers();const n=v.querySelector('.tq-sc');if(n)n.scrollTop=sy};
-  v.querySelectorAll('[data-tpan]').forEach(b=>b.onclick=()=>{const k=b.dataset.tpan;TPAN=TPAN===k?'':k;drawTiers()});
+  v.querySelectorAll('[data-tpan]').forEach(b=>b.onclick=()=>{const k=b.dataset.tpan;if(k==='soon'){TFE=TFE==='soon'?'':'soon';TPAN=TPAN==='eng'?'':TPAN;TPG=0;if(TFE){TSORT={k:'end',d:1};TFC='';TQ=''}}else TPAN=TPAN===k?'':k;drawTiers()});
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   v.querySelectorAll('[data-tsort]').forEach(b=>b.onclick=()=>{const k=b.dataset.tsort;TSORT=TSORT.k===k?{k,d:-TSORT.d}:{k,d:1};drawTiers()});
   v.querySelectorAll('[data-tpg]').forEach(b=>b.onclick=()=>{TPG=+b.dataset.tpg;drawTiers()});
@@ -4519,6 +4518,11 @@ function drawTiers(){
   v.querySelectorAll('[data-tcat]').forEach(sl=>sl.onchange=()=>{const t=tierOf(sl.dataset.tcat);if(!t)return;t.cat=sl.value;t.sub='';save();re()});
   v.querySelectorAll('[data-tsub]').forEach(sl=>sl.onchange=()=>{const t=tierOf(sl.dataset.tsub);if(!t)return;t.sub=sl.value;if(!t.cat){const d=tqDefs()[t.id];if(d)t.cat=d.cat}save();re()});
   v.querySelectorAll('[data-tpay]').forEach(sl=>sl.onchange=()=>{const t=tierOf(sl.dataset.tpay);if(!t)return;t.pay=sl.value;save();re()});
+  v.querySelectorAll('[data-tmore]').forEach(b=>b.onclick=()=>{const L2=aboList().filter(a=>a.tier===b.dataset.tmore).sort((x,y)=>(x.end||'9').localeCompare(y.end||'9'));const r=b.getBoundingClientRect();
+    closeMenu();const m=document.createElement('div');m.className='cmenu';m.innerHTML=`<div class="cm-t">Engagements de ${esc((tierOf(b.dataset.tmore)||{}).name||'')}</div>`+L2.map(a=>`<button data-id="${esc(a.id)}">${a.end?fdate(a.end):'Sans date'} · ${esc(aboSt(a).t)}${a.note?' · '+esc(a.note):''}</button>`).join('');
+    document.body.append(m);const rr=m.getBoundingClientRect(),z=ZOOM||1;m.style.left=Math.max(8,Math.min(r.left,innerWidth-rr.width-8))/z+'px';m.style.top=Math.max(8,Math.min(r.bottom,innerHeight-rr.height-8))/z+'px';
+    const off=()=>{closeMenu();document.removeEventListener('mousedown',away,true)};const away=e=>{if(!m.contains(e.target))off()};document.addEventListener('mousedown',away,true);
+    m.onclick=e=>{const x=e.target.closest('button');if(!x)return;off();aboEdit(x.dataset.id)}});
   v.querySelectorAll('[data-tren]').forEach(b=>b.onclick=()=>tqRename(b.dataset.tren));
   v.querySelectorAll('[data-tmenu]').forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect();tqMenu(tierOf(b.dataset.tmenu),r.right,r.bottom)});
   v.querySelectorAll('[data-newtier]').forEach(b=>b.onclick=async()=>{const n=await askName('Nouveau tiers','Nom du tiers');if(!n)return;if(S.tiers.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');return}const sn=snap(),t={id:uid(),name:n};S.tiers.push(t);save();afterData();toast('Tiers ajouté.',sn);TQ=n;TFC='';TFE='';TPG=0;drawTiers()});
@@ -4548,7 +4552,6 @@ function drawTiers(){
     z.ondragleave=e=>{if(!z.contains(e.relatedTarget))z.classList.remove('tq-ov')};
     z.ondrop=e=>{e.preventDefault();e.stopPropagation();const t=tierOf(e.dataTransfer.getData('text/plain'));z.classList.remove('tq-ov');if(!t)return;
       const [c,sb]=z.dataset.drop.split(':');t.cat=c;t.sub=sb||'';save();toast('« '+t.name+' » rangé dans « '+(catOf(c)||{name:''}).name+(sb?' › '+((catOf(c).subs.find(x=>x.id===sb)||{}).name||''):'')+' ».');re()}});
-  if(cur==='abonnements'&&TPAN==='eng'){const ep=v.querySelector('.tq-pn');if(ep)requestAnimationFrame(()=>ep.scrollIntoView({block:'nearest'}))}
 }
 async function tqRename(id){const t=tierOf(id);if(!t)return;
   const n=await dlg('Renommer le tiers',`<label>Nom<input id="dn" autocomplete="off" value="${esc(t.name)}"></label>`,{ok:'Renommer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return n}});
