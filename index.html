@@ -3394,8 +3394,9 @@ html .ot.ec-t tbody tr.ec-a td{background:color-mix(in srgb,var(--text) 3.5%,var
 html .ot.ec-t tbody tr.ec-b td{background:var(--panel)}
 html .ot.ec-t tbody tr.ec-a:hover td,html .ot.ec-t tbody tr.ec-b:hover td{background:var(--row-h)}
 html .ot.ec-t tr.ec-sec td{background:var(--panel);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:8px}
-html .ot.ec-t tbody tr:not(.ec-sec) td{padding:12px 14px}
-html .ot.ec-t thead th{padding-left:14px;padding-right:14px}
+html .ot.ec-t tbody tr:not(.ec-sec) td{padding:8px 10px}
+html .ot.ec-t thead .tq-th{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;font-size:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;color:inherit}
+html .ot.ec-t thead th.r .tq-th{justify-content:flex-end}
 html .ot.ec-t thead .tq-th span{color:#fff!important;opacity:.85}
 html .ot.ec-t thead .tq-th span:not(:empty){font-size:11px}
 </style>
@@ -3626,7 +3627,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v593'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v594'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
