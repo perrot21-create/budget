@@ -1179,8 +1179,8 @@ html:root:root:root:root:root:root .panel:has(#fsum) .lhead #fsum{margin-right:a
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead .lsep{display:none!important}
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead .sp{display:none!important}html:root:root:root:root:root:root .panel:has(#fsum) .lhead>h3{margin-right:0!important}
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead #fsum .spill{border:1.5px solid var(--accent)!important;border-radius:10px;height:36px;box-sizing:border-box}
-/* v559 : cellule « Filtrer les opérations » encadrée comme les autres cellules du filtre */
-html.fmode:root:root:root:root:root:root #of>#fttl{border:1px solid var(--fmc-b,var(--line))!important;border-radius:8px;padding:0 12px!important;min-height:36px;box-sizing:border-box;background:var(--panel)}
+/* v560 : groupe Dépense/Revenu/Virement du filtre encadré comme les autres cellules */
+html.fmode:root:root:root:root:root:root #fbar #fkseg>button{border-color:var(--fmc-b,var(--line))!important}
 /* v544 : pastille du compte, fond neutre et contour de la couleur du compte */
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip{background:var(--panel)!important;border:1.5px solid var(--rc,var(--accent))!important;color:var(--text)!important;font-weight:600!important;box-shadow:none!important}
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip .rgn,html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip .rgl.mono{color:var(--text)!important}
@@ -3457,7 +3457,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v559'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v560'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
