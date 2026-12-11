@@ -3636,7 +3636,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v597'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v598'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5156,7 +5156,7 @@ async function echDlg(e,title,ab){
    `<div class="seg" style="display:flex;gap:6px;margin-bottom:2px"><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="dep" ${dep?'checked':''}> Dépense</label><label style="flex-direction:row;gap:6px;align-items:center;color:var(--text);font-weight:500"><input type="radio" name="esg" value="rev" ${dep?'':'checked'}> Revenu</label></div>`+
    sel('eacc','Compte',S.acc.filter(a=>!a.arch||a.id===e.acc).map(a=>opt(a.id,accD(a),a.id===e.acc)).join(''))+
    sel('etier','Tiers',opt('','— aucun —',!e.tier)+S.tiers.slice().sort(byName).map(x=>opt(x.id,x.name,x.id===e.tier)).join(''))+
-   sel('ecat','Catégorie',opt('','—',!cv)+S.cats.map(c=>opt(c.id,c.name,cv===c.id)+c.subs.map(s=>opt(c.id+'|'+s.id,'   › '+s.name,cv===c.id+'|'+s.id)).join('')).join(''))+
+   sel('ecat','Catégorie',opt('','—',!e.cat)+S.cats.map(c=>opt(c.id,c.name,c.id===e.cat)).join(''))+sel('esub','Sous-catégorie',ecSubOpts(e.cat,e.sub))+
    sel('epay','Moyen de paiement',opt('','—',!e.pay)+PAYS.map(x=>opt(x,x,x===e.pay)).join(''))+
    `<label>Montant (€)<input id="eamt" inputmode="decimal" autocomplete="off" value="${e.v?String(Math.abs(e.v)).replace('.',','):''}"></label>`+
    sel('efr','Fréquence',Object.keys(FREQ).map(k=>opt(k,FREQ[k][0],k===e.freq)).join(''))+
@@ -5165,13 +5165,15 @@ async function echDlg(e,title,ab){
      const a=Math.abs(num(o.querySelector('#eamt').value)),nx=o.querySelector('#enx').value,er=o.querySelector('#eerr');
      if(!(a>0)){er.textContent='Indiquez un montant.';o.querySelector('#eamt').focus();return false}
      if(!nx){er.textContent='Indiquez la date de la prochaine échéance.';return false}
-     const[c,sb]=o.querySelector('#ecat').value.split('|'),dp=o.querySelector('input[name=esg]:checked').value==='dep';
+     const c=o.querySelector('#ecat').value,sb=o.querySelector('#esub').value,dp=o.querySelector('input[name=esg]:checked').value==='dep';
      return{acc:o.querySelector('#eacc').value,tier:o.querySelector('#etier').value,cat:c||'',sub:sb||'',pay:o.querySelector('#epay').value,note:o.querySelector('#eno').value.trim(),v:dp?-a:a,freq:o.querySelector('#efr').value,next:nx,day:+nx.slice(8,10),end:o.querySelector('#een').value,...(o.querySelector('#eeg')?{eg:o.querySelector('#eeg').value,ne:o.querySelector('#eneg').checked}:{})}
    }});
   return r;
 }
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='eeg'&&t.value){const c=document.getElementById('eneg');if(c)c.checked=false}});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='eneg'&&t.checked){const d=document.getElementById('eeg');if(d)d.value=''}});
+const ecSubOpts=(cid,sid)=>{const c=S.cats.find(x=>x.id===cid);return opt('','—',!sid)+(c?c.subs.map(x=>opt(x.id,x.name,x.id===sid)).join(''):'')};
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='ecat'){const sb=document.getElementById('esub');if(sb)sb.innerHTML=ecSubOpts(e.target.value,'')}});
 function ecTx(e,date){return{id:'t'+uid(),acc:e.acc,date,tier:e.tier||'',cat:e.cat||'',sub:e.sub||'',pay:e.pay||'',chq:'',note:e.note||'',v:e.v,p:false}}
 function ecAdvance(e){e.next=addPer(e.next,e.freq,e.day);return !(e.end&&e.next>e.end)}
 function ecEnter(id,all){
