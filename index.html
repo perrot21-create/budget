@@ -1173,6 +1173,11 @@ html[data-t="PHI"][data-theme="dark"]:root{--th-bg:#204065}
 @media (prefers-color-scheme:dark){html[data-t="PHI"]:not([data-theme]):root{--th-bg:#204065}}
 html[data-t="UTA"][data-theme="dark"]:root{--th-bg:#204065}
 @media (prefers-color-scheme:dark){html[data-t="UTA"]:not([data-theme]):root{--th-bg:#204065}}
+/* v541 : en-tête du registre, éléments répartis à égale distance entre Registre et Rapprocher */
+html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip,html:root:root:root:root:root:root .panel:has(#fsum) .lhead .zq-fs,html:root:root:root:root:root:root .panel:has(#fsum) .lhead #fsum{margin-left:auto!important;margin-right:0!important}
+html:root:root:root:root:root:root .panel:has(#fsum) .lhead #fsum{margin-right:auto!important}
+html:root:root:root:root:root:root .panel:has(#fsum) .lhead .lsep{display:none!important}
+html:root:root:root:root:root:root .panel:has(#fsum) .lhead .sp{display:none!important}html:root:root:root:root:root:root .panel:has(#fsum) .lhead>h3{margin-right:0!important}
 /* v529 : barre latérale aux couleurs du maillot (option, thèmes NBA) */
 html[data-t="S"]{--jd-act:#c75119;--jn-act:#dd5a1c;--jn-sc:#f9a01b;--jn-mute:#b2aec9;--jn-line:#413779;--jn-side:#180e4f;--jn-side2:#25176b;--jd-sec:#f9a01b;--jd-ter:#111111;--jd-ts:#111111;--jn-ter:#dd5a1c;--jn-ts:#f9a01b}
 html[data-t="P"]{--jd-act:#2f3a43;--jn-act:#444e56;--jn-sc:#c4ced4;--jn-mute:#adadae;--jn-line:#343538;--jn-side:#0b0c0f;--jn-side2:#171a1d;--jd-sec:#b0b9bf;--jd-ter:#2f3a43;--jd-ts:#b0b9bf;--jn-ter:#444e56;--jn-ts:#c4ced4}
@@ -3446,7 +3451,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v540'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v541'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
