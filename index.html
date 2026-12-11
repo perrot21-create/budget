@@ -3302,6 +3302,9 @@ html[data-t="O"]{--fmc:#6a3fc4;--fmc-b:#a98ee0;--fmc-l:#ebe3fa;--fmc-t:#3f2380;-
 html.fmode:root:root:root:root:root .panel:has(#fmsw),html.fmode:root:root:root:root:root .panel.sg-in{box-shadow:inset 0 0 0 1px var(--fmc)!important}
 /* v561 : groupe Dépense/Revenu/Virement du filtre : contour identique aux cellules (Compte…) */
 html.fmode:root:root:root:root:root:root:root:root:root #of #fkseg>button:not(.on),html.fmode:root:root:root:root:root:root:root:root:root #fbar #fkseg>button:not(.on){border:1.86px solid var(--fmc-b)!important}
+/* v565 : ✎ et ⋯ du registre plus foncés */
+html:root:root:root:root .ot td.act button:not(:hover){opacity:.85!important;color:color-mix(in srgb,var(--text) 78%,var(--panel))!important}
+html:root:root:root:root .ot tr:hover td.act button:not(:hover){opacity:1!important}
 </style>
 </head>
 <body>
@@ -3530,7 +3533,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v564'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v565'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
