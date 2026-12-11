@@ -3685,7 +3685,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v612'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v613'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5235,10 +5235,15 @@ function ecEnter(id,all){
 }
 let ECF=0,ENO=false,ESORT={k:'next',d:1},EQ='';
 const ecNorm=x=>String(x==null?'':x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ECK={compte:'acc',comptes:'acc',tiers:'tier',tier:'tier',categorie:'cat',categories:'cat',cat:'cat','sous-categorie':'sub','sous-categories':'sub',sous:'sub',note:'note',notes:'note',frequence:'freq',freq:'freq',montant:'amt',date:'date',paiement:'pay',engagement:'eng',fin:'eng',nature:'nat'};
 function ecHit(e,a){const q=ecNorm(EQ).split(/\s+/).filter(Boolean);if(!q.length)return true;
-  const ti=tierOf(e.tier),ac=accOf(e.acc),c=catOf(e.cat),sb=c&&c.subs.find(x=>x.id===e.sub),fr=(FREQ[e.freq]||FREQ.m)[0],v=Math.abs(e.v),st=a?aboSt(a):null;
-  const hay=ecNorm([fdate(e.next),e.next,ti&&ti.name,ac&&ac.name,e.note,c&&c.name,sb&&sb.name,fr,e.pay,e.nat==='fixe'?'charge fixe':e.nat==='resil'?'abonnement resiliable':'',String(v).replace('.',','),v.toFixed(2).replace('.',','),eur(v),e.v<0?'depense':'revenu',e.end?fdate(e.end):'',a?'engage engagement '+st.t+' '+(a.end?fdate(a.end):''):(e.noeng?'sans engagement':''),e.next<=today()?'a saisir':''].filter(x=>x!=null&&x!=='').join(' | '));
-  return q.every(t=>hay.includes(t))}
+  const ti=tierOf(e.tier),ac=accOf(e.acc),c=catOf(e.cat),sb=c&&c.subs.find(x=>x.id===e.sub),fr=(FREQ[e.freq]||FREQ.m)[0],v=Math.abs(e.v),st=a?aboSt(a):null,J=l=>ecNorm(l.filter(x=>x!=null&&x!=='').join(' | '));
+  const F={acc:J([ac&&ac.name]),tier:J([ti&&ti.name]),cat:J([c&&c.name]),sub:J([sb&&sb.name]),note:J([e.note]),freq:J([fr]),amt:J([String(v).replace('.',','),v.toFixed(2).replace('.',','),eur(v),e.v<0?'depense':'revenu']),date:J([fdate(e.next),e.next]),pay:J([e.pay]),nat:J([e.nat==='fixe'?'charge fixe':e.nat==='resil'?'abonnement resiliable':'']),eng:J([e.end?fdate(e.end):'',a?'engage engagement '+st.t+' '+(a.end?fdate(a.end):''):(e.noeng?'sans engagement':'')])};
+  F.g=J([F.date,F.acc,F.tier,F.cat,F.sub,F.note,F.freq,F.pay,F.nat,F.amt,F.eng,e.next<=today()?'a saisir':'']);
+  let cur='g';for(let i=0;i<q.length;i++){const t=q[i];
+    if(ECK[t]){if(t==='sous'&&/^(sous-)?categories?$/.test(q[i+1]||''))i++;cur=ECK[t];continue}
+    if(!F[cur].includes(t))return false}
+  return true}
 function ecFit(){const h=document.querySelector('.eg-lh');if(!h)return;h.classList.remove('l1','l2');const ov=()=>h.scrollWidth>h.clientWidth+1;if(ov()){h.classList.add('l1');if(ov())h.classList.add('l2')}}
 {let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(ecFit,80)})}
 function drawEch(){
