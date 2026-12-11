@@ -3599,7 +3599,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v580'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v581'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5111,7 +5111,7 @@ function addPer(iso,f,day){
   const n=(FREQ[f]||FREQ.m)[1],tm=m-1+n,yy=y+Math.floor(tm/12),mm=((tm%12)+12)%12,last=new Date(yy,mm+1,0).getDate(),dd=Math.min(day||d,last);
   return yy+'-'+String(mm+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
 }
-async function echDlg(e,title){
+async function echDlg(e,title,ab){
   const cv=e.cat?(e.cat+(e.sub?'|'+e.sub:'')):'',dep=!(e.v>0);
   const sel=(id,l,o)=>`<label>${l}<select id="${id}">${o}</select></label>`;
   const r=await dlg(title||'Échéance',
@@ -5122,13 +5122,13 @@ async function echDlg(e,title){
    sel('epay','Moyen de paiement',opt('','—',!e.pay)+PAYS.map(x=>opt(x,x,x===e.pay)).join(''))+
    `<label>Montant (€)<input id="eamt" inputmode="decimal" autocomplete="off" value="${e.v?String(Math.abs(e.v)).replace('.',','):''}"></label>`+
    sel('efr','Fréquence',Object.keys(FREQ).map(k=>opt(k,FREQ[k][0],k===e.freq)).join(''))+
-   `<label>Prochaine échéance<input id="enx" type="date" value="${esc(e.next||today())}"></label><label>Dernière échéance (facultatif)<input id="een" type="date" value="${esc(e.end||'')}"></label><label>Note<input id="eno" autocomplete="off" value="${esc(e.note||'')}"></label><div id="eerr" class="neg" role="alert" style="min-height:1.2em;font-size:12.5px"></div>`,
+   `<label>Prochaine échéance<input id="enx" type="date" value="${esc(e.next||today())}"></label><label>Dernière échéance (facultatif)<input id="een" type="date" value="${esc(e.end||'')}"></label><label>Note<input id="eno" autocomplete="off" value="${esc(e.note||'')}"></label>${ab===undefined?'':`<label>Fin d’engagement (facultatif)<input id="eeg" type="date" value="${esc(ab?ab.end||'':'')}"></label><div class="hint" style="margin-top:-4px">Videz la date pour supprimer l’engagement.</div>`}<div id="eerr" class="neg" role="alert" style="min-height:1.2em;font-size:12.5px"></div>`,
    {ok:'Enregistrer',get:o=>{
      const a=Math.abs(num(o.querySelector('#eamt').value)),nx=o.querySelector('#enx').value,er=o.querySelector('#eerr');
      if(!(a>0)){er.textContent='Indiquez un montant.';o.querySelector('#eamt').focus();return false}
      if(!nx){er.textContent='Indiquez la date de la prochaine échéance.';return false}
      const[c,sb]=o.querySelector('#ecat').value.split('|'),dp=o.querySelector('input[name=esg]:checked').value==='dep';
-     return{acc:o.querySelector('#eacc').value,tier:o.querySelector('#etier').value,cat:c||'',sub:sb||'',pay:o.querySelector('#epay').value,note:o.querySelector('#eno').value.trim(),v:dp?-a:a,freq:o.querySelector('#efr').value,next:nx,day:+nx.slice(8,10),end:o.querySelector('#een').value}
+     return{acc:o.querySelector('#eacc').value,tier:o.querySelector('#etier').value,cat:c||'',sub:sb||'',pay:o.querySelector('#epay').value,note:o.querySelector('#eno').value.trim(),v:dp?-a:a,freq:o.querySelector('#efr').value,next:nx,day:+nx.slice(8,10),end:o.querySelector('#een').value,eg:o.querySelector('#eeg')?o.querySelector('#eeg').value:undefined}
    }});
   return r;
 }
@@ -5165,8 +5165,11 @@ function drawEch(){
     const id=tr.dataset.eid;
     tr.querySelector('[data-eenter]').onclick=()=>ecEnter(id,false);
     tr.querySelector('[data-eed]').onclick=async()=>{
-      const e=S.ech.find(x=>x.id===id);if(!e)return;const r=await echDlg(e,'Modifier l’échéance');if(!r)return;
-      const s=snap();Object.assign(e,r);save();afterData();toast('Échéance modifiée.',s);
+      const e=S.ech.find(x=>x.id===id);if(!e)return;const ab0=abFor(e)||null,r=await echDlg(e,'Modifier l’échéance',ab0);if(!r)return;
+      const s=snap(),eg=r.eg;delete r.eg;Object.assign(e,r);
+      if(ab0){if(eg)ab0.end=eg;else S.abo=aboList().filter(x=>x!==ab0)}
+      else if(eg&&e.tier){const n={id:'a'+uid(),tier:e.tier,end:eg,note:''};if(e.sub){n.cat=e.cat;n.sub=e.sub}aboList().push(n)}
+      save();afterData();toast('Échéance modifiée.',s);
     };
     tr.querySelector('[data-edel]').onclick=async()=>{
       const ok=await confirmD('Supprimer l’échéance','Les opérations déjà saisies sont conservées.','Supprimer');if(!ok)return;
