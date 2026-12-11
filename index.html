@@ -948,7 +948,7 @@ html:root:root:root:root .st5 .mk-t span,html:root:root:root:root .st5 .mk-t b{f
 .tq-t tr.tq-sl td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .tq-gh td{height:26px!important;background:color-mix(in srgb,var(--text) 4%,transparent);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .tq-nr td{background:color-mix(in srgb,var(--accent) 5%,transparent)}.tq-nr input{width:100%;height:28px;border:0;background:transparent;color:var(--text);font:inherit;padding:0 4px}.tq-nr input:focus{outline:none}.tq-nr input::placeholder{color:var(--accent);font-weight:600}
-.tq-unu{display:inline-block;font-size:10.5px;font-weight:600;color:var(--mute);background:color-mix(in srgb,var(--text) 8%,transparent);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.tq-unu{float:right;display:inline-block;font-size:10.5px;font-weight:600;color:var(--mute);background:color-mix(in srgb,var(--text) 8%,transparent);border-radius:99px;padding:1px 8px;margin:6px 0 0 6px}
 .tq-bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border-top:1px solid var(--line)}.tq-bulk select{height:30px;border:1px solid var(--fld-b,var(--line));border-radius:8px;background:var(--fld,var(--bg));color:var(--text);font:inherit;padding:0 8px}.tq-bulk .tq-cl{margin-left:auto}
 /* v480 : fins d'engagement rattachées aux tiers (liste dans Tiers et catégories, rappels dans Échéances) */
 .eg-l{display:flex;flex-direction:column}.eg-r{display:flex;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--line);min-width:0}.eg-r:first-child{border-top:0}
@@ -3024,7 +3024,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v494'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v495'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4506,10 +4506,10 @@ function drawTiers(){
   const rows=L;
   const th=(k,l)=>`<th><button type="button" class="tq-th" data-tsort="${k}">${l} <span>${TSORT.k===k?(TSORT.d>0?'▲':'▼'):'⇅'}</span></button></th>`;
   const row=t=>{const d=defs[t.id],a=urg(byT[t.id]),st=a?aboSt(a):null,n=(byT[t.id]||[]).length;
-    return `<tr draggable="true" data-tid="${esc(t.id)}"${TSELS.has(t.id)?' class="tq-sl"':''}><td class="tq-ck"><input type="checkbox" data-tck="${esc(t.id)}"${TSELS.has(t.id)?' checked':''} aria-label="Sélectionner ${esc(t.name)}"></td><td><button type="button" class="tq-nm" data-tren="${esc(t.id)}" title="Renommer">${esc(t.name)}</button>${used.has(t.id)?'':' <span class="tq-unu" title="Aucune opération, échéance ni engagement">Jamais utilisé</span>'}</td>
+    return `<tr draggable="true" data-tid="${esc(t.id)}"${TSELS.has(t.id)?' class="tq-sl"':''}><td class="tq-ck"><input type="checkbox" data-tck="${esc(t.id)}"${TSELS.has(t.id)?' checked':''} aria-label="Sélectionner ${esc(t.name)}"></td><td>${used.has(t.id)?'':'<span class="tq-unu" title="Aucune opération, échéance ni engagement">Jamais utilisé</span>'}<button type="button" class="tq-nm" data-tren="${esc(t.id)}" title="Renommer">${esc(t.name)}</button></td>
     <td><select class="tq-sel${d?'':' tq-un'}" data-tcat="${esc(t.id)}" aria-label="Catégorie de ${esc(t.name)}">${tqCatOpts(d?d.cat:'')}</select></td>
-    <td><select class="tq-sel${d&&!d.sub?' tq-em':''}" data-tsub="${esc(t.id)}" aria-label="Sous-catégorie de ${esc(t.name)}"${d?'':' disabled'}>${tqSubOpts(d?d.cat:'',d?d.sub:'')}</select></td>
-    <td><select class="tq-sel${t.pay?'':' tq-em'}" data-tpay="${esc(t.id)}" aria-label="Moyen de paiement de ${esc(t.name)}"><option value="">—</option>${PAYS.map(x=>`<option value="${esc(x)}"${t.pay===x?' selected':''}>${esc(x)}</option>`).join('')}</select></td>
+    <td><select class="tq-sel${d&&!d.sub?' tq-em':''}" data-tsub="${esc(t.id)}" aria-label="Sous-catégorie de ${esc(t.name)}"${d?'':' disabled'}>${tqSubOpts(d?d.cat:'',d?d.sub:'').replace('>—<','>À définir<')}</select></td>
+    <td><select class="tq-sel${t.pay?'':' tq-em'}" data-tpay="${esc(t.id)}" aria-label="Moyen de paiement de ${esc(t.name)}"><option value="">À définir</option>${PAYS.map(x=>`<option value="${esc(x)}"${t.pay===x?' selected':''}>${esc(x)}</option>`).join('')}</select></td>
     <td><input class="tq-ob" data-tobj="${esc(t.id)}" value="${esc(objOf(t))}" placeholder="—" autocomplete="off" maxlength="80" aria-label="Objet : ce que couvre ${esc(t.name)}"></td>
     <td>${a&&a.end?`<button type="button" class="tq-lk" data-abo-edit="${esc(a.id)}" title="${esc(a.note||'Modifier l’engagement')}">${fdate(a.end)}</button>${n>1?` <button type="button" class="tq-lk tq-more" data-tmore="${esc(t.id)}" title="Autres engagements">+${n-1}</button>`:''}`:`<button type="button" class="tq-lk tq-pl" data-abo-edit="" data-abo-tier="${esc(t.id)}">+ Ajouter</button>`}</td>
     <td>${st?`<span class="ab2-pill" style="--c:${st.c}">${st.t}</span>`:''}</td>
