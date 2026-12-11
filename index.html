@@ -1183,13 +1183,13 @@ html:root:root:root:root:root:root .panel:has(#fsum) .lhead #fsum .spill{border:
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip{background:var(--panel)!important;border:1.5px solid var(--rc,var(--accent))!important;color:var(--text)!important;font-weight:600!important;box-shadow:none!important}
 html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip .rgn,html:root:root:root:root:root:root .panel:has(#fsum) .lhead #rgchip .rgl.mono{color:var(--text)!important}
 /* v529 : barre latérale aux couleurs du maillot (option, thèmes NBA) */
-html[data-t="S"]{--jd-act:#c75119;--jn-act:#dd5a1c;--jn-sc:#f9a01b;--jn-mute:#b2aec9;--jn-line:#413779;--jn-side:#180e4f;--jn-side2:#25176b;--jd-sec:#f9a01b;--jd-ter:#111111;--jd-ts:#111111;--jn-ter:#dd5a1c;--jn-ts:#f9a01b}
+html[data-t="S"]{--jd-act:#1d1160;--jn-act:#615890;--jn-sc:#e87036;--jn-mute:#b2aec9;--jn-line:#413779;--jn-side:#180e4f;--jn-side2:#25176b;--jd-sec:#e56020;--jd-ter:#1d1160;--jd-ts:#e56020;--jn-ter:#615890;--jn-ts:#e87036}
 html[data-t="P"]{--jd-act:#2f3a43;--jn-act:#444e56;--jn-sc:#c4ced4;--jn-mute:#adadae;--jn-line:#343538;--jn-side:#0b0c0f;--jn-side2:#171a1d;--jd-sec:#b0b9bf;--jd-ter:#2f3a43;--jd-ts:#b0b9bf;--jn-ter:#444e56;--jn-ts:#c4ced4}
 html[data-t="C"]{--jd-act:#007a33;--jn-act:#007a33;--jn-sc:#ba9653;--jn-mute:#aab9b1;--jn-line:#2d513f;--jn-side:#042715;--jn-side2:#093c21;--jd-sec:#ba9653;--jd-ter:#26282a;--jd-ts:#26282a;--jn-ter:#007a33;--jn-ts:#ba9653}
 html[data-t="D"]{--jd-act:#1d42ba;--jn-act:#284bbd;--jn-sc:#de7082;--jn-mute:#acb1c0;--jn-line:#313f63;--jn-side:#081539;--jn-side2:#0e255a;--jd-sec:#c8102e;--jd-ter:#1d42ba;--jd-ts:#c8102e;--jn-ter:#284bbd;--jn-ts:#de7082}
 html[data-t="K"]{--jd-act:#006bb6;--jn-act:#006bb6;--jn-sc:#f58426;--jn-mute:#acb5c0;--jn-line:#324864;--jn-side:#091e3a;--jn-side2:#10335e;--jd-sec:#f58426;--jd-ter:#bec0c2;--jd-ts:#bec0c2;--jn-ter:#bec0c2;--jn-ts:#bec0c2}
 html[data-t="L"]{--jd-act:#552583;--jn-act:#663b8f;--jn-sc:#fdb927;--jn-mute:#b3adbb;--jn-line:#433456;--jn-side:#190b2c;--jn-side2:#2e164f;--jd-sec:#f0b025;--jd-ter:#111111;--jd-ts:#111111;--jn-ter:#663b8f;--jn-ts:#fdb927}
-html[data-t="ATL"]{--jd-act:#c8102e;--jn-act:#c8102e;--jn-sc:#c1d32f;--jn-mute:#b6acae;--jn-line:#4a3337;--jn-side:#200a0e;--jn-side2:#3a1219;--jd-sec:#aebe2a;--jd-ter:#26282a;--jd-ts:#26282a;--jn-ter:#c8102e;--jn-ts:#c1d32f}
+html[data-t="ATL"]{--jd-act:#c8102e;--jn-act:#c8102e;--jn-sc:#c1d32f;--jn-mute:#b6acae;--jn-line:#4a3337;--jn-side:#200a0e;--jn-side2:#3a1219;--jd-sec:#aebe2a;--jd-ter:#c8102e;--jd-ts:#aebe2a;--jn-ter:#c8102e;--jn-ts:#c1d32f}
 html[data-t="BKN"]{--jd-act:#1c1c1c;--jn-act:#555555;--jn-sc:#c9ccd0;--jn-mute:#b0b0b1;--jn-line:#3d3d3f;--jn-side:#141416;--jn-side2:#252528;--jd-sec:#b5b8bb;--jd-ter:#1c1c1c;--jd-ts:#b5b8bb;--jn-ter:#555555;--jn-ts:#c9ccd0}
 html[data-t="CHA"]{--jd-act:#00788c;--jn-act:#00788c;--jn-sc:#f9a01b;--jn-mute:#aeacb6;--jn-line:#36324a;--jn-side:#0d0921;--jn-side2:#18123b;--jd-sec:#f9a01b;--jd-ter:#00788c;--jd-ts:#f9a01b;--jn-ter:#00788c;--jn-ts:#f9a01b}
 html[data-t="CHI"]{--jd-act:#ce1141;--jn-act:#ce1141;--jn-sc:#d0d3d8;--jn-mute:#b1b1b1;--jn-line:#3f3f3f;--jn-side:#151515;--jn-side2:#262626;--jd-sec:#b1b3b8;--jd-ter:#111111;--jd-ts:#111111;--jn-ter:#ce1141;--jn-ts:#d0d3d8}
@@ -3455,7 +3455,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v544'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v545'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
