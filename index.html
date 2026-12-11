@@ -3024,7 +3024,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v495'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v496'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4510,7 +4510,7 @@ function drawTiers(){
     <td><select class="tq-sel${d?'':' tq-un'}" data-tcat="${esc(t.id)}" aria-label="Catégorie de ${esc(t.name)}">${tqCatOpts(d?d.cat:'')}</select></td>
     <td><select class="tq-sel${d&&!d.sub?' tq-em':''}" data-tsub="${esc(t.id)}" aria-label="Sous-catégorie de ${esc(t.name)}"${d?'':' disabled'}>${tqSubOpts(d?d.cat:'',d?d.sub:'').replace('>—<','>À définir<')}</select></td>
     <td><select class="tq-sel${t.pay?'':' tq-em'}" data-tpay="${esc(t.id)}" aria-label="Moyen de paiement de ${esc(t.name)}"><option value="">À définir</option>${PAYS.map(x=>`<option value="${esc(x)}"${t.pay===x?' selected':''}>${esc(x)}</option>`).join('')}</select></td>
-    <td><input class="tq-ob" data-tobj="${esc(t.id)}" value="${esc(objOf(t))}" placeholder="—" autocomplete="off" maxlength="80" aria-label="Objet : ce que couvre ${esc(t.name)}"></td>
+    <td><input class="tq-ob" data-tobj="${esc(t.id)}" value="${esc(objOf(t))}" autocomplete="off" maxlength="80" aria-label="Objet : ce que couvre ${esc(t.name)}"></td>
     <td>${a&&a.end?`<button type="button" class="tq-lk" data-abo-edit="${esc(a.id)}" title="${esc(a.note||'Modifier l’engagement')}">${fdate(a.end)}</button>${n>1?` <button type="button" class="tq-lk tq-more" data-tmore="${esc(t.id)}" title="Autres engagements">+${n-1}</button>`:''}`:`<button type="button" class="tq-lk tq-pl" data-abo-edit="" data-abo-tier="${esc(t.id)}">+ Ajouter</button>`}</td>
     <td>${st?`<span class="ab2-pill" style="--c:${st.c}">${st.t}</span>`:''}</td>
     <td class="tq-r"><button type="button" class="tq-mn" data-tmenu="${esc(t.id)}" title="Actions" aria-label="Actions pour ${esc(t.name)}">⋯</button></td></tr>`};
