@@ -3391,7 +3391,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v529'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v530'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5028,7 +5028,7 @@ function drawTiers(){
   :'<p class="hint" style="padding:16px">Aucun tiers pour l’instant. Les tiers (commerces, employeur…) sont facultatifs : ajoutez-en un avec « ＋ Ajouter un tiers ».</p>'}</div>
   </div>${rc}</div></div>`;
   const v=$('#view');
-  const fitSc=()=>{const sc=v.querySelector('.tq-sc'),tb=v.querySelector('.tq-tb');if(!sc||!tb)return;sc.style.maxHeight='none';const k=(sc.offsetHeight?sc.getBoundingClientRect().height/sc.offsetHeight:1)||1,over=tb.getBoundingClientRect().bottom-(innerHeight-18);sc.style.maxHeight=Math.max(260,sc.offsetHeight-over/k)+'px';const rc=v.querySelector('.tq-rc'),ly=v.querySelector('.tq-lay');if(rc&&ly){rc.style.height=getComputedStyle(ly).flexDirection==='row'?Math.max(tb.offsetHeight,320)+'px':'auto'}};fitSc();requestAnimationFrame(fitSc);setTimeout(fitSc,150);if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
+  const fitSc=()=>{const sc=v.querySelector('.tq-sc'),tb=v.querySelector('.tq-tb');if(!sc||!tb)return;sc.style.maxHeight='none';const k=(sc.offsetHeight?sc.getBoundingClientRect().height/sc.offsetHeight:1)||1,over=tb.getBoundingClientRect().bottom-(innerHeight-18);sc.style.maxHeight=Math.max(260,sc.offsetHeight-over/k)+'px';const rc=v.querySelector('.tq-rc'),ly=v.querySelector('.tq-lay');if(rc&&ly){const row=getComputedStyle(ly).flexDirection==='row',ps=[...rc.querySelectorAll(':scope>.panel')];rc.style.height='auto';ps.forEach(q=>{q.style.flex='none';q.style.height='auto';q.style.maxHeight='none'});if(row&&ps.length===2){const H=Math.max(300,(innerHeight-18-ly.getBoundingClientRect().top)/k),gap=14,room=H-gap,c=ps.map(q=>q.offsetHeight);let h=c.slice();if(c[0]+c[1]>room){if(c[0]<=room/2)h[1]=room-c[0];else if(c[1]<=room/2)h[0]=room-c[1];else h=[room/2,room/2]}ps.forEach((q,i)=>{q.style.height=Math.floor(h[i])+'px'})}}};fitSc();requestAnimationFrame(fitSc);setTimeout(fitSc,150);if(!window._tqFit){window._tqFit=1;addEventListener('resize',()=>{if(cur==='tiers'||cur==='abonnements')drawTiers()})}
   const re=()=>{const y=v.querySelector('.tq-sc');const sy=y?y.scrollTop:0;drawTiers();const n=v.querySelector('.tq-sc');if(n)n.scrollTop=sy};
   v.querySelectorAll('[data-tpan]').forEach(b=>b.onclick=()=>{const k=b.dataset.tpan;if(k==='soon'){TFE=TFE==='soon'?'':'soon';TPAN=TPAN==='eng'?'':TPAN;TPG=0;if(TFE){TSORT={k:'end',d:1};TFC='';TQ=''}}else TPAN=TPAN===k?'':k;drawTiers()});
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
