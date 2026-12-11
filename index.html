@@ -3352,7 +3352,8 @@ html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-n
 /* v575 : alerte engagements sans échéance */
 .eg-lh{position:relative}
 .eg-al{position:relative;margin:0;z-index:5;flex:none}
-.eg-lh{flex-wrap:nowrap;gap:12px}
+.eg-lh{flex-wrap:nowrap;gap:12px;justify-content:space-between}
+.eg-lh>.sp{display:none}
 .eg-lh .eg-fb{margin:0;flex:none}
 .eg-lh .eg-fb .sv-seg button{padding:0 10px}
 .eg-lh .btn{white-space:nowrap}
@@ -3599,7 +3600,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v581'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v582'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
