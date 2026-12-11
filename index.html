@@ -3044,7 +3044,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v513'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v514'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4169,16 +4169,19 @@ function fmPaint(){
   osSet(fmG('osave'),'Filtrer');const oc=fmG('ocancel');oc.hidden=false;oc.textContent='↺ Réinitialiser';
   try{fwApply()}catch(e){}fmKseg();fmRst();
 }
+let FMPU=null;
 function fmEnter(){
   if(A.fm)return;if(A.edit)resetForm();
   FMS={...fmVals(),odate:fmG('odate').value,ochq:fmG('ochq').value,fk:FK,to:fmG('oto').value};
-  A.fm=true;FMK=A.kind;FMD={a:A.d1,b:A.d2};FMPV=A.per;
+  FMPU={p:A.showP,u:A.showU};A.showP=A.showU=true;{const cp=document.getElementById('fp'),cu=document.getElementById('fu');if(cp)cp.checked=true;if(cu)cu.checked=true}
+  A.fm=true;try{drawOps()}catch(e){}FMK=A.kind;FMD={a:A.d1,b:A.d2};FMPV=A.per;
   fmPaint();
   fmSetV({oacc:A.acc||'',otier:A.tier,ocat:A.cat,opay:A.pay,oamt:A.amtq,onote:A.note,fl_per:A.per});fmSubs(A.sub);
   const f=fmG('otier');if(f)f.focus();fmRst();
 }
 function fmExit(){
-  if(!A.fm)return;A.fm=false;document.documentElement.classList.remove('fmode');fmSw();
+  if(!A.fm)return;A.fm=false;if(typeof FMPU!=='undefined'&&FMPU){A.showP=FMPU.p;A.showU=FMPU.u;FMPU=null;const cp=document.getElementById('fp'),cu=document.getElementById('fu');if(cp)cp.checked=A.showP;if(cu)cu.checked=A.showU;try{drawOps()}catch(e){}}
+  document.documentElement.classList.remove('fmode');fmSw();
   fmG('ftitle').textContent='Nouvelle opération';fmG('ocancel').hidden=true;fmG('ocancel').disabled=false;fmG('ocancel').textContent='Annuler';
   osSet(fmG('osave'),'Ajouter l’opération');
   fmG('oamt').placeholder='0,00';fmG('onote').placeholder='Facultatif';fmG('opay').options[0].textContent='—';
