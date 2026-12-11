@@ -3024,7 +3024,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v503'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v504'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4558,7 +4558,7 @@ function drawTiers(){
     m.onclick=e=>{const x=e.target.closest('button');if(!x)return;off();aboEdit(x.dataset.id)}});
   v.querySelectorAll('[data-tren]').forEach(b=>b.onclick=()=>tqRename(b.dataset.tren));
   v.querySelectorAll('[data-tmenu]').forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect();tqMenu(tierOf(b.dataset.tmenu),r.right,r.bottom)});
-  v.querySelectorAll('[data-newtier]').forEach(b=>b.onclick=async()=>{const n=await askName('Nouveau tiers','Nom du tiers');if(!n)return;if(S.tiers.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');return}const sn=snap(),t={id:uid(),name:n};S.tiers.push(t);save();afterData();toast('Tiers ajouté.',sn);TQ=n;TFC='';TFE='';TPG=0;drawTiers()});
+  v.querySelectorAll('[data-newtier]').forEach(b=>b.onclick=()=>tqNewDlg());
   v.querySelectorAll('[data-newcat]').forEach(b=>b.onclick=async()=>{
     const r=await dlg('Nouvelle catégorie',`<label>Nom<input id="dn" autocomplete="off"></label><label>Type<select id="dk"><option value="dep">Dépense</option><option value="rev">Revenu</option></select></label>`,{ok:'Créer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return{n,k:o.querySelector('#dk').value}}});
     if(!r)return;if(S.cats.some(x=>x.kind===r.k&&cmp(x.name)===cmp(r.n))){toast('« '+r.n+' » existe déjà.');return}
@@ -4587,6 +4587,15 @@ function drawTiers(){
       const [c,sb]=z.dataset.drop.split(':');t.cat=c;t.sub=sb||'';save();toast('« '+t.name+' » rangé dans « '+(catOf(c)||{name:''}).name+(sb?' › '+((catOf(c).subs.find(x=>x.id===sb)||{}).name||''):'')+' ».');re()}});
 }
 function tqHide(ids,h){const sn=snap();ids.forEach(id=>{const t=tierOf(id);if(t){if(h)t.hid=true;else delete t.hid}TSELS.delete(id)});save();afterData();toast(ids.length>1?`${ids.length} tiers ${h?'masqués':'réaffichés'}.`:`Tiers ${h?'masqué':'réaffiché'}.`,sn);drawTiers()}
+async function tqNewDlg(){
+  const body=`<label>Nom du tiers<input id="nt-n" autocomplete="off" maxlength="60"></label><label>Catégorie<select id="nt-c">${tqCatOpts('').replace('>À ranger<','>À définir<')}</select></label><label>Sous-catégorie<select id="nt-s" disabled>${tqSubOpts('','').replace('>—<','>À définir<')}</select></label><label>Paiement<select id="nt-p"><option value="">À définir</option>${PAYS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label><label>Fin d’engagement <span class="hint">(facultatif)</span><input type="date" id="nt-d"></label>`;
+  const pr=dlg('Nouveau tiers',body,{ok:'Ajouter',get:o=>{const i=o.querySelector('#nt-n'),n=i.value.trim();if(!n){i.focus();return false}if(S.tiers.some(x=>cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');i.focus();return false}return{n,c:o.querySelector('#nt-c').value,s:o.querySelector('#nt-s').value,p:o.querySelector('#nt-p').value,d:o.querySelector('#nt-d').value}}});
+  const c=document.getElementById('nt-c'),sb=document.getElementById('nt-s');
+  if(c&&sb)c.onchange=()=>{sb.innerHTML=tqSubOpts(c.value,'').replace('>—<','>À définir<');sb.disabled=!c.value};
+  const r=await pr;if(!r)return;
+  const sn=snap(),t={id:uid(),name:r.n};if(r.c){t.cat=r.c;if(r.s)t.sub=r.s}if(r.p)t.pay=r.p;
+  S.tiers.push(t);if(r.d)aboList().push({id:uid(),tier:t.id,end:r.d,note:''});
+  save();afterData();toast('Tiers ajouté.',sn);TQ=r.n;TFC='';TFE='';TPG=0;drawTiers()}
 async function tqRename(id){const t=tierOf(id);if(!t)return;
   const n=await dlg('Renommer le tiers',`<label>Nom<input id="dn" autocomplete="off" value="${esc(t.name)}"></label>`,{ok:'Renommer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return n}});
   if(!n||n===t.name)return;if(S.tiers.some(x=>x!==t&&cmp(x.name)===cmp(n))){toast('« '+n+' » existe déjà.');return}
