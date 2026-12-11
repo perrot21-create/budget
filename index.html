@@ -3044,7 +3044,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v512'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v513'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3823,7 +3823,7 @@ let ZQ=null;
 /* v508 : mode de saisie des opérations : « win » = fenêtre (par défaut), « bar » = bandeau */
 function applyEntry(){const r=document.documentElement,w=(cfg.acc&&cfg.acc.entry)!=='bar';r.classList.toggle('entwin',w);r.classList.toggle('entbar',!w);r.classList.toggle('entedit',!!A.edit);try{fwApply()}catch(e){}}
 function setEntry(m){cfg.acc.entry=m==='bar'?'bar':'win';saveCfg();applyEntry();if(m==='bar'&&ZQ){const b=ZQ.querySelector('.x');if(b)b.click()}}
-document.addEventListener('click',e=>{const zf=e.target.closest&&e.target.closest('[data-zqfs]');if(zf){if(zf.dataset.zqfs==='0'){if(A.fm){const f=document.querySelector('.fmsw button[data-fm="0"]');if(f)f.click()}else zqOpen()}else if(!A.fm){const f=document.querySelector('.fmsw button[data-fm="1"]');if(f)f.click()}return}const sb=e.target.closest&&e.target.closest('.fmsw button[data-fm="0"]');if(sb&&cfg.acc.entry!=='bar')setTimeout(()=>{if(!A.fm&&!A.edit)zqOpen()},30);const b=e.target.closest&&e.target.closest('[data-ent]');if(b){setEntry(b.dataset.ent);const n=document.getElementById('entsel');if(n)n.value=cfg.acc.entry}});
+document.addEventListener('click',e=>{const zf=e.target.closest&&e.target.closest('[data-zqfs]');if(zf){const xf=m=>{const f=document.querySelector('.fmsw button[data-fm="'+m+'"]');if(f){window._zqSkip=1;try{f.click()}finally{window._zqSkip=0}}};if(zf.dataset.zqfs==='0'){if(A.fm)xf(0);else zqOpen()}else xf(A.fm?0:1);return}const sb=e.target.closest&&e.target.closest('.fmsw button[data-fm="0"]');if(sb&&cfg.acc.entry!=='bar'&&!window._zqSkip)setTimeout(()=>{if(!A.fm&&!A.edit)zqOpen()},30);const b=e.target.closest&&e.target.closest('[data-ent]');if(b){setEntry(b.dataset.ent);const n=document.getElementById('entsel');if(n)n.value=cfg.acc.entry}});
 
 function zqOpen(){
   if(ZQ||cur!=='comptes'||cfg.acc.entry==='bar'||!document.getElementById('of')||!S.acc.length)return;
