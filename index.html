@@ -3333,6 +3333,13 @@ html.reduced .view.dfit>.page{width:100%!important}
 .dbhx::after{content:'';position:absolute;top:25%;bottom:25%;right:3px;width:4px;border-radius:3px;background:var(--accent);opacity:.65}
 .dbhy{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:ns-resize;z-index:6;touch-action:none}
 .dbhy::after{content:'';position:absolute;left:25%;right:25%;bottom:3px;height:4px;border-radius:3px;background:var(--accent);opacity:.65}
+/* v567 : liste des abonnements dans la page Échéances, une ligne par abonnement */
+html:root:root #engp .eg-r{display:grid;grid-template-areas:none;grid-template-columns:30px minmax(110px,1.1fr) minmax(0,2.2fr) 92px 150px 56px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+html:root:root #engp .eg-r:first-child{border-top:0}
+html:root:root #engp .eg-nt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root:root #engp .eg-r .ab2-pill{justify-self:start}
+html:root:root #engp .eg-r .ab2-act{justify-self:end}
+html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-nt:empty{display:block}
 </style>
 </head>
 <body>
@@ -3424,7 +3431,7 @@ const NAV=[
  {id:'dashboard',t:'Tableau de bord',i:'dash'},
  {g:'GÉRER'},
  {id:'comptes',t:'Comptes',i:'bank'},{id:'echeances',t:'Échéances',i:'cal'},
- {id:'abonnements',t:'Abonnements',i:'repeat'},{id:'prets',t:'Prêts entre proches',i:'people'},
+ {id:'prets',t:'Prêts entre proches',i:'people'},
  {g:'PILOTER'},
  {id:'budget',t:'Budget annuel',i:'target'},{id:'stats',t:'Statistiques',i:'chart'},
  {g:'PLACEMENTS'},
@@ -3561,7 +3568,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v566'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v567'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3574,6 +3581,7 @@ $('#nav').innerHTML=NAV.reduce((h,n)=>{
 
 /* Onglets */
 function go(id){try{if(id!=='comptes'&&cfg.build&&cfg.build.edit){cfg.build.edit=false;saveCfg()}}catch(e){}
+  if(id==='abonnements')id='echeances';
   if(!TITLES[id]||cfg.hidden[id])id='dashboard';
   if(id==='recherche'&&cur!=='recherche')prevTab=cur;
   cur=id;markOn();
@@ -5107,8 +5115,8 @@ function drawEch(){
     const a=accOf(e.acc),ti=tierOf(e.tier),c=catOf(e.cat),late=e.next<=td;
     return `<tr data-eid="${esc(e.id)}"><td>${fdate(e.next)}${late?' <span class="fb" style="color:var(--neg);border-color:var(--neg)">à saisir</span>':''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}${e.note?`<span class="nt">${esc(e.note)}</span>`:''}</td><td>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(c.name)}`:'<span class="hint">—</span>'}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${sg(e.v)}</td><td class="act"><button data-eenter title="Saisir cette échéance maintenant" aria-label="Saisir">✓</button><button data-eed title="Modifier" aria-label="Modifier">✎</button><button data-edel title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`}).join('');
   const eg=aboList2().filter(a=>{const st=aboSt(a);return st.k==='soon'||(st.k==='late'&&st.n>=-60)}),egs=eg.length?`<div class="eg-s"><b>Fins d’engagement</b>${eg.map(a=>{const st=aboSt(a);return `<button type="button" class="eg-c" style="--c:${st.c}" data-egt="${esc(a.tier)}">${esc(aboNm(a))} · ${st.t.toLowerCase()}</button>`}).join('')}</div>`:'';
-  $('#view').innerHTML=`<div class="page"><div class="panel"><div class="lhead"><h3>Échéances</h3><span class="hint">${L.length} échéance(s)${late?` · <b class="neg">${late} à saisir</b>`:''}</span><span class="sp"></span>${late?'<button class="btn sm" id="eall">Saisir les échéances arrivées</button>':''}<button class="btn p sm" id="enew">Nouvelle échéance</button></div>${egs}
-   ${L.length?`<div class="tw"><table class="ot"><thead><tr><th>Prochaine</th><th>Compte</th><th>Tiers / note</th><th>Catégorie</th><th>Fréquence</th><th class="r">Montant</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="hint" style="margin:12px 0 0">Une échéance ne crée l’opération que lorsque vous cliquez sur ✓ : la prochaine date avance alors automatiquement. Vous pouvez aussi créer une échéance depuis le bouton ↻ d’une ligne du registre.</p>`:`<div class="empty"><strong>Aucune échéance</strong>Créez-en une avec « Nouvelle échéance », ou depuis le bouton ↻ d’une opération du registre.</div>`}</div></div>`;
+  $('#view').innerHTML=`<div class="page"><div class="panel"><div class="lhead"><h3>Échéances</h3><span class="hint">${L.length} échéance(s)${late?` · <b class="neg">${late} à saisir</b>`:''}</span><span class="sp"></span>${late?'<button class="btn sm" id="eall">Saisir les échéances arrivées</button>':''}<button class="btn p sm" id="enew">Nouvelle échéance</button></div>
+   ${L.length?`<div class="tw"><table class="ot"><thead><tr><th>Prochaine</th><th>Compte</th><th>Tiers / note</th><th>Catégorie</th><th>Fréquence</th><th class="r">Montant</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="hint" style="margin:12px 0 0">Une échéance ne crée l’opération que lorsque vous cliquez sur ✓ : la prochaine date avance alors automatiquement. Vous pouvez aussi créer une échéance depuis le bouton ↻ d’une ligne du registre.</p>`:`<div class="empty"><strong>Aucune échéance</strong>Créez-en une avec « Nouvelle échéance », ou depuis le bouton ↻ d’une opération du registre.</div>`}</div>${aboPanel()}</div>`;
   $('#enew').onclick=async()=>{
     if(!S.acc.length){toast('Créez d’abord un compte.');return}
     const ec=await echDlg({acc:(S.acc.find(a=>!a.arch)||S.acc[0]).id,tier:'',cat:'',sub:'',pay:'',note:'',v:0,freq:'m',next:today(),end:''},'Nouvelle échéance');
@@ -6653,24 +6661,24 @@ const aboAct=a=>`<span class="ab2-act"><button type="button" data-abo-edit="${es
 function aboList2(){const td=today(),gr=a=>!a.end?2:a.end>=td?0:1;return[...aboList()].sort((a,b)=>gr(a)-gr(b)||(gr(a)===1?b.end.localeCompare(a.end):(a.end||'').localeCompare(b.end||'')))}
 const aboRows=L=>L.map(a=>{const st=aboSt(a);return `<div class="eg-r">${aboTile(a,26)}<button type="button" class="eg-n" data-tsel="${esc(a.tier)}" title="Ouvrir la fiche du tiers"><b>${esc(aboNm(a))}</b></button><span class="eg-nt">${a.note?esc(a.note):''}</span><span class="eg-d">${a.end?fdate(a.end):'—'}</span><span class="ab2-pill" style="--c:${st.c}">${st.t}</span>${aboAct(a)}</div>`}).join('');
 function aboPanel(){const L=aboList2(),nS=L.filter(a=>aboSt(a).k==='soon').length,nE=L.filter(a=>aboSt(a).k==='late').length;
-  return `<div class="panel" id="engp"><div class="lhead"><h3>Fins d’engagement <span class="hint">(${L.length})</span></h3><span class="hint">${nS?`<b class="ab-soon">${nS} se termine(nt) sous 60 jours</b>`:''}${nS&&nE?' · ':''}${nE?`${nE} terminé(s)`:''}</span><span class="sp"></span>${S.tiers.length?`<button type="button" class="btn p sm" data-abo-edit="">+ Ajouter</button>`:''}</div>${L.length?`<div class="eg-l">${aboRows(L)}</div>`:`<p class="hint">Aucun engagement suivi. Ajoutez-en un ici, ou depuis la fiche d’un tiers.</p>`}</div>`}
+  return `<div class="panel" id="engp"><div class="lhead"><h3>Abonnements <span class="hint">· fins d’engagement (${L.length})</span></h3><span class="hint">${nS?`<b class="ab-soon">${nS} se termine(nt) sous 60 jours</b>`:''}${nS&&nE?' · ':''}${nE?`${nE} terminé(s)`:''}</span><span class="sp"></span>${S.tiers.length?`<button type="button" class="btn p sm" data-abo-edit="">+ Ajouter</button>`:''}</div>${L.length?`<div class="eg-l">${aboRows(L)}</div>`:`<p class="hint">Aucun engagement suivi. Ajoutez-en un ici, ou depuis la fiche d’un tiers.</p>`}</div>`}
 function aboTierBlock(t){const L=aboList2().filter(a=>a.tier===t.id);
   return `<div class="eg-t"><div class="hint" style="font-weight:600;margin-bottom:6px">Fin d’engagement</div>${L.length?aboRows(L):'<p class="hint" style="margin:0 0 8px">Aucun engagement pour ce tiers.</p>'}<button type="button" class="btn sm" data-abo-edit="" data-abo-tier="${esc(t.id)}">+ Ajouter un engagement</button></div>`}
-function drawAbo(){drawTiers()}
+function drawAbo(){if(cur==='echeances')drawEch();else drawTiers()}
 async function aboEdit(id,pre){
   const a=id?aboList().find(x=>x.id===id):null;
   const r=await dlg(a?'Modifier l’abonnement':'Nouvel abonnement',`<label>Tiers<select id="abt" required>${aboOpts(a?a.tier:(pre||''))}</select></label><label>Fin d’engagement<input type="date" id="abd" value="${esc(a&&a.end||'')}"></label><label>Note<input type="text" id="abn" value="${esc(a&&a.note||'')}" placeholder="Note…" autocomplete="off"></label>`,{ok:a?'Enregistrer':'Ajouter',get:o=>{const t=o.querySelector('#abt').value;if(!t){o.querySelector('#abt').focus();return false}return{t,d:o.querySelector('#abd').value||'',n:o.querySelector('#abn').value.trim()}}});
   if(!r)return;const sn=snap();
   if(a){a.tier=r.t;a.end=r.d;a.note=r.n}else aboList().push({id:uid(),tier:r.t,end:r.d,note:r.n});
   save();afterData();drawAbo();toast(a?'Abonnement modifié':'Abonnement ajouté',sn)}
-document.addEventListener('click',e=>{if(cur!=='tiers'&&cur!=='abonnements')return;
+document.addEventListener('click',e=>{if(cur!=='tiers'&&cur!=='abonnements'&&cur!=='echeances')return;
   const ed=e.target.closest('[data-abo-edit]');if(ed){aboEdit(ed.dataset.aboEdit||'',ed.dataset.aboTier||'');return}
-  const ts=e.target.closest('[data-tsel]');if(ts){TSEL=ts.dataset.tsel;TPAN='';drawTiers()}});
+  const ts=e.target.closest('[data-tsel]');if(ts){TSEL=ts.dataset.tsel;TPAN='';if(cur==='echeances')go('tiers');else drawTiers()}});
 document.addEventListener('submit',e=>{const fm=e.target;if(fm.id!=='abof')return;e.preventDefault();const t=fm.elements.t.value;if(!t)return;
   const sn=snap();aboList().push({id:uid(),tier:t,end:fm.elements.d.value||'',note:fm.elements.n.value.trim()});save();drawAbo();toast('Abonnement ajouté',sn)});
-document.addEventListener('change',e=>{if(cur!=='abonnements')return;const el=e.target;if(!el.dataset||!el.dataset.abo)return;
+document.addEventListener('change',e=>{if(cur!=='abonnements'&&cur!=='echeances')return;const el=e.target;if(!el.dataset||!el.dataset.abo)return;
   const[id,k]=el.dataset.abo.split(':'),a=aboList().find(x=>x.id===id);if(a){a[k]=el.value;save();drawAbo()}});
-document.addEventListener('click',async e=>{if(cur!=='tiers'&&cur!=='abonnements')return;const b=e.target.closest('[data-abodel]');if(!b)return;
+document.addEventListener('click',async e=>{if(cur!=='tiers'&&cur!=='abonnements'&&cur!=='echeances')return;const b=e.target.closest('[data-abodel]');if(!b)return;
   if(!await confirmD('Supprimer l’abonnement','Supprimer cet abonnement du suivi ?','Supprimer'))return;
   const sn=snap();S.abo=aboList().filter(x=>x.id!==b.dataset.abodel);save();afterData();drawAbo();toast('Abonnement supprimé',sn)});
 
