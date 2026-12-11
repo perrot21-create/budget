@@ -3011,7 +3011,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v486'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v487'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -3579,6 +3579,7 @@ function drawAcc(){
     }else memTier(e.target.value);
   };
   $('#ocat').onchange=async e=>{
+    AUTOC=false;
     if(e.target.value==='__new'){
       const r=await dlg('Nouvelle catégorie',`<label>Nom<input id="dn" autocomplete="off"></label><label>Type<select id="dk"><option value="dep"${FK!=='rev'?' selected':''}>Dépense</option><option value="rev"${FK==='rev'?' selected':''}>Revenu</option></select></label>`,{ok:'Créer',get:o=>{const i=o.querySelector('#dn'),n=i.value.trim();if(!n){i.focus();return false}return{n,k:o.querySelector('#dk').value}}});
       if(!r){e.target.value='';fillSubs();return}
@@ -3737,15 +3738,17 @@ function setKind(k,touch){
   try{fwApply()}catch(e){}
 }
 /* Mémoire du tiers : reprend catégorie, paiement et sens de sa dernière opération */
+let AUTOC=false; /* vrai tant que la catégorie du formulaire vient du rangement du tiers (et non d’un choix manuel) */
 function memTier(id){
   if(!id||A.edit)return;
-  {const td=tierOf(id);if(td&&td.cat&&catOf(td.cat)){if(!KT)setKind(catOf(td.cat).kind==='rev'?'rev':'dep',false);if(!$('#ocat').value){$('#ocat').value=td.cat;fillSubs();$('#osub').value=td.sub||''}}}
+  {const td=tierOf(id);if(td&&td.cat&&catOf(td.cat)){if(!KT)setKind(catOf(td.cat).kind==='rev'?'rev':'dep',false);if(!$('#ocat').value||AUTOC){$('#ocat').value=td.cat;fillSubs();$('#osub').value=td.sub||'';AUTOC=true;return afterMem(id)}}}
   let L=null;S.tx.forEach(t=>{if(t.tier===id&&!t.xf&&!t.bq&&t.cat&&(!L||t.date>=L.date))L=t});
   if(!L)return;
   if(!KT)setKind(L.v>0?'rev':'dep',false);
-  if(!$('#ocat').value&&catOf(L.cat)){$('#ocat').value=L.cat;fillSubs();$('#osub').value=L.sub||''}
+  if((!$('#ocat').value||AUTOC)&&catOf(L.cat)){$('#ocat').value=L.cat;fillSubs();$('#osub').value=L.sub||'';AUTOC=true}
   if(!$('#opay').value&&L.pay){$('#opay').value=L.pay;togChq()}
 }
+function afterMem(id){let L=null;S.tx.forEach(t=>{if(t.tier===id&&!t.xf&&!t.bq&&t.cat&&(!L||t.date>=L.date))L=t});if(!L)return;if(!$('#opay').value&&L.pay){$('#opay').value=L.pay;togChq()}}
 function togChq(){const h=$('#opay').value!=='Chèque';$('#ochq').hidden=h;if(h)$('#ochq').value='';try{fwApply()}catch(e){}}
 /* Aides à la saisie (disposition « deux rangées ») : tiers fréquents, aperçu du solde, dernières saisies */
 const r2f=n=>Math.round(n*100)/100;
@@ -3775,7 +3778,7 @@ function resetForm(){
   fillForm();
   const fa=formAccs('');
   $('#oacc').value=A.acc&&fa.some(a=>a.id===A.acc)?A.acc:(fa.some(a=>a.id===A.lastAcc)?A.lastAcc:(fa[0]||S.acc[0]).id);
-  $('#otier').value='';$('#ocat').value='';setKind('dep',false);$('#oamt').value='';$('#opay').value='';togChq();$('#ochq').value='';$('#onote').value='';setPt(false);
+  AUTOC=false;$('#otier').value='';$('#ocat').value='';setKind('dep',false);$('#oamt').value='';$('#opay').value='';togChq();$('#ochq').value='';$('#onote').value='';setPt(false);
   $('#ftitle').textContent='Nouvelle opération';$('#ocancel').hidden=true;osSet($('#osave'),'Ajouter l’opération');
   try{drawFx()}catch(e){}
 }
