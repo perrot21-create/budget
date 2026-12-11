@@ -1124,6 +1124,55 @@ html[data-t="WAS"]{--ocard:#abc2e3;--tga:#0a2d5e;--tgv:#0d3a7a;--tgr:#E31837}
 html:root:root:root:root:root:root[data-t="WAS"] .page .panel:not(:has(#chips)):not(:has(#tw)),html:root:root:root:root:root:root[data-t="WAS"] .page .panel.sg-in,html:root:root[data-t="WAS"] .panel.sg-in,html:root:root[data-t="WAS"] #p5,html:root:root[data-t="WAS"] #p5 .pc,html:root:root[data-t="WAS"] .nt2{border-color:color-mix(in srgb,var(--accent) 40%,var(--panel))!important}
 html:root:root[data-t="WAS"] #p5{background:color-mix(in srgb,var(--accent) 7%,var(--panel))!important}
 html[data-t="WAS"] .btn.p,html[data-t="WAS"] button.p{box-shadow:inset 0 -3px 0 #E31837}
+/* v535 : lisibilité et saturation des thèmes NBA */
+html[data-t="S"][data-theme="light"]:root{--accent:#c24f19}
+@media (prefers-color-scheme:light){html[data-t="S"]:not([data-theme]):root{--accent:#c24f19}}
+html[data-t="K"][data-theme="light"]:root{--th-bg:#124f87;--band:#124f87;--mute:#516b86}
+@media (prefers-color-scheme:light){html[data-t="K"]:not([data-theme]):root{--th-bg:#124f87;--band:#124f87;--mute:#516b86}}
+html[data-t="ATL"][data-theme="light"]:root{--th-bg:#a4162d;--band:#a4162d}
+@media (prefers-color-scheme:light){html[data-t="ATL"]:not([data-theme]):root{--th-bg:#a4162d;--band:#a4162d}}
+html[data-t="CHA"][data-theme="light"]:root{--mute:#526c70}
+@media (prefers-color-scheme:light){html[data-t="CHA"]:not([data-theme]):root{--mute:#526c70}}
+html[data-t="CHI"][data-theme="light"]:root{--th-bg:#aa173c;--band:#aa173c}
+@media (prefers-color-scheme:light){html[data-t="CHI"]:not([data-theme]):root{--th-bg:#aa173c;--band:#aa173c}}
+html[data-t="HOU"][data-theme="light"]:root{--th-bg:#aa173c;--band:#aa173c}
+@media (prefers-color-scheme:light){html[data-t="HOU"]:not([data-theme]):root{--th-bg:#aa173c;--band:#aa173c}}
+html[data-t="LAC"][data-theme="light"]:root{--th-bg:#a4162d;--band:#a4162d}
+@media (prefers-color-scheme:light){html[data-t="LAC"]:not([data-theme]):root{--th-bg:#a4162d;--band:#a4162d}}
+html[data-t="MIA"][data-theme="light"]:root{--th-bg:#6a0f2b;--band:#6a0f2b}
+@media (prefers-color-scheme:light){html[data-t="MIA"]:not([data-theme]):root{--th-bg:#6a0f2b;--band:#6a0f2b}}
+html[data-t="MIL"][data-theme="light"]:root{--mute:#52705d}
+@media (prefers-color-scheme:light){html[data-t="MIL"]:not([data-theme]):root{--mute:#52705d}}
+html[data-t="OKC"][data-theme="light"]:root{--th-bg:#13628f;--band:#13628f}
+@media (prefers-color-scheme:light){html[data-t="OKC"]:not([data-theme]):root{--th-bg:#13628f;--band:#13628f}}
+html[data-t="ORL"][data-theme="light"]:root{--th-bg:#135f8e;--band:#135f8e}
+@media (prefers-color-scheme:light){html[data-t="ORL"]:not([data-theme]):root{--th-bg:#135f8e;--band:#135f8e}}
+html[data-t="PHI"][data-theme="light"]:root{--th-bg:#144f90;--band:#144f90}
+@media (prefers-color-scheme:light){html[data-t="PHI"]:not([data-theme]):root{--th-bg:#144f90;--band:#144f90}}
+html[data-t="TOR"][data-theme="light"]:root{--th-bg:#aa173c;--band:#aa173c}
+@media (prefers-color-scheme:light){html[data-t="TOR"]:not([data-theme]):root{--th-bg:#aa173c;--band:#aa173c}}
+html[data-t="K"][data-theme="dark"]:root{--th-bg:#204465}
+@media (prefers-color-scheme:dark){html[data-t="K"]:not([data-theme]):root{--th-bg:#204465}}
+html[data-t="CHA"][data-theme="dark"]:root{--th-bg:#205b65}
+@media (prefers-color-scheme:dark){html[data-t="CHA"]:not([data-theme]):root{--th-bg:#205b65}}
+html[data-t="CLE"][data-theme="dark"]:root{--th-bg:#65203d}
+@media (prefers-color-scheme:dark){html[data-t="CLE"]:not([data-theme]):root{--th-bg:#65203d}}
+html[data-t="DAL"][data-theme="dark"]:root{--th-bg:#204865}
+@media (prefers-color-scheme:dark){html[data-t="DAL"]:not([data-theme]):root{--th-bg:#204865}}
+html[data-t="IND"][data-theme="dark"]:root{--th-bg:#204065}
+@media (prefers-color-scheme:dark){html[data-t="IND"]:not([data-theme]):root{--th-bg:#204065}}
+html[data-t="MIA"][data-theme="dark"]:root{--th-bg:#652034}
+@media (prefers-color-scheme:dark){html[data-t="MIA"]:not([data-theme]):root{--th-bg:#652034}}
+html[data-t="MIL"][data-theme="dark"]:root{--th-bg:#20653a}
+@media (prefers-color-scheme:dark){html[data-t="MIL"]:not([data-theme]):root{--th-bg:#20653a}}
+html[data-t="OKC"][data-theme="dark"]:root{--th-bg:#204b65}
+@media (prefers-color-scheme:dark){html[data-t="OKC"]:not([data-theme]):root{--th-bg:#204b65}}
+html[data-t="ORL"][data-theme="dark"]:root{--th-bg:#204b65}
+@media (prefers-color-scheme:dark){html[data-t="ORL"]:not([data-theme]):root{--th-bg:#204b65}}
+html[data-t="PHI"][data-theme="dark"]:root{--th-bg:#204065}
+@media (prefers-color-scheme:dark){html[data-t="PHI"]:not([data-theme]):root{--th-bg:#204065}}
+html[data-t="UTA"][data-theme="dark"]:root{--th-bg:#204065}
+@media (prefers-color-scheme:dark){html[data-t="UTA"]:not([data-theme]):root{--th-bg:#204065}}
 /* v529 : barre latérale aux couleurs du maillot (option, thèmes NBA) */
 html[data-t="S"]{--jd-act:#c75119;--jn-act:#dd5a1c;--jn-sc:#f9a01b;--jn-mute:#b2aec9;--jn-line:#413779;--jn-side:#180e4f;--jn-side2:#25176b;--jd-sec:#f9a01b;--jd-ter:#111111;--jd-ts:#111111;--jn-ter:#dd5a1c;--jn-ts:#f9a01b}
 html[data-t="P"]{--jd-act:#2f3a43;--jn-act:#444e56;--jn-sc:#c4ced4;--jn-mute:#adadae;--jn-line:#343538;--jn-side:#0b0c0f;--jn-side2:#171a1d;--jd-sec:#b0b9bf;--jd-ter:#2f3a43;--jd-ts:#b0b9bf;--jn-ter:#444e56;--jn-ts:#c4ced4}
@@ -3391,7 +3440,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v534'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v535'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
