@@ -3350,7 +3350,7 @@ html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-n
 /* v570 : échéances séparées en revenus et dépenses */
 .ot tr.ec-sec td{background:color-mix(in srgb,var(--accent) 8%,var(--panel));padding:7px 10px;font-size:12.5px;border-left:0}
 .ot tr.ec-sec b{font-weight:700}
-.ec-net{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--row-tn,var(--panel));display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 16px;font-size:14px}
+.ec-net{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-color:color-mix(in srgb,var(--accent) 35%,var(--line));display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 16px;font-size:14px}
 .ec-net b{font-weight:700}
 .ec-net .ec-op{color:var(--mute);font-weight:600}
 .ec-net .ec-res{font-size:16px}
@@ -3685,7 +3685,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v614'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v615'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
