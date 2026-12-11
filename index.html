@@ -3350,12 +3350,12 @@ html:root:root #engp .eg-r>*{grid-area:auto!important}html:root:root #engp .eg-n
 .ec-net{margin:10px 0 0;font-size:13px}
 
 /* v575 : alerte engagements sans échéance */
-.eg-al{margin:0 0 10px}
+.eg-al{margin:0 0 12px;text-align:center}
 .eg-ab{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,#b8791a 55%,var(--line));background:color-mix(in srgb,#b8791a 12%,var(--panel));color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .eg-ab:hover{background:color-mix(in srgb,#b8791a 20%,var(--panel))}
 .eg-ab .eg-w{color:#b8791a}.eg-ab .eg-v{color:var(--muted,var(--text));opacity:.75;font-size:12px;margin-left:4px}
 .eg-al{position:relative}
-.eg-al #engp{position:absolute;left:0;right:0;top:36px;z-index:20;padding:2px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.eg-al #engp{text-align:left;position:absolute;left:50%;transform:translateX(-50%);width:min(780px,100%);top:36px;z-index:20;padding:2px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .eg-al #engp .eg-r{cursor:pointer}
 </style>
 </head>
@@ -3585,7 +3585,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v576'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v577'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5136,8 +5136,7 @@ function drawEch(){
   const mo=e=>e.freq==='w'?e.v*52/12:e.v/((FREQ[e.freq]||FREQ.m)[1]),tot=l=>l.reduce((q,e)=>q+mo(e),0);
   const sec=(ti,l)=>l.length?`<tr class="ec-sec"><td colspan="8"><b>${ti}</b> <span class="hint">· ${l.length} ligne(s) · ${sg(tot(l))} par mois</span></td></tr>`+l.map(rowH).join(''):'';
   const rows=sec('Revenus récurrents',LF.filter(e=>e.v>0))+sec('Dépenses récurrentes',LF.filter(e=>e.v<=0)),net=tot(L);
-  $('#view').innerHTML=`<div class="page"><div class="panel"><div class="lhead"><h3>Échéances</h3><span class="hint">${L.length} échéance(s)${AB.length?` · ${AB.length} engagement(s) suivi(s)`:''}${late?` · <b class="neg">${late} à saisir</b>`:''}</span><span class="sp"></span>${late?'<button class="btn sm" id="eall">Saisir les échéances arrivées</button>':''}${S.tiers.length?'<button type="button" class="btn sm" data-abo-edit="">Nouvel engagement</button>':''}<button class="btn p sm" id="enew">Nouvelle échéance</button></div>${orph.length?`<div class="eg-al"><button type="button" class="eg-ab" id="engal" aria-expanded="${ENO}"><span class="eg-w">⚠</span> <b>${orph.length}</b> engagement${orph.length>1?'s':''} sans échéance <span class="eg-v">${ENO?'Masquer ▴':'Voir ▾'}</span></button>${ENO?`<div id="engp" class="eg-l">${aboRows(orph)}</div>`:''}</div>`:''}
-   ${L.length&&AB.length?`<div class="eg-fb"><div class="sv-seg" id="ecf" role="group" aria-label="Filtrer les échéances">${['Toutes','Revenus','Dépenses','Avec engagement','Se termine sous 60 j'].map((t,i)=>`<button type="button" data-ecf="${i}" aria-pressed="${ECF===i}">${t}</button>`).join('')}</div></div>`:''}
+  $('#view').innerHTML=`<div class="page">${orph.length?`<div class="eg-al"><button type="button" class="eg-ab" id="engal" aria-expanded="${ENO}"><span class="eg-w">⚠</span> <b>${orph.length}</b> engagement${orph.length>1?'s':''} sans échéance <span class="eg-v">${ENO?'Masquer ▴':'Voir ▾'}</span></button>${ENO?`<div id="engp" class="eg-l">${aboRows(orph)}</div>`:''}</div>`:''}<div class="panel"><div class="lhead"><h3>Échéances</h3><span class="hint">${L.length} échéance(s)${AB.length?` · ${AB.length} engagement(s) suivi(s)`:''}${late?` · <b class="neg">${late} à saisir</b>`:''}</span><span class="sp"></span>${late?'<button class="btn sm" id="eall">Saisir les échéances arrivées</button>':''}${S.tiers.length?'<button type="button" class="btn sm" data-abo-edit="">Nouvel engagement</button>':''}<button class="btn p sm" id="enew">Nouvelle échéance</button></div>${L.length&&AB.length?`<div class="eg-fb"><div class="sv-seg" id="ecf" role="group" aria-label="Filtrer les échéances">${['Toutes','Revenus','Dépenses','Avec engagement','Se termine sous 60 j'].map((t,i)=>`<button type="button" data-ecf="${i}" aria-pressed="${ECF===i}">${t}</button>`).join('')}</div></div>`:''}
    ${L.length?`<div class="tw"><table class="ot"><thead><tr><th>Prochaine</th><th>Compte</th><th>Tiers / note</th><th>Sous-catégorie</th><th>Fréquence</th><th class="r">Montant</th><th>Fin d’engagement</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="hint" style="padding:14px">Aucune échéance ne correspond à ce filtre.</td></tr>'}</tbody></table></div><p class="ec-net">Solde récurrent estimé : <b class="${net<0?'neg':'pos'}">${sg(net)}</b> par mois <span class="hint">(revenus moins dépenses, ramenés au mois)</span></p><p class="hint" style="margin:12px 0 0">Une échéance ne crée l’opération que lorsque vous cliquez sur ✓ : la prochaine date avance alors automatiquement. Vous pouvez aussi créer une échéance depuis le bouton ↻ d’une ligne du registre.</p>`:`<div class="empty"><strong>Aucune échéance</strong>Créez-en une avec « Nouvelle échéance », ou depuis le bouton ↻ d’une opération du registre.</div>`}</div></div>`;
   {const g=$('#engal');if(g)g.onclick=()=>{ENO=!ENO;drawEch()};const l=$('#engp');if(l)l.onclick=e=>{if(e.target.closest('button,a'))return;const r=e.target.closest('.eg-r'),b=r&&r.querySelector('[data-abo-edit]');if(b)b.click()}}
   {const f=$('#ecf');if(f)f.onclick=e=>{const b=e.target.closest('[data-ecf]');if(b){ECF=+b.dataset.ecf;drawEch()}}}
