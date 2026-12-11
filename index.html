@@ -3372,6 +3372,9 @@ html.reduced .view.efit>.page{width:100%!important}
 .view.efit>.page>.panel>*{flex:none}
 .view.efit>.page>.panel>.tw{flex:1 1 0;min-height:0;overflow:auto}
 .view.efit .ot thead th{position:sticky;top:0;z-index:3}
+
+/* v583 : ✓ grisé pour une échéance à venir */
+html:root:root:root:root .ot td.act button.fut:not(:hover){opacity:.3!important}
 </style>
 </head>
 <body>
@@ -3600,7 +3603,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v582'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v583'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5147,7 +5150,7 @@ function drawEch(){
   const AB=aboList2(),abFor=e=>AB.find(a=>a.tier===e.tier&&a.sub&&a.sub===e.sub&&(!a.cat||a.cat===e.cat))||AB.find(a=>a.tier===e.tier&&!a.sub),LF=L.filter(e=>{const a=abFor(e);return ECF===0||(ECF===1&&e.v>0)||(ECF===2&&e.v<=0)||(ECF===3&&a)||(ECF===4&&a&&aboSt(a).k==='soon')}),orph=AB.filter(a=>!L.some(e=>abFor(e)===a));
   const rowH=e=>{
     const a=accOf(e.acc),ti=tierOf(e.tier),c=catOf(e.cat),late=e.next<=td,ab=abFor(e),st=ab?aboSt(ab):null,sbc=c&&c.subs.find(x=>x.id===e.sub);
-    return `<tr data-eid="${esc(e.id)}"><td>${fdate(e.next)}${late?' <span class="fb" style="color:var(--neg);border-color:var(--neg)">à saisir</span>':''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}${e.note?`<span class="nt">${esc(e.note)}</span>`:''}</td><td${c?` title="${esc(c.name)}"`:''}>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(sbc?sbc.name:c.name)}`:'<span class="hint">—</span>'}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${e.v===0?'<span class="hint">à renseigner</span> ':''}${sg(e.v)}</td><td class="eg-c2">${ab?`<button type="button" class="eg-b" data-abo-edit="${esc(ab.id)}" title="Modifier l’engagement"><span class="ab2-pill" style="--c:${st.c}">${st.t}${ab.end?' · '+fdate(ab.end):''}</span></button>`:'<span class="hint">—</span>'}</td><td class="act"><button data-eenter title="Saisir cette échéance maintenant" aria-label="Saisir">✓</button><button data-eed title="Modifier" aria-label="Modifier">✎</button><button data-edel title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`};
+    return `<tr data-eid="${esc(e.id)}"><td>${fdate(e.next)}${late?' <span class="fb" style="color:var(--neg);border-color:var(--neg)">à saisir</span>':''}</td><td>${a?`<span class="acc-tag" style="--c:${accCol(a)}"><i></i>${esc(a.name)}</span>`:'?'}</td><td>${ti?esc(ti.name):'<span class="hint">—</span>'}${e.note?`<span class="nt">${esc(e.note)}</span>`:''}</td><td${c?` title="${esc(c.name)}"`:''}>${c?`<i class="cd" style="background:${catCol(c)}"></i>${esc(sbc?sbc.name:c.name)}`:'<span class="hint">—</span>'}</td><td>${esc((FREQ[e.freq]||FREQ.m)[0])}${e.end?`<span class="nt">jusqu’au ${fdate(e.end)}</span>`:''}</td><td class="r a ${e.v<0?'neg':'pos'}">${e.v===0?'<span class="hint">à renseigner</span> ':''}${sg(e.v)}</td><td class="eg-c2">${ab?`<button type="button" class="eg-b" data-abo-edit="${esc(ab.id)}" title="Modifier l’engagement"><span class="ab2-pill" style="--c:${st.c}">${st.t}${ab.end?' · '+fdate(ab.end):''}</span></button>`:'<span class="hint">—</span>'}</td><td class="act"><button data-eenter class="${e.next>td?'fut':''}" title="${e.next>td?'Échéance à venir : saisie anticipée (confirmation demandée)':'Saisir cette échéance maintenant'}" aria-label="Saisir">✓</button><button data-eed title="Modifier" aria-label="Modifier">✎</button><button data-edel title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`};
   const mo=e=>e.freq==='w'?e.v*52/12:e.v/((FREQ[e.freq]||FREQ.m)[1]),tot=l=>l.reduce((q,e)=>q+mo(e),0);
   const sec=(ti,l)=>l.length?`<tr class="ec-sec"><td colspan="8"><b>${ti}</b> <span class="hint">· ${l.length} ligne(s) · ${sg(tot(l))} par mois</span></td></tr>`+l.map(rowH).join(''):'';
   const rows=sec('Revenus récurrents',LF.filter(e=>e.v>0))+sec('Dépenses récurrentes',LF.filter(e=>e.v<=0)),net=tot(L);
@@ -5164,7 +5167,10 @@ function drawEch(){
   $('#view').querySelectorAll('[data-egt]').forEach(b=>b.onclick=()=>{TSEL=b.dataset.egt;go('tiers')});
   $('#view').querySelectorAll('tr[data-eid]').forEach(tr=>{
     const id=tr.dataset.eid;
-    tr.querySelector('[data-eenter]').onclick=()=>ecEnter(id,false);
+    tr.querySelector('[data-eenter]').onclick=async()=>{
+      const e=S.ech.find(x=>x.id===id);if(!e)return;
+      if(e.next>today()){const ok=await confirmD('Saisir une échéance à venir','Cette échéance est prévue le '+fdate(e.next)+'. L’opération sera enregistrée dès maintenant avec cette date, et la prochaine échéance avancera d’une période.','Saisir quand même',false);if(!ok)return}
+      ecEnter(id,false)};
     tr.querySelector('[data-eed]').onclick=async()=>{
       const e=S.ech.find(x=>x.id===id);if(!e)return;const ab0=abFor(e)||null,r=await echDlg(e,'Modifier l’échéance',ab0);if(!r)return;
       const s=snap(),eg=r.eg;delete r.eg;Object.assign(e,r);
