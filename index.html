@@ -3396,6 +3396,8 @@ html .ot.ec-t tbody tr.ec-a:hover td,html .ot.ec-t tbody tr.ec-b:hover td{backgr
 html .ot.ec-t tr.ec-sec td{background:var(--panel);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:8px}
 html .ot.ec-t tbody tr:not(.ec-sec) td{padding:12px 14px}
 html .ot.ec-t thead th{padding-left:14px;padding-right:14px}
+html .ot.ec-t thead .tq-th span{color:#fff!important;opacity:.85}
+html .ot.ec-t thead .tq-th span:not(:empty){font-size:11px}
 </style>
 </head>
 <body>
@@ -3624,7 +3626,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v592'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v593'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
