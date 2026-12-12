@@ -3669,6 +3669,27 @@ const store={get(k){if(DEMO)return k in MEM?MEM[k]:null;try{return localStorage.
 /* Premier accès à l’espace de test : on part de zéro (aucun compte, aucune opération, réglages par défaut) en gardant seulement tiers, catégories et sous-catégories des vraies données */
 if(TEST){try{if(localStorage.getItem('T.mcb-data-v1')===null){const real=JSON.parse(localStorage.getItem('mcb-data-v1')||'null')||{};localStorage.setItem('T.mcb-data-v1',JSON.stringify({acc:[],tx:[],ech:[],cats:Array.isArray(real.cats)?real.cats:[],tiers:Array.isArray(real.tiers)?real.tiers:[]}))}}catch(e){}}
 function spaceSwitch(on){try{if(on)localStorage.setItem(SPKEY,'test');else localStorage.removeItem(SPKEY);sessionStorage.removeItem('mcb-view');sessionStorage.removeItem('mcb-demo')}catch(e){}location.reload()}
+/* Espace de test : à chaque compte créé, des opérations et échéances fictives (6 mois d’historique + 1 mois à venir) permettent d’essayer tous les onglets */
+function testFill(a){
+  let r=0;for(const ch of String(a.id))r=(r*31+ch.charCodeAt(0))%2147483647;r=r||12345;
+  const rnd=()=>{r=(r*1664525+1013904223)%4294967296;return r/4294967296},ri=(x,y)=>x+Math.floor(rnd()*(y-x+1)),pk=q=>q[Math.floor(rnd()*q.length)],c2=v=>Math.round(v*100)/100;
+  const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),now=new Date(),td=iso(now);
+  const dm=(m,d)=>{const x=new Date(now.getFullYear(),now.getMonth()+m,1);return iso(new Date(x.getFullYear(),x.getMonth(),Math.min(d,new Date(x.getFullYear(),x.getMonth()+1,0).getDate())))};
+  const rev=S.cats.filter(c=>c.kind==='rev'),dep=S.cats.filter(c=>c.kind!=='rev'),tiers=S.tiers;
+  const first=S.acc.filter(x=>x!==a&&!x.bourse).length===0,pay=['Carte bancaire','Prélèvement','Virement','Chèque'];
+  const sub=c=>c&&c.subs&&c.subs.length?pk(c.subs).id:'',tier=()=>tiers.length?pk(tiers).id:'';
+  const add=(date,c,sb,v,py,note)=>S.tx.push({id:'t'+uid(),acc:a.id,date,tier:c&&c.kind!=='rev'||c?tier():'',cat:c?c.id:'',sub:sb||'',pay:py||pk(pay),chq:'',note:note||'',v:c2(v),p:date<=td?rnd()<.92:false});
+  for(let m=-6;m<=1;m++){
+    if(rev.length){const c=rev[0];add(dm(m,first?28:15),c,c.subs&&c.subs[0]?c.subs[0].id:'',first?ri(2000,2800):ri(150,500),'Virement',first?'Salaire':'')}
+    if(dep.length){
+      if(first)add(dm(m,5),dep[0],sub(dep[0]),-ri(600,950),'Prélèvement','Loyer / crédit');
+      const nb=first?ri(8,13):ri(4,6);for(let i=0;i<nb;i++){const c=pk(dep);add(dm(m,ri(1,28)),c,sub(c),-c2((first?ri(5,140):ri(4,45))+rnd()),null,'')}
+    }
+    const prev=S.acc.filter(x=>x!==a&&!x.bourse).slice(-1)[0];
+    if(prev){const d=dm(m,10),x='x'+uid(),b={date:d,tier:'',cat:'',sub:'',pay:'Virement',chq:'',note:'Virement de test',xf:x,p:d<=td};S.tx.push({id:'t'+uid(),acc:a.id,v:200,...b},{id:'t'+uid(),acc:prev.id,v:-200,...b})}
+  }
+  if(dep.length){for(let i=0;i<3;i++){const c=pk(dep);S.ech.push({id:'e'+uid(),acc:a.id,tier:tier(),cat:c.id,sub:sub(c),pay:'Prélèvement',note:'Échéance de test',v:-ri(9,80),freq:'m',next:dm(1,ri(3,25)),day:ri(3,25),end:''})}}
+}
 function spaceReset(){try{Object.keys(localStorage).filter(k=>k.indexOf('T.')===0).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('mcb-view')}catch(e){}location.reload()}
 /* ===== DÉMO : jeu de données fictives (dates calculées à partir d’aujourd’hui) ===== */
 function demoSeed(){
@@ -3825,7 +3846,7 @@ function spkFill(){
 /* bloc assez haut : contenu réparti sur la hauteur (courbe sur sa propre ligne) ; sinon rendu compact inchangé */
 let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIRQ=0;const L=[...document.querySelectorAll('#chips .ac:not(.add):not(.bq2)')];L.forEach(c=>c.classList.remove('air'));L.forEach(c=>{c.classList.add('air');if(c.scrollHeight>c.clientHeight+1)c.classList.remove('air')})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v660'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v661'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4274,7 +4295,7 @@ async function accDlg(a){
   if(!r)return;
   const s=snap(),isNew=!a;
   if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.lg)a.logo=r.lg;else delete a.logo;if(r.ep)a.ep=true;else delete a.ep;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
-  else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;if(r.ep)a.ep=true;S.acc.push(a);A.acc=a.id;toast('Compte créé.',s)}
+  else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;if(r.ep)a.ep=true;S.acc.push(a);A.acc=a.id;if(TEST)testFill(a);toast(TEST?'Compte créé, avec des opérations fictives (espace de test).':'Compte créé.',s)}
   save();afterData();if(isNew)bldAfterAdd();
 }
 let LPD=false,LPT=null;
@@ -4287,7 +4308,7 @@ async function delAcc(a){
   const s=snap(),xs=new Set(S.tx.filter(t=>t.acc===a.id&&t.xf).map(t=>t.xf));
   S.acc=S.acc.filter(x=>x!==a);S.tx=S.tx.filter(t=>t.acc!==a.id&&!(t.xf&&xs.has(t.xf)));A.acc='';
   if(a.bourse&&S.actions&&Array.isArray(S.actions.lots))S.actions.lots=S.actions.lots.filter(l=>l.acc!==a.id);
-  save();afterData();toast('Compte supprimé.',s);
+  save();afterData();toast('Compte supprimé.',s);bldAfterAdd('del');
 }
 /* Menu contextuel d’un compte (clic droit ou appui long) */
 function rowMenu(btn){
@@ -7948,12 +7969,13 @@ function bldRestoreDef(df){
   const b=BLD.d(),old=JSON.parse(JSON.stringify({blocks:b.blocks,g:b.g,ch:b.ch,chA:b.chA})),spk0=cfg.acc?cfg.acc.spk:undefined;
   b.blocks=JSON.parse(JSON.stringify(df.blocks));b.g=df.g;b.ch=df.ch;b.chA=df.chA||0;b.edit=false;if(df.spk){cfg.acc=cfg.acc||{};cfg.acc.spk=true;if(!cfg.acc.spkP)cfg.acc.spkP=90}BLD.fit(b.blocks);BLD.save();
   toast('Disposition par défaut rétablie. Pour la modifier, ajoutez ou supprimez des blocs : ⚙ Personnaliser › Modifier la disposition.',()=>{const c=BLD.d();c.blocks=old.blocks;c.g=old.g;c.ch=old.ch;c.chA=old.chA;if(cfg.acc){if(spk0===undefined)delete cfg.acc.spk;else cfg.acc.spk=spk0}BLD.fit(c.blocks);BLD.save()})}
-async function bldAfterAdd(){
-  try{const na=visAcc().length,b=BLD.d();if(!b||!b.blocks)return;
+async function bldAfterAdd(why){
+  try{const na=visAcc().length,b=BLD.d(),del=why==='del';if(!b||!b.blocks||(del&&!na))return;
     await new Promise(r=>setTimeout(r,350));
+    if(!document.getElementById('chips')){go('comptes');await new Promise(r=>setTimeout(r,500))}
     const df=b.defs&&b.defs[na];
-    if(df){const ok=await confirmD('Nouveau compte : disposition de la page Comptes','Vous avez maintenant '+na+' compte'+(na>1?'s':'')+'. Une disposition par défaut est enregistrée pour ce nombre de comptes : l’appliquer à la page Comptes ?','Appliquer',false);if(ok)bldRestoreDef(df);return}
-    toast('Vous avez maintenant '+na+' compte'+(na>1?'s':'')+' : choisissez la disposition de la page Comptes.');
+    if(df){const ok=await confirmD(del?'Compte supprimé : disposition de la page Comptes':'Nouveau compte : disposition de la page Comptes','Vous avez maintenant '+na+' compte'+(na>1?'s':'')+'. Une disposition par défaut est enregistrée pour ce nombre de comptes : l’appliquer à la page Comptes ?','Appliquer',false);if(ok)bldRestoreDef(df);return}
+    toast((del?'Il vous reste ':'Vous avez maintenant ')+na+' compte'+(na>1?'s':'')+' : choisissez la disposition de la page Comptes.');
     await bldProp()}catch(e){}}
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
