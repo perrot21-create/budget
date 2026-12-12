@@ -3819,7 +3819,7 @@ function spkFill(){
 /* bloc assez haut : contenu réparti sur la hauteur (courbe sur sa propre ligne) ; sinon rendu compact inchangé */
 let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIRQ=0;const L=[...document.querySelectorAll('#chips .ac:not(.add):not(.bq2)')];L.forEach(c=>c.classList.remove('air'));L.forEach(c=>{c.classList.add('air');if(c.scrollHeight>c.clientHeight+1)c.classList.remove('air')})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v657'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v658'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7935,7 +7935,7 @@ function bldApplyProp(r,quiet){
   const pl=bldPlan(r.n,r.sel);let sp1=false;if(r.n===1){cfg.acc=cfg.acc||{};if(!cfg.acc.spk){cfg.acc.spk=true;sp1=true;if(!cfg.acc.spkP)cfg.acc.spkP=90}}
   b.prop={n:r.n,sel:Object.assign({},r.sel)};
   b.g=2;b.blocks=pl.P.blocks;b.ch=Math.round(pl.P.rows*5+40);b.chA=0;b.edit=false;BLD.fit(b.blocks);BLD.save();
-  toast((quiet?'Proposition par défaut rétablie':'Disposition proposée appliquée')+' ('+r.n+' carte'+(r.n>1?'s':'')+' de comptes).'+(sp1?' Courbe d’évolution activée sur la carte (Réglages › Comptes pour la retirer).':''),quiet?()=>{const c=BLD.d();c.blocks=old.blocks;c.g=old.g;c.ch=old.ch;c.chA=old.chA;c.prop=old.prop;if(cfg.acc){if(spk0===undefined)delete cfg.acc.spk;else cfg.acc.spk=spk0;if(spkP0===undefined)delete cfg.acc.spkP;else cfg.acc.spkP=spkP0}BLD.fit(c.blocks);BLD.save()}:undefined)}
+  toast((quiet?'Proposition par défaut rétablie':'Disposition proposée appliquée')+' ('+r.n+' carte'+(r.n>1?'s':'')+' de comptes). Pour la modifier, ajoutez ou supprimez des blocs : ⚙ Personnaliser › Modifier la disposition.'+(sp1?' Courbe d’évolution activée sur la carte (Réglages › Comptes pour la retirer).':''),()=>{const c=BLD.d();c.blocks=old.blocks;c.g=old.g;c.ch=old.ch;c.chA=old.chA;c.prop=old.prop;if(cfg.acc){if(spk0===undefined)delete cfg.acc.spk;else cfg.acc.spk=spk0;if(spkP0===undefined)delete cfg.acc.spkP;else cfg.acc.spkP=spkP0}BLD.fit(c.blocks);BLD.save()})}
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
   const b=BLD.d(),bar=document.createElement('div');bar.className='bbar';
