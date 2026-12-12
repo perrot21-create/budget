@@ -1753,6 +1753,60 @@ html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:va
 #acw .axres4 .axb.axsrdt{border-color:#3d3d7a!important;box-shadow:0 0 0 2px #dfe3f7!important}
 @media (min-width:1351px){#acw.axcto .axtwo>section{height:372px}}@media (min-width:1101px) and (max-width:1350px){#acw.axcto .axtwo>section:not(.axres){height:372px}}
 
+/* v690 : bloc Resultat (panneau Gain/perte + 3 colonnes + pied) */
+html:root #acw .axres{container-type:inline-size}
+html:root #acw .axres .axres3,html:root #acw.bqf .axres .axres3{display:flex;flex-direction:column;gap:14px!important;justify-content:flex-start!important;flex:1 1 auto}
+html:root #acw .axres .axhero,html:root #acw.bqf .axres .axhero{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 14px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--panel));min-height:70px}
+html:root #acw .axres .axhero #ax_bg small{font-size:14px;color:var(--mute);margin-right:auto;align-self:center}
+html:root #acw .axres .axhero #ax_g,html:root #acw.bqf .axres .axhero #ax_g{font-size:28px;font-weight:800;line-height:1.1}
+html:root #acw .axres .axhero .axpl{margin-left:0}
+html:root #acw .axres .axhero .axpl strong{font-size:14px;padding:3px 12px}
+html:root #acw .axres .axkvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:12px 0;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+html:root #acw .axres .axkv,html:root #acw.bqf .axres .axkv{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:0 14px!important;border:0!important;font-size:12.5px;color:var(--text);min-width:0}
+html:root #acw .axres .axkv+.axkv{border-left:1px solid var(--line)!important}
+html:root #acw .axres .axkv span{white-space:normal;line-height:1.25}
+html:root #acw .axres .axkv b{font-size:16px;font-weight:700;color:var(--text)}
+html:root #acw .axres .axft .axfh{font-size:12.5px;line-height:1.4}
+@container (max-width:400px){html:root #acw .axres .axkvs{grid-template-columns:1fr;gap:10px;padding:10px 0}html:root #acw .axres .axkv+.axkv{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:10px!important}html:root #acw .axres .axkv{flex-direction:row;justify-content:space-between;align-items:baseline}}
+/* v690 : Simulation active = toute la hauteur du bloc */
+html:root #acw .axsim:not(.idle) .axlot{flex:1 1 auto;display:flex;flex-direction:column;margin-top:0}
+html:root #acw .axsim:not(.idle) .axlg:has(.axlc){flex:1 1 auto;align-items:stretch;padding:0}
+html:root #acw .axsim:not(.idle) .axlc{justify-content:space-evenly;gap:8px;padding:12px 16px}
+html:root #acw .axsim:not(.idle) .axlc h4{font-size:15px}
+html:root #acw .axsim:not(.idle) .axli{font-size:13.5px}
+html:root #acw .axsim:not(.idle) .axli b{font-size:14.5px}
+html:root #acw .axbp{container-type:inline-size}
+@container (max-width:560px){html:root #acw .axbp .axr4.axr4b{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v690 : bloc Achat (en-tete + Mes listes, 4 champs, barre Total, panneau frais) */
+html:root #acw .axbp .axbh{display:flex;align-items:center;gap:10px;margin:0}
+html:root #acw .axbp .axbh h3{margin:0;display:flex;align-items:center;gap:8px}
+html:root #acw .axbp .axbh .axlmw{margin-left:auto;align-self:center;position:relative;flex:none;width:auto}
+html:root #acw .axbp .axbh .axlmw .axlm{right:0;top:calc(100% + 4px)}
+html:root #acw .axbp .axbh #ax_lmg{height:30px!important;min-height:30px!important;padding:0 11px!important;display:inline-flex;align-items:center;gap:7px;width:auto;font-size:13px;font-weight:600}
+html:root #acw .axbp .axbh #ax_lmg>span{display:inline!important}
+html:root #acw .axbp .axr4{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px 14px;align-items:end;flex-wrap:nowrap}
+html:root #acw .axbp .axr4>.axf,html:root #acw .axbp .axr4>.axf:has(#ax_nm){width:auto!important;max-width:none!important;min-width:0!important;flex:none!important}
+html:root #acw .axbp .axr4 .axin,html:root #acw .axbp .axr4 .axnmw{width:100%;box-sizing:border-box;min-width:0}
+html:root #acw .axbp .axr4 .axnmw input{width:100%}
+html:root #acw .axbp .axck.axtbar{align-self:stretch;width:auto;box-sizing:border-box;flex:none;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+html:root #acw .axbp .axtbar .axtl{display:flex;flex-direction:column;gap:2px;width:auto;flex:none}
+html:root #acw .axbp .axtbar .axtl>span{font-size:13px;color:var(--text)}
+html:root #acw .axbp .axtbar .axtot{height:auto;padding:0;font-size:20px;line-height:1.1}
+html:root #acw .axbp .axtbar .axvd{width:1px;align-self:stretch;background:var(--line);min-height:28px}
+html:root #acw .axbp .axtbar .axpcs{display:inline-flex;align-items:center;gap:6px;margin:0;align-self:center;text-align:left;padding:4px 12px;border-radius:99px;background:var(--alk);font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap}
+html:root #acw .axbp .axtbar .axpcs br{display:none}
+html:root #acw .axbp .axtbar .axpcs b{font-size:12.5px}
+html:root #acw .axbp .axtbar .axpcs.warn{background:color-mix(in srgb,var(--neg) 12%,var(--panel));color:var(--neg)}
+html:root #acw .axbp .axtbar .axsrd{margin:0;flex:1 1 220px;font-size:12.5px}
+html:root #acw .axbp .axfp{display:flex;flex-direction:column;gap:10px;padding:12px 0 10px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+html:root #acw .axbp .axfp .axband{border:0;background:none;border-radius:0;overflow:visible}
+html:root #acw .axbp .axfp .axband>div{padding:0 16px;display:flex;flex-direction:column;gap:6px}
+html:root #acw .axbp .axfp .axband small{font-size:13px;color:var(--text);font-weight:500;white-space:normal;overflow:visible}
+html:root #acw .axbp .axfp .axband b{font-size:16px;font-weight:700}
+html:root #acw .axbp .axfp .axinf,html:root #acw.bqf .axbp .axfp .axinf{position:static!important;margin:0!important;padding:0 16px;font-size:12.5px;display:flex;align-items:center;gap:7px}
+html:root #acw .axbp .axfp .axinf:empty{display:none}
+html:root #acw .axbp .axfp .axinf::before{content:"ⓘ";font-size:14px;color:var(--mute)}
+html:root #acw .axbp .axft .axfh{font-size:13.5px}
 /* v689 : bloc Simulation (4 champs, barre TTF, recapitulatif en 3 colonnes) */
 html:root #acw .axsim{container-type:inline-size}
 html:root #acw .axsim .axr4{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px 14px;align-items:end}
@@ -3915,7 +3969,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v689'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v690'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6342,15 +6396,15 @@ function html(){
   +'<p class="hint" style="margin:8px 0 0">Ces frais sont déduits automatiquement du solde du compte à chaque échéance, depuis la date du premier prélèvement. Ils apparaissent dans le registre du compte.</p>'
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
-  +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span></h3>'
-  +'<div class="axrw"><label class="axf" style="width:176px;flex:none"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist><span class="axf axlmw"><span aria-hidden="true" style="visibility:hidden">.</span><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true" aria-label="Mes listes" title="Mes listes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
-  +'<div class="axrw"><label class="axf" style="width:76px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
-  +'<label class="axf" style="width:100px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
-  +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label><span class="axpcs" id="ax_pcs" hidden></span></div>'
+  +'<div class="axtwo"><section class="panel axbp"><div class="axsh axbh"><h3>Achat <span class="axktag" id="ax_kt"></span></h3><span class="axlmw"><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true" aria-label="Mes listes" title="Mes listes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
+  +'<div class="axrw axr4 axr4b"><label class="axf"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
+  +'<label class="axf"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist>'
+  +'<label class="axf"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label>'
+  +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div>'
+  +'<div class="axck axtbar"><div class="axf axtl"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><span class="axvd" aria-hidden="true"></span><span class="axpcs" id="ax_pcs" hidden></span><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label></div>'
   +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
-  +'<div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
-  +'<div class="axinf" id="ax_inf"></div><span id="ax_fat" hidden></span>'
+  +'<div class="axfp"><div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div></div>'
+  +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
   +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3>Simulation</h3><span class="axchip" id="ax_chip"></span><button type="button" class="btn sm axclr" id="ax_sclr">Effacer</button></div>'
   +'<div class="axrw axr4"><label class="axf"><span>Nombre à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label>'
@@ -8503,6 +8557,8 @@ var BQB={
     if(b.blocks.some(x=>!(x.c>0&&x.r>0)))BLD.fit(b.blocks);
     if(!b.v689){b.v689=1;const g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),rs=g('res'),op=g('ops');
       if(bu&&si&&rs&&op&&bu.r===si.r&&si.r===rs.r&&bu.h===si.h&&si.h===rs.h&&si.h<82&&op.r===bu.r+bu.h){const dh=82-si.h;bu.h=si.h=rs.h=82;op.r+=dh;op.h=Math.max(BQB.T.ops.mh,op.h-dh)}saveCfg()}
+    if(!b.v690){b.v690=1;const g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),rs=g('res'),op=g('ops');
+      if(bu&&si&&rs&&op&&bu.w<=60&&bu.r===si.r&&si.r===rs.r&&bu.h===si.h&&si.h===rs.h&&si.h<94&&op.r===bu.r+bu.h){const dh=94-si.h;bu.h=si.h=rs.h=94;op.r+=dh;op.h=Math.max(BQB.T.ops.mh,op.h-dh)}saveCfg()}
     if(!BQB._ed0){BQB._ed0=1;if(b.edit){b.edit=false;saveCfg()}}
     return b},
   CH:33,
@@ -8522,7 +8578,7 @@ var BQB={
   def(m){const o=[],A=(t,c,r,w,h)=>o.push({id:'q'+uid(),t,c,r,w,h});
     if(m!=='top'){const H=BQB.CH,n=6,CUR=44,tot=n*H+CUR;
       ['k1','k2','k3','k4','k5','k6'].forEach((k,i)=>A(k,147,1+i*H,46,H));A('cur',147,1+n*H,46,CUR);
-      A('buy',1,1,52,82);A('sim',53,1,60,82);A('res',113,1,34,82);A('ops',1,83,146,tot-82);return o}
+      A('buy',1,1,52,94);A('sim',53,1,60,94);A('res',113,1,34,94);A('ops',1,95,146,tot-94);return o}
     [['k1',1,32],['k2',33,32],['k3',65,29],['k4',94,30],['k5',124,29],['k6',153,40]].forEach(a=>A(a[0],a[1],1,a[2],33));
     A('buy',1,34,66,82);A('sim',67,34,76,82);A('res',143,34,50,82);A('ops',1,116,192,76);return o},
   free(){return innerWidth>=1100},
