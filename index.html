@@ -3848,7 +3848,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v663'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v664'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4292,9 +4292,10 @@ async function accDlg(a){
     f.onchange=async()=>{try{LG=await readLogo(f.files[0]);show()}catch(e){toast('Image non reconnue (6 Mo maximum).')}f.value=''};
   },0);
   const r=await dlg(a?'Modifier le compte':'Nouveau compte',
-    `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label><div class="lgrow"><span class="lgp" id="lgp">${a&&a.logo?`<img src="${esc(a.logo)}" alt="">`:'<em>Logo</em>'}</span><div><b style="font-size:13px">Logo de la banque (facultatif)</b><div class="hint" style="margin:2px 0 6px">Importez l’image de votre banque (PNG, JPG, SVG). Elle est redimensionnée et reste sur cet appareil.</div><input type="file" id="alf" accept="image/*" hidden><button type="button" class="btn sm" id="alb">Choisir une image…</button> <button type="button" class="btn sm" id="alx" ${a&&a.logo?'':'hidden'}>Retirer</button></div></div><label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="ae" ${a&&a.ep?'checked':''} style="width:18px;height:18px"> Compte d’épargne (Livret A, LDDS…)</label>${a?`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="aa" ${a.arch?'checked':''} style="width:18px;height:18px"> Compte clos (archivé)</label>`:''}<p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie. Un compte archivé est masqué mais ses données sont conservées.</p>`,
-    {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value,lg:LG,ep:!!o.querySelector('#ae').checked,ar:!!(o.querySelector('#aa')&&o.querySelector('#aa').checked)}}});
+    `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label><div class="lgrow"><span class="lgp" id="lgp">${a&&a.logo?`<img src="${esc(a.logo)}" alt="">`:'<em>Logo</em>'}</span><div><b style="font-size:13px">Logo de la banque (facultatif)</b><div class="hint" style="margin:2px 0 6px">Importez l’image de votre banque (PNG, JPG, SVG). Elle est redimensionnée et reste sur cet appareil.</div><input type="file" id="alf" accept="image/*" hidden><button type="button" class="btn sm" id="alb">Choisir une image…</button> <button type="button" class="btn sm" id="alx" ${a&&a.logo?'':'hidden'}>Retirer</button></div></div><label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="ae" ${a&&a.ep?'checked':''} style="width:18px;height:18px"> Compte d’épargne (Livret A, LDDS…)</label>${a?'':`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="ap" style="width:18px;height:18px"> Compte-titres : PEA, CTO… (onglet Bourse)</label>`}${a?`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="aa" ${a.arch?'checked':''} style="width:18px;height:18px"> Compte clos (archivé)</label>`:''}<p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie. Un compte archivé est masqué mais ses données sont conservées.</p>`,
+    {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value,lg:LG,ep:!!o.querySelector('#ae').checked,pea:!!(o.querySelector('#ap')&&o.querySelector('#ap').checked),ar:!!(o.querySelector('#aa')&&o.querySelector('#aa').checked)}}});
   if(!r)return;
+  if(!a&&r.pea){window.BQPRE=r.n;go('bourse');setTimeout(()=>{try{BQ.newAcc()}catch(e){}},450);return}
   const s=snap(),isNew=!a;
   if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.lg)a.logo=r.lg;else delete a.logo;if(r.ep)a.ep=true;else delete a.ep;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
   else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;if(r.ep)a.ep=true;S.acc.push(a);A.acc=a.id;if(TEST)testFill(a);toast(TEST?'Compte créé, avec des opérations fictives (espace de test).':'Compte créé.',s)}
@@ -6824,8 +6825,9 @@ function paint(){
   $("ax_acc").value=a.id;fillSet();SIM=null;calc();hist();kpi();
 }
 async function accDlg(a){
+  var pre=window.BQPRE||"";window.BQPRE="";
   var r=await dlg(a?"Modifier le compte-titres":"Nouveau compte-titres",
-   '<label>Nom du compte<input id="bn" autocomplete="off" placeholder="Ex. PEA" value="'+esc(a?a.name:"")+'"></label>'
+   '<label>Nom du compte<input id="bn" autocomplete="off" placeholder="Ex. PEA" value="'+esc(a?a.name:pre)+'"></label>'
    +'<label>Nom de la banque<input id="bb" autocomplete="off" placeholder="Ex. Boursorama" value="'+esc(a?a.bank||"":"")+'"></label>'
    +'<label>Type de compte<select id="bk"><option value="pea"'+(kindOf(a)==="pea"?" selected":"")+'>PEA</option><option value="peapme"'+(kindOf(a)==="peapme"?" selected":"")+'>PEA-PME</option><option value="cto"'+(kindOf(a)==="cto"?" selected":"")+'>Compte-titres ordinaire (CTO)</option></select></label>'
    +'<label>Solde de départ (€)<input id="bo" inputmode="decimal" autocomplete="off" value="'+(a?ns(a.open):"0")+'"></label>'
@@ -6998,7 +7000,7 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("click",function(e){var m2=$("ax_tmp");if(m2&&!m2.hidden&&!(e.target.closest&&e.target.closest("#ax_tmn")))m2.hidden=true});
 document.addEventListener("click",function(e){var m=$("ax_mnp");if(m&&!m.hidden&&!(e.target.closest&&e.target.closest(".axmn")))m.hidden=true});
-return{draw:render};
+return{draw:render,newAcc:function(){accDlg(null)}};
 })();
 
 /* =====================================================================
