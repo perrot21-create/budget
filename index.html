@@ -1834,6 +1834,15 @@ html:root #acw .axsim .axrp{min-width:0}
 html:root #acw .axsim .axrv{height:36px;min-height:36px;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;border:1px dashed var(--line);border-radius:8px;background:color-mix(in srgb,var(--accent) 5%,var(--panel));font-size:14px;font-weight:700;color:var(--text);white-space:nowrap}
 html:root #acw .axsim.idle .axrv{opacity:.55}
 html:root #acw .axsim .axrp>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v715 : Resultat - espace reparti sans changer la taille du bloc */
+html:root #acw .axres .axres3{gap:14px!important}
+html:root #acw .axres .axhero{flex:0 0 auto!important;min-height:64px!important;padding:12px 18px!important}
+html:root #acw .axres .axvt{flex:1 1 auto;justify-content:space-between;padding:8px 16px}
+html:root #acw .axres .axvr{flex:1 1 0;padding:2px 0;min-height:0}
+html:root #acw .axres .axvr.axvn{flex:1.15 1 0;margin-top:0;padding:2px 0}
+html:root #acw .axres.axtight .axres3{gap:6px!important}
+html:root #acw .axres.axtight .axhero{min-height:40px!important;padding:6px 14px!important}
+html:root #acw .axres.axtight .axvt{padding:2px 12px}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -4106,7 +4115,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v714'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v715'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
