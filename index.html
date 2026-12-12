@@ -1756,8 +1756,9 @@ html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:va
 /* v691 : en-tetes et ligne de total du tableau des operations toujours visibles au defilement */
 .view:has(#acw.bqns){overflow:hidden!important}
 #ax_hl .sv-tw{overflow:visible}
-#ax_hl .axmt thead tr.axgr th{position:sticky;top:0;z-index:4}
-#ax_hl .axmt thead tr:not(.axgr) th{position:sticky;top:var(--axgh,26px);z-index:4}
+#ax_hl .axmt thead tr.axgr th{position:sticky;top:var(--axoh,0px);z-index:4}
+#ax_hl .axmt thead tr:not(.axgr) th{position:sticky;top:calc(var(--axoh,0px) + var(--axgh,26px));z-index:4}
+#acw .axops .axopi>.axoh{position:sticky;top:var(--axpt,0px);z-index:7;margin:0;padding:var(--axpt2,0px) 0 10px;background:var(--panel)}
 #ax_hl .axmt tfoot td{position:sticky;bottom:0;z-index:4;box-shadow:0 -1px 0 var(--line)}
 /* v690 : bloc Resultat (panneau Gain/perte + 3 colonnes + pied) */
 html:root #acw .axres{container-type:inline-size}
@@ -4012,7 +4013,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v704'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v705'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -8758,7 +8759,7 @@ var BQB={
     BQB.fit();BQB.css();if(free&&!BQB._gr){BQB._gr=1;try{const TS=['.axtwo>.axbp','.axtwo>#ax_simp','.axtwo>#ax_resp'].map(q=>mn.querySelector(q)).filter(Boolean);TS.forEach(e=>e.classList.remove('axtight'));if(BQB.grow()){BQB.fit();BQB.css()}TS.forEach(e=>{if(e.scrollHeight-e.clientHeight>1)e.classList.add('axtight')})}finally{BQB._gr=0}}BQB.tb();BQB.grp();BQB.bar();BQB.frames();if(free)BQB.curve();
     if(typeof MutationObserver==='function'&&!kp._bqo){kp._bqo=new MutationObserver(()=>{clearTimeout(BQB._t);BQB._t=setTimeout(()=>{try{BQB.curve()}catch(e){}},60)});kp._bqo.observe(kp,{childList:true})}}
 };
-window.bqbApply=function(){try{BQB.apply();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px')}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
+window.bqbApply=function(){try{BQB.apply();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px');const oh=document.querySelector('#acw .axopi>.axoh');if(oh){const ax=document.querySelector('#acw .axops');ax.style.setProperty('--axoh',oh.offsetHeight+'px');}}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h,#acw .bq-rz');if(!h)return;e.preventDefault();BQB.gest(e,h.closest('.bq-fr').dataset.q,h.classList.contains('bq-rz')?'rz':'mv')});
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h');if(!h||!/^Arrow/.test(e.key))return;e.preventDefault();
   const b=BQB.d(),bl=BQB.unit(h.closest('.bq-fr').dataset.q);if(!bl)return;const st=e.shiftKey?10:1,oth=b.blocks.filter(x=>!bl.m.includes(x));
