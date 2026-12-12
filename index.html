@@ -3182,6 +3182,7 @@ html:root:root #p5 .bd .pc{flex:1 1 auto;min-width:0;width:auto}
 
 /* v417 : bloc Statistiques du mois */
 #chips>.bk-stat{display:flex}
+#chips>.bk-flux{display:flex}#chips>.bk-flux>.db-fx{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;margin:0;padding:12px 14px;border-radius:12px}#chips>.bk-flux .db-h{margin-bottom:8px;flex:none}#chips>.bk-flux .db-pk{flex:none}
 #chips>.bk-stat>.st5{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:9px 14px;cursor:pointer;overflow:hidden!important;background:var(--row-tn2,var(--panel))!important;border:1px solid var(--ocard,color-mix(in srgb,var(--accent) 45%,var(--panel)))!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden;box-sizing:border-box;margin:0}
 .st5 .sh{display:flex;align-items:baseline;gap:10px}.st5 .sh b{font-size:15px}.st5 .sh .mu{margin-left:auto;font-size:12px;color:var(--mute)}
 .st5 .se{color:var(--mute);font-size:13px;padding:14px 0}
@@ -3398,6 +3399,7 @@ html:root:root:root:root .ot tr:hover td.act button:not(:hover){opacity:1!import
 html.reduced .view.dfit>.page{width:100%!important}
 .db-root{display:flex;flex-direction:column;gap:8px}
 .dbb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;min-height:30px}
+.dbb.bbar{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none;position:relative;z-index:60}.dbb .bb-ed{flex:1;margin:0}.dbb .bb-tw{position:relative;flex:none}.dbb .bb-pop{z-index:70}.dbb .bb-pop select,.dbb .bb-pop input{width:100%;box-sizing:border-box;margin-bottom:6px}.dbt-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbg-rm svg{width:14px;height:14px;vertical-align:middle}
 .dbb-sp{flex:1}.dbb-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent)}
 .dbb select,.dbb input{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;padding:0 8px}
 .dbb input{width:190px}
@@ -3812,7 +3814,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v624'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v625'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7226,26 +7228,30 @@ const reperes=one=>{
   g.style.gridTemplateRows='repeat('+Math.max(N,1)+',minmax(0,1fr))';g.style.minHeight=(N*30+(N-1)*GAP)+'px';
   g.classList.toggle('dbe',EDIT);
   d.lay.forEach(b=>{const el=g.querySelector('[data-bk="'+b.id+'"]');if(!el)return;g.appendChild(el);const p=pos[b.id];
-   if(!p){el.hidden=true;return}el.hidden=false;el.style.gridColumn=(p.c+1)+' / span '+p.w;el.style.gridRow=(p.r+1)+' / span '+p.h;
+   el.querySelectorAll('.dbt,.dbhx,.dbhy').forEach(x=>x.remove());if(!p){el.hidden=true;return}el.hidden=false;el.style.gridColumn=(p.c+1)+' / span '+p.w;el.style.gridRow=(p.r+1)+' / span '+p.h;
    el.querySelectorAll('.dbt,.dbhx,.dbhy').forEach(x=>x.remove());
-   if(EDIT){el.insertAdjacentHTML('beforeend','<div class="dbt"><span class="dbg-hd" data-a="mv" title="Déplacer">⠿</span><span class="dbg-rm" data-a="rm" title="Masquer ce bloc">×</span></div><div class="dbhx" data-a="rx" title="Largeur"></div><div class="dbhy" data-a="ry" title="Hauteur"></div>')}});
+   if(EDIT){el.insertAdjacentHTML('beforeend','<div class="dbt"><span class="dbg-hd" data-a="mv" title="Glisser pour déplacer">⠿</span><span class="dbt-t">'+esc(BT[b.id]||'')+'</span><span class="dbg-rm" data-a="rm" title="Supprimer ce bloc du tableau de bord (il reste disponible dans « + Ajouter un bloc »)" role="button" aria-label="Supprimer le bloc">'+IC.del+'</span></div><div class="dbhx" data-a="rx" title="Largeur"></div><div class="dbhy" data-a="ry" title="Hauteur"></div>')}});
   requestAnimationFrame(()=>{d.lay.forEach(b=>{if(b.v){const el=g.querySelector('[data-bk="'+b.id+'"]');el&&trim(el)}});try{REDRAW&&REDRAW()}catch(e){}});
   pool()}
- function pool(){const p=document.getElementById('dbpool');if(!p)return;const d=D(),av=d.lay.filter(b=>!b.v&&!(b.id==='abo'&&!aboOn()));p.hidden=!(EDIT&&av.length);
-  p.innerHTML='Blocs disponibles : '+av.map(b=>'<button type="button" class="btn sm" data-add="'+b.id+'">+ '+esc(BT[b.id])+'</button>').join(' ')}
+ function pool(){const p=document.getElementById('dbpool');if(p)p.hidden=true}
+ /* Même principe que la page Comptes : « ⚙ Personnaliser » (disposition, modifier), puis barre « Modification de la disposition » avec « + Ajouter un bloc » */
  function bar(){const b=document.getElementById('dbb');if(!b)return;const d=D();
-  if(!EDIT){b.innerHTML='<span class="dbb-sp"></span><button type="button" class="btn sm" id="dbp">⚙ Personnaliser</button>';}
-  else{const opts=Object.keys(PRE).map(k=>[k,PRE[k].n]).concat(Object.keys(d.saved).map(k=>['s:'+k,k]));
-   b.innerHTML='<span class="dbb-pill">Mode construction</span><select id="dbd" aria-label="Disposition">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(d.cur===o[0]?' selected':'')+'>Disposition : '+esc(o[1])+'</option>').join('')+'</select><button type="button" class="btn sm" id="dbr">Rétablir</button><input id="dbn" maxlength="30" placeholder="Nom de la disposition" aria-label="Nom de la disposition"><button type="button" class="btn sm" id="dbs">Enregistrer</button><span class="dbb-sp"></span><button type="button" class="btn sm p" id="dbp">Terminer</button>'}
-  document.getElementById('dbp').onclick=()=>{EDIT=!EDIT;bar();place()};
-  if(EDIT){
-   const load=v=>{const d=D();d.cur=v;d.lay=v.startsWith('s:')?cp(d.saved[v.slice(2)]||mk(PRE.full.l)):mk(PRE[v].l);save();place()};
-   document.getElementById('dbd').onchange=function(){load(this.value)};
-   document.getElementById('dbr').onclick=()=>load(document.getElementById('dbd').value);
-   document.getElementById('dbs').onclick=()=>{const n=document.getElementById('dbn').value.trim();if(!n)return;const d=D();d.saved[n]=cp(d.lay);d.cur='s:'+n;save();bar();place()}}}
+  const opts=Object.keys(PRE).map(k=>[k,PRE[k].n]).concat(Object.keys(d.saved).map(k=>['s:'+k,k]));
+  const menu=Object.keys(BT).filter(k=>!(k==='abo'&&!aboOn())).map(k=>{const bl=d.lay.find(x=>x.id===k);return '<button type="button" data-dadd="'+k+'"'+(bl&&bl.v?' disabled':'')+'>'+esc(BT[k])+'</button>'}).join('');
+  b.className='dbb bbar';
+  b.innerHTML=(EDIT?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span><span class="bb-m"><button type="button" data-dbb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden>'+menu+'</span></span><button type="button" class="pri" data-dbb="edit">✓ Terminer</button></div>':'<span class="dbb-sp"></span>')
+   +'<div class="bb-tw"><button type="button" class="bb-ti" data-dbb="pop" aria-haspopup="true" aria-expanded="false" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop" hidden><div class="bb-pl">Disposition</div><select id="dbd" aria-label="Disposition">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(d.cur===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select><div class="bb-pb"><button type="button" data-dbb="edit" class="'+(EDIT?'pri':'')+'">'+(EDIT?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-dbb="reset">Rétablir cette disposition</button><input id="dbn" maxlength="30" placeholder="Nom de la disposition" aria-label="Nom de la disposition"><button type="button" data-dbb="save">Enregistrer sous ce nom</button></div></div></div>';
+  const load=v=>{const d=D();d.cur=v;d.lay=v.startsWith('s:')?cp(d.saved[v.slice(2)]||mk(PRE.full.l)):mk((PRE[v]||PRE.full).l);save();bar();place()};
+  b.onchange=e=>{if(e.target.id==='dbd')load(e.target.value)};
+  b.onclick=e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.dbb;
+   if(t.dataset.dadd){const x=D().lay.find(y=>y.id===t.dataset.dadd);if(x&&!x.v){x.v=1;x.w=Math.max(x.w,4);x.h=Math.max(x.h,4);save();bar();place()}return}
+   if(k==='pop'){const p=b.querySelector('.bb-pop');p.hidden=!p.hidden;t.setAttribute('aria-expanded',String(!p.hidden));return}
+   if(k==='add'){const m=b.querySelector('.bb-menu');m.hidden=!m.hidden;t.setAttribute('aria-expanded',String(!m.hidden));return}
+   if(k==='edit'){EDIT=!EDIT;bar();place();return}
+   if(k==='reset'){load(b.querySelector('#dbd').value);return}
+   if(k==='save'){const n=b.querySelector('#dbn').value.trim();if(!n)return;const d=D();d.saved[n]=cp(d.lay);d.cur='s:'+n;save();bar();place()}}}
  function bind(){const g=document.getElementById('dbg');if(!g)return;
-  document.getElementById('dbpool').onclick=e=>{const k=e.target.dataset&&e.target.dataset.add;if(!k)return;const b=D().lay.find(x=>x.id===k);if(b){b.v=1;b.w=Math.max(b.w,4);b.h=Math.max(b.h,4);save();place()}};
-  g.addEventListener('pointerdown',e=>{if(!EDIT)return;const a=e.target.dataset&&e.target.dataset.a;if(!a)return;const el=e.target.closest('.dbx');if(!el)return;
+  g.addEventListener('pointerdown',e=>{if(!EDIT)return;const ae=e.target.closest&&e.target.closest('[data-a]'),a=ae&&ae.dataset.a;if(!a)return;const el=e.target.closest('.dbx');if(!el)return;
    const d=D(),b=d.lay.find(x=>x.id===el.dataset.bk);if(!b)return;
    if(a==='rm'){b.v=0;save();place();return}
    e.preventDefault();
@@ -7258,7 +7264,7 @@ const reperes=one=>{
   if(window.ResizeObserver){if(DRO)DRO.disconnect();let t=0;DRO=new ResizeObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>place())});DRO.observe(g)}}
  let DRO=null;
  function mount(){D();bar();bind();place()}
-return{draw(){$('#view').innerHTML=build();fillCum();mount()},cum:()=>cumulBudgetAnnees(),reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
+return{draw(){$('#view').innerHTML=build();fillCum();mount()},flux:()=>fluxHTML(),cum:()=>cumulBudgetAnnees(),reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
 })();
 function drawDash(){DB.draw()}
 
@@ -7748,7 +7754,7 @@ function fitForm(){
 /* ===== v318 · MODE CONSTRUCTION : blocs libres au-dessus du registre (disposition enregistrée dans cfg.build) ===== */
 var BLD={
   d(){if(!cfg.build||typeof cfg.build!=='object')cfg.build={on:true,edit:false,blocks:[],n:0};if(!Array.isArray(cfg.build.blocks))cfg.build.blocks=[];
-    const bs=cfg.build.blocks,DF={acc:[32,48],saisie:[96,60],solde:[96,60],note:[40,24],stat:[96,60]},seen={};
+    const bs=cfg.build.blocks,DF={acc:[32,48],saisie:[96,60],solde:[96,60],note:[40,24],stat:[96,60],flux:[96,60]},seen={};
     for(let i=bs.length-1;i>=0;i--){const x=bs[i];if(!x||typeof x!=='object'||!DF[x.t]){bs.splice(i,1);continue}}
     bs.forEach(x=>{const w=Math.round(+x.w),h=Math.round(+x.h);x.w=w>0&&w<=192?w:(w>192?192:DF[x.t][0]);x.h=h>0&&h<=3000?h:(h>3000?3000:DF[x.t][1]);x.c=Number.isFinite(+x.c)&&+x.c>=1?Math.round(+x.c):0;x.r=Number.isFinite(+x.r)&&+x.r>=1?Math.round(+x.r):0;if(typeof x.id!=='string'||!x.id||seen[x.id])x.id='b'+uid();seen[x.id]=1});
     if(!cfg.stat417){cfg.stat417=1;if(bs.some(x=>x.t==='solde')&&!bs.some(x=>x.t==='stat')){bs.push({id:'b'+uid(),t:'stat',w:96,h:60,c:0,r:0});try{BLD.fit(bs)}catch(e){}}try{saveCfg()}catch(e){}}
@@ -7802,12 +7808,12 @@ function bldPark(){
   if(sp&&sp.parentElement!==pg)pg.insertBefore(sp,pg.children[1]||null);if(sp)sp.classList.remove('sg-in');
   if(pp&&pp.parentElement!==pg)pg.appendChild(pp);
 }
-function bldName(bl){return bl.t==='note'?'Notes & à faire':bl.t==='saisie'?'Saisie':bl.t==='solde'?'Solde cumulé':bl.t==='stat'?'Statistiques':(bl.a?((accOf(bl.a)||{}).name||'Compte'):'Tous les comptes')}
+function bldName(bl){return bl.t==='note'?'Notes & à faire':bl.t==='saisie'?'Saisie':bl.t==='solde'?'Solde cumulé':bl.t==='stat'?'Statistiques':bl.t==='flux'?'Suivi des flux':(bl.a?((accOf(bl.a)||{}).name||'Compte'):'Tous les comptes')}
 function bldTb(bl){
   const t=document.createElement('div');t.className='btb';
   let h='<span class="bt-h" tabindex="0" title="Glisser pour déplacer · flèches du clavier pour affiner (Maj = ×10)" aria-label="Déplacer le bloc">⠿</span>';
   if(bl.t==='acc')h+='<select data-bs aria-label="Compte du bloc"><option value=""'+(bl.a===''?' selected':'')+'>Tous les comptes</option>'+[['Comptes',a=>!a.ep&&!a.bourse],['Épargne',a=>a.ep],['Bourse',a=>a.bourse]].map(([g,f])=>{const L=S.acc.filter(a=>(!a.arch||A.showArch)&&f(a));return L.length?'<optgroup label="'+g+'">'+L.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===bl.a?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</optgroup>':''}).join('')+'</select>';
-  else h+='<span class="bt-t">'+(bl.t==='note'?'Notes & à faire':bl.t==='saisie'?'Saisie des opérations':bl.t==='stat'?'Statistiques du mois':'Solde cumulé budgétaire')+'</span>';
+  else h+='<span class="bt-t">'+(bl.t==='note'?'Notes & à faire':bl.t==='saisie'?'Saisie des opérations':bl.t==='stat'?'Statistiques du mois':bl.t==='flux'?'Suivi des flux financiers et capacité d’épargne':'Solde cumulé budgétaire')+'</span>';
   h+='<button type="button" data-ba="opt" title="Options du bloc" aria-label="Options du bloc">⚙</button>';
   if(bl.t==='acc')h+='<button type="button" data-ba="dup" title="Dupliquer" aria-label="Dupliquer">⧉</button>';
   h+='<button type="button" data-ba="del" title="Supprimer" aria-label="Supprimer le bloc">'+IC.del+'</button>';
@@ -7840,6 +7846,7 @@ function bldRender(){
     else if(bl.t==='solde')w.appendChild(pp);
     else if(bl.t==='note')w.appendChild(ntTile());
     else if(bl.t==='stat')w.appendChild(statTile());
+    else if(bl.t==='flux')w.appendChild(fluxTile());
     if(w.dataset.col){const q=document.createElement('button');q.type='button';q.className='col-t';q.innerHTML=w.dataset.col==='closed'?'<b>+</b> Ajouter':'▴';q.title=w.dataset.col==='closed'?'Ouvrir la saisie':'Réduire la saisie';if(w.dataset.col!=='closed')q.classList.add('col-a');q.setAttribute('aria-label',w.dataset.col==='closed'?'Ouvrir la saisie':'Réduire la saisie');w.appendChild(q)}
     if(b.edit){w.appendChild(bldTb(bl));const g=document.createElement('div');g.className='bk-rz';g.title='Tirer pour redimensionner';g.setAttribute('aria-label','Redimensionner le bloc');w.appendChild(g)}
     ch.appendChild(w);
@@ -7852,14 +7859,14 @@ function bldBar(ch){
   const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
   const nm0=(b.L&&b.L.find(l=>l.id===b.cur)||{}).name||'';
   bar.className='bbar bbw'+(b.edit?' ed':'');
-  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button><button type="button" data-add="stat"'+(has('stat')?' disabled':'')+'>Statistiques du mois</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="setdef" title="Mémorise la disposition actuelle (blocs, ordre et largeurs des champs du formulaire) comme réglage par défaut">★ Définir comme défaut</button><button type="button" data-bb="reset" title="'+(cfg.buildDef?'Rétablit votre disposition par défaut':'Rétablit la disposition d’origine (aucun défaut défini)')+'">↺ Disposition par défaut</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
+  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button><button type="button" data-add="stat"'+(has('stat')?' disabled':'')+'>Statistiques du mois</button><button type="button" data-add="flux"'+(has('flux')?' disabled':'')+'>Suivi des flux et épargne</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="setdef" title="Mémorise la disposition actuelle (blocs, ordre et largeurs des champs du formulaire) comme réglage par défaut">★ Définir comme défaut</button><button type="button" data-bb="reset" title="'+(cfg.buildDef?'Rétablit votre disposition par défaut':'Rétablit la disposition d’origine (aucun défaut défini)')+'">↺ Disposition par défaut</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
   pn.insertBefore(bar,ch);
   bar.onchange=e=>{const sl=e.target.closest('[data-bl]');if(sl)BLD.pick(sl.value)};
   bar.onclick=async e=>{
     const ad=e.target.closest('[data-add]'),bb=e.target.closest('[data-bb]');
     if(bb&&/^l(m|new|ren|dup|del|unad)$/.test(bb.dataset.bb)){BLD.layAct(bb.dataset.bb,bar);return}
     if(ad&&!ad.disabled){const t=ad.dataset.add,V=visAcc(),used=new Set(b.blocks.filter(x=>x.t==='acc').map(x=>x.a)),kf=t==='liv'?(a=>a.ep):t==='bq'?(a=>a.bourse):(a=>!a.ep&&!a.bourse),W=V.filter(kf),free=W.find(a=>!used.has(a.id))||W[0]||V[0];
-      b.blocks.push(t==='acc'||t==='liv'||t==='bq'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:t==='note'?{id:BLD.nid(),t:'note',w:40,h:24}:t==='stat'?{id:BLD.nid(),t:'stat',w:96,h:60}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
+      b.blocks.push(t==='acc'||t==='liv'||t==='bq'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:t==='note'?{id:BLD.nid(),t:'note',w:40,h:24}:t==='stat'?{id:BLD.nid(),t:'stat',w:96,h:60}:t==='flux'?{id:BLD.nid(),t:'flux',w:96,h:60}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
     if(!bb)return;const k=bb.dataset.bb;
     if(k==='add'){const m=bar.querySelector('.bb-m:not(.bb-lay) .bb-menu');m.hidden=!m.hidden;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='pop'){BLD.popO=!BLD.popO;const m=bar.querySelector('.bb-pop');m.hidden=!BLD.popO;bb.setAttribute('aria-expanded',String(!m.hidden));return}
@@ -7941,6 +7948,11 @@ function statData(){
   const last=ym+'-'+String(new Date(+td.slice(0,4),+td.slice(5,7),0).getDate());let eu=0,en=0;
   (S.ech||[]).forEach(e=>{if(!(e.v<0)||!ok.has(e.acc)||!e.next)return;let d=e.next,g=0;while(d&&d<=last&&g<60){if(!e.end||d<=e.end){eu-=e.v;en++}d=addPer(d,e.freq,e.day);g++}});
   return{cur,prv,list,eu,en,pmName:d0.toLocaleDateString('fr-FR',{month:'long'})}}
+/* Bloc « Suivi des flux financiers et capacité d’épargne » de la page Comptes (même contenu que sur le Tableau de bord) */
+function fluxTile(){
+  const d=document.createElement('div');d.innerHTML=DB.flux();const w=d.firstElementChild;
+  w.addEventListener('click',e=>{if(document.documentElement.classList.contains('bedit')){e.stopPropagation();e.preventDefault()}},true);
+  return w}
 function statTile(){
   const D=statData(),c=D.cur,ep=c.rev-c.dep,wrap=document.createElement('div');wrap.className='panel st5';wrap.tabIndex=0;wrap.setAttribute('role','button');wrap.title='Ouvrir les statistiques';
   const mn=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),pn=({janvier:'janv.',février:'févr.',juillet:'juil.',septembre:'sept.',octobre:'oct.',novembre:'nov.',décembre:'déc.'})[D.pmName]||D.pmName;
