@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v639'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v640'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7879,6 +7879,10 @@ function bldGen(N,sel,hs){
     const Hr=hc+24,hasN=pool.includes('note'),wt={solde:54,stat:45,flux:50},order=['solde','stat','flux'].filter(t=>pool.includes(t)),sm=order.reduce((q,t)=>q+wt[t],0);
     put('acc',ids[0],1,1,CW,hasN?hc:Hr);if(hasN)put('note','',1,hc+1,CW,24);
     let x=CW+1;order.forEach((t,i)=>{const w=i===order.length-1?193-x:Math.round((192-CW)*wt[t]/sm);put(t,'',x,1,w,Hr);x+=w});rows=Hr}
+  else if(n===2){/* 2 comptes : deux cartes de même hauteur empilées (+ notes dessous), puis Où part l'argent | Solde cumulé | Suivi des flux */
+    const ch=Math.round(hc*.92),hn=20,hasN=pool.includes('note'),Hr=2*ch+(hasN?hn:0),wt={stat:49,solde:49,flux:54},order=['stat','solde','flux'].filter(t=>pool.includes(t)),sm=order.reduce((q,t)=>q+wt[t],0);
+    put('acc',ids[0],1,1,CW,ch);put('acc',ids[1],1,ch+1,CW,ch);if(hasN)put('note','',1,2*ch+1,CW,hn);
+    let x=CW+1;order.forEach((t,i)=>{const w=i===order.length-1?193-x:Math.round((192-CW)*wt[t]/sm);put(t,'',x,1,w,Hr);x+=w});rows=Hr}
   else if(n<=4){
     const W=192-CW*n,hasS=pool.includes('solde'),oth=pool.filter(t=>t!=='solde'),Hn=H+(pool.includes('note')?18:0);
     cards(ids,1,hc);
@@ -8050,7 +8054,7 @@ function statTile(){
   const sch=()=>{if(!q)q=requestAnimationFrame(run)};
   try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});sch()}catch(e){}})();
 /* v454 · cartes de compte bicolores : coupure sous le montant principal (--sp), carte sélectionnée pleine */
-(function(){let q=0;const run=()=>{q=0;document.querySelectorAll('#chips .ac:not(.add)').forEach(a=>{const f=a.querySelector('.vl')||a.querySelector('.v');if(!f)return;const y=f.offsetTop-4;if(y>20&&a.style.getPropertyValue('--sp')!==y+'px')a.style.setProperty('--sp',y+'px')})};
+(function(){let q=0;const run=()=>{q=0;document.querySelectorAll('#chips .ac:not(.add)').forEach(a=>{const f=a.querySelector('.vl')||a.querySelector('.v');if(!f)return;const y=f.offsetTop-4;if(y>20&&a.style.getPropertyValue('--sp')!==y+'px')a.style.setProperty('--sp',y+'px');const n=a.querySelector(':scope>.n');if(n&&y>20){n.style.transform='';const d=y/2-(n.offsetTop+n.offsetHeight/2);if(Math.abs(d)>.5&&Math.abs(d)<30)n.style.transform='translateY('+d.toFixed(1)+'px)'}})};
   const sch=()=>{if(!q)q=requestAnimationFrame(run)};
   try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',sch);sch()}catch(e){}})();
 function ntTile(){
