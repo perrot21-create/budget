@@ -1775,8 +1775,8 @@ html:root #acw .axres .axkv b{font-size:16px;font-weight:700;color:var(--text)}
 html:root #acw .axres .axft .axfh{font-size:12.5px;line-height:1.4}
 @container (max-width:400px){html:root #acw .axres .axkvs{grid-template-columns:1fr;gap:10px;padding:10px 0}html:root #acw .axres .axkv+.axkv{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:10px!important}html:root #acw .axres .axkv{flex-direction:row;justify-content:space-between;align-items:baseline}}
 /* v698 : Simulation - meme reglage que Achat (date a gauche + calendrier a droite, champs resserres, Hausse elargie) */
-html:root #acw .axsim .axrw.axr4{grid-template-columns:100px var(--axc) minmax(0,1fr) var(--axc);--axc:clamp(146px,26cqw,150px);gap:8px;align-items:end}
-@container (max-width:560px){html:root #acw .axsim .axrw.axr4{grid-template-columns:100px minmax(0,1fr) minmax(0,1fr)}html:root #acw .axsim .axr4>.axf:nth-child(3){grid-column:1/-1;order:5}}
+html:root #acw .axsim .axrw.axr4{grid-template-columns:84px var(--axc) minmax(0,1fr) var(--axc);--axc:clamp(146px,26cqw,150px);gap:8px;align-items:end}
+@container (max-width:560px){html:root #acw .axsim .axrw.axr4{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr)}html:root #acw .axsim .axr4>.axf:nth-child(3){grid-column:1/-1;order:5}}
 html:root #acw .axsim .axr4 .axin{font-size:13.5px;padding-left:8px!important;padding-right:8px!important;text-overflow:ellipsis}
 html:root #acw .axsim .axr4 .axs button{padding-left:4px;padding-right:4px}
 html:root #acw .axsim .axr4 .axf>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4008,7 +4008,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v698'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v699'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6446,7 +6446,7 @@ function html(){
   +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
   +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3>Simulation</h3><span class="axchip" id="ax_chip"></span><button type="button" class="btn sm axclr" id="ax_sclr">Effacer</button></div>'
-  +'<div class="axrw axr4"><label class="axf"><span>Nombre à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label>'
+  +'<div class="axrw axr4"><label class="axf"><span>Nb à vendre</span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"></label>'
   +'<label class="axf"><span>Prix de vente (€)</span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf"><span id="ax_lp">Hausse</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
   +'<label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
