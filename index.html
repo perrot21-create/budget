@@ -3732,6 +3732,22 @@ function demoSeed(){
   const bud={},Y=now.getFullYear(),yrs=[Y];if(Y-1>=2026)yrs.push(Y-1);
   const BV=[['Revenus','Salaire',4630],['Revenus','Allocations',185],['Logement','Crédit immobilier',1045],['Logement','Énergie',90],['Logement','Eau',28],['Logement','Internet',30],['Logement','Téléphone',20],['Logement','Assurance habitation',21.4],['Transport','Assurance auto',54.6],['Transport','Carburant',110],['Transport','Entretien',40],['Santé','Mutuelle',86],['Santé','Pharmacie',30],['Santé','Médecin',25],['Loisirs','Abonnements',24.5],['Loisirs','Sport',35],['Loisirs','Sorties',50],['Alimentation','Supermarché',640],['Alimentation','Restaurant',120],['Alimentation','Boulangerie',45],['Shopping','Vêtements',60],['Shopping','Maison',60],['Shopping','Multimédia',40],['Enfants','Crèche',320],['Enfants','Activités',28],['Banque','Frais',2]];
   yrs.forEach(y=>BV.forEach(([c,s,v])=>{bud[y+'|'+C[c].id+':'+sid(c,s)]=Array(12).fill(v)}));
+  /* Budgets des 10 années suivantes, volontairement contrastés pour que la courbe « Solde cumulé » varie fortement : hausse puis baisse de revenus (congé parental), gros travaux, voiture neuve, études, voyage, remboursement du crédit */
+  const SC=[
+    {sal:1.04,x:[]},
+    {sal:1.07,x:[['Shopping','Maison',5,16000]]},
+    {sal:.50,x:[['Loisirs','Sorties',6,16000]]},
+    {sal:.60,x:[['Transport','Entretien',2,30000]]},
+    {sal:1.25,x:[['Loisirs','Sorties',7,9500]]},
+    {sal:1.00,x:[['Enfants','Activités',8,7000]]},
+    {sal:1.15,x:[['Enfants','Activités',8,7500],['Shopping','Multimédia',10,4000]]},
+    {sal:1.05,x:[['Shopping','Maison',4,40000],['Enfants','Activités',8,8000]]},
+    {sal:.50,x:[['Loisirs','Sorties',5,6000]]},
+    {sal:1.30,x:[['Transport','Entretien',3,19000]]}];
+  for(let i=0;i<19;i++){const o=SC[i%SC.length],y=Y+1+i;BV.forEach(([c,s,v])=>{const a=Array(12).fill(v);
+    if(c==='Revenus'&&s==='Salaire')a.fill(Math.round(v*o.sal));
+    o.x.forEach(([c2,s2,m,add])=>{if(c2===c&&s2===s)a[m]+=add});
+    bud[y+'|'+C[c].id+':'+sid(c,s)]=a})}
   const abo=[
     {id:id('b'),tier:tr('FreeBox'),end:off(270),note:'Engagement 12 mois, box + TV'},
     {id:id('b'),tier:tr('Orange'),end:off(22),note:'Forfait mobile : penser à comparer les offres'},
@@ -3796,7 +3812,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v623'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v624'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
