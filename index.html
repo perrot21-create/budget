@@ -3693,10 +3693,15 @@ function testFill(a){
   }
   if(dep.length){for(let i=0;i<3;i++){const c=pk(dep);S.ech.push({id:'e'+uid(),acc:a.id,tier:tier(),cat:c.id,sub:sub(c),pay:'Prélèvement',note:'Échéance de test',v:-ri(9,80),freq:'m',next:dm(1,ri(3,25)),day:ri(3,25),end:''})}}
 }
+function testBudget(){
+  const cy=new Date().getFullYear(),td=today(),d0=new Date();d0.setMonth(d0.getMonth()-6);const lo=d0.toISOString().slice(0,10),sum={};
+  S.tx.forEach(t=>{if(!t.cat||t.date>td||t.date<lo)return;sum[t.cat]=(sum[t.cat]||0)+(kindOf(t.cat)==='rev'?t.v:-t.v)});
+  S.budget=S.budget&&typeof S.budget==='object'?S.budget:{};
+  S.cats.forEach(c=>{const avg=Math.round((sum[c.id]||0)/6/10)*10;if(avg>0)for(let y=cy;y<=cy+9;y++)S.budget[y+'|'+c.id+':']=Array(12).fill(c.kind==='rev'?avg:Math.round(avg*1.05/10)*10)})}
 function testRefill(){
   const bq=S.acc.filter(a=>a.bourse).map(a=>a.id),std=S.acc.filter(a=>!a.bourse);
   S.tx=S.tx.filter(t=>bq.includes(t.acc));S.ech=S.ech.filter(e=>bq.includes(e.acc));
-  std.forEach(a=>testFill(a));save();afterData();toast('Opérations fictives régénérées ('+std.length+' compte'+(std.length>1?'s':'')+').')}
+  std.forEach(a=>testFill(a));testBudget();save();afterData();toast('Opérations fictives régénérées ('+std.length+' compte'+(std.length>1?'s':'')+').')}
 function spaceReset(){try{Object.keys(localStorage).filter(k=>k.indexOf('T.')===0).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('mcb-view')}catch(e){}location.reload()}
 /* ===== DÉMO : jeu de données fictives (dates calculées à partir d’aujourd’hui) ===== */
 function demoSeed(){
@@ -3852,10 +3857,14 @@ function spkFill(){
 }
 /* bloc assez haut : contenu réparti sur la hauteur (courbe sur sa propre ligne) ; sinon rendu compact inchangé */
 let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIRQ=0;const L=[...document.querySelectorAll('#chips .ac:not(.add):not(.bq2)')];L.forEach(c=>c.classList.remove('air'));L.forEach(c=>{c.classList.add('air');if(c.scrollHeight>c.clientHeight+1)c.classList.remove('air')});
+  /* Suivi des flux : si la place manque, le graphique puis les lignes du bas sont masqués plutôt que coupés */
+  document.querySelectorAll('#chips .bk-flux .db-fx').forEach(fx=>{const cand=[...fx.querySelectorAll('.db-fxr,.db-pl')];cand.forEach(e=>e.style.display='');const lim=fx.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(fx).paddingBottom)||0)+1;
+    const order=[fx.querySelector('.db-fxr'),...[...fx.querySelectorAll('.db-pl')].reverse()].filter(Boolean);
+    for(const e of order){const all=[...fx.querySelectorAll('.db-fxa,.db-fxr,.db-pl')].filter(q=>q.style.display!=='none');if(all.some(q=>q.getBoundingClientRect().bottom>lim))e.style.display='none';else break}});
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v669'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v670'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4305,7 +4314,7 @@ async function accDlg(a){
   if(!a&&r.pea){window.BQPRE=r.n;go('bourse');setTimeout(()=>{try{BQ.newAcc()}catch(e){}},450);return}
   const s=snap(),isNew=!a;
   if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.lg)a.logo=r.lg;else delete a.logo;if(r.ep)a.ep=true;else delete a.ep;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
-  else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;if(r.ep)a.ep=true;S.acc.push(a);A.acc=a.id;if(TEST)testFill(a);toast(TEST?'Compte créé, avec des opérations fictives (espace de test).':'Compte créé.',s)}
+  else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;if(r.ep)a.ep=true;S.acc.push(a);A.acc=a.id;if(TEST){testFill(a);testBudget()}toast(TEST?'Compte créé, avec des opérations et un budget fictifs (espace de test).':'Compte créé.',s)}
   save();afterData();if(isNew)bldAfterAdd();
 }
 let LPD=false,LPT=null;
