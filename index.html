@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v632'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v633'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7857,25 +7857,39 @@ function bldRender(){
 /* Proposition de mise en page : nombre de comptes + blocs souhaités → disposition type, haut de page limité à 50 % de la fenêtre */
 function bldCards(N,tot){const A=visAcc().map(a=>a.id),C=(tot&&A.length>1?['']:[]).concat(A);return C.slice(0,N)}
 function bldGen(N,sel,hs){
-  const mk=(t,a,c,r,w,h)=>({id:BLD.nid(),t,a,c,r,w,h}),V=bldCards(N,sel.t).map(a=>({id:a})),L=[],big=[['stat',sel.p],['flux',sel.f],['solde',sel.s]].filter(x=>x[1]).map(x=>x[0]);
-  /* répartit une rangée sans blanc : le dernier élément prend le reliquat */
-  const row=(items,W,c0,r,h,fn)=>{const n=items.length,w=Math.floor(W/n);items.forEach((x,i)=>L.push(fn(x,c0+i*w,r,i===n-1?W-w*(n-1):w,h)))};
-  const hc=hs.c,hb=hs.b,side=sel.s&&big.length>1&&V.length>0&&V.length<=4;let rows=0;
-  if(V.length===1&&big.length===3){/* 1 carte + les 3 blocs : deux colonnes pleines, sans blanc */
-    const h1=Math.floor((hc+hb)/2);L.push(mk('acc',V[0].id,1,1,64,hc),mk('solde','',1,hc+1,64,hb),mk('stat','',65,1,128,h1),mk('flux','',65,h1+1,128,hc+hb-h1));rows=hc+hb}
-  else if(side){const o=big.filter(t=>t!=='solde');
-    row(V,144,1,1,hc,(a,c,r,w,h)=>mk('acc',a.id,c,r,w,h));row(o,144,1,hc+1,hb,(t,c,r,w,h)=>mk(t,'',c,r,w,h));L.push(mk('solde','',145,1,48,hc+hb));rows=hc+hb}
-  else{let r=1;
-    if(V.length){const nr=Math.ceil(V.length/6),per=Math.ceil(V.length/nr);for(let k=0;k<V.length;k+=per){row(V.slice(k,k+per),192,1,r,hc,(a,c,rr,w,h)=>mk('acc',a.id,c,rr,w,h));r+=hc}}
-    if(big.length){row(big,192,1,r,hb,(t,c,rr,w,h)=>mk(t,'',c,rr,w,h));r+=hb}
-    rows=r-1}
+  /* Règle : une carte de compte ne dépasse jamais la largeur de la carte « Tous les comptes » (48 colonnes sur 192) ; l'espace libéré est rempli par les autres blocs */
+  const mk=(t,a,c,r,w,h)=>({id:BLD.nid(),t,a,c,r,w,h}),ids=bldCards(N,sel.t),n=ids.length,L=[],CW=48;
+  const big=[['stat',sel.p],['flux',sel.f],['solde',sel.s]].filter(x=>x[1]).map(x=>x[0]),nb=big.length,hasS=big.includes('solde'),oth=big.filter(t=>t!=='solde'),hc=hs.c,hb=hs.b,H=hc+hb,h2=Math.floor(H/2);
+  const put=(t,a,c,r,w,h)=>L.push(mk(t,a,c,r,w,h));
+  const row=(arr,W,c0,r,h,fn)=>{const k=arr.length,w=Math.floor(W/k);arr.forEach((x,i)=>fn(x,c0+i*w,r,i===k-1?W-w*(k-1):w,h))};
+  const blocks=(arr,W,c0,r,h)=>row(arr,W,c0,r,h,(t,c,rr,w,hh)=>put(t,'',c,rr,w,hh));
+  const stack=(arr,W,c0,r,Ht)=>{const k=arr.length,h=Math.floor(Ht/k);arr.forEach((t,i)=>put(t,'',c0,r+i*h,W,i===k-1?Ht-h*(k-1):h))};
+  let rows=0;
+  if(n===0){if(nb)blocks(big,192,1,1,hb);rows=hb}
+  else if(n>=4){
+    const nr=Math.ceil(n/6),per=Math.ceil(n/nr),ok=n-per*(nr-1)>=4;let r=1;
+    for(let k=0;k<n;k+=per){const a=ids.slice(k,k+per);if(ok)row(a,192,1,r,hc,(x,c,rr,w,h)=>put('acc',x,c,rr,w,h));else a.forEach((x,i)=>put('acc',x,1+i*CW,r,CW,hc));r+=hc}
+    if(nb){blocks(big,192,1,r,hb);r+=hb}rows=r-1}
+  else if(n===3){
+    row(ids,144,1,1,hc,(x,c,r,w,h)=>put('acc',x,c,r,w,h));
+    if(hasS&&oth.length){put('solde','',145,1,48,H);blocks(oth,144,1,hc+1,hb);rows=H}
+    else if(nb){blocks(big,nb===1?144:192,1,hc+1,hb);rows=H}else rows=hc}
+  else if(n===2){
+    put('acc',ids[0],1,1,CW,h2);put('acc',ids[1],1,h2+1,CW,H-h2);
+    if(nb===3){put('solde','',49,1,144,h2);blocks(oth,144,49,h2+1,H-h2)}else if(nb)stack(big,144,49,1,H);rows=H}
+  else{/* 1 carte */
+    put('acc',ids[0],1,1,CW,hc);
+    if(hasS&&oth.length){put('solde','',1,hc+1,CW,hb);stack(oth,144,49,1,H)}
+    else if(hasS){put('solde','',49,1,144,H)}
+    else if(nb)stack(big,144,49,1,H);
+    rows=H}
   return{blocks:L,rows}}
 function bldPlan(N,sel){
   const ch=document.getElementById('chips'),g=BLD.geo(ch),top=ch.getBoundingClientRect().top,lim=window.innerHeight*.5-top-14;
   let hs={c:48,b:68},P=bldGen(N,sel,hs),f=1;
   if(P.rows*g.cy>lim){f=lim/(P.rows*g.cy);hs={c:Math.max(44,Math.round(48*f)),b:Math.max(56,Math.round(68*f))};P=bldGen(N,sel,hs)}
-  const pct=Math.round((top+P.rows*g.cy+14)/window.innerHeight*100);
-  return{P,g,pct,ok:pct<=50,shrunk:f<1}}
+  const pct=Math.round((top+P.rows*g.cy+14)/window.innerHeight*100),blank=Math.round((1-P.blocks.reduce((t,x)=>t+x.w*x.h,0)/(192*P.rows))*100);
+  return{P,g,pct,blank,ok:pct<=50,shrunk:f<1}}
 async function bldProp(){
   const b=BLD.d(),V=visAcc(),nmax=V.length,n0=Math.min(4,nmax);
   const body='<p class="hint" style="margin:0 0 10px">Indiquez le nombre de comptes à afficher et les blocs à ajouter : une disposition type est proposée, avec le haut de page limité à 50 % de la hauteur de la fenêtre (le registre garde le reste).</p>'
@@ -7886,7 +7900,7 @@ async function bldProp(){
   const draw=el=>{const {n,sel,mx}=rd(el),inp=el.querySelector('#ppn');inp.max=mx;if(+inp.value>mx)inp.value=mx;const pl=bldPlan(n,sel),v=el.querySelector('#ppv'),W=v.clientWidth||420,px=W/192,py=px*pl.g.cy/pl.g.cx,NM={acc:'Compte',stat:'Où part l’argent',flux:'Suivi des flux',solde:'Solde cumulé'};
     v.style.height=Math.round(pl.P.rows*py)+'px';
     v.innerHTML=pl.P.blocks.map((x,i)=>{const a=x.t==='acc'&&x.a?accOf(x.a):null;return '<i class="pp-b pp-'+x.t+'" style="left:'+((x.c-1)*px+1)+'px;top:'+((x.r-1)*py+1)+'px;width:'+(x.w*px-2)+'px;height:'+(x.h*py-2)+'px">'+esc(a?a.name:(x.t==='acc'?'Tous les comptes':NM[x.t]))+'</i>'}).join('')||'<span class="hint">Aucun bloc.</span>';
-    el.querySelector('#ppm').innerHTML=(pl.ok?'✓ ':'⚠ ')+'Haut de page : environ <b>'+pl.pct+' %</b> de la hauteur de la fenêtre'+(pl.ok?'.':' — au minimum possible, réduisez le nombre de comptes ou de blocs.')+(pl.shrunk&&pl.ok?' (blocs légèrement réduits pour tenir).':'')};
+    el.querySelector('#ppm').innerHTML=(pl.ok?'✓ ':'⚠ ')+'Haut de page : environ <b>'+pl.pct+' %</b> de la hauteur de la fenêtre'+(pl.ok?'.':' — au minimum possible, réduisez le nombre de comptes ou de blocs.')+(pl.shrunk&&pl.ok?' (blocs légèrement réduits pour tenir).':'')+(pl.blank>=3?' Espace libre : environ '+pl.blank+' % de la zone (une carte de compte ne dépasse jamais la largeur de « Tous les comptes »).':'')};
   const p=dlg('Proposition de mise en page',body,{ok:'Appliquer cette disposition',cls:'ppm',get:el=>rd(el)});
   const el=[...document.querySelectorAll('.ov.show')].pop();
   if(el){el.querySelector('.modal').style.maxWidth='560px';el.addEventListener('input',()=>draw(el));el.addEventListener('change',()=>draw(el));requestAnimationFrame(()=>draw(el))}
