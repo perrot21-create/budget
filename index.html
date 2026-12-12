@@ -2942,7 +2942,7 @@ html.bld #chips>.bk .col-t.col-a{padding:2px 9px;font-size:14px;line-height:1.2;
 .ac .spkw{flex:1 1 0;min-width:0;height:26px;position:relative;align-self:center;margin:0;cursor:help}
 .ac .spkw svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .ac .spkw i{position:absolute;right:-2px;width:5px;height:5px;border-radius:50%;margin-top:-2.5px}
-.ac .spkw.sm{display:none}html:root:root:root:root:root #chips .ac.air>.gj{margin-top:auto!important}html:root:root:root:root:root #chips .ac.air>.fg{margin-top:auto!important;flex:none!important;align-content:flex-start}.ac.air>.v.hasspk{flex-wrap:wrap;row-gap:10px}.ac.air .spkw{flex:0 0 100%;height:36px;margin:4px 0 6px}
+.ac .spkw.sm{display:none}html:root:root:root:root:root #chips .ac.air>.gj{margin-top:auto!important}html:root:root:root:root:root #chips .ac.air>.fg{margin-top:auto!important;flex:none!important;align-content:flex-start}.ac.air>.v.hasspk{flex-wrap:wrap;row-gap:10px}.ac.air .spkw{flex:0 0 100%;height:48px;margin:6px 0 8px}html:root:root:root:root:root #chips .ac.air>.v{padding-top:12px}html:root:root:root:root:root #chips .ac.air>.gj{height:9px;border-radius:6px}
 :root:root:root:root.bld #of label.f.f{border-left:1px solid var(--fld-b)!important}
 :root:root:root:root.bld .panel:has(#fkseg [data-k=dep].on) #of label.f.f:has(#oamt){border-left:3px solid var(--k-dep)!important}
 :root:root:root:root.bld .panel:has(#fkseg [data-k=rev].on) #of label.f.f:has(#oamt){border-left:3px solid var(--k-rev)!important}
@@ -3819,7 +3819,7 @@ function spkFill(){
 /* bloc assez haut : contenu réparti sur la hauteur (courbe sur sa propre ligne) ; sinon rendu compact inchangé */
 let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIRQ=0;const L=[...document.querySelectorAll('#chips .ac:not(.add):not(.bq2)')];L.forEach(c=>c.classList.remove('air'));L.forEach(c=>{c.classList.add('air');if(c.scrollHeight>c.clientHeight+1)c.classList.remove('air')})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v652'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v653'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
