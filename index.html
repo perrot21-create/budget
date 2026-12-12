@@ -1807,6 +1807,28 @@ html:root #acw .axsim .axr4 .axs button{font-size:13px;white-space:nowrap}
 .axgz .dt.pos{background:var(--pos)}.axgz .dt.neg{background:var(--neg)}
 .axgz .dt span{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--text)}
 html:root #acw #ax_hl tr.axrh:has([data-ax-sim]){cursor:pointer}
+/* v712 : Resultat - ventilation vente brute / frais de vente / TTF / net encaisse */
+html:root #acw .axres .axvt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,var(--panel));padding:6px 14px}
+html:root #acw .axres .axvr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--text)}
+html:root #acw .axres .axvr:last-child{border-bottom:0}
+html:root #acw .axres .axvr.axvh{display:none}
+html:root #acw .axres .axvr b{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+html:root #acw .axres .axvr.axvn{border-top:1px solid var(--mute);border-bottom:1px dashed var(--line);padding:6px 0;margin-top:2px}
+html:root #acw .axres .axvr.axvn span{font-weight:700}
+html:root #acw .axres .axvr.axvn b{font-size:16px}
+html:root #acw .axtg{display:inline-block;font-style:normal;font-size:11px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:99px;margin-right:7px;vertical-align:1px}
+html:root #acw .axtg.tga{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent)}
+html:root #acw .axtg.tgv{background:#fdebc8;color:#a8681a}
+html:root #acw .axtg.tgt{background:transparent;border:1px solid var(--mute);color:var(--text)}
+html:root #acw .axres.idle .axvt{opacity:.55}
+html:root #acw .axres.axtight .axvt{padding:2px 12px}
+html:root #acw .axres.axtight .axvr{padding:1px 0;font-size:12.5px}
+html:root #acw .axres.axtight .axvr b{font-size:13px}
+html:root #acw .axres.axtight .axvr.axvn{padding:3px 0;margin-top:1px}
+html:root #acw .axres.axtight .axres3{gap:6px!important}
+html:root #acw .axres.axtight .axhero{padding:6px 14px!important;min-height:40px!important}
+html:root #acw .axres .axres3{gap:10px!important}
+html:root #acw .axres .axhero{min-height:56px!important}
 /* v707 : titre + filtres hors de la zone qui defile (pas de sticky) ; seules les lignes defilent sous les en-tetes */
 html:root #acw .axops{display:flex!important;flex-direction:column;overflow:hidden!important}
 html:root #acw .axops .axopi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
@@ -4073,7 +4095,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v711'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v712'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6520,7 +6542,7 @@ function html(){
   +'</section>'
   +'<section class="panel axres idle" id="ax_resp"><h3>Résultat de la vente</h3>'
   +'<div class="axres3" role="group" aria-label="Résultat de la simulation"><div class="axhero"><div class="axb" id="ax_bg"><small>Gain / perte</small><strong id="ax_g">–</strong></div><div class="axb axpl" id="ax_bt"><strong id="ax_tx">–</strong></div></div>'
-  +'<div class="axkvs"><div class="axkv" title="Net encaissé = vente − frais − TTF"><span>Net encaissé</span><b id="ax_net">–</b></div><div class="axkv"><span>Prix d’équilibre</span><b id="ax_be">–</b></div><div class="axkv"><span>Durée de détention</span><b id="ax_jr">–</b></div></div></div>'
+  +'<div class="axvt" role="list"><div class="axvr" role="listitem"><span>Vente brute</span><b id="ax_vb">–</b></div><div class="axvr" role="listitem"><span><i class="axtg tgv">Vente</i>Frais de vente</span><b id="ax_fv">–</b></div><div class="axvr" role="listitem"><span><i class="axtg tgt">Taxe</i>TTF</span><b id="ax_rtf">–</b></div><div class="axvr axvn" role="listitem" title="Net encaissé = vente − frais − TTF"><span>Net encaissé</span><b id="ax_net">–</b></div><div class="axvr" role="listitem"><span>Prix de revient</span><b id="ax_pr">–</b></div><div class="axvr axvh" role="listitem"><span>Prix d’équilibre</span><b id="ax_be">–</b></div><div class="axvr" role="listitem"><span>Durée de détention</span><b id="ax_jr">–</b></div></div></div>'
   +'<div class="axft"><span class="hint axfh axsd" id="ax_sdt"></span><button type="button" class="btn p" id="ax_sell">Vendre</button></div></section><div class="axidle" id="ax_idl"><div><i>👆</i>Choisissez une ligne dans le tableau,<br>puis « Simuler la revente ».<br><span>La simulation et le résultat s’afficheront ici.</span></div></div></div>'
   +'<section class="panel axops"><div class="axopi"><div class="axoh"><div><h3>Opérations enregistrées</h3><div class="axsub" id="ax_sum"></div></div>'
   +'<div class="axchips" id="ax_chips" role="group" aria-label="Filtrer les lignes"></div><span class="axsp"></span>'
@@ -6623,7 +6645,7 @@ function gauge(l,pv,be){
   var txt=Math.abs(pc)<0.05?"Vous vendez au prix d’équilibre":"Vous vendez <b class=\""+cls+"\">"+(pc>0?"+":"−")+Math.abs(pc).toFixed(1).replace(".",",")+" %</b> "+(pc>0?"au-dessus":"en dessous")+" du prix d’équilibre";
   return'<div class="axgz"><div class="axgt">'+txt+'</div><div class="axgb" role="img" aria-label="Prix de vente '+eur(pv)+' pour un prix d’équilibre de '+eur(eq)+'"><i class="trk"></i><i class="fil '+cls+'" style="left:'+Math.min(x1,x2)+'%;width:'+Math.abs(x2-x1)+'%"></i><i class="tk" style="left:'+x1+'%"><span>Équilibre '+eur(eq)+'</span></i><i class="dt '+cls+'" style="left:'+x2+'%"><span>Vente '+eur(pv)+'</span></i></div></div>'}
 function calcSim(){
-  var l=lotOf(),ch=$("ax_chip"),R=["ax_net","ax_g","ax_tx","ax_be","ax_jr"];
+  var l=lotOf(),ch=$("ax_chip"),R=["ax_net","ax_g","ax_tx","ax_be","ax_jr","ax_vb","ax_fv","ax_rtf","ax_pr"];
   if(!l){
     SIM=null;setIdle(true);ch.textContent="";$("ax_lp").textContent="Variation";$("ax_qall").hidden=true;
     ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_ttv").textContent="–";
@@ -6643,18 +6665,19 @@ function calcSim(){
   if(ok){
     var r=sim1(l,q,pv,noT()),c=cl(r.g),be=beOf(l,q,d);
     $("ax_ttv").textContent=eur(r.tf)+(noT()?($("ax_mj").checked?" · sortie le jour même":" · non soumise"):"");$("ax_ttv").className=noT()?"zr":"";
-    $("ax_net").textContent=eur(r.net);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
+    $("ax_net").textContent=eur(r.net);$("ax_vb").textContent=eur(r.vb);$("ax_fv").textContent="− "+eur(r.fv);$("ax_rtf").textContent="− "+eur(r.tf);$("ax_pr").textContent="− "+eur(r.cost);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
     $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
     $("ax_jr").textContent=durj(Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5)),1);
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb axpl "+c;
     $("ax_lg").innerHTML=gauge(l,pv,be);
-    SDT=eur(r.vb)+" − frais "+eur(r.fv)+" − TTF "+eur(r.tf)+" · prix de revient "+eur(r.cost)+(noT()?" · sans TTF ("+($("ax_mj").checked?"sortie le jour même":"action non soumise")+")":"");
+    SDT=noT()?"Sans TTF ("+($("ax_mj").checked?"sortie le jour même":"action non soumise")+")":"";
     note("ax_nv",msg(r.vb));
   }else{
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";SDT="";note("ax_nv","");
     $("ax_lg").innerHTML='<p class="axlh"><span>Renseignez le nombre, le prix et la date de vente pour voir où se situe votre vente par rapport au prix d’équilibre.</span></p>';
   }
   sfh();
+  if(window.bqbApply){clearTimeout(window._bqT);window._bqT=setTimeout(function(){try{window.bqbApply()}catch(e){}},80)}
 }
 function calc(){calcBuy();calcSim()}
 function setPct(p){var l=lotOf();if(!l)return;PCT=p;MAN=false;$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
