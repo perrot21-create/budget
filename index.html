@@ -1558,6 +1558,8 @@ html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:va
 #acw .axmain{grid-template-columns:minmax(0,1fr)!important;gap:16px}
 #acw .axleft{gap:16px}
 #acw .axops{min-height:0!important}
+#acw .axops table.axmt tbody td{padding-top:12px;padding-bottom:12px;font-size:14.5px}
+#acw .axops table.axmt tbody td small,#acw .axops table.axmt tbody td .mut{font-size:12.5px}
 #acw .axopi{position:static!important;max-height:none!important;overflow:visible}
 #acw .axtw2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;position:relative}
 #acw .axtw2::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:var(--line)}
@@ -3864,7 +3866,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v675'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v676'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
