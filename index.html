@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v641'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v642'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7877,7 +7877,7 @@ function bldGen(N,sel,hs){
   let rows=0;
   if(n===0){if(pool.length)blocks(pool,192,1,1,hb);rows=hb}
   else if(n===1){/* 1 compte : carte (+ notes dessous) à gauche, puis Solde cumulé | Où part l'argent | Suivi des flux sur une seule rangée */
-    const Hr=hc+24,hasN=pool.includes('note'),wt={solde:54,stat:45,flux:50},order=['solde','stat','flux'].filter(t=>pool.includes(t)),sm=order.reduce((q,t)=>q+wt[t],0);
+    const Hr=hc+24,hasN=pool.includes('note'),wt={solde:1,stat:1,flux:1},order=['solde','stat','flux'].filter(t=>pool.includes(t)),sm=order.reduce((q,t)=>q+wt[t],0);
     put('acc',ids[0],1,1,CW,hasN?hc:Hr);if(hasN)put('note','',1,hc+1,CW,24);
     let x=CW+1;order.forEach((t,i)=>{const w=i===order.length-1?193-x:Math.round((192-CW)*wt[t]/sm);put(t,'',x,1,w,Hr);x+=w});rows=Hr}
   else if(n===2){/* 2 comptes : deux cartes de même hauteur empilées (+ notes dessous), puis Où part l'argent | Solde cumulé | Suivi des flux */
