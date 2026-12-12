@@ -2045,7 +2045,12 @@ html[data-theme=dark] #acw #ax_kpi .axdsp{color:#5eead4}html[data-theme=dark] #a
 #acw .axlmw{align-self:flex-end;flex:none;margin-left:auto;width:auto}
 #acw .axlmb{width:auto;text-align:center;font-weight:600;padding:0 16px;background:var(--panel);border-color:var(--line);cursor:pointer;white-space:nowrap}
 #acw .axlmb{box-sizing:border-box;line-height:1}
-#acw .axbp .axlmb{height:36px!important;min-height:36px!important}
+#acw .axbp .axlmb{height:36px!important;min-height:36px!important;padding:0 10px!important;gap:6px;font-size:13px}
+#acw .axbp #ax_dt{padding-left:10px!important;padding-right:6px!important;font-size:15px}
+#acw .axbp .axrw:has(#ax_dt){flex-wrap:wrap;row-gap:8px}
+#acw .axbp .axrw:has(#ax_dt)>.axf:has(#ax_nm){flex:1 1 0!important;min-width:70px}
+#acw .axbp .axrw:has(#ax_dt)>.axlmw{flex:0 0 auto!important;width:auto!important;min-width:0!important}
+@media (max-width:1880px){#acw .axbp #ax_lmg>span{display:none}#acw .axbp #ax_lmg{gap:0;padding:0 11px!important}#acw .axbp .axrw:has(#ax_dt){flex-wrap:nowrap}}
 #acw .axlmb{display:inline-flex;align-items:center;justify-content:center;gap:8px}#acw .axlmb svg{flex:none;width:16px;height:16px}
 
 /* v196 comptes hors total */
@@ -3866,7 +3871,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v679'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v680'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6294,8 +6299,8 @@ function html(){
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
   +'<div class="axtwo"><section class="panel axbp"><h3>Achat <span class="axktag" id="ax_kt"></span></h3>'
-  +'<div class="axrw"><label class="axf" style="width:150px"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
-  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist><span class="axf axlmw"><span aria-hidden="true" style="visibility:hidden">.</span><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
+  +'<div class="axrw"><label class="axf" style="width:176px;flex:none"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
+  +'<label class="axf" style="flex:1"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist><span class="axf axlmw"><span aria-hidden="true" style="visibility:hidden">.</span><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true" aria-label="Mes listes" title="Mes listes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
   +'<div class="axrw"><label class="axf" style="width:76px"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"></label><span class="axop">×</span>'
   +'<label class="axf" style="width:100px"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><span class="axop">=</span>'
   +'<div class="axf"><span>Total opération</span><b class="axtot" id="ax_tot">–</b></div><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise<br>à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label><span class="axpcs" id="ax_pcs" hidden></span></div>'
@@ -8449,7 +8454,14 @@ var BQB={
     if(!BQB._ed0){BQB._ed0=1;if(b.edit){b.edit=false;saveCfg()}}
     return b},
   CH:33,
-  G:[{id:'bq-g1',k:['buy','sim','res']},{id:'bq-g2',k:['k1','k2','k3','k4','k5','k6','k7','cur']}],
+  G:[{id:'bq-g1',n:'Achat · Simulation · Résultat',k:['buy','sim','res']},{id:'bq-g2',n:'Synthèse',k:['k1','k2','k3','k4','k5','k6','k7','cur']}],
+  units(){const b=BQB.d(),on=BQB.free()&&b.grp!==false,u=[],used={};
+    if(on)BQB.G.forEach(g=>{const m=b.blocks.filter(x=>g.k.includes(x.t));if(m.length<2)return;m.forEach(x=>used[x.id]=1);
+      const c0=Math.min.apply(0,m.map(x=>x.c)),r0=Math.min.apply(0,m.map(x=>x.r)),c1=Math.max.apply(0,m.map(x=>x.c+x.w)),r1=Math.max.apply(0,m.map(x=>x.r+x.h)),w=c1-c0,h=r1-r0;
+      u.push({id:'g:'+g.id,n:g.n,m:m,c:c0,r:r0,w:w,h:h,mw:Math.max.apply(0,m.map(x=>Math.ceil(w*BQB.T[x.t].mw/x.w))),mh:Math.max.apply(0,m.map(x=>Math.ceil(h*BQB.T[x.t].mh/x.h))),grp:1})});
+    b.blocks.forEach(x=>{if(used[x.id])return;const D=BQB.T[x.t];u.push({id:x.id,n:D.n,m:[x],c:x.c,r:x.r,w:x.w,h:x.h,mw:D.mw,mh:D.mh,rm:x.t!=='k7'})});return u},
+  unit(id){return BQB.units().find(x=>x.id===id)},
+  put(U,tc,tr,tw,th){const sx=tw/U.w,sy=th/U.h;U.m.forEach(x=>{const l=Math.round((x.c-U.c)*sx),rr=Math.round((x.c+x.w-U.c)*sx),t=Math.round((x.r-U.r)*sy),bb=Math.round((x.r+x.h-U.r)*sy);x.c=tc+l;x.w=Math.max(1,rr-l);x.r=tr+t;x.h=Math.max(1,bb-t)})},
   grp(){const a=document.getElementById('acw'),mn=a&&a.querySelector('.axmain');if(!mn)return;const b=BQB.d(),on=BQB.free()&&b.grp!==false;
     BQB.G.forEach(g=>{let e=document.getElementById(g.id);const n=b.blocks.filter(x=>g.k.includes(x.t)).length;
       if(!on||n<2){if(e)e.remove();return}
@@ -8501,13 +8513,13 @@ var BQB={
   frames(){const a=document.getElementById('acw'),mn=a&&a.querySelector('.axmain'),b=BQB.d();if(!mn)return;
     const o=mn.querySelector(':scope>.bq-ov');if(o)o.remove();if(!b.edit||!BQB.free())return;
     const ov=document.createElement('div');ov.className='bq-ov';
-    ov.innerHTML=b.blocks.map(x=>'<div class="bq-fr" data-q="'+x.id+'" style="left:'+((x.c-1)/192*100)+'%;top:'+((x.r-1)*5)+'px;width:calc('+(x.w/192*100)+'% - 14px);height:'+(x.h*5-14)+'px"><span class="bq-h" tabindex="0" title="Glisser pour déplacer · flèches du clavier pour affiner (Maj = ×10)" aria-label="Déplacer le bloc '+BQB.T[x.t].n+'">⠿ '+BQB.T[x.t].n+'</span>'+(x.t==='k7'?'':'<button type="button" class="bq-x" title="Retirer ce bloc" aria-label="Retirer le bloc '+BQB.T[x.t].n+'">✕</button>')+'<span class="bq-rz" title="Redimensionner"></span></div>').join('');
+    ov.innerHTML=BQB.units().map(x=>'<div class="bq-fr" data-q="'+x.id+'" style="left:'+((x.c-1)/192*100)+'%;top:'+((x.r-1)*5)+'px;width:calc('+(x.w/192*100)+'% - 14px);height:'+(x.h*5-14)+'px"><span class="bq-h" tabindex="0" title="Glisser pour déplacer · flèches du clavier pour affiner (Maj = ×10)" aria-label="Déplacer le bloc '+x.n+'">⠿ '+x.n+'</span>'+(x.rm?'<button type="button" class="bq-x" title="Retirer ce bloc" aria-label="Retirer le bloc '+x.n+'">✕</button>':'')+'<span class="bq-rz" title="Redimensionner"></span></div>').join('');
     mn.appendChild(ov);
     const mr=Math.max(0,...b.blocks.map(x=>x.r+x.h))+24;mn.style.minHeight=(mr*5)+'px'},
   save(){saveCfg();BQB.apply()},
   gest(e,id,kind){
-    const mn=document.querySelector('#acw .axmain'),ov=mn&&mn.querySelector('.bq-ov'),b=BQB.d(),bl=b.blocks.find(x=>x.id===id);if(!mn||!ov||!bl)return;
-    const R=mn.getBoundingClientRect(),cw=R.width/192,D=BQB.T[bl.t],x0=e.clientX,y0=e.clientY,c0=bl.c,r0=bl.r,w0=bl.w,h0=bl.h,oth=b.blocks.filter(x=>x.id!==id);
+    const mn=document.querySelector('#acw .axmain'),ov=mn&&mn.querySelector('.bq-ov'),b=BQB.d(),bl=BQB.unit(id);if(!mn||!ov||!bl)return;
+    const R=mn.getBoundingClientRect(),cw=R.width/192,D=bl,x0=e.clientX,y0=e.clientY,c0=bl.c,r0=bl.r,w0=bl.w,h0=bl.h,oth=b.blocks.filter(x=>!bl.m.includes(x));
     let tc=c0,tr=r0,tw=w0,th=h0,moved=false;const ph=document.createElement('div');ph.className='bq-ph';
     const place=()=>{ph.style.left=((tc-1)/192*100)+'%';ph.style.top=((tr-1)*5)+'px';ph.style.width='calc('+(tw/192*100)+'% - 14px)';ph.style.height=(th*5-14)+'px'};
     const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<4)return;
@@ -8520,18 +8532,19 @@ var BQB={
         th=Math.max(D.mh,Math.min(900,h0+Math.round((ev.clientY-y0)/5)));const q=BLD.clip(oth,c0,r0,tw,th,D.mw,D.mh);tw=q[0];th=q[1]}
       place()};
     const end=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);document.body.style.cursor='';ph.remove();
-      if(moved){bl.c=tc;bl.r=tr;bl.w=tw;bl.h=th;BQB.save()}};
+      if(moved){BQB.put(bl,tc,tr,tw,th);BQB.save()}};
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true)},
   series(n){const A=(S.acc||[]).filter(a=>a.bourse),cur=(S.actions&&S.actions.cur)||'',a=A.find(x=>x.id===cur)||A.find(x=>!x.arch)||A[0];if(!a)return null;
     const pad=v=>String(v).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),td=iso(new Date()),n0=new Date(),MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
     const tx=S.tx.filter(x=>x.acc===a.id),lots=((S.actions&&S.actions.lots)||[]).filter(l=>l.acc===a.id);
     const first=[a.since||'',...tx.map(x=>x.date),...lots.map(l=>l.d)].filter(Boolean).sort()[0]||td;
+    if(!n){const fy=+first.slice(0,4),fm=+first.slice(5,7)-1;n=Math.min(600,Math.max(2,(n0.getFullYear()-fy)*12+n0.getMonth()-fm+1))}
     const out=[];for(let i=n-1;i>=0;i--){const e=new Date(n0.getFullYear(),n0.getMonth()-i+1,0);let D=iso(e);if(D>td)D=td;if(D<first.slice(0,7)+'-01')continue;
       let cash=+a.open||0;tx.forEach(x=>{if(x.date<=D)cash+=x.v});let hold=0;lots.forEach(l=>{if(l.d<=D&&(!l.sale||l.sale.d>D))hold+=(l.pru0||l.pru||l.pa||0)*l.q});
-      out.push({lab:MN[e.getMonth()],v:Math.round((cash+hold)*100)/100})}
+      out.push({lab:(n>12&&e.getMonth()===0)?String(e.getFullYear()):MN[e.getMonth()],v:Math.round((cash+hold)*100)/100})}
     return out},
-  curve(){const el=document.getElementById('bq-curve');if(!el)return;const b=BQB.d(),n=[6,12,24].includes(+b.cm)?+b.cm:12;
-    if(!el.dataset.init){el.dataset.init=1;el.innerHTML='<div class="bqc-h"><h3>Évolution du patrimoine</h3><span class="bqc-s">valorisé au prix d’achat</span><select aria-label="Période"><option value="6">6 mois</option><option value="12">12 mois</option><option value="24">24 mois</option></select></div><div class="bqc-b"></div>';
+  curve(){const el=document.getElementById('bq-curve');if(!el)return;const b=BQB.d(),cm=b.cm===undefined||b.cm===null?0:+b.cm,n=[0,6,12,24].includes(cm)?cm:0;
+    if(!el.dataset.init){el.dataset.init=1;el.innerHTML='<div class="bqc-h"><h3>Évolution du patrimoine</h3><span class="bqc-s">valorisé au prix d’achat</span><select aria-label="Période"><option value="0">Depuis l’ouverture du compte</option><option value="6">6 mois</option><option value="12">12 mois</option><option value="24">24 mois</option></select></div><div class="bqc-b"></div>';
       el.querySelector('select').onchange=ev=>{b.cm=+ev.target.value;saveCfg();BQB.curve()};
       if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>BQB.curve());ro.observe(el.querySelector('.bqc-b'))}}
     el.querySelector('select').value=String(n);const box=el.querySelector('.bqc-b'),P=BQB.series(n);
@@ -8545,7 +8558,7 @@ var BQB={
     P.forEach((p,i)=>{g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(P.length>14?2.5:3.6)+'" style="fill:var(--accent);stroke:var(--panel);stroke-width:1.5"><title>'+p.lab+' : '+eur(p.v)+'</title></circle>';if((P.length-1-i)%skip===0)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-5)+'" text-anchor="middle" font-size="11" style="fill:var(--mute)">'+p.lab+'</text>'});
     const lx=X(P.length-1),ly=Y(P[P.length-1].v),lt=eur(P[P.length-1].v),lw=lt.length*6.6+12;
     g+='<rect x="'+Math.min(W-lw-2,Math.max(L,lx-lw/2))+'" y="'+Math.max(1,ly-26)+'" width="'+lw+'" height="18" rx="5" style="fill:var(--accent)"/><text x="'+(Math.min(W-lw-2,Math.max(L,lx-lw/2))+lw/2)+'" y="'+(Math.max(1,ly-26)+13)+'" text-anchor="middle" font-size="11" class="bqp">'+lt+'</text>';
-    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Évolution du patrimoine sur '+n+' mois, valorisé au prix d’achat">'+g+'</svg>'},
+    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Évolution du patrimoine sur '+P.length+' mois, valorisé au prix d’achat">'+g+'</svg>'},
   apply(){const a=document.getElementById('acw');if(!a)return;BQB.base();
     const free=BQB.free(),b=BQB.d(),mn=a.querySelector('.axmain'),kp=document.getElementById('ax_kpi'),all=document.getElementById('ax_all');if(!mn||!kp||!all)return;
     a.classList.toggle('bqg',free&&b.grp!==false);a.classList.toggle('bqf',free);a.classList.toggle('bqe',free&&!!b.edit);
@@ -8560,9 +8573,9 @@ var BQB={
 window.bqbApply=function(){try{BQB.apply()}catch(e){console.error(e)}};
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h,#acw .bq-rz');if(!h)return;e.preventDefault();BQB.gest(e,h.closest('.bq-fr').dataset.q,h.classList.contains('bq-rz')?'rz':'mv')});
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h');if(!h||!/^Arrow/.test(e.key))return;e.preventDefault();
-  const b=BQB.d(),bl=b.blocks.find(x=>x.id===h.closest('.bq-fr').dataset.q);if(!bl)return;const st=e.shiftKey?10:1,oth=b.blocks.filter(x=>x!==bl);
+  const b=BQB.d(),bl=BQB.unit(h.closest('.bq-fr').dataset.q);if(!bl)return;const st=e.shiftKey?10:1,oth=b.blocks.filter(x=>!bl.m.includes(x));
   const dc=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dr=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0,tc=Math.max(1,Math.min(193-bl.w,bl.c+dc)),tr=Math.max(1,bl.r+dr);
-  if(BLD.free(oth,bl.w,bl.h,tc,tr)){bl.c=tc;bl.r=tr;BQB.save();const nh=document.querySelector('#acw .bq-fr[data-q="'+bl.id+'"] .bq-h');if(nh)nh.focus()}});
+  if(BLD.free(oth,bl.w,bl.h,tc,tr)){BQB.put(bl,tc,tr,bl.w,bl.h);BQB.save();const nh=document.querySelector('#acw .bq-fr[data-q="'+bl.id+'"] .bq-h');if(nh)nh.focus()}});
 document.addEventListener('click',async e=>{
   const t=e.target.closest?e.target:null;if(!t)return;const a=t.closest('#acw');
   const cp=document.getElementById('bq-cp');
