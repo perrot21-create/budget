@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v643'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v644'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7692,7 +7692,7 @@ function drawProj(){
   el.innerHTML=`<div class="hh"><b>Solde cumulé</b><span class="p5seg" role="group" aria-label="Horizon">${[5,10].map(n=>`<button type="button" data-p5n="${n}" class="${n===NY?'on':''}">${n} ans</button>`).join('')}</span><span class="lgd"><i></i> budget non renseigné</span></div>
 <div class="bd"><div class="pc" id="p5c" role="img" aria-label="Courbe du solde cumulé budgétaire de ${D[0].y} à ${D[D.length-1].y}. Cliquez sur un point pour ouvrir l’année dans le Budget annuel."></div></div>`;
   const paint=()=>{const c=document.getElementById('p5c');if(!c)return;const W=c.clientWidth,H=Math.max(118,c.clientHeight);if(W<160)return;
-    const n=D.length,L=54,R=W-38,T0=28,B=H-26,vv=fin?v.concat(fin.v):v,RR=fin?R-Math.min(160,(R-L)*.26):R;let hi=Math.max(0,...vv),lo=Math.min(0,...vv);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
+    const n=D.length,L=54,R=W-38,T0=28,B=H-26,vv=fin?v.concat(fin.v):v,RR=fin?R-Math.max(Math.min(160,(R-L)*.26),108):R;let hi=Math.max(0,...vv),lo=Math.min(0,...vv);const pad=((hi-lo)||1)*.12;hi+=pad;lo-=pad;
     const step=[500,1000,2000,2500,5000,10000,20000,50000].find(q=>(hi-lo)/q<=5)||100000;hi=Math.ceil(hi/step)*step;lo=Math.min(0,...v)<0?Math.floor(lo/step)*step:0;
     const X=i=>L+i*(RR-L)/(n-1),Y=a=>T0+(hi-a)/(hi-lo)*(B-T0),z=Y(0);
     const pts=v.map((a,i)=>X(i).toFixed(1)+','+Y(a).toFixed(1)).join(' '),area='M'+X(0)+','+z+' L'+pts.replace(/ /g,' L')+' L'+X(n-1)+','+z+' Z';
@@ -7704,8 +7704,8 @@ function drawProj(){
     const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;g+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}">${txt}</text>`};
     g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:${v[0]<0?'var(--neg)':'var(--pos)'};stroke:var(--panel)" stroke-width="2"/>`;
     const _mi=v.indexOf(Math.min(...v));D.forEach((d,i)=>{if(n>6&&!((i%2===0&&i!==n-2)||i===n-1||i===_mi))return;const x=X(i),an=i===0?'start':i===n-1?'end':'middle',dx=i===0?-6:i===n-1?6:0;g+=`<text class="vl vl2" x="${x+dx}" y="${Y(d.v)+(d.v<0?22:-13)}" text-anchor="${an}" style="fill:${d.v<0?'var(--neg)':'var(--text)'};font-size:${(R-L)/(n-1)<100?10.5:11.5}px">${fe(d.v)}</text>`});
-    if(fin){const fx=R-54,sx=RR+40,fy=Y(fin.v),fc=fin.v<Math.min(...v)?'var(--neg)':'var(--pos)',lo2=(B-fy)>=44?fy+16:fy-54,ly=Math.max(T0-6,Math.min(lo2,B-18));
-      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-2}" y2="${z}" style="stroke:var(--mute);stroke-opacity:.45" stroke-width="1.2" stroke-dasharray="3 4"/><rect x="${sx-45}" y="${T0-20}" width="90" height="17" rx="8.5" style="fill:var(--panel);stroke:var(--line)"/><text class="ax" x="${sx}" y="${T0-8}" text-anchor="middle" style="font-size:10.5px">suite du budget</text><line x1="${X(n-1)+6}" y1="${Y(v[n-1])}" x2="${fx-8}" y2="${fy}" style="stroke:${fc};stroke-opacity:.35" stroke-width="1.4"/><circle cx="${fx}" cy="${fy}" r="6" style="fill:var(--panel);stroke:${fc}" stroke-width="3"><title>${fin.y} : ${fe(fin.v)} · point le plus bas du budget après ${D[n-1].y}</title></circle><rect x="${fx-52}" y="${ly}" width="104" height="38" rx="9" style="fill:var(--panel);stroke:${fc};stroke-opacity:.6"/><text x="${fx}" y="${ly+15}" text-anchor="middle" style="fill:${fc};font-weight:700;font-size:12px">${fin.y} · ${fe(fin.v)}</text><text class="ax" x="${fx}" y="${ly+29}" text-anchor="middle" style="font-size:10px">min. après ${D[n-1].y}</text>`}
+    if(fin){const fx=R-52,sx=RR+18,fy=Y(fin.v),fc=fin.v<Math.min(...v)?'var(--neg)':'var(--pos)',lo2=(fy-54>=T0+6)?fy-54:fy+16,ly=Math.max(T0-6,Math.min(lo2,B-18));
+      g+=`<line x1="${sx}" x2="${sx}" y1="${T0-2}" y2="${z}" style="stroke:var(--mute);stroke-opacity:.45" stroke-width="1.2" stroke-dasharray="3 4"/><rect x="${sx-45}" y="${T0-20}" width="90" height="17" rx="8.5" style="fill:var(--panel);stroke:var(--line)"/><text class="ax" x="${sx}" y="${T0-8}" text-anchor="middle" style="font-size:10.5px">suite du budget</text><line x1="${X(n-1)+6}" y1="${Y(v[n-1])}" x2="${fx-8}" y2="${fy}" style="stroke:${fc};stroke-opacity:.35" stroke-width="1.4"/><circle cx="${fx}" cy="${fy}" r="6" style="fill:var(--panel);stroke:${fc}" stroke-width="3"><title>${fin.y} : ${fe(fin.v)} · point le plus bas du budget après ${D[n-1].y}</title></circle><rect x="${fx-50}" y="${ly}" width="100" height="38" rx="9" style="fill:var(--panel);stroke:${fc};stroke-opacity:.6"/><text x="${fx}" y="${ly+15}" text-anchor="middle" style="fill:${fc};font-weight:700;font-size:11px">${fin.y} · ${fe(fin.v)}</text><text class="ax" x="${fx}" y="${ly+29}" text-anchor="middle" style="font-size:10px">min. après ${D[n-1].y}</text>`}
     c.innerHTML=g+'</svg>'};
   paint();
   el.querySelectorAll('[data-p5n]').forEach(b=>b.onclick=()=>{cfg.p5n=+b.dataset.p5n;saveCfg();drawProj()});
