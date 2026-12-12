@@ -3819,7 +3819,7 @@ function spkFill(){
 /* bloc assez haut : contenu réparti sur la hauteur (courbe sur sa propre ligne) ; sinon rendu compact inchangé */
 let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIRQ=0;const L=[...document.querySelectorAll('#chips .ac:not(.add):not(.bq2)')];L.forEach(c=>c.classList.remove('air'));L.forEach(c=>{c.classList.add('air');if(c.scrollHeight>c.clientHeight+1)c.classList.remove('air')})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v658'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v659'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4265,10 +4265,10 @@ async function accDlg(a){
     `<label>Nom du compte<input id="an" autocomplete="off" value="${esc(a?a.name:'')}"></label><label>Solde initial (€)<input id="ao" inputmode="decimal" value="${a?String(a.open).replace('.',','):'0'}"></label><label>Couleur<input id="ac" type="color" value="${a?accCol(a):PAL[S.acc.length%PAL.length]}"></label><div class="lgrow"><span class="lgp" id="lgp">${a&&a.logo?`<img src="${esc(a.logo)}" alt="">`:'<em>Logo</em>'}</span><div><b style="font-size:13px">Logo de la banque (facultatif)</b><div class="hint" style="margin:2px 0 6px">Importez l’image de votre banque (PNG, JPG, SVG). Elle est redimensionnée et reste sur cet appareil.</div><input type="file" id="alf" accept="image/*" hidden><button type="button" class="btn sm" id="alb">Choisir une image…</button> <button type="button" class="btn sm" id="alx" ${a&&a.logo?'':'hidden'}>Retirer</button></div></div><label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="ae" ${a&&a.ep?'checked':''} style="width:18px;height:18px"> Compte d’épargne (Livret A, LDDS…)</label>${a?`<label style="flex-direction:row;align-items:center;gap:10px;color:var(--text);font-weight:500"><input type="checkbox" id="aa" ${a.arch?'checked':''} style="width:18px;height:18px"> Compte clos (archivé)</label>`:''}<p class="hint" style="margin:0">Le solde initial est le solde du compte avant la première opération saisie. Un compte archivé est masqué mais ses données sont conservées.</p>`,
     {ok:a?'Enregistrer':'Créer le compte',get:o=>{const i=o.querySelector('#an'),n=i.value.trim();if(!n){i.focus();return false}const op=num(o.querySelector('#ao').value);return{n,op:isNaN(op)?0:op,c:o.querySelector('#ac').value,lg:LG,ep:!!o.querySelector('#ae').checked,ar:!!(o.querySelector('#aa')&&o.querySelector('#aa').checked)}}});
   if(!r)return;
-  const s=snap();
+  const s=snap(),isNew=!a;
   if(a){a.name=r.n;a.open=r.op;a.color=r.c;if(r.lg)a.logo=r.lg;else delete a.logo;if(r.ep)a.ep=true;else delete a.ep;if(r.ar)a.arch=true;else delete a.arch;if(a.arch&&A.acc===a.id&&!A.showArch)A.acc='';toast('Compte modifié.',s)}
   else{a={id:'a'+uid(),name:r.n,open:r.op,color:r.c};if(r.lg)a.logo=r.lg;if(r.ep)a.ep=true;S.acc.push(a);A.acc=a.id;toast('Compte créé.',s)}
-  save();afterData();
+  save();afterData();if(isNew)bldAfterAdd();
 }
 let LPD=false,LPT=null;
 async function delAcc(a){
@@ -6805,10 +6805,10 @@ async function accDlg(a){
      var op=parse(o.querySelector("#bo").value),d=o.querySelector("#bd").value;
      return{n:n,k:o.querySelector("#bk").value,b:o.querySelector("#bb").value.trim(),op:isFinite(op)?op:0,d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:today()}}});
   if(!r)return;
-  var sn=snap();
+  var sn=snap(),isNewB=!a;
   if(a){a.name=r.n;a.bank=r.b;a.open=r.op;a.since=r.d;a.kind=r.k}
   else{a={id:"a"+uid(),name:r.n,bank:r.b,bourse:true,kind:r.k,open:r.op,since:r.d,color:PAL[S.acc.length%PAL.length],bf:defBf()};S.acc.push(a);AX().cur=a.id}
-  bqSave();paint();updNb();toast(a?"Compte enregistré":"Compte-titres créé",sn);
+  bqSave();paint();updNb();toast(a?"Compte enregistré":"Compte-titres créé",sn);if(isNewB)try{bldAfterAdd()}catch(e){}
 }
 /* Lecture des tranches saisies, avec le message d'erreur de chaque ligne fautive */
 function collect(){
@@ -7915,7 +7915,7 @@ function bldPlan(N,sel){
   const pct=Math.round((top+P.rows*g.cy+14)/window.innerHeight*100),blank=Math.round((1-P.blocks.reduce((t,x)=>t+x.w*x.h,0)/(192*P.rows))*100);
   return{P,g,pct,blank,ok:pct<=50,shrunk:f<1}}
 async function bldProp(){
-  const b=BLD.d(),V=visAcc(),nmax=V.length,n0=Math.min(4,nmax);
+  const b=BLD.d(),V=visAcc(),nmax=V.length,n0=Math.min(6,nmax);
   const body='<p class="hint" style="margin:0 0 10px">Indiquez le nombre de comptes à afficher et les blocs à ajouter : une disposition type est proposée, avec le haut de page limité à 50 % de la hauteur de la fenêtre (le registre garde le reste).</p>'
    +'<label class="pp-r"><span>Nombre de cartes de comptes</span><input id="ppn" type="number" min="0" max="'+(nmax+(nmax>1?1:0))+'" value="'+Math.min(n0+(nmax>1?1:0),nmax+(nmax>1?1:0))+'" style="width:80px"></label><div class="pp-c"><label><input type="checkbox" id="ppt" checked> Inclure la carte « Tous les comptes » (compte pour une carte)</label></div>'
    +'<div class="pp-c"><b>Blocs à ajouter</b><label><input type="checkbox" id="ppp" checked> Où part l’argent</label><label><input type="checkbox" id="ppf" checked> Suivi des flux et capacité d’épargne</label><label><input type="checkbox" id="pps" checked> Solde cumulé</label><label><input type="checkbox" id="ppa"> Notes &amp; à faire</label></div>'
@@ -7936,13 +7936,24 @@ function bldApplyProp(r,quiet){
   b.prop={n:r.n,sel:Object.assign({},r.sel)};
   b.g=2;b.blocks=pl.P.blocks;b.ch=Math.round(pl.P.rows*5+40);b.chA=0;b.edit=false;BLD.fit(b.blocks);BLD.save();
   toast((quiet?'Proposition par défaut rétablie':'Disposition proposée appliquée')+' ('+r.n+' carte'+(r.n>1?'s':'')+' de comptes). Pour la modifier, ajoutez ou supprimez des blocs : ⚙ Personnaliser › Modifier la disposition.'+(sp1?' Courbe d’évolution activée sur la carte (Réglages › Comptes pour la retirer).':''),()=>{const c=BLD.d();c.blocks=old.blocks;c.g=old.g;c.ch=old.ch;c.chA=old.chA;c.prop=old.prop;if(cfg.acc){if(spk0===undefined)delete cfg.acc.spk;else cfg.acc.spk=spk0;if(spkP0===undefined)delete cfg.acc.spkP;else cfg.acc.spkP=spkP0}BLD.fit(c.blocks);BLD.save()})}
+function bldRestoreDef(df){
+  const b=BLD.d(),old=JSON.parse(JSON.stringify({blocks:b.blocks,g:b.g,ch:b.ch,chA:b.chA})),spk0=cfg.acc?cfg.acc.spk:undefined;
+  b.blocks=JSON.parse(JSON.stringify(df.blocks));b.g=df.g;b.ch=df.ch;b.chA=df.chA||0;b.edit=false;if(df.spk){cfg.acc=cfg.acc||{};cfg.acc.spk=true;if(!cfg.acc.spkP)cfg.acc.spkP=90}BLD.fit(b.blocks);BLD.save();
+  toast('Disposition par défaut rétablie. Pour la modifier, ajoutez ou supprimez des blocs : ⚙ Personnaliser › Modifier la disposition.',()=>{const c=BLD.d();c.blocks=old.blocks;c.g=old.g;c.ch=old.ch;c.chA=old.chA;if(cfg.acc){if(spk0===undefined)delete cfg.acc.spk;else cfg.acc.spk=spk0}BLD.fit(c.blocks);BLD.save()})}
+async function bldAfterAdd(){
+  try{const na=visAcc().length,b=BLD.d();if(!b||!b.blocks)return;
+    await new Promise(r=>setTimeout(r,350));
+    const df=b.defs&&b.defs[na];
+    if(df){const ok=await confirmD('Nouveau compte : disposition de la page Comptes','Vous avez maintenant '+na+' compte'+(na>1?'s':'')+'. Une disposition par défaut est enregistrée pour ce nombre de comptes : l’appliquer à la page Comptes ?','Appliquer',false);if(ok)bldRestoreDef(df);return}
+    toast('Vous avez maintenant '+na+' compte'+(na>1?'s':'')+' : choisissez la disposition de la page Comptes.');
+    await bldProp()}catch(e){}}
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
   const b=BLD.d(),bar=document.createElement('div');bar.className='bbar';
   const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
   const nm0=(b.L&&b.L.find(l=>l.id===b.cur)||{}).name||'';
   bar.className='bbar bbw'+(b.edit?' ed':'');
-  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-bb="prop">▦ Proposition de mise en page</button><button type="button" data-bb="pdef" title="Réapplique la disposition type adaptée à votre nombre de comptes">↺ Revenir à la proposition par défaut</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button><button type="button" data-add="stat"'+(has('stat')?' disabled':'')+'>Statistiques du mois</button><button type="button" data-add="flux"'+(has('flux')?' disabled':'')+'>Suivi des flux et épargne</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
+  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-bb="prop">▦ Proposition de mise en page</button><button type="button" data-bb="sdef" title="Enregistre la disposition actuelle comme disposition par défaut pour votre nombre de comptes">★ Définir comme disposition par défaut</button><button type="button" data-bb="pdef" title="Restaure la disposition par défaut enregistrée pour votre nombre de comptes (ou la disposition type si aucune n’est enregistrée)">↺ Revenir à la proposition par défaut</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button><button type="button" data-add="stat"'+(has('stat')?' disabled':'')+'>Statistiques du mois</button><button type="button" data-add="flux"'+(has('flux')?' disabled':'')+'>Suivi des flux et épargne</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
   pn.insertBefore(bar,ch);
   bar.onchange=e=>{const sl=e.target.closest('[data-bl]');if(sl)BLD.pick(sl.value)};
   bar.onclick=async e=>{
@@ -7951,7 +7962,12 @@ function bldBar(ch){
     if(ad&&!ad.disabled){const t=ad.dataset.add,V=visAcc(),used=new Set(b.blocks.filter(x=>x.t==='acc').map(x=>x.a)),kf=t==='liv'?(a=>a.ep):t==='bq'?(a=>a.bourse):(a=>!a.ep&&!a.bourse),W=V.filter(kf),free=W.find(a=>!used.has(a.id))||W[0]||V[0];
       b.blocks.push(t==='acc'||t==='liv'||t==='bq'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:t==='note'?{id:BLD.nid(),t:'note',w:40,h:24}:t==='stat'?{id:BLD.nid(),t:'stat',w:96,h:60}:t==='flux'?{id:BLD.nid(),t:'flux',w:96,h:78}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
     if(!bb)return;const k=bb.dataset.bb;
-    if(k==='pdef'){BLD.popO=false;const m1=bar.querySelector('.bb-pop');if(m1)m1.hidden=true;const na=visAcc().length,nn=Math.min(na,6)+(na>1?1:0),sel0={t:true,p:true,f:true,s:true,a:false};const ok=await confirmD('Revenir à la proposition par défaut','La disposition actuelle sera remplacée par la disposition type pour vos '+na+' compte'+(na>1?'s':'')+(na>1?' (cartes des comptes + « Tous les comptes »':' (carte du compte')+', Où part l’argent, Suivi des flux, Solde cumulé), recalculée pour la taille actuelle de la fenêtre. Les changements faits à la main seront perdus (un bouton « Annuler » reste disponible quelques secondes).','Revenir',false);if(!ok)return;bldApplyProp({n:nn,sel:sel0},true);return}
+    if(k==='sdef'){BLD.popO=false;const m1=bar.querySelector('.bb-pop');if(m1)m1.hidden=true;const na=visAcc().length;
+      const ok=await confirmD('Définir comme disposition par défaut','La disposition actuelle deviendra la disposition par défaut pour '+na+' compte'+(na>1?'s':'')+'. Elle remplace celle déjà enregistrée pour ce nombre de comptes, et sera restaurée par « Revenir à la proposition par défaut ».','Définir par défaut',false);if(!ok)return;
+      b.defs=b.defs||{};b.defs[na]={blocks:JSON.parse(JSON.stringify(b.blocks)),g:b.g,ch:b.ch,chA:b.chA||0,spk:cfg.acc&&cfg.acc.spk?1:0};BLD.save();toast('Disposition enregistrée par défaut pour '+na+' compte'+(na>1?'s':'')+'.');return}
+    if(k==='pdef'){BLD.popO=false;const m1=bar.querySelector('.bb-pop');if(m1)m1.hidden=true;const na=visAcc().length,nn=Math.min(na,6)+(na>1?1:0),sel0={t:true,p:true,f:true,s:true,a:false},df=b.defs&&b.defs[na];
+      const ok=await confirmD('Revenir à la proposition par défaut','La disposition actuelle sera remplacée par '+(df?'la disposition que vous avez définie par défaut pour '+na+' compte'+(na>1?'s':''):'la disposition type pour vos '+na+' compte'+(na>1?'s':'')+' (aucune disposition par défaut n’est enregistrée pour ce nombre de comptes)')+'. Les changements faits à la main seront perdus (un bouton « Annuler » reste disponible quelques secondes).','Revenir',false);if(!ok)return;
+      if(df)bldRestoreDef(df);else bldApplyProp({n:nn,sel:sel0},true);return}
     if(k==='prop'){BLD.popO=false;const m0=bar.querySelector('.bb-pop');if(m0)m0.hidden=true;bldProp();return}
     if(k==='add'){const m=bar.querySelector('.bb-m:not(.bb-lay) .bb-menu');m.hidden=!m.hidden;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='pop'){BLD.popO=!BLD.popO;const m=bar.querySelector('.bb-pop');m.hidden=!BLD.popO;bb.setAttribute('aria-expanded',String(!m.hidden));return}
