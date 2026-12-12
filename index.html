@@ -3871,7 +3871,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v681'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v682'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6379,7 +6379,7 @@ function hint(){
 var NA="",NH="",NV="",NE="",SDT="",NG="",BUYC=0,BLK=false;
 function fh(){var e=$("ax_fh");if(!e)return;var a=curAcc(),t=NH||NA;
   e.textContent=t||NG||(a?(BUYC>0?"Après cet achat, solde du compte : "+eur(solde(a)-BUYC):"Solde disponible : "+eur(solde(a))):"");e.className="hint axfh"+(t?" warn":"")}
-function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||NV||SDT||(SIM?"Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».":"Choisissez une ligne dans le tableau, puis cliquez sur « Simuler la revente ».");e.className="hint axfh"+(NE?" warn":"")}
+function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||NV||SDT||(SIM?"Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».":"");e.className="hint axfh"+(NE?" warn":"");var sb=$("ax_sell");if(sb)sb.setAttribute("aria-disabled",SIM?"false":"true")}
 function note(id,t){
   if(id==="ax_na"){NA=t||"";fh();return}if(id==="ax_nh"){NH=t||"";fh();return}
   if(id==="ax_nv"){NV=t||"";sfh();return}if(id==="ax_ne"){NE=t||"";sfh();return}
@@ -8493,6 +8493,15 @@ var BQB={
   +'#acw.bqf .bq-g{margin:8px!important;min-height:0!important;height:auto!important;box-sizing:border-box;pointer-events:none;padding:0}'
   +'#acw.bqf.bqg .axmain>.axops,#acw.bqf.bqg .axmain>#bq-curve,#acw.bqf.bqg .axtwo>section,#acw.bqf.bqg #ax_kpi>.axck{z-index:1}'
   +'#acw.bqf.bqg .bq-g,#acw.bqf.bqg .axmain>.axops,#acw.bqf:not(.bqg) .axmain>.axops,#acw.bqf:not(.bqg) .axmain>#bq-curve,#acw.bqf:not(.bqg) .axtwo>section,#acw.bqf:not(.bqg) #ax_kpi>.axck{outline:2px solid var(--accent)!important;outline-offset:-1px!important;border-radius:14px!important}'
+  +'#acw.bqf .axtwo>section>h3,#acw.bqf .axtwo>section>.axsh{min-height:32px;margin:0;display:flex;align-items:center;flex-wrap:nowrap}'
+  +'#acw.bqf .axtwo>section>h3,#acw.bqf .axtwo .axsh h3{font-size:15px;line-height:1.2;white-space:nowrap}'
+  +'#acw.bqf .axtwo .axsh .axclr{height:28px;min-height:28px;padding:0 10px}'
+  +'#acw.bqf .axtwo>section.axsim.idle h3,#acw.bqf .axtwo>section.axres.idle h3{color:var(--text)}'
+  +'#acw.bqf .axtwo>section.axbp,#acw.bqf .axtwo>section.axsim{gap:14px!important}'
+  +'#acw.bqf .axtwo>section.axres{gap:14px!important}#acw.bqf .axres3{justify-content:flex-start!important;gap:4px!important}'
+  +'#acw.bqf .axres .axkv{padding:8px 0!important;border-bottom:1px solid var(--line)}#acw.bqf .axres .axkv:last-child{border-bottom:0}'
+  +'#acw.bqf .axres #ax_sell[aria-disabled=true]{background:var(--alk)!important;color:var(--mute)!important;border-color:var(--line)!important;box-shadow:none!important;pointer-events:none;cursor:default}'
+  +'#acw.bqf .axres .axft{justify-content:flex-end}'
   +'#acw .bq-ov{position:absolute;inset:0;pointer-events:none;z-index:25}'
   +'#acw .bq-fr{position:absolute;box-sizing:border-box;margin:7px;border:2px dashed color-mix(in srgb,var(--accent) 60%,transparent);border-radius:12px}'
   +'#acw .bq-fr .bq-h{position:absolute;left:10px;top:-13px;pointer-events:auto;cursor:grab;touch-action:none;background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:2px 8px 3px;border-radius:8px;display:flex;gap:6px;align-items:center;max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
