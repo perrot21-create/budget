@@ -1870,6 +1870,14 @@ html:root #acw .axres .axvr.axvp b{font-size:12.5px;font-weight:500}
 html:root #acw .axres.axtight .axvr:nth-child(1){margin-bottom:4px}
 html:root #acw .axres.axtight .axvr.axvn{margin-top:4px!important;padding:3px 0 2px!important}
 html:root #acw .axres.axtight .axhero small{flex-direction:row;align-items:center;gap:8px}
+/* v718 : Simulation - 5 cellules sur une ligne (84/104/142 + 2 rappels egaux), carte aeree */
+html:root #acw .axsim .axrw.axr4{grid-template-columns:84px 104px 142px minmax(0,1fr)!important;column-gap:8px;row-gap:16px}
+html:root #acw .axsim .axrpg{gap:8px}
+@container (max-width:760px){html:root #acw .axsim .axrw.axr4{grid-template-columns:84px 104px 142px!important}html:root #acw .axsim .axr4>.axrp{grid-column:1/-1}html:root #acw .axsim .axrpg{grid-template-columns:104px 104px;justify-content:start}}
+html:root #acw .axsim .axrpg span{font-size:11.5px}
+html:root #acw .axsim .axrpg .axrv{padding:0 8px;font-size:13px}
+html:root #acw.bqf .axtwo>section.axsim{gap:18px!important}
+html:root #acw .axsim .axck.axttb{padding-top:12px;padding-bottom:12px}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -1904,7 +1912,6 @@ html:root #acw .axres .axft .axfh{font-size:12.5px;line-height:1.4}
 /* v698 : Simulation - meme reglage que Achat (date a gauche + calendrier a droite, champs resserres, Hausse elargie) */
 html:root #acw .axsim .axrw.axr4{grid-template-columns:84px 104px var(--axc) minmax(0,1fr);--axc:142px;gap:8px;align-items:end}
 html:root #acw .axsim .axr4>.axf:nth-child(3){grid-column:1/-1;order:5}
-@container (max-width:690px){html:root #acw .axsim .axrw.axr4{grid-template-columns:84px minmax(104px,1fr) minmax(142px,1fr)}html:root #acw .axsim .axr4>.axrp{grid-column:1/-1}}
 html:root #acw .axsim .axr4 .axin{font-size:13.5px;padding-left:8px!important;padding-right:8px!important;text-overflow:ellipsis}
 html:root #acw .axsim .axr4 .axs button{padding-left:4px;padding-right:4px}
 html:root #acw .axsim .axr4 .axf>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4142,7 +4149,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v717'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v718'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
