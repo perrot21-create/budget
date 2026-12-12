@@ -4009,7 +4009,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v701'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v702'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -8688,14 +8688,14 @@ var BQB={
     const R=mn.getBoundingClientRect(),V=v.getBoundingClientRect(),z=(R.width/mn.offsetWidth)||1,rh=5*z,disc=a.querySelector('.axdisc'),
       nt=a.querySelector('.axnote'),foot=(disc?disc.getBoundingClientRect().bottom:det.getBoundingClientRect().bottom)-det.getBoundingClientRect().top+(nt?nt.getBoundingClientRect().height+(parseFloat(getComputedStyle(nt).marginTop)||0)*z:0),
       kz=V.height/(v.clientHeight||1),pb=(parseFloat(getComputedStyle(v).paddingBottom)||0)*kz,space=V.height-pb-foot-(R.top-V.top+v.scrollTop),
-      fl=b.blocks.filter(x=>(x.t==='ops'||x.t==='cur')&&x.fill!==false),
+      fl=b.blocks.filter(x=>x.t==='ops'||(x.t==='cur'&&x.fill!==false)),
       need=Math.max(0,...b.blocks.map(x=>x.r+(fl.includes(x)?22:x.h)-1)),real=Math.floor(space/rh),
       av=Math.max(need,real);BQB._av=av;a.classList.toggle('bqns',real>=need);
     fl.forEach(x=>{const below=b.blocks.some(y=>y!==x&&y.r>=x.r+x.h&&y.c<x.c+x.w&&y.c+y.w>x.c);if(!below)x.h=Math.max(22,av-x.r+1)});
     mn.style.minHeight=(av*5)+'px'},
   grow(){const b=BQB.d(),mn=document.querySelector('#acw .axmain');if(!mn||!BQB.free())return false;
     const g=t=>b.blocks.find(x=>x.t===t),T=['buy','sim','res'].map(g),op=g('ops');
-    if(T.some(x=>!x)||!op||op.fill===false||!(T[0].r===T[1].r&&T[1].r===T[2].r&&T[0].h===T[1].h&&T[1].h===T[2].h&&op.r===T[0].r+T[0].h))return false;
+    if(T.some(x=>!x)||!op||!(T[0].r===T[1].r&&T[1].r===T[2].r&&T[0].h===T[1].h&&T[1].h===T[2].h&&op.r===T[0].r+T[0].h))return false;
     const z=(mn.getBoundingClientRect().width/mn.offsetWidth)||1;let need=0;
     ['.axtwo>.axbp','.axtwo>#ax_simp','.axtwo>#ax_resp'].forEach(q=>{const e=mn.querySelector(q);if(e)need=Math.max(need,e.scrollHeight-e.clientHeight)});
     const dr=Math.ceil(need/5);if(dr<1)return false;
