@@ -1873,9 +1873,9 @@ html:root #acw .axres.axtight .axhero small{flex-direction:row;align-items:cente
 /* v718 : Simulation - 5 cellules sur une ligne (84/104/142 + 2 rappels egaux), carte aeree */
 html:root #acw .axsim .axrw.axr4{grid-template-columns:84px 104px 142px minmax(0,1fr)!important;column-gap:8px;row-gap:16px}
 html:root #acw .axsim .axrpg{gap:8px}
-@container (max-width:650px){html:root #acw .axsim .axrw.axr4{grid-template-columns:84px 104px 142px!important}html:root #acw .axsim .axr4>.axrp{grid-column:1/-1}html:root #acw .axsim .axrpg{grid-template-columns:104px 104px;justify-content:start}}
+@container (max-width:590px){html:root #acw .axsim .axrw.axr4{grid-template-columns:84px 104px 142px!important}html:root #acw .axsim .axr4>.axrp{grid-column:1/-1}html:root #acw .axsim .axrpg{grid-template-columns:104px 104px;justify-content:start}}
 html:root #acw .axsim .axrpg span{font-size:11.5px}
-html:root #acw .axsim .axrpg .axrv{padding:0 6px;font-size:12.5px}
+html:root #acw .axsim .axrpg .axrv{padding:0 5px;font-size:12px}
 html:root #acw .axsim .axrpg span{font-size:11px}
 html:root #acw.bqf .axtwo>section.axsim{gap:18px!important}
 html:root #acw .axsim .axck.axttb{padding-top:12px;padding-bottom:12px}
@@ -4150,7 +4150,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v719'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v720'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
