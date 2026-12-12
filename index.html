@@ -757,8 +757,8 @@ details.sv-dd[open]>summary{border-color:var(--accent)}
 .db-cyb{width:max-content;height:34px;margin:0 0 8px}.db-cyb button{padding:0 14px;white-space:nowrap}
 .db-cyc{width:100%}.db-cyc svg{display:block;width:100%;height:auto}.db-cyc circle{cursor:pointer}
 .db-pl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.db-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.db-pk.db-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.dbx .db-fx .db-pk{flex:none}.db-fxc{flex:1 1 0;min-height:70px;display:flex;align-items:center;justify-content:center}.db-fxc svg{width:100%;height:100%;max-height:170px;stroke:none}.db-fxl{flex:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin:2px 0 6px}.db-fxl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.db-fxl i.o{border-radius:50%}
+.db-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.db-pk.db-k2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.db-fx{container-type:inline-size}.db-fxb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.db-fxa,.db-fxr{min-height:0;display:flex;flex-direction:column;overflow:hidden}.db-fxa .db-pc{padding:6px 10px}.db-fxa .db-pc b{font-size:16px}.db-fxr .db-fxc{flex:1 1 0}@container (max-width:460px){.db-fxb{grid-template-columns:1fr}.db-fxr{display:none}}
+.dbx .db-fx .db-pk{flex:none}.db-fxc{flex:1 1 0;min-height:70px;display:flex;align-items:center;justify-content:center}.db-fxc svg{width:100%;height:100%;stroke:none}.db-fxl{flex:none;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:var(--mute);margin:2px 0 0}.db-fxl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.db-fxl i.o{border-radius:50%}
 .db-pc{padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,var(--panel))}.db-pc.p{background:color-mix(in srgb,var(--pos) 14%,var(--panel))}.db-pc.n{background:color-mix(in srgb,var(--neg) 12%,var(--panel))}
 .db-pc b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Harmonisation des polices avec Comptes */
@@ -3814,7 +3814,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v625'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v626'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7111,7 +7111,7 @@ function fluxHTML(){
   const td=today(),mo=e=>e.freq==='w'?e.v*52/12:e.v/((FREQ[e.freq]||FREQ.m)[1]),E=(S.ech||[]).filter(e=>!e.end||e.end>=td);
   const rr=E.filter(e=>e.v>0).reduce((s,e)=>s+mo(e),0),rd=-E.filter(e=>e.v<0).reduce((s,e)=>s+mo(e),0),rc=rr-rd,rt=rr>0?rc/rr*100:null;
   /* Graphique : barres revenus / dépenses + courbe de l’épargne nette */
-  const W=640,H=130,L=8,R=8,T=10,Bm=22,mx=Math.max(1,...M.map(x=>Math.max(x.r,x.d))),mn=Math.min(0,...M.map(x=>x.n)),rg=mx-mn,Y=v=>T+(H-T-Bm)*(1-(v-mn)/rg),pw=(W-L-R)/M.length,bw=Math.min(28,pw*.28);
+  const W=420,H=140,L=6,R=6,T=8,Bm=20,mx=Math.max(1,...M.map(x=>Math.max(x.r,x.d))),mn=Math.min(0,...M.map(x=>x.n)),rg=mx-mn,Y=v=>T+(H-T-Bm)*(1-(v-mn)/rg),pw=(W-L-R)/M.length,bw=Math.min(28,pw*.28);
   let g=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--mute);stroke-opacity:.5;stroke-dasharray:4 3"/>`;
   M.forEach((x,i)=>{const cx=L+pw*i+pw/2,tt=`<title>${x.lab}${x.cur?' (en cours)':''} : revenus ${eur(x.r)}, dépenses ${eur(x.d)}, épargne ${x.n>=0?'+':'−'}${eur(Math.abs(x.n))}</title>`;
     g+=`<g>${tt}<rect x="${cx-bw-1}" y="${Y(x.r)}" width="${bw}" height="${Math.max(0,Y(0)-Y(x.r))}" rx="2" style="fill:var(--pos);stroke:none;opacity:${x.cur?.55:.9}"/><rect x="${cx+1}" y="${Y(x.d)}" width="${bw}" height="${Math.max(0,Y(0)-Y(x.d))}" rx="2" style="fill:var(--neg);stroke:none;opacity:${x.cur?.55:.9}"/><text x="${cx}" y="${H-6}" text-anchor="middle" style="fill:var(--mute);stroke:none;font-size:10px">${x.lab}${x.cur?'*':''}</text></g>`});
@@ -7120,12 +7120,11 @@ function fluxHTML(){
   const sgn=v=>(v>=0?'+':'−')+fe(Math.abs(v)).replace('−','');
   const svg=M.some(x=>x.has)?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenus, dépenses et épargne nette des 6 derniers mois">${g}</svg>`:`<p class="hint">Aucune opération sur les 6 derniers mois.</p>`;
   return `<section class="panel db-fx"><div class="db-h"><h3>Suivi des flux financiers et capacité d’épargne</h3><button type="button" class="btn sm" data-go="stats">Détail ›</button></div>
-  <div class="db-pk db-k4"><div class="db-pc p"><span class="hint">Revenus / mois</span><b class="pos">${fe(ar)}</b></div><div class="db-pc n"><span class="hint">Dépenses / mois</span><b class="neg">${fe(ad)}</b></div><div class="db-pc${an>0?' p':an<0?' n':''}"><span class="hint">Épargne / mois</span><b class="${cc(an)}">${sgn(an)}</b></div><div class="db-pc"><span class="hint">Taux d’épargne</span><b class="${tx==null?'':cc(tx)}">${tx==null?'—':Math.round(tx)+' %'}</b></div></div>
-  <div class="db-fxc">${svg}</div>
-  <div class="db-fxl"><span><i style="background:var(--pos)"></i>Revenus</span><span><i style="background:var(--neg)"></i>Dépenses</span><span><i class="o" style="background:var(--accent)"></i>Épargne nette</span><span class="hint">Moyennes sur ${k} mois${full.length?' écoulés':''} · * mois en cours · hors transferts</span></div>
-  <div class="db-pl"><span>Capacité d’épargne sur 12 mois <span class="hint">(au rythme moyen)</span></span><b class="${cc(an)}">${sgn(an*12)}</b></div>
+  <div class="db-fxb"><div class="db-fxa"><div class="db-pk db-k2"><div class="db-pc p"><span class="hint">Revenus / mois</span><b class="pos">${fe(ar)}</b></div><div class="db-pc n"><span class="hint">Dépenses / mois</span><b class="neg">${fe(ad)}</b></div><div class="db-pc${an>0?' p':an<0?' n':''}"><span class="hint">Épargne / mois</span><b class="${cc(an)}">${sgn(an)}</b></div><div class="db-pc"><span class="hint">Taux d’épargne</span><b class="${tx==null?'':cc(tx)}">${tx==null?'—':Math.round(tx)+' %'}</b></div></div>
+  <div class="db-pl"><span>Capacité sur 12 mois <span class="hint">(rythme moyen)</span></span><b class="${cc(an)}">${sgn(an*12)}</b></div>
   <div class="db-pl"><span>Ce mois-ci <span class="hint">(en cours)</span></span><b class="${cc(cm.n)}">${sgn(cm.n)}</b></div>
-  <div class="db-pl"><span>Flux récurrents <span class="hint">(Échéances)</span></span><span><span class="pos">${fe(rr)}</span> − <span class="neg">${fe(rd)}</span> = <b class="${cc(rc)}">${sgn(rc)}</b> <span class="hint">/ mois${rt==null?'':' · '+Math.round(rt)+' %'}</span></span></div></section>`;
+  <div class="db-pl"><span>Flux récurrents <span class="hint">(Échéances)</span></span><span><span class="pos">${fe(rr)}</span> − <span class="neg">${fe(rd)}</span> = <b class="${cc(rc)}">${sgn(rc)}</b> <span class="hint">/ mois${rt==null?'':' · '+Math.round(rt)+' %'}</span></span></div></div>
+  <div class="db-fxr"><div class="db-fxc">${svg}</div><div class="db-fxl"><span><i style="background:var(--pos)"></i>Revenus</span><span><i style="background:var(--neg)"></i>Dépenses</span><span><i class="o" style="background:var(--accent)"></i>Épargne nette</span><span class="hint">Moy. sur ${k} mois${full.length?' écoulés':''} · * en cours · hors transferts</span></div></div></div></section>`;
 }
 const win=()=>S.cyw===0?0:YEARS;
 function paintCum(box,W){
@@ -7204,9 +7203,9 @@ const reperes=one=>{
   mois:{n:'Suivi du mois',l:[['reste',4,5],['solde',4,5],['abo',4,5],['stats',8,9],['prets',4,9]]}};
  const SNW=[3,4,5,6,8,12],GAP=10;
  let EDIT=false;
- const mk=l=>{const o=l.map(a=>({id:a[0],w:a[1],h:a[2],v:1}));Object.keys(BT).forEach(k=>{if(!o.find(b=>b.id===k))o.push({id:k,w:6,h:k==='flux'?8:6,v:0})});return o};
+ const mk=l=>{const o=l.map(a=>({id:a[0],w:a[1],h:a[2],v:1}));Object.keys(BT).forEach(k=>{if(!o.find(b=>b.id===k))o.push({id:k,w:6,h:k==='flux'?5:6,v:0})});return o};
  const cp=l=>l.map(b=>({id:b.id,w:b.w,h:b.h,v:b.v?1:0}));
- function D(){if(!S.dbl||!Array.isArray(S.dbl.lay))S.dbl={cur:'full',lay:mk(PRE.full.l),saved:{}};if(!S.dbl.saved)S.dbl.saved={};Object.keys(BT).forEach(k=>{if(!S.dbl.lay.find(b=>b.id===k))S.dbl.lay.push({id:k,w:6,h:k==='flux'?8:6,v:0})});return S.dbl}
+ function D(){if(!S.dbl||!Array.isArray(S.dbl.lay))S.dbl={cur:'full',lay:mk(PRE.full.l),saved:{}};if(!S.dbl.saved)S.dbl.saved={};Object.keys(BT).forEach(k=>{if(!S.dbl.lay.find(b=>b.id===k))S.dbl.lay.push({id:k,w:6,h:k==='flux'?5:6,v:0})});return S.dbl}
  function pack(L){const occ=[];let N=0;const pos={};
   L.forEach(b=>{if(!b.v||(b.id==='abo'&&!aboOn()))return;const w=Math.min(12,b.w),h=b.h;let r=0,c=0,ok=false;
    for(r=0;!ok;r++){for(c=0;c<=12-w;c++){let f=true;for(let y=r;y<r+h&&f;y++)for(let x=c;x<c+w;x++)if(occ[y]&&occ[y][x]){f=false;break}if(f){ok=true;break}}if(ok)break}
@@ -7264,7 +7263,7 @@ const reperes=one=>{
   if(window.ResizeObserver){if(DRO)DRO.disconnect();let t=0;DRO=new ResizeObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>place())});DRO.observe(g)}}
  let DRO=null;
  function mount(){D();bar();bind();place()}
-return{draw(){$('#view').innerHTML=build();fillCum();mount()},flux:()=>fluxHTML(),cum:()=>cumulBudgetAnnees(),reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
+return{draw(){$('#view').innerHTML=build();fillCum();mount()},flux:()=>fluxHTML(),trim,cum:()=>cumulBudgetAnnees(),reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
 })();
 function drawDash(){DB.draw()}
 
@@ -7950,7 +7949,7 @@ function statData(){
   return{cur,prv,list,eu,en,pmName:d0.toLocaleDateString('fr-FR',{month:'long'})}}
 /* Bloc « Suivi des flux financiers et capacité d’épargne » de la page Comptes (même contenu que sur le Tableau de bord) */
 function fluxTile(){
-  const d=document.createElement('div');d.innerHTML=DB.flux();const w=d.firstElementChild;
+  const d=document.createElement('div');d.innerHTML=DB.flux();const w=d.firstElementChild;requestAnimationFrame(()=>{try{if(w.parentElement)DB.trim(w.parentElement)}catch(e){}});
   w.addEventListener('click',e=>{if(document.documentElement.classList.contains('bedit')){e.stopPropagation();e.preventDefault()}},true);
   return w}
 function statTile(){
