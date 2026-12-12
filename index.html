@@ -3819,7 +3819,7 @@ function spkFill(){
 /* bloc assez haut : contenu réparti sur la hauteur (courbe sur sa propre ligne) ; sinon rendu compact inchangé */
 let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIRQ=0;const L=[...document.querySelectorAll('#chips .ac:not(.add):not(.bq2)')];L.forEach(c=>c.classList.remove('air'));L.forEach(c=>{c.classList.add('air');if(c.scrollHeight>c.clientHeight+1)c.classList.remove('air')})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v651'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v652'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7701,7 +7701,7 @@ function drawProj(){
     let g=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="p5u"><rect x="0" y="0" width="${W}" height="${Math.max(0,z)}"/></clipPath><clipPath id="p5d"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,H-z)}"/></clipPath></defs>`;
     for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)g+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--mute);stroke-opacity:${t===0?.7:.25}" ${t===0?'stroke-dasharray="4 3"':''}/><text class="ax" x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t===0?'0':new Intl.NumberFormat('fr-FR').format(t)}</text>`;
     g+=`<defs><linearGradient id="p5g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--pos)" stop-opacity=".26"/><stop offset="1" stop-color="var(--pos)" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#p5g)" clip-path="url(#p5u)"/><path d="${area}" style="fill:var(--neg);fill-opacity:.22" clip-path="url(#p5d)"/><polyline points="${pts}" fill="none" style="stroke:var(--pos)" stroke-width="2" stroke-linejoin="round" clip-path="url(#p5u)"/><polyline points="${pts}" fill="none" style="stroke:var(--neg)" stroke-width="2" stroke-linejoin="round" clip-path="url(#p5d)"/>`;
-    D.forEach((d,i)=>{g+=`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${d.y}</text>`});
+    D.forEach((d,i)=>{if(n>6&&i%2)return;g+=`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${d.y}</text>`});
     D.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3.5" style="fill:${d.b?(d.v<0?'var(--neg)':'var(--pos)'):'var(--panel)'};stroke:${d.v<0?'var(--neg)':'var(--pos)'}" stroke-width="1.6"><title>${d.y} : ${fe(d.v)}${d.b?'':' (budget non renseigné)'}</title></circle>`});
     const lab=(i,txt,dy,col,an0)=>{const x=X(i),an=an0||(x<L+70?'start':x>R-80?'end':'middle'),dx=an==='start'?8:an==='end'?-8:0;g+=`<circle cx="${x}" cy="${Y(v[i])}" r="5" style="fill:${col};stroke:var(--panel)" stroke-width="2"/><text x="${x+dx}" y="${Y(v[i])+dy}" text-anchor="${an}">${txt}</text>`};
     g+=`<circle cx="${X(0)}" cy="${Y(v[0])}" r="5" style="fill:${v[0]<0?'var(--neg)':'var(--pos)'};stroke:var(--panel)" stroke-width="2"/>`;
