@@ -3400,6 +3400,8 @@ html.reduced .view.dfit>.page{width:100%!important}
 .db-root{display:flex;flex-direction:column;gap:8px}
 .dbb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;min-height:30px}
 .dbb.bbar{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none;position:relative;z-index:60}.dbb .bb-ed{flex:1;margin:0}.dbb .bb-tw{position:relative;flex:none}.dbb .bb-pop{z-index:70}.dbb .bb-pop select,.dbb .bb-pop input{width:100%;box-sizing:border-box;margin-bottom:6px}.dbt-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbg-rm svg{width:14px;height:14px;vertical-align:middle}
+.ppm .pp-r,.ppm .pp-c label{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;gap:8px!important;width:auto!important}.ppm .pp-c{display:flex!important;flex-wrap:wrap;gap:8px 18px!important;align-items:center}.ppm .pp-c input[type=checkbox]{width:16px!important;height:16px!important;min-width:0;padding:0;margin:0;flex:none}.ppm .pp-r input{width:80px!important;min-width:0}.ppm .pp-r span,.ppm .pp-c b{font-weight:600;font-size:13px}.ppm form>p{text-align:left}
+.pp-r{display:flex;align-items:center;gap:10px;margin:0 0 8px}.pp-c{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 10px}.pp-c label{display:flex;align-items:center;gap:6px}.pp-v{position:relative;width:100%;border:1px dashed var(--line);border-radius:8px;background:color-mix(in srgb,var(--accent) 4%,var(--panel));overflow:hidden}.pp-b{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;font-size:11px;font-weight:600;border-radius:5px;padding:2px;line-height:1.15;color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 12%,var(--panel));overflow:hidden}.pp-b.pp-acc{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}.pp-b.pp-solde{background:color-mix(in srgb,var(--pos) 14%,var(--panel))}.pp-b.pp-flux{background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
 .dbb-sp{flex:1}.dbb-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent)}
 .dbb select,.dbb input{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;padding:0 8px}
 .dbb input{width:190px}
@@ -3814,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v628'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v629'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7852,13 +7854,47 @@ function bldRender(){
   });
   document.querySelectorAll('.bk-ghost').forEach(x=>x.remove());BLD.reg(true);bldBar(ch);bldWire(ch);try{fwApply()}catch(e){}try{BLD.reg(true)}catch(e){}requestAnimationFrame(()=>{try{BLD.colAlign()}catch(e){}})
 }
+/* Proposition de mise en page : nombre de comptes + blocs souhaités → disposition type, haut de page limité à 50 % de la fenêtre */
+function bldGen(N,sel,hs){
+  const mk=(t,a,c,r,w,h)=>({id:BLD.nid(),t,a,c,r,w,h}),V=visAcc().slice(0,N),L=[],big=[['stat',sel.p],['flux',sel.f],['solde',sel.s]].filter(x=>x[1]).map(x=>x[0]);
+  const hc=hs.c,hb=hs.b,side=sel.s&&big.length>1&&V.length>0&&V.length<=4;let rows=0;
+  if(side){const W=144,cw=Math.min(72,Math.floor(W/V.length)),o=big.filter(t=>t!=='solde'),bw=Math.floor(W/o.length);
+    V.forEach((a,i)=>L.push(mk('acc',a.id,1+i*cw,1,cw,hc)));o.forEach((t,i)=>L.push(mk(t,'',1+i*bw,hc+1,bw,hb)));L.push(mk('solde','',145,1,48,hc+hb));rows=hc+hb}
+  else{let r=1;
+    if(V.length){const per=Math.min(V.length,6),cw=Math.floor(192/per);V.forEach((a,i)=>L.push(mk('acc',a.id,1+(i%per)*cw,1+Math.floor(i/per)*hc,cw,hc)));r=1+Math.ceil(V.length/per)*hc}
+    if(big.length){const bw=Math.floor(192/big.length);big.forEach((t,i)=>L.push(mk(t,'',1+i*bw,r,bw,hb)));r+=hb}
+    rows=r-1}
+  return{blocks:L,rows}}
+function bldPlan(N,sel){
+  const ch=document.getElementById('chips'),g=BLD.geo(ch),top=ch.getBoundingClientRect().top,lim=window.innerHeight*.5-top-14;
+  let hs={c:48,b:68},P=bldGen(N,sel,hs),f=1;
+  if(P.rows*g.cy>lim){f=lim/(P.rows*g.cy);hs={c:Math.max(36,Math.round(48*f)),b:Math.max(52,Math.round(68*f))};P=bldGen(N,sel,hs)}
+  const pct=Math.round((top+P.rows*g.cy+14)/window.innerHeight*100);
+  return{P,g,pct,ok:pct<=50,shrunk:f<1}}
+async function bldProp(){
+  const b=BLD.d(),V=visAcc(),nmax=V.length,n0=Math.min(4,nmax);
+  const body='<p class="hint" style="margin:0 0 10px">Indiquez le nombre de comptes à afficher et les blocs à ajouter : une disposition type est proposée, avec le haut de page limité à 50 % de la hauteur de la fenêtre (le registre garde le reste).</p>'
+   +'<label class="pp-r"><span>Nombre de comptes</span><input id="ppn" type="number" min="0" max="'+nmax+'" value="'+n0+'" style="width:80px"></label>'
+   +'<div class="pp-c"><b>Blocs à ajouter</b><label><input type="checkbox" id="ppp" checked> Où part l’argent</label><label><input type="checkbox" id="ppf" checked> Suivi des flux et capacité d’épargne</label><label><input type="checkbox" id="pps" checked> Solde cumulé</label></div>'
+   +'<div class="pp-v" id="ppv"></div><p class="hint" id="ppm" style="margin:6px 0 0"></p><p class="hint" style="margin:4px 0 0">Remplace la disposition actuelle. Les comptes sont pris dans l’ordre de votre liste ; chaque carte reste modifiable ensuite.</p>';
+  const rd=el=>({n:Math.max(0,Math.min(nmax,Math.round(+el.querySelector('#ppn').value||0))),sel:{p:el.querySelector('#ppp').checked,f:el.querySelector('#ppf').checked,s:el.querySelector('#pps').checked}});
+  const draw=el=>{const {n,sel}=rd(el),pl=bldPlan(n,sel),v=el.querySelector('#ppv'),W=v.clientWidth||420,px=W/192,py=px*pl.g.cy/pl.g.cx,NM={acc:'Compte',stat:'Où part l’argent',flux:'Suivi des flux',solde:'Solde cumulé'};
+    v.style.height=Math.round(pl.P.rows*py)+'px';
+    v.innerHTML=pl.P.blocks.map((x,i)=>{const a=x.t==='acc'?accOf(x.a):null;return '<i class="pp-b pp-'+x.t+'" style="left:'+((x.c-1)*px+1)+'px;top:'+((x.r-1)*py+1)+'px;width:'+(x.w*px-2)+'px;height:'+(x.h*py-2)+'px">'+esc(a?a.name:NM[x.t])+'</i>'}).join('')||'<span class="hint">Aucun bloc.</span>';
+    el.querySelector('#ppm').innerHTML=(pl.ok?'✓ ':'⚠ ')+'Haut de page : environ <b>'+pl.pct+' %</b> de la hauteur de la fenêtre'+(pl.ok?'.':' — au minimum possible, réduisez le nombre de comptes ou de blocs.')+(pl.shrunk&&pl.ok?' (blocs légèrement réduits pour tenir).':'')};
+  const p=dlg('Proposition de mise en page',body,{ok:'Appliquer cette disposition',cls:'ppm',get:el=>rd(el)});
+  const el=[...document.querySelectorAll('.ov.show')].pop();
+  if(el){el.querySelector('.modal').style.maxWidth='560px';el.addEventListener('input',()=>draw(el));el.addEventListener('change',()=>draw(el));requestAnimationFrame(()=>draw(el))}
+  const r=await p;if(!r)return;
+  const pl=bldPlan(r.n,r.sel);b.g=2;b.blocks=pl.P.blocks;b.ch=Math.round(pl.P.rows*5+40);b.chA=0;b.edit=false;BLD.fit(b.blocks);BLD.save();
+  toast('Disposition proposée appliquée ('+r.n+' compte'+(r.n>1?'s':'')+').')}
 function bldBar(ch){
   const pn=ch.parentElement;if(!pn)return;pn.querySelectorAll(':scope>.bbar').forEach(x=>x.remove());
   const b=BLD.d(),bar=document.createElement('div');bar.className='bbar';
   const has=t=>b.blocks.some(x=>x.t===t),V0=visAcc();
   const nm0=(b.L&&b.L.find(l=>l.id===b.cur)||{}).name||'';
   bar.className='bbar bbw'+(b.edit?' ed':'');
-  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button><button type="button" data-add="stat"'+(has('stat')?' disabled':'')+'>Statistiques du mois</button><button type="button" data-add="flux"'+(has('flux')?' disabled':'')+'>Suivi des flux et épargne</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="setdef" title="Mémorise la disposition actuelle (blocs, ordre et largeurs des champs du formulaire) comme réglage par défaut">★ Définir comme défaut</button><button type="button" data-bb="reset" title="'+(cfg.buildDef?'Rétablit votre disposition par défaut':'Rétablit la disposition d’origine (aucun défaut défini)')+'">↺ Disposition par défaut</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
+  bar.innerHTML='<div class="bb-tw"><button type="button" data-bb="pop" class="bb-ti" aria-haspopup="true" aria-expanded="'+(BLD.popO?'true':'false')+'" title="Mode construction'+(nm0?' · '+esc(nm0):'')+'" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop"'+(BLD.popO?'':' hidden')+'><div class="bb-pl">Disposition</div>'+BLD.layHtml()+'<div class="bb-pb">'+'<button type="button" data-bb="edit" class="'+(b.edit?'pri':'')+'">'+(b.edit?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-bb="prop">▦ Proposition de mise en page</button>'+'</div></div></div>'+(b.edit?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span>'+(b.edit?'<span class="bb-m"><button type="button" data-bb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden><button type="button" data-add="acc"'+(V0.some(a=>!a.ep&&!a.bourse)?'':' disabled')+'>Carte de compte</button><button type="button" data-add="liv"'+(V0.some(a=>a.ep)?'':' disabled')+'>Livret / épargne</button><button type="button" data-add="bq"'+(V0.some(a=>a.bourse)?'':' disabled')+'>Bourse (actions)</button><button type="button" data-add="tot">Tous les comptes</button><button type="button" data-add="solde"'+(has('solde')?' disabled':'')+'>Solde cumulé budgétaire</button><button type="button" data-add="note"'+(has('note')?' disabled':'')+'>Notes &amp; à faire</button><button type="button" data-add="stat"'+(has('stat')?' disabled':'')+'>Statistiques du mois</button><button type="button" data-add="flux"'+(has('flux')?' disabled':'')+'>Suivi des flux et épargne</button></span></span><button type="button" data-bb="tight" aria-pressed="'+(b.tight?'true':'false')+'">'+(b.tight?'▣ Blocs collés':'▢ Blocs espacés')+'</button><button type="button" data-bb="setdef" title="Mémorise la disposition actuelle (blocs, ordre et largeurs des champs du formulaire) comme réglage par défaut">★ Définir comme défaut</button><button type="button" data-bb="reset" title="'+(cfg.buildDef?'Rétablit votre disposition par défaut':'Rétablit la disposition d’origine (aucun défaut défini)')+'">↺ Disposition par défaut</button>':'')+'<button type="button" data-bb="edit" class="pri">✓ Terminer</button></div>':'');
   pn.insertBefore(bar,ch);
   bar.onchange=e=>{const sl=e.target.closest('[data-bl]');if(sl)BLD.pick(sl.value)};
   bar.onclick=async e=>{
@@ -7867,6 +7903,7 @@ function bldBar(ch){
     if(ad&&!ad.disabled){const t=ad.dataset.add,V=visAcc(),used=new Set(b.blocks.filter(x=>x.t==='acc').map(x=>x.a)),kf=t==='liv'?(a=>a.ep):t==='bq'?(a=>a.bourse):(a=>!a.ep&&!a.bourse),W=V.filter(kf),free=W.find(a=>!used.has(a.id))||W[0]||V[0];
       b.blocks.push(t==='acc'||t==='liv'||t==='bq'?{id:BLD.nid(),t:'acc',a:free?free.id:'',w:32,h:48}:t==='tot'?{id:BLD.nid(),t:'acc',a:'',w:32,h:48}:t==='saisie'?{id:BLD.nid(),t:'saisie',w:96,h:60}:t==='note'?{id:BLD.nid(),t:'note',w:40,h:24}:t==='stat'?{id:BLD.nid(),t:'stat',w:96,h:60}:t==='flux'?{id:BLD.nid(),t:'flux',w:96,h:60}:{id:BLD.nid(),t:'solde',w:96,h:60});BLD.fit(b.blocks);BLD.save();return}
     if(!bb)return;const k=bb.dataset.bb;
+    if(k==='prop'){BLD.popO=false;const m0=bar.querySelector('.bb-pop');if(m0)m0.hidden=true;bldProp();return}
     if(k==='add'){const m=bar.querySelector('.bb-m:not(.bb-lay) .bb-menu');m.hidden=!m.hidden;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='pop'){BLD.popO=!BLD.popO;const m=bar.querySelector('.bb-pop');m.hidden=!BLD.popO;bb.setAttribute('aria-expanded',String(!m.hidden));return}
     if(k==='edit'){BLD.popO=false;b.edit=!b.edit;BLD.save();return}
