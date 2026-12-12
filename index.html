@@ -1859,6 +1859,8 @@ html:root #acw .axsim .axck.axttb .axvd{width:1px;align-self:stretch;background:
 html:root #acw .axsim .axck.axttb .axttf{display:flex;align-items:center;gap:8px;padding:0;font-size:13px;color:var(--mute);white-space:nowrap}
 html:root #acw .axsim .axck.axttb .axttf b{font-size:12.5px;padding:2px 11px}
 html:root #acw .axsim .axlot{flex:none;margin-top:auto;padding:0;border:0;background:none}
+html:root #acw .axsim.idle .axlot{flex:1 1 auto;margin-top:0;display:flex;flex-direction:column;justify-content:center}
+html:root #acw .axsim.idle .axlot .axlg{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center}
 html:root #acw .axsim .axlg:has(.axlc){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:12px 0;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
 html:root #acw .axsim .axlc{display:flex;flex-direction:column;gap:12px;padding:0 16px;min-width:0}
 html:root #acw .axsim .axlc+.axlc{border-left:1px solid var(--line)}
@@ -4009,7 +4011,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v702'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v703'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
