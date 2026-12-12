@@ -1773,6 +1773,17 @@ html:root #acw .axktag{font-size:12px!important}
 html:root #acw .axcs,html:root #acw .axcal,html:root #acw .axsub{font-size:13px!important}
 html:root #acw .axcp{font-size:12.5px!important}
 html:root #acw .axinf{font-size:13px!important}
+/* v710 : hierarchie visuelle Bourse - Capital total et Gains/Pertes realises mis en avant */
+@media (min-width:1400px){
+html:root #acw #ax_kpi .axc1 .axcv{font-size:32px!important}
+}
+@media (min-width:1900px){
+html:root #acw #ax_kpi .axc1 .axcv{font-size:36px!important}
+}
+@media (min-width:1400px){
+html:root #acw #ax_kpi .axc4 .axcv{font-size:27px!important}
+html:root #acw #ax_kpi .axc4 .axcv.pos,html:root #acw #ax_kpi .axc4 .axcv.neg{font-weight:800}
+}
 /* v707 : titre + filtres hors de la zone qui defile (pas de sticky) ; seules les lignes defilent sous les en-tetes */
 html:root #acw .axops{display:flex!important;flex-direction:column;overflow:hidden!important}
 html:root #acw .axops .axopi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
@@ -4039,7 +4050,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v709'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v710'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
