@@ -1829,6 +1829,11 @@ html:root #acw .axres.axtight .axres3{gap:6px!important}
 html:root #acw .axres.axtight .axhero{padding:6px 14px!important;min-height:40px!important}
 html:root #acw .axres .axres3{gap:10px!important}
 html:root #acw .axres .axhero{min-height:56px!important}
+/* v713 : alertes de coherence */
+html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
+html:root #acw .axsim .axlg:has(.axwn){display:block!important}
+html:root #acw .axlh.axlw,html:root #acw .axlh.axlw span{color:var(--neg)!important;font-weight:600}
 /* v707 : titre + filtres hors de la zone qui defile (pas de sticky) ; seules les lignes defilent sous les en-tetes */
 html:root #acw .axops{display:flex!important;flex-direction:column;overflow:hidden!important}
 html:root #acw .axops .axopi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
@@ -4095,7 +4100,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v712'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v713'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6601,10 +6606,10 @@ function hint(){
   var T=sorted(cfg()),tr=T.length?T.map(function(t){return"de "+eurS(t.min)+" à "+eurS(t.max)+" : "+(t.u==="p"?ns(t.fee)+" %":eur(t.fee))}).join(" · "):"aucune tranche définie";
   return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
 }
-var NA="",NH="",NV="",NE="",SDT="",NG="",BUYC=0,BLK=false;
+var NA="",NH="",NV="",NE="",SDT="",NG="",AL="",BUYC=0,BLK=false;
 function fh(){var e=$("ax_fh");if(!e)return;var a=curAcc(),t=NH||NA;
   e.textContent=t||NG||(a?(BUYC>0?"Après cet achat, solde du compte : "+eur(solde(a)-BUYC):"Solde disponible : "+eur(solde(a))):"");e.className="hint axfh"+(t?" warn":"")}
-function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||NV||SDT||(SIM?"Rien n’est enregistré tant que vous ne cliquez pas sur « Vendre ».":"");e.className="hint axfh"+(NE?" warn":"");var sb=$("ax_sell");if(sb)sb.setAttribute("aria-disabled",SIM?"false":"true")}
+function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||SDT||(SIM?"Rien n’est enregistré avant « Vendre ».":"");e.className="hint axfh"+(NE?" warn":"");var sb=$("ax_sell");if(sb)sb.setAttribute("aria-disabled",SIM?"false":"true")}
 function note(id,t){
   if(id==="ax_na"){NA=t||"";fh();return}if(id==="ax_nh"){NH=t||"";fh();return}
   if(id==="ax_nv"){NV=t||"";sfh();return}if(id==="ax_ne"){NE=t||"";sfh();return}
@@ -6647,7 +6652,7 @@ function gauge(l,pv,be){
 function calcSim(){
   var l=lotOf(),ch=$("ax_chip"),R=["ax_net","ax_g","ax_tx","ax_be","ax_jr","ax_vb","ax_fv","ax_rtf","ax_pr"];
   if(!l){
-    SIM=null;setIdle(true);ch.textContent="";$("ax_lp").textContent="Variation";$("ax_qall").hidden=true;
+    SIM=null;AL="";setIdle(true);ch.textContent="";$("ax_lp").textContent="Variation";$("ax_qall").hidden=true;
     ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_ttv").textContent="–";
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
@@ -6660,7 +6665,10 @@ function calcSim(){
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
   $("ax_mj").checked=okd&&d===l.d;
   $("ax_qall").hidden=(q===l.q);
-  var ok=q>0&&q<=l.q&&pv>0&&okd;
+  var ok=q>0&&q<=l.q&&pv>0&&okd,rs="";
+  if(!(q>0))rs="Indiquez le nombre d’actions à vendre.";else if(q>l.q)rs="Vous détenez "+l.q+" action(s), pas "+q+".";else if(!(pv>0))rs="Indiquez le prix de vente.";else if(!okd)rs="Indiquez la date de vente.";
+  AL="";
+  if(ok){if(d<l.d)AL="Date de vente antérieure à l’achat ("+fd(l.d)+").";else if(l.pa>0&&Math.abs(pv/l.pa-1)>.5){var vr=(pv/l.pa-1)*100;AL="Prix à "+(vr>0?"+":"−")+Math.abs(vr).toFixed(0)+" % de l’achat : vérifiez la virgule."}}
   if(!ok)$("ax_ttv").textContent="–";
   if(ok){
     var r=sim1(l,q,pv,noT()),c=cl(r.g),be=beOf(l,q,d);
@@ -6669,12 +6677,12 @@ function calcSim(){
     $("ax_be").textContent=be!==null?pe(Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec())):"–";
     $("ax_jr").textContent=durj(Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5)),1);
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb axpl "+c;
-    $("ax_lg").innerHTML=gauge(l,pv,be);
+    var wn=[AL,msg(r.vb)].filter(Boolean);$("ax_lg").innerHTML=gauge(l,pv,be)+(wn.length?'<div class="axwn" role="alert">'+wn.map(function(t){return'<p>⚠ '+t+'</p>'}).join("")+'</div>':"");
     SDT=noT()?"Sans TTF ("+($("ax_mj").checked?"sortie le jour même":"action non soumise")+")":"";
-    note("ax_nv",msg(r.vb));
+    note("ax_nv","");
   }else{
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";SDT="";note("ax_nv","");
-    $("ax_lg").innerHTML='<p class="axlh"><span>Renseignez le nombre, le prix et la date de vente pour voir où se situe votre vente par rapport au prix d’équilibre.</span></p>';
+    $("ax_lg").innerHTML=rs?'<p class="axlh axlw"><span>⚠ '+rs+'</span></p>':'<p class="axlh"><span>Renseignez le nombre, le prix et la date de vente pour voir où se situe votre vente par rapport au prix d’équilibre.</span></p>';
   }
   sfh();
   if(window.bqbApply){clearTimeout(window._bqT);window._bqT=setTimeout(function(){try{window.bqbApply()}catch(e){}},80)}
