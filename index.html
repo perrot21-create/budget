@@ -1757,8 +1757,7 @@ html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:va
 #ax_hl .sv-tw{overflow:visible}
 #ax_hl .axmt thead tr.axgr th{position:sticky;top:0;z-index:4}
 #ax_hl .axmt thead tr:not(.axgr) th{position:sticky;top:var(--axgh,26px);z-index:4}
-#ax_hl .axmt tfoot td{position:sticky;bottom:var(--axnh,0px);z-index:4;box-shadow:0 -1px 0 var(--line)}
-.axops .axnote{position:sticky;bottom:0;z-index:5;background:var(--panel);margin:0!important;padding:8px 2px 6px;box-shadow:0 -1px 0 var(--line)}
+#ax_hl .axmt tfoot td{position:sticky;bottom:0;z-index:4;box-shadow:0 -1px 0 var(--line)}
 /* v690 : bloc Resultat (panneau Gain/perte + 3 colonnes + pied) */
 html:root #acw .axres{container-type:inline-size}
 html:root #acw .axres .axres3,html:root #acw.bqf .axres .axres3{display:flex;flex-direction:column;gap:14px!important;justify-content:flex-start!important;flex:1 1 auto}
@@ -3975,7 +3974,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v692'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v693'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6430,8 +6429,9 @@ function html(){
   +'<button type="button" class="btn sm" id="ax_arb" hidden></button><div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_arch">🗄 Archiver les lignes vendues…</button></div></div></div>'
   +'<div class="axres4 axtl" id="ax_tiles"></div>'
   +'<div id="ax_hl"></div>'
-  +'<p class="axnote">ⓘ <b>Prix de revient</b> = (achat + frais) ÷ nombre · <b>Net encaissé</b> = vente − frais − TTF · <b>Gain</b> = net − prix de revient × nombre. Les cumuls suivent l’ordre des dates de vente. Un <span class="axtag">solde restant</span> garde la date et le prix de l’achat d’origine.</p><div id="ax_xf"></div><div id="ax_av" hidden></div></div></section>'
+  +'<div id="ax_xf"></div><div id="ax_av" hidden></div></div></section>'
   +'</div>'
+  +'<p class="axnote">ⓘ <b>Prix de revient</b> = (achat + frais) ÷ nombre · <b>Net encaissé</b> = vente − frais − TTF · <b>Gain</b> = net − prix de revient × nombre. Les cumuls suivent l’ordre des dates de vente. Un <span class="axtag">solde restant</span> garde la date et le prix de l’achat d’origine.</p>'
   +'<details class="axdet"><summary>ⓘ Comment c’est calculé</summary><p class="hint" id="ax_hint"></p></details>'
   +'<p class="axdisc"><b>Outil indicatif.</b> Les calculs (frais, TTF, SRD, gains, dates de liquidation) reposent sur les barèmes que vous saisissez et sont donnés à titre d’information : ils ne constituent ni un conseil financier, fiscal ou juridique, ni un relevé officiel. Seuls les documents de votre établissement font foi. Vérifiez toujours les montants auprès de votre courtier.</p></div></div>'
 }
@@ -8651,7 +8651,7 @@ var BQB={
     mn.style.minHeight='0px';
     if(!BQB.free()||!det||!v){BQB._av=0;return}
     const R=mn.getBoundingClientRect(),V=v.getBoundingClientRect(),z=(R.width/mn.offsetWidth)||1,rh=5*z,disc=a.querySelector('.axdisc'),
-      foot=(disc?disc.getBoundingClientRect().bottom:det.getBoundingClientRect().bottom)-det.getBoundingClientRect().top,
+      nt=a.querySelector('.axnote'),foot=(disc?disc.getBoundingClientRect().bottom:det.getBoundingClientRect().bottom)-det.getBoundingClientRect().top+(nt?nt.getBoundingClientRect().height+(parseFloat(getComputedStyle(nt).marginTop)||0)*z:0),
       kz=V.height/(v.clientHeight||1),pb=(parseFloat(getComputedStyle(v).paddingBottom)||0)*kz,space=V.height-pb-foot-(R.top-V.top+v.scrollTop),
       fl=b.blocks.filter(x=>(x.t==='ops'||x.t==='cur')&&x.fill!==false),
       need=Math.max(0,...b.blocks.map(x=>x.r+(fl.includes(x)?BQB.T[x.t].mh:x.h)-1)),
@@ -8712,7 +8712,7 @@ var BQB={
     BQB.fit();BQB.css();BQB.tb();BQB.grp();BQB.bar();BQB.frames();if(free)BQB.curve();
     if(typeof MutationObserver==='function'&&!kp._bqo){kp._bqo=new MutationObserver(()=>{clearTimeout(BQB._t);BQB._t=setTimeout(()=>{try{BQB.curve()}catch(e){}},60)});kp._bqo.observe(kp,{childList:true})}}
 };
-window.bqbApply=function(){try{BQB.apply();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px');const nt=document.querySelector('.axops .axnote'),tb=document.querySelector('#ax_hl .axmt');if(nt&&tb)tb.style.setProperty('--axnh',(nt.offsetHeight||0)+'px')}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
+window.bqbApply=function(){try{BQB.apply();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px')}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h,#acw .bq-rz');if(!h)return;e.preventDefault();BQB.gest(e,h.closest('.bq-fr').dataset.q,h.classList.contains('bq-rz')?'rz':'mv')});
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h');if(!h||!/^Arrow/.test(e.key))return;e.preventDefault();
   const b=BQB.d(),bl=BQB.unit(h.closest('.bq-fr').dataset.q);if(!bl)return;const st=e.shiftKey?10:1,oth=b.blocks.filter(x=>!bl.m.includes(x));
