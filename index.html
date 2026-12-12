@@ -3848,7 +3848,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v664'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v665'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7933,6 +7933,9 @@ function bldGen(N,sel,hs){
     if(oth.length){if(oth.length===2&&W>=128&&!oth.includes('note'))blocks(oth,W,CW*n+1,1,Hn);else stack(oth,W,CW*n+1,1,Hn)}
     else if(hasS){L.pop();put('solde','',CW*n+1,1,W,Hn)}
     rows=Hn}
+  else if(n===5){/* 5 cartes : elles occupent toute la largeur (38/38/38/39/39 colonnes), puis Où part l'argent | Suivi des flux | Solde cumulé à largeurs égales */
+    const ws=[38,38,38,39,39];let x=1;ids.forEach((id,i)=>{put('acc',id,x,1,ws[i],hc);x+=ws[i]});
+    const ord=['stat','flux','solde','note'].filter(t=>pool.includes(t));if(ord.length)blocks(ord,192,1,hc+1,hb);rows=hc+(ord.length?hb:0)}
   else{
     let r=1;const nr=Math.ceil(n/6);
     for(let i=0;i<nr;i++){const a=ids.slice(i*6,i*6+6);cards(a,r,hc);
