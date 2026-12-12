@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v629'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v630'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7857,12 +7857,14 @@ function bldRender(){
 /* Proposition de mise en page : nombre de comptes + blocs souhaités → disposition type, haut de page limité à 50 % de la fenêtre */
 function bldGen(N,sel,hs){
   const mk=(t,a,c,r,w,h)=>({id:BLD.nid(),t,a,c,r,w,h}),V=visAcc().slice(0,N),L=[],big=[['stat',sel.p],['flux',sel.f],['solde',sel.s]].filter(x=>x[1]).map(x=>x[0]);
+  /* répartit une rangée sans blanc : le dernier élément prend le reliquat */
+  const row=(items,W,c0,r,h,fn)=>{const n=items.length,w=Math.floor(W/n);items.forEach((x,i)=>L.push(fn(x,c0+i*w,r,i===n-1?W-w*(n-1):w,h)))};
   const hc=hs.c,hb=hs.b,side=sel.s&&big.length>1&&V.length>0&&V.length<=4;let rows=0;
-  if(side){const W=144,cw=Math.min(72,Math.floor(W/V.length)),o=big.filter(t=>t!=='solde'),bw=Math.floor(W/o.length);
-    V.forEach((a,i)=>L.push(mk('acc',a.id,1+i*cw,1,cw,hc)));o.forEach((t,i)=>L.push(mk(t,'',1+i*bw,hc+1,bw,hb)));L.push(mk('solde','',145,1,48,hc+hb));rows=hc+hb}
+  if(side){const o=big.filter(t=>t!=='solde');
+    row(V,144,1,1,hc,(a,c,r,w,h)=>mk('acc',a.id,c,r,w,h));row(o,144,1,hc+1,hb,(t,c,r,w,h)=>mk(t,'',c,r,w,h));L.push(mk('solde','',145,1,48,hc+hb));rows=hc+hb}
   else{let r=1;
-    if(V.length){const per=Math.min(V.length,6),cw=Math.floor(192/per);V.forEach((a,i)=>L.push(mk('acc',a.id,1+(i%per)*cw,1+Math.floor(i/per)*hc,cw,hc)));r=1+Math.ceil(V.length/per)*hc}
-    if(big.length){const bw=Math.floor(192/big.length);big.forEach((t,i)=>L.push(mk(t,'',1+i*bw,r,bw,hb)));r+=hb}
+    if(V.length){const per=Math.min(V.length,6);for(let k=0;k<V.length;k+=per){row(V.slice(k,k+per),192,1,r,hc,(a,c,rr,w,h)=>mk('acc',a.id,c,rr,w,h));r+=hc}}
+    if(big.length){row(big,192,1,r,hb,(t,c,rr,w,h)=>mk(t,'',c,rr,w,h));r+=hb}
     rows=r-1}
   return{blocks:L,rows}}
 function bldPlan(N,sel){
