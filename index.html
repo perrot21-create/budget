@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v637'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v638'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7871,7 +7871,7 @@ function bldGen(N,sel,hs){
   const pool=[['solde',sel.s],['stat',sel.p],['flux',sel.f],['note',sel.a]].filter(x=>x[1]).map(x=>x[0]),hc=hs.c,hb=hs.b,H=hc+hb;
   const put=(t,a,c,r,w,h)=>L.push(mk(t,a,c,r,w,h));
   const blocks=(arr,W,c0,r,h)=>{const nn=arr.filter(t=>t==='note').length,o=arr.filter(t=>t!=='note'),k=o.length,Wo=W-40*nn,w=k?Math.floor(Wo/k):0;let x=c0,j=0;arr.forEach(t=>{if(t==='note'){put(t,'',x,r,40,h);x+=40}else{j++;const ww=j===k?c0+W-x-40*arr.slice(arr.indexOf(t)+1).filter(q=>q==='note').length:w;put(t,'',x,r,ww,h);x+=ww}})};
-  const stack=(arr,W,c0,r,Ht)=>{const o=arr.filter(t=>t!=='note'),hn=arr.length>o.length?18:0,Hr=Ht-hn,wt=o.map(t=>t==='flux'?1.3:1),sm=wt.reduce((a,b)=>a+b,0);let y=r;o.forEach((t,i)=>{const h=i===o.length-1?r+Hr-y:Math.floor(Hr*wt[i]/sm);put(t,'',c0,y,W,h);y+=h});if(hn)put('note','',c0,y,W,hn)};
+  const stack=(arr,W,c0,r,Ht)=>{const o=arr.filter(t=>t!=='note'),hn=arr.length>o.length?18:0,Hr=Ht-hn,wt=o.map(()=>1),sm=wt.reduce((a,b)=>a+b,0);let y=r;o.forEach((t,i)=>{const h=i===o.length-1?r+Hr-y:Math.floor(Hr*wt[i]/sm);put(t,'',c0,y,W,h);y+=h});if(hn)put('note','',c0,y,W,hn)};
   const cards=(arr,r,h)=>arr.forEach((x,i)=>put('acc',x,1+i*CW,r,CW,h));
   let rows=0;
   if(n===0){if(pool.length)blocks(pool,192,1,1,hb);rows=hb}
