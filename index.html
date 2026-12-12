@@ -3816,7 +3816,7 @@ function spkFill(){
   requestAnimationFrame(()=>document.querySelectorAll('.ac .spkw').forEach(w=>w.classList.toggle('sm',w.clientWidth<36)));
 }
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v631'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v632'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7861,7 +7861,9 @@ function bldGen(N,sel,hs){
   /* répartit une rangée sans blanc : le dernier élément prend le reliquat */
   const row=(items,W,c0,r,h,fn)=>{const n=items.length,w=Math.floor(W/n);items.forEach((x,i)=>L.push(fn(x,c0+i*w,r,i===n-1?W-w*(n-1):w,h)))};
   const hc=hs.c,hb=hs.b,side=sel.s&&big.length>1&&V.length>0&&V.length<=4;let rows=0;
-  if(side){const o=big.filter(t=>t!=='solde');
+  if(V.length===1&&big.length===3){/* 1 carte + les 3 blocs : deux colonnes pleines, sans blanc */
+    const h1=Math.floor((hc+hb)/2);L.push(mk('acc',V[0].id,1,1,64,hc),mk('solde','',1,hc+1,64,hb),mk('stat','',65,1,128,h1),mk('flux','',65,h1+1,128,hc+hb-h1));rows=hc+hb}
+  else if(side){const o=big.filter(t=>t!=='solde');
     row(V,144,1,1,hc,(a,c,r,w,h)=>mk('acc',a.id,c,r,w,h));row(o,144,1,hc+1,hb,(t,c,r,w,h)=>mk(t,'',c,r,w,h));L.push(mk('solde','',145,1,48,hc+hb));rows=hc+hb}
   else{let r=1;
     if(V.length){const nr=Math.ceil(V.length/6),per=Math.ceil(V.length/nr);for(let k=0;k<V.length;k+=per){row(V.slice(k,k+per),192,1,r,hc,(a,c,rr,w,h)=>mk('acc',a.id,c,rr,w,h));r+=hc}}
