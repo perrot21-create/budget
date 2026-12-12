@@ -1774,6 +1774,17 @@ html:root #acw .axres .axkv span{white-space:normal;line-height:1.25}
 html:root #acw .axres .axkv b{font-size:16px;font-weight:700;color:var(--text)}
 html:root #acw .axres .axft .axfh{font-size:12.5px;line-height:1.4}
 @container (max-width:400px){html:root #acw .axres .axkvs{grid-template-columns:1fr;gap:10px;padding:10px 0}html:root #acw .axres .axkv+.axkv{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:10px!important}html:root #acw .axres .axkv{flex-direction:row;justify-content:space-between;align-items:baseline}}
+/* v698 : Simulation - meme reglage que Achat (date a gauche + calendrier a droite, champs resserres, Hausse elargie) */
+html:root #acw .axsim .axrw.axr4{grid-template-columns:100px var(--axc) minmax(0,1fr) var(--axc);--axc:clamp(146px,26cqw,150px);gap:8px;align-items:end}
+@container (max-width:560px){html:root #acw .axsim .axrw.axr4{grid-template-columns:100px minmax(0,1fr) minmax(0,1fr)}html:root #acw .axsim .axr4>.axf:nth-child(3){grid-column:1/-1;order:5}}
+html:root #acw .axsim .axr4 .axin{font-size:13.5px;padding-left:8px!important;padding-right:8px!important;text-overflow:ellipsis}
+html:root #acw .axsim .axr4 .axs button{padding-left:4px;padding-right:4px}
+html:root #acw .axsim .axr4 .axf>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root #acw .axsim input.axin[type=date]::-webkit-datetime-edit-day-field,html:root #acw .axsim input.axin[type=date]::-webkit-datetime-edit-month-field,html:root #acw .axsim input.axin[type=date]::-webkit-datetime-edit-year-field{padding:0}
+html:root #acw .axsim input.axin[type=date]::-webkit-datetime-edit-text{padding:0 1px}
+html:root #acw .axsim input.axin[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
+html:root #acw .axsim input.axin[type=date]::-webkit-calendar-picker-indicator{width:16px;height:16px;flex:none;margin:0 0 0 4px;padding:0}
+html:root #acw .axsim #ax_sd{font-size:12.5px!important;font-weight:600;padding-left:8px!important;padding-right:6px!important}
 /* v690 : Simulation active = toute la hauteur du bloc */
 html:root #acw .axsim:not(.idle) .axlot{flex:1 1 auto;display:flex;flex-direction:column;margin-top:0}
 html:root #acw .axsim:not(.idle) .axlg:has(.axlc){flex:1 1 auto;align-items:stretch;padding:0}
@@ -1782,12 +1793,19 @@ html:root #acw .axsim:not(.idle) .axlc h4{font-size:15px}
 html:root #acw .axsim:not(.idle) .axli{font-size:13.5px}
 html:root #acw .axsim:not(.idle) .axli b{font-size:14.5px}
 html:root #acw .axbp{container-type:inline-size}
-html:root #acw .axbp .axr4.axr4b{grid-template-columns:var(--axc) minmax(0,1fr) 84px var(--axc);--axc:clamp(116px,22cqw,122px);gap:8px}
+html:root #acw .axbp .axr4.axr4b{grid-template-columns:var(--axc) minmax(0,1fr) 84px var(--axc);--axc:clamp(138px,25cqw,142px);gap:8px}
 @container (max-width:500px){html:root #acw .axbp .axr4.axr4b{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}html:root #acw .axbp .axr4b>.axf:has(#ax_nm){grid-column:1/-1;order:-1}}
 html:root #acw .axbp .axr4b .axin{font-size:13.5px;padding-left:8px!important;padding-right:8px!important;text-overflow:ellipsis}
-html:root #acw .axbp .axr4b input[type=date]{padding-right:4px!important;font-size:13px}
+html:root #acw .axbp .axr4b input[type=date]{padding-right:6px!important;font-size:12.5px}
 html:root #acw .axbp .axr4b input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
-html:root #acw .axbp .axr4b input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 2px;padding:0}
+html:root #acw .axbp .axr4b input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0}
+html:root #acw input.axin[type=date]{display:flex;align-items:center;text-align:left}
+html:root #acw input.axin[type=date]::-webkit-datetime-edit{flex:1 1 auto;text-align:left;padding:0}
+html:root #acw input.axin[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
+html:root #acw .axbp input.axin[type=date]::-webkit-datetime-edit-day-field,html:root #acw .axbp input.axin[type=date]::-webkit-datetime-edit-month-field,html:root #acw .axbp input.axin[type=date]::-webkit-datetime-edit-year-field{padding:0}
+html:root #acw .axbp input.axin[type=date]::-webkit-datetime-edit-text{padding:0 1px}
+html:root #acw .axbp #ax_dt{font-size:12.5px!important;font-weight:600;padding-left:8px!important;padding-right:6px!important}
+html:root #acw .axbp input.axin[type=date]::-webkit-calendar-picker-indicator{width:16px;height:16px;flex:none;margin:0 0 0 4px;padding:0}
 html:root #acw .axbp .axr4b .axf>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* v690 : bloc Achat (en-tete + Mes listes, 4 champs, barre Total, panneau frais) */
 html:root #acw .axbp .axbh{display:flex;align-items:center;gap:10px;margin:0}
@@ -1819,6 +1837,15 @@ html:root #acw .axbp .axfp .axinf,html:root #acw.bqf .axbp .axfp .axinf{position
 html:root #acw .axbp .axfp .axinf:empty{display:none}
 html:root #acw .axbp .axfp .axinf::before{content:"ⓘ";font-size:14px;color:var(--mute)}
 html:root #acw .axbp .axft .axfh{font-size:13.5px}
+html:root #acw .axbp .axft{margin-top:auto!important;padding-top:12px!important;align-items:center}
+html:root #acw .axbp .axft .axfh{align-self:center}
+html:root #acw.bqf .axtwo>section.axbp{padding-bottom:14px!important}
+html:root #acw .axbp .axck.axtbar{margin:0}
+html:root #acw.bqf .axtwo>section.axtight{gap:6px!important;padding-bottom:10px!important}
+html:root #acw .axtight .axfp{padding:8px 0 6px;gap:6px}
+html:root #acw .axtight .axck.axtbar,html:root #acw .axtight .axck.axttb{padding:6px 12px}
+html:root #acw .axtight .axft{padding-top:4px!important}
+html:root #acw .axtight .axr4{gap:6px 8px}
 /* v689 : bloc Simulation (4 champs, barre TTF, recapitulatif en 3 colonnes) */
 html:root #acw .axsim{container-type:inline-size}
 html:root #acw .axsim .axr4{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px 14px;align-items:end}
@@ -3981,7 +4008,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v697'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v698'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -8670,7 +8697,7 @@ var BQB={
     if(T.some(x=>!x)||!op||op.fill===false||!(T[0].r===T[1].r&&T[1].r===T[2].r&&T[0].h===T[1].h&&T[1].h===T[2].h&&op.r===T[0].r+T[0].h))return false;
     const z=(mn.getBoundingClientRect().width/mn.offsetWidth)||1;let need=0;
     ['.axtwo>.axbp','.axtwo>#ax_simp','.axtwo>#ax_resp'].forEach(q=>{const e=mn.querySelector(q);if(e)need=Math.max(need,e.scrollHeight-e.clientHeight)});
-    const dr=Math.ceil(need/5);if(dr<2)return false;
+    const dr=Math.ceil(need/5);if(dr<1)return false;
     const room=Math.max(0,op.h-22),d=Math.min(dr,room);if(d<1)return false;
     T.forEach(x=>x.h+=d);op.r+=d;op.h-=d;return true},
   save(){saveCfg();BQB.apply()},
@@ -8724,7 +8751,7 @@ var BQB={
       if(kp.querySelector(':scope>.axck:nth-child(7)')&&!b.blocks.some(x=>x.t==='k7')){b.blocks.push({id:'q'+uid(),t:'k7',c:0,r:0,w:BQB.T.k7.w,h:BQB.T.k7.h});BLD.fit(b.blocks)}
       if(!kp.querySelector(':scope>.axck:nth-child(7)')&&b.blocks.some(x=>x.t==='k7'))b.blocks=b.blocks.filter(x=>x.t!=='k7')}
     else if(kp.parentElement===mn){all.insertBefore(kp,document.getElementById('ax_set'))}
-    BQB.fit();BQB.css();if(free&&!BQB._gr){BQB._gr=1;try{if(BQB.grow()){BQB.fit();BQB.css()}}finally{BQB._gr=0}}BQB.tb();BQB.grp();BQB.bar();BQB.frames();if(free)BQB.curve();
+    BQB.fit();BQB.css();if(free&&!BQB._gr){BQB._gr=1;try{const TS=['.axtwo>.axbp','.axtwo>#ax_simp','.axtwo>#ax_resp'].map(q=>mn.querySelector(q)).filter(Boolean);TS.forEach(e=>e.classList.remove('axtight'));if(BQB.grow()){BQB.fit();BQB.css()}TS.forEach(e=>{if(e.scrollHeight-e.clientHeight>1)e.classList.add('axtight')})}finally{BQB._gr=0}}BQB.tb();BQB.grp();BQB.bar();BQB.frames();if(free)BQB.curve();
     if(typeof MutationObserver==='function'&&!kp._bqo){kp._bqo=new MutationObserver(()=>{clearTimeout(BQB._t);BQB._t=setTimeout(()=>{try{BQB.curve()}catch(e){}},60)});kp._bqo.observe(kp,{childList:true})}}
 };
 window.bqbApply=function(){try{BQB.apply();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px')}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
