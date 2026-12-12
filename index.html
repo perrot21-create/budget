@@ -1759,6 +1759,20 @@ html:root:root:root:root .st5 .mk-p em{font-style:normal;font-size:12px;color:va
 #ax_hl .axmt thead tr.axgr th{position:sticky;top:0;z-index:4}
 #ax_hl .axmt thead tr:not(.axgr) th{position:sticky;top:var(--axgh,26px);z-index:4}
 #acw .axops .axopi{padding-top:0!important}
+/* v709 : lisibilite Bourse - textes secondaires legerement plus grands (+1px) */
+html:root #acw label.axf>span,html:root #acw .axkv>span{font-size:13px!important}
+html:root #acw .axsb{font-size:12px!important}
+html:root #acw .axsb .axpill{font-size:11.5px!important}
+html:root #acw .axnm .axbd{font-size:11.5px!important}
+html:root #acw .axmt thead th{font-size:11.5px!important}
+html:root #acw .axmt thead th.axga,html:root #acw .axmt thead th.axgv,html:root #acw .axmt thead th.axgr3{font-size:11px!important}
+html:root #acw .axmt td .axd{font-size:12.5px!important}
+html:root #acw .axnote,html:root #acw .axnote b,html:root #acw .axdisc,html:root #acw .axdisc b{font-size:12px!important}
+html:root #acw .axnote .axtag{font-size:12px!important}
+html:root #acw .axktag{font-size:12px!important}
+html:root #acw .axcs,html:root #acw .axcal,html:root #acw .axsub{font-size:13px!important}
+html:root #acw .axcp{font-size:12.5px!important}
+html:root #acw .axinf{font-size:13px!important}
 /* v707 : titre + filtres hors de la zone qui defile (pas de sticky) ; seules les lignes defilent sous les en-tetes */
 html:root #acw .axops{display:flex!important;flex-direction:column;overflow:hidden!important}
 html:root #acw .axops .axopi{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
@@ -4025,7 +4039,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v708'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v709'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
