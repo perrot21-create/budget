@@ -1877,7 +1877,8 @@ html:root #view .panel:not(.panel .panel):not(#acw.bqg .axmain .panel){outline:1
 .view.w80:has(#acw)>.page{flex:1 1 auto;display:flex;flex-direction:column}
 #acw{flex:1 1 auto}
 #acw>div:last-child{flex:1 1 auto;display:flex;flex-direction:column}
-#acw .axdet{margin-top:auto!important;padding-top:16px}
+#acw .axnote{margin-top:auto!important;padding-top:10px}
+#acw .axdet{margin-top:0!important;padding-top:6px}
 #acw .axdisc{margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}#acw .axdisc b{color:var(--text)}
 .acxh{display:flex;justify-content:flex-end;margin:-4px 0 2px}.acxadd{background:none;border:0;padding:2px 4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;border-radius:6px}.acxadd:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);text-decoration:underline}
 
@@ -4011,7 +4012,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v703'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v704'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -8688,7 +8689,7 @@ var BQB={
     mn.style.minHeight='0px';
     if(!BQB.free()||!det||!v){BQB._av=0;a.classList.remove('bqns');return}
     const R=mn.getBoundingClientRect(),V=v.getBoundingClientRect(),z=(R.width/mn.offsetWidth)||1,rh=5*z,disc=a.querySelector('.axdisc'),
-      nt=a.querySelector('.axnote'),foot=(disc?disc.getBoundingClientRect().bottom:det.getBoundingClientRect().bottom)-det.getBoundingClientRect().top+(nt?nt.getBoundingClientRect().height+(parseFloat(getComputedStyle(nt).marginTop)||0)*z:0),
+      nt=a.querySelector('.axnote'),foot=(disc?disc.getBoundingClientRect().bottom:det.getBoundingClientRect().bottom)-det.getBoundingClientRect().top+(nt?nt.getBoundingClientRect().height:0),
       kz=V.height/(v.clientHeight||1),pb=(parseFloat(getComputedStyle(v).paddingBottom)||0)*kz,space=V.height-pb-foot-(R.top-V.top+v.scrollTop),
       fl=b.blocks.filter(x=>x.t==='ops'||(x.t==='cur'&&x.fill!==false)),
       need=Math.max(0,...b.blocks.map(x=>x.r+(fl.includes(x)?22:x.h)-1)),real=Math.floor(space/rh),
