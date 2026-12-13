@@ -4076,8 +4076,8 @@ html:root #acw.bqsim .axtwo>section.axres{align-content:start!important;padding-
 /* v797 : bandeau Achat — aides sous les champs, pas − / +, solde en pastille */
 #acw:not(.bqf) .axfx,#acw:not(.bqf) .axstp{display:none!important}
 html:root #acw.bqf .axbp .axfx{grid-row:2;font-size:11px;line-height:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin:0;padding:0;align-self:start;z-index:1}
-html:root #acw.bqf .axbp #ax_hn{grid-column:2}html:root #acw.bqf .axbp #ax_hd{grid-column:3}html:root #acw.bqf .axbp #ax_hq{grid-column:4}html:root #acw.bqf .axbp #ax_hp{grid-column:5}
-html:root #acw.bqf .axbp #ax_b6{grid-column:6;padding-left:12px}html:root #acw.bqf .axbp #ax_b7{grid-column:7}html:root #acw.bqf .axbp #ax_b8{grid-column:8}
+html:root #acw.bqf .axbp #ax_hn{grid-column:2}html:root #acw.bqf .axbp #ax_hd{grid-column:3}html:root #acw.bqf .axbp #ax_hq{grid-column:5}html:root #acw.bqf .axbp #ax_hp{grid-column:4}
+html:root #acw.bqf .axbp #ax_b7{grid-column:7}html:root #acw.bqf .axbp #ax_b8{grid-column:8}
 html:root #acw.bqf .axbp .axfx:empty{visibility:hidden}
 html:root #acw.bqf .axbp:has(#ax_fh:not(:empty)) .axfx,html:root #acw.bqf .axbp:has(#ax_addlw:not([hidden])) .axbs{visibility:hidden}
 html:root #acw.bqf .axbp .axfx .axlk{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;font-size:11px;line-height:14px}
@@ -4098,7 +4098,7 @@ html:root #acw.bqf .axbp #ax_q{padding-left:40px!important;padding-right:6px!imp
 html:root #acw.bqf .axbp .axfx .axlk:focus,html:root #acw.bqf .axbp .axfx .axlk:focus-visible{outline:none!important}
 /* v799 : barre Achat — fonds blancs, montants encadrés, cellule du nom plus large, sans « PEA » */
 html:root #acw.bqf .axtwo>section.axbp::after{background:transparent!important}
-html:root #acw.bqf .axtwo>section.axbp{background:var(--panel)!important;grid-template-columns:92px minmax(110px,1fr) 142px 176px 104px repeat(4,minmax(74px,118px)) 160px!important}
+html:root #acw.bqf .axtwo>section.axbp{background:var(--panel)!important;grid-template-columns:92px minmax(110px,1fr) 142px 98px 190px repeat(4,minmax(74px,118px)) 160px!important}
 html:root #acw.bqf .axbp .axfp,html:root #acw.bqf .axbp .axband,html:root #acw.bqf .axbp .axtbar{background:transparent!important}
 html:root #acw.bqf .axbp .axtot,html:root #acw.bqf .axbp .axband b{border:1px solid color-mix(in srgb,var(--mute) 35%,var(--line));border-radius:7px;padding:0 10px!important;display:flex!important;align-items:center;box-sizing:border-box;background:var(--panel);white-space:nowrap;font-size:15px!important}
 html:root #acw.bqf .axbp .axtbar .axpcs{background:var(--panel)}
@@ -4126,7 +4126,7 @@ html:root #acw.bqf .axbp .axtbar .axfs[hidden]{display:none}
 html:root #acw.bqf .axbp #ax_save{height:32px}
 #acw:not(.bqf) .axfs{display:none!important}
 /* v805 : deux cases côte à côte — Montant (€) et Nombre, liées entre elles */
-html:root #acw.bqf .axbp .axqq{grid-column:4;grid-row:1;display:grid;grid-template-columns:1fr 1fr;column-gap:6px;align-self:end;min-width:0}
+html:root #acw.bqf .axbp .axqq{grid-column:5;grid-row:1;display:grid;grid-template-columns:1fr 1fr;column-gap:6px;align-self:end;min-width:0}
 html:root #acw.bqf .axbp .axqq>.axf{min-width:0!important;margin:0!important}
 html:root #acw.bqf .axbp .axqw{position:relative;display:block}
 html:root #acw.bqf .axbp .axqq .axin{width:100%;min-width:0}
@@ -4136,6 +4136,9 @@ html:root #acw.bqf .axbp #ax_q{padding-left:40px!important;padding-right:6px!imp
 html:root #acw.bqf .axtwo>section.axbp{grid-template-rows:minmax(66px,auto) 14px!important}
 html:root #acw.bqf .axbp .axtbar .axfs{margin-top:17px}
 html:root #acw.bqf .axbp #ax_save{height:32px}
+/* v808 : ordre Prix, Nombre, Montant */
+html:root #acw.bqf .axbp .axrw>label.axf:has(#ax_pa){grid-column:4;grid-row:1;align-self:end;min-width:0!important;margin:0!important}
+html:root #acw.bqf .axbp #ax_pa{width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -4444,7 +4447,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v807'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v808'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6877,9 +6880,9 @@ function html(){
   +'<div class="axtwo"><section class="panel axbp"><div class="axsh axbh"><h3>Achat</h3><span class="axlmw"><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true" aria-label="Mes listes" title="Mes listes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
   +'<div class="axrw axr4 axr4b"><label class="axf"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
   +'<label class="axf"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist>'
-  +'<div class="axqq"><label class="axf"><span>Montant (€)</span><input class="axin" id="ax_qm" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label class="axf"><span>Nombre</span><span class="axqw"><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" class="axstp axsm" data-axstp="-1" aria-label="Moins un" tabindex="-1">−</button><button type="button" class="axstp axsp" data-axstp="1" aria-label="Plus un" tabindex="-1">+</button></span></label></div>'
-  +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><button type="button" class="axrs" id="ax_rst" title="Vider tous les champs pour saisir une autre ligne">↺ Vider</button><span class="axfx" id="ax_hn"></span><span class="axfx" id="ax_hd"></span><span class="axfx" id="ax_hq"></span><span class="axfx" id="ax_hp"></span></div>'
-  +'<div class="axck axtbar"><div class="axf axtl"><span>Montant brut</span><b class="axtot" id="ax_tot">–</b></div><span class="axfx axbs" id="ax_b6"></span><span class="axvd" aria-hidden="true"></span><span class="axpcs" id="ax_pcs" hidden></span><span class="axfs" id="ax_fs" hidden></span><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label></div>'
+  +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+  +'<div class="axqq"><label class="axf"><span>Nombre</span><span class="axqw"><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" class="axstp axsm" data-axstp="-1" aria-label="Moins un" tabindex="-1">−</button><button type="button" class="axstp axsp" data-axstp="1" aria-label="Plus un" tabindex="-1">+</button></span></label><label class="axf"><span>Montant (€)</span><input class="axin" id="ax_qm" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div><button type="button" class="axrs" id="ax_rst" title="Vider tous les champs pour saisir une autre ligne">↺ Vider</button><span class="axfx" id="ax_hn"></span><span class="axfx" id="ax_hd"></span><span class="axfx" id="ax_hq"></span><span class="axfx" id="ax_hp"></span></div>'
+  +'<div class="axck axtbar"><div class="axf axtl"><span>Montant brut</span><b class="axtot" id="ax_tot">–</b></div><span class="axvd" aria-hidden="true"></span><span class="axpcs" id="ax_pcs" hidden></span><span class="axfs" id="ax_fs" hidden></span><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label></div>'
   +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
   +'<div class="axfp"><div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div><span class="axfx axbs" id="ax_b7"></span><span class="axfx axbs" id="ax_b8"></span></div>'
   +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
@@ -6982,7 +6985,6 @@ function calcBuy(){
     var mq=maxQ();$("ax_hq").innerHTML=(mq>0?'<button type="button" class="axlk" data-axmax="'+mq+'">Max '+mq+'</button>':"");
     var lp=null;if(nmv)myLots().forEach(function(l){if(l.nm.toLowerCase()===nmv.toLowerCase()&&l.pa>0&&(!lp||l.d>=lp.d))lp=l});
     $("ax_hp").innerHTML=lp?'<button type="button" class="axlk" data-axlast="'+lp.pa+'">Dernier : '+eur(lp.pa)+'</button>':"";
-    $("ax_b6").textContent=ok?ns(q)+" × "+eur(pa):"";
     var fp=[];if(ok){if(r.fa>0)fp.push("courtage "+eur(r.fa));if(com>0)fp.push("SRD "+eur(com))}
     $("ax_b7").textContent=fp.join(" + ");$("ax_b7").title=fp.join(" + ")+(ok?" · "+(cfg().mode==="pct"?ns(cfg().pct)+" % du montant":trTxt(r.tot))+(sx?" · SRD "+dTo(dB,lq)+" j":""):"");
     var w8="",pru8="";if(ok&&nmv){var HC=0,NC=0,SC=0,HQ=0,sec=sectOf(nmv),ct=r.tot+r.fa+com;myLots().forEach(function(l){if(l.sale)return;var v=l.q*l.pru0;HC+=v;if(l.nm.toLowerCase()===nmv.toLowerCase()){NC+=v;HQ+=l.q}if(sec&&sectOf(l.nm)===sec)SC+=v});var P=HC+ct;if(P>0){var pc=function(x){var y=x*100;return(y>0&&y<10?y.toFixed(1):Math.round(y)+"").replace(".",",")};w8="Poids "+pc(HC>0?NC/HC:0)+" → "+pc((NC+ct)/P)+" %"+(sec?" · "+sec+" "+pc((SC+ct)/P)+" %":"");$("ax_b8").title="Poids dans le portefeuille avant → après achat (prix de revient)"+(sec?" — secteur « "+sec+" »":"")}if(HQ>0)pru8="PRU "+eur(NC/HQ).replace(/\s?€/,"")+"→"+eur((NC+ct)/(HQ+q))}
