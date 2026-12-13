@@ -1793,9 +1793,6 @@ html:root #acw .axall[hidden]{display:none}
 html:root #acw .axall:hover{background:var(--accent);color:#fff}
 html:root #acw .axsim .axr4 .axs button{font-size:13px;white-space:nowrap}
 .axgz{width:100%;display:flex;flex-direction:column;gap:6px;padding:0 10px;box-sizing:border-box}
-.axgz .axgt{font-size:15px;color:var(--text);text-align:center;line-height:1.3}
-.axgz .axgt b{font-size:22px;font-weight:800;margin:0 2px}
-.axgz .axgt b.pos{color:var(--pos)}.axgz .axgt b.neg{color:var(--neg)}
 .axgz .axgb{position:relative;height:76px}
 .axgz .axgb i{position:absolute;font-style:normal;display:block}
 .axgz .trk{left:0;right:0;top:36px;height:6px;border-radius:99px;background:var(--line)}
@@ -1847,12 +1844,8 @@ html:root #acw .axres.axtight .axvt{padding:2px 12px}
 html:root #acw .axsim .axrpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
 html:root #acw .axsim .axrpg>.axf{min-width:0}
 html:root #acw .axsim .axrpg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.axgz .axgt{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px 12px}
-.axgz .axgt>span{min-width:0;text-align:right}
-.axgz .axgt .axgq{font-style:normal;font-size:12.5px;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.axgz .axgt .axgq i{display:inline-block;width:2px;height:12px;background:var(--text)}
-.axgz .axgb{height:58px!important}
-.axgz .trk{top:16px!important}.axgz .fil{top:16px!important}.axgz .tk{top:8px!important}.axgz .dt{top:13px!important}
+.axgz .axgb{height:70px!important}
+.axgz .trk{top:34px!important}.axgz .fil{top:34px!important}.axgz .tk{top:26px!important}.axgz .dt{top:31px!important}.axgz .tk span{bottom:auto!important;top:-22px}
 html:root #acw.bqf .axtwo>section.axsim{gap:16px!important}
 html:root #acw .axsim .axrw.axr4{row-gap:12px}
 html:root #acw .axsim .axck.axttb{padding-top:10px;padding-bottom:10px}
@@ -4224,7 +4217,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v742'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v743'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6769,10 +6762,9 @@ function setIdle(on){
   $("ax_pv").placeholder=on?"–":"0,00";$("ax_sq").placeholder=on?"–":"";
 }
 function gauge(l,pv,be){
-  var eq=(be!==null&&isFinite(be)&&be>0)?Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec()):l.pru0,lo=Math.min(eq,pv),hi=Math.max(eq,pv),sp=(hi-lo)||eq*.02,a=Math.max(0,lo-sp*.9),b=hi+sp*.9;
-  var X=function(v){return Math.max(13,Math.min(87,13+(v-a)/(b-a)*74))},d=pv-eq,pc=eq>0?d/eq*100:0,cls=d>0.00001?"pos":d<-0.00001?"neg":"",x1=X(eq),x2=X(pv);
-  var txt=Math.abs(pc)<0.05?"Vous vendez à l’équilibre":"Vous vendez <b class=\""+cls+"\">"+(pc>0?"+":"−")+Math.abs(pc).toFixed(1).replace(".",",")+" %</b> "+(pc>0?"au-dessus":"en dessous")+" de l’équilibre";
-  return'<div class="axgz"><div class="axgt"><span>'+txt+'</span><em class="axgq"><i></i>Équilibre '+eur(eq)+'</em></div><div class="axgb" role="img" aria-label="Prix de vente '+eur(pv)+' pour un prix d’équilibre de '+eur(eq)+'"><i class="trk"></i><i class="fil '+cls+'" style="left:'+Math.min(x1,x2)+'%;width:'+Math.abs(x2-x1)+'%"></i><i class="tk" style="left:'+x1+'%"></i><i class="dt '+cls+'" style="left:'+x2+'%"><span>Vente '+eur(pv)+'</span></i></div></div>'}
+  var eq=(be!==null&&isFinite(be)&&be>0)?Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec()):l.pru0,d=pv-eq,pc=eq>0?d/eq*100:0,cls=d>0.00001?"pos":d<-0.00001?"neg":"",
+    k=Math.max(-1,Math.min(1,pc/20)),x1=50,x2=50+k*36,ps=Math.abs(pc)<0.05?"":" · <b class=\""+cls+"\">"+(pc>0?"+":"−")+Math.abs(pc).toFixed(1).replace(".",",")+" %</b>";
+  return'<div class="axgz"><div class="axgb" role="img" aria-label="Prix de vente '+eur(pv)+' pour un prix d’équilibre de '+eur(eq)+'"><i class="trk"></i><i class="fil '+cls+'" style="left:'+Math.min(x1,x2)+'%;width:'+Math.abs(x2-x1)+'%"></i><i class="tk" style="left:'+x1+'%"><span>Équilibre '+eur(eq)+'</span></i><i class="dt '+cls+'" style="left:'+x2+'%"><span'+(x2>68?' style="left:auto;right:-8px;transform:none"':x2<32?' style="left:-8px;transform:none"':'')+'>Vente '+eur(pv)+ps+'</span></i></div></div>'}
 function calcSim(){
   var l=lotOf(),ch=$("ax_chip"),R=["ax_net","ax_g","ax_tx","ax_be","ax_jr","ax_vb","ax_fv","ax_rtf","ax_pr"];
   if(!l){
