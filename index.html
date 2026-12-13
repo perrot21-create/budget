@@ -4119,6 +4119,10 @@ html:root #acw.bqf .axbp .axfx .axlk.on{font-weight:700;text-decoration:none;col
 html:root #acw.bqf .axbp #ax_hq{padding-top:0}
 html:root #acw.bqf .axbp .axf:has(#ax_q)>span:first-child{display:flex!important;justify-content:space-between;align-items:center;white-space:nowrap;overflow:visible!important}
 html:root #acw.bqf .axbp .axmode{float:none}
+/* v801b : barre Achat aérée en hauteur — l'espace disponible est réparti entre les lignes */
+html:root #acw.bqf .axtwo>section.axbp{align-content:space-evenly!important;row-gap:0!important;padding-top:6px!important;padding-bottom:6px!important}
+html:root #acw.bqf .axbp .axfx,html:root #acw.bqf .axbp .axrs{margin-top:4px!important}
+html:root #acw.bqf .axbp .axtbar .axpcs{margin-top:2px!important}
 </style>
 </head>
 <body>
@@ -4427,7 +4431,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v801'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v802'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9159,6 +9163,8 @@ var BQB={
       if(bu&&si&&rs&&op&&bu.r===si.r&&si.r===rs.r&&bu.h===si.h&&si.h===rs.h&&si.h<82&&op.r===bu.r+bu.h){const dh=82-si.h;bu.h=si.h=rs.h=82;op.r+=dh;op.h=Math.max(BQB.T.ops.mh,op.h-dh)}saveCfg()}
     if(!b.v690){b.v690=1;const g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),rs=g('res'),op=g('ops');
       if(bu&&si&&rs&&op&&bu.w<=60&&bu.r===si.r&&si.r===rs.r&&bu.h===si.h&&si.h===rs.h&&si.h<94&&op.r===bu.r+bu.h){const dh=94-si.h;bu.h=si.h=rs.h=94;op.r+=dh;op.h=Math.max(BQB.T.ops.mh,op.h-dh)}saveCfg()}
+    if(!b.v801){b.v801=1;const g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),rs=g('res'),op=g('ops');
+      if(bu&&si&&rs&&op&&bu.w===192&&si.w===192&&rs.w===192&&bu.h<=17&&si.r===bu.r+bu.h&&rs.r===si.r+si.h&&op.r===rs.r+rs.h&&op.h>BQB.T.ops.mh+6){const d=4;bu.h+=d;si.r+=d;rs.r+=d;op.r+=d;op.h-=d}saveCfg()}
     if(!BQB._ed0){BQB._ed0=1;if(b.edit){b.edit=false;saveCfg()}}
     return b},
   G:[{id:'bq-g1',n:'Achat · Simulation · Résultat',k:['buy','sim','res']},{id:'bq-g2',n:'Synthèse',k:['k1','k2','k3','k4','k5','k6','k7','cur']}],
