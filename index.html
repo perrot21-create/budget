@@ -4050,6 +4050,8 @@ html:root #acw .axmt td.axnc .axnm{display:block!important}
 html:root #acw .axmt td.axnc .axnm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html:root #acw .axmt td.axbs{vertical-align:middle}
 html:root #acw .axmt td.axbs .axbd{display:inline-block;vertical-align:middle;line-height:1.7;position:static;width:100%;max-width:14em;padding-left:6px!important;padding-right:6px!important;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px!important}
+#fastTip{position:fixed;z-index:2147483000;max-width:300px;padding:6px 10px;border-radius:7px;background:#16233a;color:#fff;font:500 12px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .08s,transform .08s;white-space:normal;overflow-wrap:anywhere}
+#fastTip.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -4358,7 +4360,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v782'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v783'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9252,6 +9254,45 @@ document.addEventListener('click',async e=>{
   if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
 });
 {let _rt=0;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{if(document.getElementById('acw'))window.bqbApply()},120)})}
+</script>
+<script>
+/* v783 : info-bulles rapides (remplacent le delai natif du navigateur) */
+(function(){
+  var tip=null,timer=0,cur=null,keep=null;
+  function mk(){if(tip)return tip;tip=document.createElement('div');tip.id='fastTip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);return tip}
+  function hide(){clearTimeout(timer);timer=0;if(tip)tip.classList.remove('on');if(cur&&keep!==null){try{cur.setAttribute('title',keep)}catch(e){}}cur=null;keep=null}
+  function show(el,txt){
+    var t=mk();t.textContent=txt;t.classList.add('on');
+    var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+    var r=el.getBoundingClientRect(),tw=t.offsetWidth,th=t.offsetHeight,vw=window.innerWidth/z,vh=window.innerHeight/z;
+    var x=(r.left+r.width/2)/z-tw/2,y=r.bottom/z+8;
+    if(y+th>vh-4)y=r.top/z-th-8;
+    x=Math.max(4,Math.min(x,vw-tw-4));
+    t.style.left=x+'px';t.style.top=Math.max(4,y)+'px';
+  }
+  function over(e){
+    var el=e.target&&e.target.closest?e.target.closest('[title]'):null;
+    if(!el||el===cur)return;
+    var txt=el.getAttribute('title');
+    if(!txt||!txt.trim())return;
+    hide();
+    cur=el;keep=txt;el.removeAttribute('title');
+    timer=setTimeout(function(){if(cur===el)show(el,txt)},120);
+  }
+  function out(e){
+    if(!cur)return;
+    var to=e.relatedTarget;
+    if(to&&cur.contains&&cur.contains(to))return;
+    hide();
+  }
+  document.addEventListener('mouseover',over,true);
+  document.addEventListener('mouseout',out,true);
+  document.addEventListener('mousedown',hide,true);
+  document.addEventListener('scroll',hide,true);
+  document.addEventListener('keydown',hide,true);
+  document.addEventListener('focusin',function(e){var el=e.target&&e.target.closest?e.target.closest('[title]'):null;if(!el)return;var txt=el.getAttribute('title');if(!txt||!txt.trim())return;hide();cur=el;keep=txt;el.removeAttribute('title');show(el,txt)},true);
+  document.addEventListener('focusout',hide,true);
+})();
 </script>
 </body>
 </html>
