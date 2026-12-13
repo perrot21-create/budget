@@ -4033,7 +4033,7 @@ function demoSeed(){
     {id:'a3',name:'Compte Camille',open:420,color:'#e08a2c'},
     {id:'a4',name:'Livret A',open:4200,color:'#8a6bd0',ep:true},
     {id:'a5',name:'LDDS',open:1500,color:'#7d63c4',ep:true},
-    {id:'a6',name:'PEA',bank:'Boursorama',bourse:true,open:12000,since:off(-100),color:'#c0587a',bf:{mode:'tiers',tiers:[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}],ttf:0.004,pct:0.5,min:0,max:0,rec:[{id:'f1',name:'Droits de garde',amt:12,per:'a',d:off(-60)},{id:'f2',name:'Tenue de compte',amt:1.5,per:'m',d:off(-75)}]}}];
+    {id:'a6',name:'PEA',bank:'Boursorama',bourse:true,open:30000,since:off(-1460),color:'#c0587a',bf:{mode:'tiers',tiers:[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}],ttf:0.004,pct:0.5,min:0,max:0,rec:[{id:'f1',name:'Droits de garde',amt:12,per:'a',d:off(-1400)},{id:'f2',name:'Tenue de compte',amt:1.5,per:'m',d:off(-1400)}]}}];
   const tiers=[],T={};const tr=nm=>T[nm]||(T[nm]=(tiers.push({id:id('r'),name:nm}),tiers[tiers.length-1].id));
   ['Société Dupont SA','Cabinet Moreau','CAF','Banque Horizon','Électricité Nova','FreeBox','Orange','Assurance Mutuelle du Sud','Mutuelle Santé+','Netflix','Spotify','FitClub','Crèche Les Petits Loups','Carrefour Market','Leclerc','Intermarché','Lidl','Boulangerie Martin','Restaurant Le Bistrot','Pizzeria Napoli','Sushi Zen','Station Total','Pharmacie du Centre','Dr Martin','Amazon','Decathlon','Ikea','Kiabi','Cinéma Gaumont','Garage Durand','Club de natation','Service des eaux'].forEach(tr);
   const cats=[],C={};
@@ -4133,7 +4133,10 @@ function demoSeed(){
   const bfee=m=>m>=500&&m<=1000?1.9:m>1000&&m<=2000?2.9:m>2000&&m<=4000?3.8:0;
   const lot=(d,nm,q,pa,sd,pv)=>{const tot=q*pa,pru=(tot+bfee(tot))/q,L={id:id('l'),acc:'a6',d,nm,q,pa,pru,pru0:pru,sale:null};
     if(sd){const vb=q*pv,net=vb-bfee(vb)-tot*0.004,cost=pru*q;L.sale={d:sd,pv,net,g:net-cost,taux:(net-cost)/cost*100,cost,ttf:tot*0.004}}return L};
-  const actions={hist:[],lots:[lot(off(-95),'Air Liquide',30,168.4,off(-20),179.9),lot(off(-70),'TotalEnergies',40,58.1,off(-33),55.6),lot(off(-50),'Schneider Electric',15,212.5,off(-9),226.4),lot(off(-25),'Sanofi',20,92.3,null,0)],last:null,cfg:null,ttfV:2,accV:1,cur:'a6',mig:false};
+  const GN=[['Air Liquide',168],['TotalEnergies',58],['Schneider Electric',212],['Sanofi',92],['LVMH',720],['L’Oréal',390],['Danone',58],['Safran',185],['Airbus',140],['BNP Paribas',62],['Vinci',108],['Orange',11],['Axa',32],['Engie',15],['Michelin',33],['Capgemini',170],['Saint-Gobain',78],['Pernod Ricard',150]],GB=[1500,2200,3000,1800,2600,3400],GP=[4.2,-3.1,7.8,2.4,-6.5,11.3,1.2,-2.2,5.6,9.4,-4.8,3.3,6.1,-1.4,13.2,0.8,-8.9,4.7,2.9,-0.6],gen=[];
+  for(let i=0;i<36;i++){const nm=GN[(i*7)%GN.length],bo=-1455+i*38+(i*7)%11,dr=1+0.06*Math.sin(i*0.9),pa=Math.round(nm[1]*dr*100)/100,q=Math.max(1,Math.round(GB[i%GB.length]/pa)),ho=25+(i*37)%160,pc=GP[(i*3)%GP.length],so=bo+ho;
+    gen.push(lot(off(bo),nm[0],q,pa,so<-3?off(so):null,Math.round(pa*(1+pc/100)*100)/100))}
+  const actions={hist:[],lots:[...gen,lot(off(-95),'Air Liquide',30,168.4,off(-20),179.9),lot(off(-70),'TotalEnergies',40,58.1,off(-33),55.6),lot(off(-50),'Schneider Electric',15,212.5,off(-9),226.4),lot(off(-25),'Sanofi',20,92.3,null,0)],last:null,cfg:null,ttfV:2,accV:1,cur:'a6',mig:false};
   return {acc,tiers,cats,tx,budget:bud,ech,prets,veh,abo,actions};
 }
 
@@ -4180,7 +4183,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v723'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v724'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
