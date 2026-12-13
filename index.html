@@ -1915,16 +1915,20 @@ html:root #acw .axom.axsg{width:max-content;min-width:100%;max-width:340px}
 html:root #acw .axom .axomN{justify-content:flex-start!important;gap:6px;text-align:left}
 html:root #acw .axom.axsg .axomN{white-space:nowrap}
 html:root #acw .axom .axsc{font-size:12px;color:var(--mute);font-weight:400;margin-left:2px}
-/* v728 : regroupement par secteur - bandeaux repliables */
-html:root #acw .axmt tbody tr.axsec>td{background:var(--accent);color:var(--on-accent);font-size:13.5px;padding:8px 12px;cursor:pointer;border-bottom:0;user-select:none}
-html:root #acw .axmt tbody tr.axsec>td b{font-weight:700;margin-right:10px}
-html:root #acw .axmt tbody tr.axsec>td span{opacity:.9;font-size:12.5px;color:inherit!important}
-html:root #acw .axmt tbody tr.axsec>td em{float:right;font-style:normal;font-weight:700;font-size:14px}
-html:root #acw .axmt tbody tr.axsec>td .axtri{display:inline-block;width:16px;font-style:normal;font-size:11px;transition:transform .15s}
+/* v728/v729 : regroupement par secteur - bandeaux allegés repliables */
+html:root #acw .axmt tbody tr.axsec>td{background:color-mix(in srgb,var(--accent) 11%,var(--panel));color:var(--accent-2);font-size:13.5px;padding:5px 12px;cursor:pointer;border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));user-select:none}
+html:root #acw .axmt tbody tr.axsec>td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+html:root #acw .axmt tbody tr.axsec>td b{font-weight:700;margin-right:8px}
+html:root #acw .axmt tbody tr.axsec>td span{color:var(--mute)!important;font-size:12px}
+html:root #acw .axmt tbody tr.axsec>td.axsg2{padding:4px 10px;line-height:1.15}
+html:root #acw .axmt tbody tr.axsec>td.axsg2 em{display:block;font-style:normal;font-weight:700;font-size:14px}
+html:root #acw .axmt tbody tr.axsec>td.axsg2 small{display:block;font-size:11.5px}
+html:root #acw .axmt tbody tr.axsec>td .axtri{display:inline-block;width:16px;font-style:normal;font-size:11px;transition:transform .15s;color:var(--accent)}
 html:root #acw .axmt tbody tr.axsec.axcol>td .axtri{transform:rotate(-90deg)}
-html:root #acw .axmt tbody tr.axsec:focus-visible>td{outline:2px solid var(--on-accent);outline-offset:-3px}
+html:root #acw .axmt tbody tr.axsec:hover>td{background:color-mix(in srgb,var(--accent) 17%,var(--panel))}
+html:root #acw .axmt tbody tr.axsec:focus-visible>td{outline:2px solid var(--accent);outline-offset:-3px}
 #ax_hl .axmt tbody tr.axhid{display:none}
-#ax_hl.axsecv .axmt tbody tr.axz>td{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+#ax_hl.axsecv .axmt tbody tr.axz>td{background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -4199,7 +4203,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v728'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v729'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6550,7 +6554,7 @@ var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits
 var SBF120=["Abivax", "Accor", "Aéroports de Paris", "Air France-KLM", "Air Liquide", "Airbus", "Alstom", "Alten", "Amundi", "Aperam", "ArcelorMittal", "Argan", "Arkema", "Atos", "Axa", "Ayvens", "Bic", "bioMérieux", "BNP Paribas", "Bolloré", "Bouygues", "Bureau Veritas", "Capgemini", "Carmila", "Carrefour", "Clariane", "Coface", "Covivio", "Crédit Agricole", "Danone", "Dassault Aviation", "Dassault Systèmes", "DBV Technologies", "Derichebourg", "Edenred", "Eiffage", "Elis", "Emeis", "Engie", "Eramet", "EssilorLuxottica", "Eurazeo", "Eurofins Scientific", "Euronext", "Eutelsat", "Exail Technologies", "Exosens", "FDJ United", "Forvia", "Gecina", "Genfit", "Getlink", "Gaztransport & Technigaz", "Hermès", "Icade", "ID Logistics", "Imerys", "Inventiva", "Ipsen", "Ipsos", "JCDecaux", "Kering", "Klépierre", "L’Oréal", "Legrand", "Lisi", "LVMH", "Maurel & Prom", "MedinCell", "Mercialys", "Mersen", "Métropole Télévision (M6)", "Michelin", "Nanobiotix", "Nexans", "OPmobility", "Orange", "Pernod Ricard", "Pluxee", "Publicis", "Rémy Cointreau", "Renault", "Rexel", "Rubis", "SEB", "Safran", "Saint-Gobain", "Sanofi", "Sartorius Stedim Biotech", "Schneider Electric", "SCOR", "SES", "Société Générale", "Sodexo", "Soitec", "Solvay", "Sopra Steria", "Spie", "Stellantis", "STMicroelectronics", "Technip Energies", "Teleperformance", "TF1", "Thales", "TotalEnergies", "Trigano", "Ubisoft", "Unibail-Rodamco-Westfield", "Valeo", "Vallourec", "Valneva", "Veolia", "Vicat", "Vinci", "Virbac", "Viridien", "Vivendi", "Vusion", "Wendel", "Worldline"];
 var ETFPEA=["Amundi PEA Monde (MSCI World)", "iShares MSCI World Swap PEA", "Amundi MSCI World (CW8)", "Amundi PEA S&P 500", "BNP Paribas Easy S&P 500 PEA", "Amundi PEA Nasdaq-100", "Amundi PEA MSCI USA ESG Selection", "Amundi PEA Japon (TOPIX)", "Amundi PEA Émergents (MSCI Emerging) ESG Transition", "Amundi CAC 40", "iShares Core EURO STOXX 50", "Xtrackers EURO STOXX 50", "Lyxor EURO STOXX 50 (DR)", "Amundi MSCI EMU ESG", "BNP Paribas Easy STOXX Europe 600", "Amundi PEA Immobilier Europe", "Lyxor DAX (DR)"];
 var CAC40=["Accor","Air Liquide","Airbus","ArcelorMittal","Axa","BNP Paribas","Bouygues","Bureau Veritas","Capgemini","Carrefour","Crédit Agricole","Danone","Dassault Systèmes","Eiffage","Engie","EssilorLuxottica","Eurofins Scientific","Euronext","Hermès","Kering","Legrand","L’Oréal","LVMH","Michelin","Orange","Pernod Ricard","Publicis","Renault","Safran","Saint-Gobain","Sanofi","Schneider Electric","Société Générale","Stellantis","STMicroelectronics","Thales","TotalEnergies","Unibail-Rodamco-Westfield","Veolia","Vinci"];
-var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all",VIEW="t",PER="all";
+var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all",VIEW="t",PER="all",SECKEYS_G=[];
 var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}];
 var $=function(i){return document.getElementById(i)};
 function isoOf(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -6651,7 +6655,7 @@ function html(){
   +'<section class="panel axops"><div class="axopi"><div class="axoh"><div><h3>Opérations enregistrées</h3><div class="axsub" id="ax_sum"></div></div>'
   +'<div class="axchips" id="ax_chips" role="group" aria-label="Filtrer les lignes"></div><span class="axsp"></span>'
   +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><optgroup label="Date de vente"><option value="sn">Vente · plus récentes d’abord</option><option value="so">Vente · plus anciennes d’abord</option></optgroup><optgroup label="Date d’achat"><option value="bn">Achat · plus récents d’abord</option><option value="bo">Achat · plus anciens d’abord</option></optgroup><optgroup label="Regrouper"><option value="sec">Par secteur d’activité</option></optgroup><optgroup label="Filtrer"><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></optgroup></select>'
-  +'<button type="button" class="btn sm" id="ax_arb" hidden></button><div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_arch">🗄 Archiver les lignes vendues…</button></div></div></div>'
+  +'<button type="button" class="btn sm" id="ax_secall" hidden>Tout replier</button><button type="button" class="btn sm" id="ax_arb" hidden></button><div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_arch">🗄 Archiver les lignes vendues…</button></div></div></div>'
   +'<div class="axres4 axtl" id="ax_tiles"></div>'
   +'<div id="ax_hl"></div>'
   +'<div id="ax_xf"></div><div id="ax_av" hidden></div></div></section>'
@@ -7108,7 +7112,7 @@ function hist(){
   $("ax_tiles").innerHTML="";
   $("ax_tiles").hidden=true;
   $("ax_sort").style.visibility=VIEW==="c"?"hidden":"";
-  hl.classList.toggle("axsm",!!SIM&&!!lotOf());hl.classList.toggle("axsecv",SORT==="sec");
+  hl.classList.toggle("axsm",!!SIM&&!!lotOf());hl.classList.toggle("axsecv",SORT==="sec");if($("ax_secall"))$("ax_secall").hidden=!(SORT==="sec"&&VIEW!=="c"&&Lt.length>0);
   if(VIEW==="c"){chartView(hl);return}
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
@@ -7121,11 +7125,12 @@ function hist(){
   if(FILT==="hold")L=L.filter(function(x){return!x.l.sale});else if(FILT==="sold")L=L.filter(function(x){return x.l.sale});
   if(SORT==="pos")L=L.filter(function(x){return x.l.sale&&x.l.sale.g>0});else if(SORT==="neg")L=L.filter(function(x){return x.l.sale&&x.l.sale.g<0});
   if(!L.length){hl.innerHTML='<p class="hint">Aucune ligne ne correspond à ce filtre.</p>';return}
-  var td=isoOf(Date.now()),rg=0,rc=0,SECUM=null,secKey=function(l){return sectOf(l.nm)||"Autres"},SG={};
+  var td=isoOf(Date.now()),rg=0,rc=0,SECUM=null,SECKEYS=[],secKey=function(l){return sectOf(l.nm)||"Autres"},SG={};
   if(SORT==="sec"){
     SECUM={};var sc={};
     L.map(function(x){return x.l}).filter(function(l){return l.sale}).sort(function(a,b){return a.sale.d<b.sale.d?-1:a.sale.d>b.sale.d?1:0}).forEach(function(l){var k=secKey(l),o=sc[k]||(sc[k]={g:0,c:0});o.g+=l.sale.g;o.c+=l.sale.cost;SECUM[l.id]={g:o.g,t:o.c?o.g/o.c*100:0}});
-    L.forEach(function(x){var k=secKey(x.l),o=SG[k]||(SG[k]={n:0,g:0,h:0,s:0});o.n++;if(x.l.sale){o.g+=x.l.sale.g;o.s++}else o.h++});
+    L.forEach(function(x){var k=secKey(x.l),o=SG[k]||(SG[k]={n:0,g:0,h:0,s:0});o.n++;if(x.l.sale){o.g+=x.l.sale.g;o.c=(o.c||0)+x.l.sale.cost;o.s++}else o.h++});
+    SECKEYS=SECKEYS_G=Object.keys(SG);var scc=AX().secc||{},sa1=$("ax_secall");if(sa1)sa1.textContent=SECKEYS.length&&SECKEYS.every(function(k){return scc[k]})?"Tout déplier":"Tout replier";
     L.sort(function(a,b){var ka=secKey(a.l),kb=secKey(b.l);if(ka!==kb){if(ka==="Autres")return 1;if(kb==="Autres")return -1;return SG[kb].g-SG[ka].g||ka.localeCompare(kb,"fr")}
       var sa=a.l.sale,sb=b.l.sale;if(!sa!==!sb)return sa?-1:1;if(sa&&sa.d!==sb.d)return sa.d<sb.d?1:-1;return a.l.d<b.l.d?1:a.l.d>b.l.d?-1:0})}
   var rowA=L.map(function(x){
@@ -7149,8 +7154,8 @@ function hist(){
   var rows="",lg=null,zi=0,SC=(AX().secc||{});
   if(SORT==="sec"){
     L.forEach(function(x,i){var k=secKey(x.l);
-      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k];rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'"><td colspan="10"><i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' ligne'+(o.n>1?'s':'')+(o.h?' · '+o.h+' en portefeuille':'')+'</span>'+(o.s?'<em>'+sg(o.g)+'</em>':'')+'</td></tr>'}
-      var r=rowA[i];r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'"><td colspan="7"><i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>· '+o.n+(hl2?' · '+hl2:'')+'</span></td><td class="r axsg2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'')+'</td><td colspan="2"></td></tr>'}
+      var r=rowA[i];if(SG[k].s<2)r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
   }else
   L.forEach(function(x,i){var k=keyOf(x.l),g=grpOf(k);
     if(g!==lg){lg=g;var o=gst[g];rows+='<tr class="axgs"><td colspan="10"><b>'+labOf(k)+'</b><span>'+o.n+' ligne'+(o.n>1?'s':'')+(o.s?' · <i class="'+cl(o.g)+'">'+sg(o.g)+'</i>':'')+'</span></td></tr>'}
@@ -7393,6 +7398,7 @@ document.addEventListener("click",function(e){
   if(!inAct(e))return;
   var trr=e.target.closest("#ax_hl tr.axrh");if(trr&&!e.target.closest("button,a,input,select,label")){var sb=trr.querySelector("[data-ax-sim]");if(sb){var sid=sb.getAttribute("data-ax-sim");if(SIM===sid){SIM=null;calcSim();hist()}else startSim(sid);return}}
   var sh=e.target.closest("#ax_hl tr.axsec");if(sh){secToggle(sh);return}
+  if(e.target.closest("#ax_secall")){var A1=AX();A1.secc=A1.secc||{};var ks=SECKEYS_G||[],anyOpen=ks.some(function(k){return!A1.secc[k]});ks.forEach(function(k){if(anyOpen)A1.secc[k]=1;else delete A1.secc[k]});bqSave();hist();return}
   var t=e.target.closest("button");if(!t)return;
   if(t.id==="ax_qall"){var l0=lotOf();if(l0){$("ax_sq").value=ns(l0.q);calcSim()}}
   else if(t.hasAttribute("data-ax-pct")){setPct(+t.getAttribute("data-ax-pct"))}
