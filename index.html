@@ -2239,15 +2239,15 @@ html:root #view .panel:not(.panel .panel):not(#acw.bqg .axmain .panel){outline:1
 
 /* v163 : seconde ligne d'en-tête en teintes pâles, une par groupe */
 #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,#1f6f69 13%,var(--panel));color:color-mix(in srgb,#1f6f69 55%,var(--text));border-left:0}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+7):nth-child(-n+9){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+10){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
 #acw .axmt thead tr:not(.axgr) th.axl2,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:2px solid var(--line)}
 #acw .axmt thead .axgr th:last-child,#acw .axmt thead .axgr th.axgr3{border-top-right-radius:10px}
 
 /* v165 : séparateurs en pointillé fin sur toute la hauteur, bleu pâle plus net */
 #acw .axmt td.axl2,#acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,#2a4f8f 38%,var(--line))}
 #acw .axmt td.axl3,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,#3d3d7a 38%,var(--line))}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+7):nth-child(-n+9){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
 
 /* v166 : couleurs du tableau des opérations selon le thème (Origine / Menthe / Océan) */
 html{--tga:#1d6f69;--tgv:#27688c;--tgr:#2f4a7a}
@@ -2257,15 +2257,15 @@ html #acw .axmt .axga,html #acw .axmt thead .axgr th.axga{background:var(--tga)!
 html #acw .axmt .axgv{background:var(--tgv)!important}
 html #acw .axmt .axgr3{background:var(--tgr)!important}
 html #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 14%,var(--panel))!important;color:color-mix(in srgb,var(--tga) 70%,var(--text))!important}
-html #acw .axmt thead tr:not(.axgr) th:nth-child(n+7):nth-child(-n+9){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
-html #acw .axmt thead tr:not(.axgr) th:nth-child(n+10){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
 html #acw .axmt td.axl2,html #acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,var(--tgv) 45%,var(--line))!important}
 html #acw .axmt td.axl3,html #acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,var(--tgr) 45%,var(--line))!important}
 html #acw .axmt td.axl3{background:color-mix(in srgb,var(--tgr) 5%,transparent)!important}
 html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}
-html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+7):nth-child(-n+9){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
-html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+10){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
-@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+7):nth-child(-n+9){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+10){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
+@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
 /* v167 : pied de tableau, fond uniforme (Gain/perte = Cumul), tous thèmes */
 #chips .ac.bq2 .vl{font-size:10.5px;color:var(--mute);font-weight:600;margin-bottom:-2px}
 
@@ -4024,8 +4024,8 @@ html:root #acw .axmt tbody tr.axsec>td:last-child{border-radius:0 10px 10px 0!im
 html:root #acw .axmt tbody tr.axsec>td:first-child{border-radius:10px 0 0 10px!important}
 html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:first-child{padding-left:calc(var(--axpl,0px) + 14px)!important}
 html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 5%,var(--panel))!important}
-html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+7):nth-child(-n+9){background:color-mix(in srgb,var(--tgv) 10%,var(--panel))!important}
-html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+10){background:color-mix(in srgb,var(--tgr) 13%,var(--panel))!important}
+html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,var(--tgv) 10%,var(--panel))!important}
+html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,var(--tgr) 13%,var(--panel))!important}
 html:root #acw .axmt tbody tr.axsec>td{border-bottom:0!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,var(--line))!important}
 html:root #acw .axmt tbody tr.axsec>td:first-child{box-shadow:inset 5px 0 0 var(--accent),inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,var(--line))!important}
 html:root #acw .axmt tbody tr.axsec>td.axsk{font-weight:700;font-size:14px;color:var(--accent-2);white-space:nowrap}
@@ -4373,7 +4373,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v791'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v792'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4385,7 +4385,7 @@ $('#nav').innerHTML=NAV.reduce((h,n)=>{
 },'<div class="sec">')+'</div>';
 
 /* Onglets */
-var AXCW0=[5.8,12.8,11.1,5,7.3,7.1,6.4,5,6.3,6.5,10.1,8.6,8];
+var AXCW0=[5.8,12.8,10.2,5,7.3,8,6.4,5,6.3,6.5,10.1,8.6,8];
 function axcw(){try{var c=cfg.bqb.cw;if(Array.isArray(c)&&c.length===AXCW0.length&&c.every(function(x){return x>0}))return c}catch(e){}return AXCW0}
 function go(id){try{if(id!=='comptes'&&cfg.build&&cfg.build.edit){cfg.build.edit=false;saveCfg()}}catch(e){}
   if(id==='abonnements')id='echeances';
@@ -7329,7 +7329,7 @@ function hist(){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
   hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup>'+axcw().map(function(w){return'<col style="width:'+w+'%">'}).join('')+'</colgroup><thead>'
    +'<tr class="axgr"><th colspan="7" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
-   +'<tr><th>Date</th><th>Action</th><th>Statut</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Prix de revient</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
+   +'<tr><th>Date</th><th>Action</th><th>Statut</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Prix revient</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody></table></div>';
   if(window.axColGrips)window.axColGrips();
 }
