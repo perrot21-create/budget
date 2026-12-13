@@ -4278,7 +4278,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v747'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v748'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9079,7 +9079,7 @@ var BQB={
     const R=mn.getBoundingClientRect(),V=v.getBoundingClientRect(),z=(R.width/mn.offsetWidth)||1,rh=5*z,disc=a.querySelector('.axdisc'),
       nt=a.querySelector('.axnote'),foot=(disc?disc.getBoundingClientRect().bottom:det.getBoundingClientRect().bottom)-det.getBoundingClientRect().top+(nt?nt.getBoundingClientRect().height:0),
       kz=V.height/(v.clientHeight||1),pb=(parseFloat(getComputedStyle(v).paddingBottom)||0)*kz,space=V.height-pb-foot-(R.top-V.top+v.scrollTop),
-      fl=b.blocks.filter(x=>x.t==='ops'||(x.t==='cur'&&x.fill!==false)),
+      fl=b.blocks.filter(x=>(x.t==='ops'||x.t==='cur')&&x.fill!==false),
       need=Math.max(0,...b.blocks.map(x=>x.r+(fl.includes(x)?22:x.h)-1)),real=Math.floor(space/rh),
       av=Math.max(need,real);BQB._av=av;a.classList.toggle('bqns',real>=need);
     fl.forEach(x=>{const below=b.blocks.some(y=>y!==x&&y.r>=x.r+x.h&&y.c<x.c+x.w&&y.c+y.w>x.c);if(!below)x.h=Math.max(22,av-x.r+1)});
@@ -9108,7 +9108,7 @@ var BQB={
         th=Math.max(D.mh,Math.min(Math.max(AV-r0+1,h0),h0+Math.round((ev.clientY-y0)/rh)));const q=BLD.clip(oth,c0,r0,tw,th,D.mw,D.mh);tw=q[0];th=q[1]}
       place()};
     const end=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);document.body.style.cursor='';ph.remove();
-      if(moved){BQB.put(bl,tc,tr,tw,th);BQB.save()}};
+      if(moved){BQB.put(bl,tc,tr,tw,th);if(kind==='rz'&&th!==h0)bl.m.forEach(x=>{if(x.t==='ops'||x.t==='cur'){if(th>=AV-r0+1)delete x.fill;else x.fill=false}});BQB.save()}};
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true)},
   series(n){const A=(S.acc||[]).filter(a=>a.bourse),cur=(S.actions&&S.actions.cur)||'',a=A.find(x=>x.id===cur)||A.find(x=>!x.arch)||A[0];if(!a)return null;
     const pad=v=>String(v).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),td=iso(new Date()),n0=new Date(),MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
