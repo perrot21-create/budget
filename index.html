@@ -4055,6 +4055,11 @@ html:root #acw .axmt td.axbs .axbd{display:inline-block;vertical-align:middle;li
 html:root #acw .axmt td.axnc .axnm>span{display:flex!important;align-items:baseline;gap:8px;overflow:hidden}
 html:root #acw .axmt td.axnc .axnm .axn1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 html:root #acw .axmt td.axnc .axnm .axlt{margin-left:auto;flex:none;white-space:nowrap}
+html:root #acw .axmt.axcedit thead tr:not(.axgr) th{position:relative}
+html:root #acw .axmt .axcg{position:absolute;top:0;bottom:0;left:-4px;width:9px;cursor:col-resize;z-index:6;touch-action:none}
+html:root #acw .axmt .axcg::after{content:"";position:absolute;top:18%;bottom:18%;left:4px;width:2px;border-radius:2px;background:var(--accent);opacity:.55}
+html:root #acw .axmt .axcg:hover::after{opacity:1;width:3px;left:3px}
+body.axcdrag,body.axcdrag *{cursor:col-resize!important;user-select:none!important}
 </style>
 </head>
 <body>
@@ -4363,7 +4368,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v784'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v785'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7315,10 +7320,11 @@ function hist(){
   }else
   L.forEach(function(x,i){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
-  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:6.5%"><col style="width:13.5%"><col style="width:11.5%"><col style="width:5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7%"><col style="width:5%"><col style="width:6%"><col style="width:6.5%"><col style="width:11.5%"><col style="width:6%"><col style="width:8%"></colgroup><thead>'
+  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup>'+axcw().map(function(w){return'<col style="width:'+w+'%">'}).join('')+'</colgroup><thead>'
    +'<tr class="axgr"><th colspan="7" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
    +'<tr><th>Date</th><th>Action</th><th>Statut</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Prix de revient</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody></table></div>';
+  if(window.axColGrips)window.axColGrips();
 }
 function applySale(l,v){
   var r=sim1(l,v.q,v.pv,v.nt),net=r.net,cost=r.cost,g=r.g;
@@ -9085,7 +9091,7 @@ var BQB={
     BQB.G.forEach(g=>{let e=document.getElementById(g.id);const n=b.blocks.filter(x=>g.k.includes(x.t)).length;
       if(!on||n<2){if(e)e.remove();return}
       if(!e){e=document.createElement('div');e.id=g.id;e.className='panel bq-g';e.setAttribute('aria-hidden','true');mn.insertBefore(e,mn.firstChild)}});
-    const t=document.querySelector('#bq-cp [data-bq="grp"]');if(t)t.textContent=b.grp===false?'▣ Regrouper les blocs':'▢ Séparer les blocs';const ta=document.querySelector('#bq-cp [data-bq="auto"]');if(ta)ta.textContent=b.autoh?'⇕ Hauteur du tableau : automatique':'⇕ Hauteur du tableau : manuelle'},
+    const t=document.querySelector('#bq-cp [data-bq="grp"]');if(t)t.textContent=b.grp===false?'▣ Regrouper les blocs':'▢ Séparer les blocs';const ta=document.querySelector('#bq-cp [data-bq="auto"]');if(ta)ta.textContent=b.autoh?'⇕ Hauteur du tableau : automatique':'⇕ Hauteur du tableau : manuelle';const tc=document.querySelector('#bq-cp [data-bq="cols"]');if(tc)tc.textContent=b.colEdit?'✓ Largeur des colonnes : terminer':'↔ Largeur des colonnes : ajuster';if(window.axColGrips)window.axColGrips()},
   def(m){const o=[],A=(t,c,r,w,h)=>o.push({id:'q'+uid(),t,c,r,w,h});
     [['k1',1,31],['k2',32,31],['k3',63,31],['k4',94,31],['k5',125,31],['k6',156,37]].forEach(a=>A(a[0],a[1],1,a[2],33));
     A('buy',1,34,192,17);A('sim',1,51,192,17);A('res',1,68,192,17);A('ops',1,85,192,76);return o},
@@ -9142,7 +9148,7 @@ var BQB={
   +'#acw .bq-addw{position:relative}#acw .bq-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:60;min-width:240px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:2px}#acw .bq-menu[hidden]{display:none}#acw .bq-menu button{text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--text)}#acw .bq-menu button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 10%,transparent)}';
    document.head.appendChild(st)},
   tb(){const t=document.querySelector('#acw .axtb');if(!t||document.getElementById('bq-cm'))return;const w=document.createElement('span');w.className='axmn';w.id='bq-cm';
-    w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="auto">⇕ Hauteur du tableau : manuelle</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
+    w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="auto">⇕ Hauteur du tableau : manuelle</button><button type="button" data-bq="cols">↔ Largeur des colonnes : ajuster</button><button type="button" data-bq="colsreset">↺ Largeur des colonnes d’origine</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
   bar(){const a=document.getElementById('acw'),b=BQB.d(),old=document.getElementById('bq-bar');if(old)old.remove();
     if(!a||!b.edit||!BQB.free())return;const mn=a.querySelector('.axmain');if(!mn)return;
     const miss=Object.keys(BQB.T).filter(k=>!b.blocks.some(x=>x.t===k)&&k!=='k7');
@@ -9253,6 +9259,8 @@ document.addEventListener('click',async e=>{
   if(k==='done'){b.edit=false;BQB.save();return}
   if(k==='add'){const m=document.querySelector('#bq-bar .bq-menu');m.hidden=!m.hidden;bt.setAttribute('aria-expanded',String(!m.hidden));return}
   if(k==='grp'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.grp=b.grp===false;BQB.save();return}
+  if(k==='cols'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.colEdit=!b.colEdit;BQB.save();if(b.colEdit)toast('Glissez les bords des titres de colonnes pour ajuster leur largeur.');return}
+  if(k==='colsreset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;delete b.cw;b.colEdit=false;BQB.save();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(c,i){if(AXCW0[i])c.style.width=AXCW0[i]+'%'});toast('Largeur des colonnes d’origine rétablie.');return}
   if(k==='auto'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.autoh=!b.autoh;BQB.save();return}
   if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
 });
@@ -9295,6 +9303,47 @@ document.addEventListener('click',async e=>{
   document.addEventListener('keydown',hide,true);
   document.addEventListener('focusin',function(e){var el=e.target&&e.target.closest?e.target.closest('[title]'):null;if(!el)return;var txt=el.getAttribute('title');if(!txt||!txt.trim())return;hide();cur=el;keep=txt;el.removeAttribute('title');show(el,txt)},true);
   document.addEventListener('focusout',hide,true);
+})();
+</script>
+<script>
+/* v785 : largeur des colonnes du tableau des operations (menu Personnaliser) */
+var AXCW0=[6.5,13.5,11.5,5,6.5,6.5,7,5,6,6.5,11.5,6,8];
+function axcw(){try{var c=BQB.d().cw;if(Array.isArray(c)&&c.length===AXCW0.length&&c.every(function(x){return x>0}))return c}catch(e){}return AXCW0}
+window.axColGrips=function(){
+  var t=document.querySelector('#ax_hl .axmt');if(!t)return;
+  var on=false;try{on=!!BQB.d().colEdit}catch(e){}
+  t.classList.toggle('axcedit',on);
+  t.querySelectorAll('.axcg').forEach(function(g){g.remove()});
+  if(!on)return;
+  var ths=t.querySelectorAll('thead tr:not(.axgr) th');
+  ths.forEach(function(th,i){
+    if(i<1)return;
+    var g=document.createElement('i');g.className='axcg';g.setAttribute('aria-hidden','true');g.dataset.i=i-1;th.appendChild(g)});
+};
+(function(){
+  var drag=null;
+  document.addEventListener('pointerdown',function(e){
+    var g=e.target&&e.target.closest?e.target.closest('.axcg'):null;if(!g)return;
+    var t=g.closest('.axmt'),cols=t.querySelectorAll('colgroup col'),i=+g.dataset.i,W=t.getBoundingClientRect().width;
+    if(!cols[i+1]||!W)return;
+    e.preventDefault();
+    drag={t:t,cols:cols,i:i,x:e.clientX,W:W,w:axcw().slice()};
+    try{g.setPointerCapture(e.pointerId)}catch(x){}
+    document.body.classList.add('axcdrag');
+  },true);
+  document.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var d=(e.clientX-drag.x)/drag.W*100,a=drag.w[drag.i],b=drag.w[drag.i+1],M=3;
+    d=Math.max(M-a,Math.min(b-M,d));
+    drag.cur=drag.w.slice();drag.cur[drag.i]=+(a+d).toFixed(2);drag.cur[drag.i+1]=+(b-d).toFixed(2);
+    drag.cols[drag.i].style.width=drag.cur[drag.i]+'%';drag.cols[drag.i+1].style.width=drag.cur[drag.i+1]+'%';
+  },true);
+  function end(){
+    if(!drag)return;var c=drag.cur;drag=null;document.body.classList.remove('axcdrag');
+    if(c){var b=BQB.d();b.cw=c;BQB.save()}
+  }
+  document.addEventListener('pointerup',end,true);
+  document.addEventListener('pointercancel',end,true);
 })();
 </script>
 </body>
