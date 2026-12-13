@@ -4039,6 +4039,9 @@ html:root #acw.bqf .axtwo>section.axbp{overflow:visible!important;z-index:6!impo
 html:root #acw .axmt tbody tr.axsec>td{height:44px!important;border-top:6px solid color-mix(in srgb,var(--accent) 17%,var(--panel))!important;padding-top:2px!important;padding-bottom:2px!important}
 html:root #acw .axmt tbody:has(tr.axsec) tr:not(.axsec)>td{padding-top:1px!important;padding-bottom:1px!important}
 html:root #acw .axmt tbody:has(tr.axsec) tr:not(.axsec)>td{padding-top:9px!important;padding-bottom:9px!important}
+html:root #acw .axmt tbody td.axl3{white-space:nowrap}
+html:root #acw .axmt tbody td.axl3>b,html:root #acw .axmt tbody td.axl3>.axsb{display:inline-block!important;vertical-align:middle}
+html:root #acw .axmt tbody td.axl3>.axsb{margin:0 0 0 8px!important}
 </style>
 </head>
 <body>
@@ -4347,7 +4350,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v774'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v775'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7299,7 +7302,7 @@ function hist(){
   }else
   L.forEach(function(x,i){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
-  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:7%"><col style="width:23%"><col style="width:5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:5.5%"><col style="width:6.5%"><col style="width:7.5%"><col style="width:8.5%"><col style="width:6.5%"><col style="width:8%"></colgroup><thead>'
+  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:7%"><col style="width:19%"><col style="width:5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:5.5%"><col style="width:6.5%"><col style="width:7.5%"><col style="width:12.5%"><col style="width:6.5%"><col style="width:8%"></colgroup><thead>'
    +'<tr class="axgr"><th colspan="6" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
    +'<tr><th>Date</th><th>Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Prix de revient</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody></table></div>';
