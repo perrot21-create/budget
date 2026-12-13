@@ -1942,6 +1942,7 @@ html:root #acw .axmt .axbd.c3{background:color-mix(in srgb,var(--pos) 16%,transp
 #acw .axmt td.axdt{white-space:nowrap}#acw .axmt td.axdt .axd{font-size:13px!important;color:var(--text)}
 #acw .axmt td.axdash{color:var(--mute);text-align:center!important}
 #acw .axmt td.axl3x{text-align:right}
+#acw.bqf:not(.bqrdy) .axmain{opacity:0;animation:bqshow 0s 1s forwards}@keyframes bqshow{to{opacity:1}}
 #acw #ax_kpi .axc6{display:flex!important;flex-direction:column!important;align-items:stretch!important}#acw #ax_kpi .axc6>.axcth{width:100%;box-sizing:border-box}#acw #ax_kpi .axc6>.axc2{width:100%!important;margin-left:0!important;position:static!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}@media (max-width:1300px){html:root #acw .axmt thead th:not(.axga):not(.axgv):not(.axgr3){letter-spacing:0!important;padding-left:5px;padding-right:5px}#acw .axmt td.r .axsb{font-size:10.5px}}#acw .axmt td.r .axsb{white-space:nowrap}
 #acw .axmt td.act button[data-ax-det]{color:var(--accent)}
 #acw #ax_kpi .axc2{container-type:inline-size}#acw #ax_kpi .axc2 strong{font-size:min(var(--axs,34px),6.2cqw)!important}#acw #ax_kpi .axc2>div{overflow:hidden}
@@ -4222,7 +4223,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v739'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v740'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9086,7 +9087,7 @@ var BQB={
     BQB.fit();BQB.css();if(free&&!BQB._gr){BQB._gr=1;try{const TS=['.axtwo>.axbp','.axtwo>#ax_simp','.axtwo>#ax_resp'].map(q=>mn.querySelector(q)).filter(Boolean);TS.forEach(e=>e.classList.remove('axtight'));if(BQB.grow()){BQB.fit();BQB.css()}TS.forEach(e=>{if(e.scrollHeight-e.clientHeight>1)e.classList.add('axtight')})}finally{BQB._gr=0}}BQB.tb();BQB.grp();BQB.bar();BQB.frames();if(free)BQB.curve();
     if(typeof MutationObserver==='function'&&!kp._bqo){kp._bqo=new MutationObserver(()=>{clearTimeout(BQB._t);BQB._t=setTimeout(()=>{try{BQB.curve()}catch(e){}},60)});kp._bqo.observe(kp,{childList:true})}}
 };
-window.bqbApply=function(){try{BQB.apply();if(window.hlOv)window.hlOv();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px')}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
+window.bqbApply=function(){try{BQB.apply();{const w=document.getElementById('acw');if(w&&w.querySelector('.axmain')&&!w.classList.contains('bqrdy'))setTimeout(()=>w.classList.add('bqrdy'),30)}if(window.hlOv)window.hlOv();const t=document.querySelector('#ax_hl .axmt thead tr.axgr');if(t)t.closest('.axmt').style.setProperty('--axgh',(t.offsetHeight||26)+'px')}catch(e){console.error(e)}clearTimeout(BQB._f);BQB._f=setTimeout(()=>{try{if(document.getElementById('acw'))BQB.apply()}catch(e){}},250)};
 (function(){const re=()=>{try{if(document.getElementById('acw')&&document.querySelector('#acw .axmain'))window.bqbApply()}catch(e){}};
   [700,1500,3000].forEach(t=>setTimeout(re,t));window.addEventListener('load',()=>setTimeout(re,100));try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(re,100))}catch(e){}})();
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h,#acw .bq-rz');if(!h)return;e.preventDefault();BQB.gest(e,h.closest('.bq-fr').dataset.q,h.classList.contains('bq-rz')?'rz':'mv')});
