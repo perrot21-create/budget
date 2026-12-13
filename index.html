@@ -4211,7 +4211,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v730'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v731'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7063,7 +7063,7 @@ function chartSer(per){
 function chartFmt(v,rg){return v.toLocaleString("fr-FR",{minimumFractionDigits:rg<5?2:0,maximumFractionDigits:rg<5?2:0}).replace(/ /g," ")+" €"}
 function chartView(hl){
   var sr=chartSer(PER);
-  $("ax_sum").textContent=sr&&sr.n?"Du "+fd(sr.st)+" au "+fd(sr.t0):"Courbes";
+  $("ax_sum").hidden=false;$("ax_sum").textContent=sr&&sr.n?"Du "+fd(sr.st)+" au "+fd(sr.t0):"Courbes";
   var pb=[["m3","3 mois"],["m6","6 mois"],["a1","1 an"],["all","Depuis l’ouverture"]].map(function(c){return'<button type="button" class="axch'+(PER===c[0]?" on":"")+'" data-ax-per="'+c[0]+'" aria-pressed="'+(PER===c[0])+'">'+c[1]+'</button>'}).join("");
   var head='<div class="axcvt"><div class="axchips" role="group" aria-label="Période">'+pb+'</div><span class="axcvn">Capital = solde + lignes au prix de revient · gains réalisés cumulés</span></div>';
   if(!sr||!sr.n){CHS=null;hl.innerHTML='<div class="axcv">'+head+'<p class="hint">'+(sr?"Pas assez d’opérations sur cette période.":"Aucune opération enregistrée pour l’instant.")+'</p></div>';return}
@@ -7115,7 +7115,7 @@ function hist(){
     cg+=x.l.sale.g;cc+=x.l.sale.cost;cum[x.l.id]={g:cg,t:cc?cg/cc*100:0}});
   Lt.forEach(function(l){if(l.sale){nS++;tg+=l.sale.g;tc+=l.sale.cost;dj+=dTo(l.d,l.sale.d)}else{nH++;hold+=l.pru0*l.q}});
   $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){var on=VIEW!=="c"&&FILT===c[0];return'<button type="button" class="axch'+(on?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+on+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("")+'<button type="button" class="axch axcvb'+(VIEW==="c"?" on":"")+'" data-ax-view="c" aria-pressed="'+(VIEW==="c")+'">📈 Courbes</button>';
-  $("ax_sum").textContent=Lt.length+" ligne"+(Lt.length>1?"s":"")+" · "+nH+" en portefeuille · "+nS+" vendue"+(nS>1?"s":"");
+  $("ax_sum").textContent="";$("ax_sum").hidden=true;
   var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
   $("ax_tiles").innerHTML="";
   $("ax_tiles").hidden=true;
