@@ -1941,7 +1941,8 @@ html:root #acw .axmt .axbd.c3{background:color-mix(in srgb,var(--pos) 16%,transp
 #acw .axmt td.axnc .axnm .axbd{position:static!important;max-width:100%;transform:none!important}
 #acw .axmt td.axdt{white-space:nowrap}#acw .axmt td.axdt .axd{font-size:13px!important;color:var(--text)}
 #acw .axmt td.axdash{color:var(--mute);text-align:center!important}
-#acw .axmt td.axl3x{text-align:right}@media (max-width:1300px){html:root #acw .axmt thead th:not(.axga):not(.axgv):not(.axgr3){letter-spacing:0!important;padding-left:5px;padding-right:5px}#acw .axmt td.r .axsb{font-size:10.5px}}#acw .axmt td.r .axsb{white-space:nowrap}
+#acw .axmt td.axl3x{text-align:right}
+#acw #ax_kpi .axc6{display:flex!important;flex-direction:column!important;align-items:stretch!important}#acw #ax_kpi .axc6>.axcth{width:100%;box-sizing:border-box}#acw #ax_kpi .axc6>.axc2{width:100%!important;margin-left:0!important;position:static!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}@media (max-width:1300px){html:root #acw .axmt thead th:not(.axga):not(.axgv):not(.axgr3){letter-spacing:0!important;padding-left:5px;padding-right:5px}#acw .axmt td.r .axsb{font-size:10.5px}}#acw .axmt td.r .axsb{white-space:nowrap}
 #acw .axmt td.act button[data-ax-det]{color:var(--accent)}
 #acw #ax_kpi .axc2{container-type:inline-size}#acw #ax_kpi .axc2 strong{font-size:min(var(--axs,34px),6.2cqw)!important}#acw #ax_kpi .axc2>div{overflow:hidden}
 #ax_secall:focus:not(:focus-visible){outline:none;box-shadow:none}
@@ -4221,7 +4222,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v735'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v737'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -8925,6 +8926,7 @@ var BQB={
   d(){
     if(!cfg.bqb||typeof cfg.bqb!=='object')cfg.bqb={blocks:null,edit:false};const b=cfg.bqb;
     if(!Array.isArray(b.blocks)||!b.blocks.length){b.blocks=BQB.def();BLD.fit(b.blocks)}
+    if(b.blocks.some(x=>x&&x.t==='k1'&&x.c===147&&x.w===46)&&b.blocks.some(x=>x&&x.t==='k2'&&x.c===147)){b.blocks=BQB.def();BLD.fit(b.blocks)}
     const seen={};
     for(let i=b.blocks.length-1;i>=0;i--){const x=b.blocks[i];if(!x||typeof x!=='object'||!BQB.T[x.t]||seen[x.t]){b.blocks.splice(i,1);continue}seen[x.t]=1}
     b.blocks.forEach(x=>{const D=BQB.T[x.t],w=Math.round(+x.w),h=Math.round(+x.h);x.w=w>0&&w<=192?w:(w>192?192:D.w);x.h=h>0&&h<=3000?h:(h>3000?3000:D.h);x.c=Number.isFinite(+x.c)&&+x.c>=1?Math.round(+x.c):0;x.r=Number.isFinite(+x.r)&&+x.r>=1?Math.round(+x.r):0;if(typeof x.id!=='string'||!x.id)x.id='q'+uid()});
@@ -8935,7 +8937,6 @@ var BQB={
       if(bu&&si&&rs&&op&&bu.w<=60&&bu.r===si.r&&si.r===rs.r&&bu.h===si.h&&si.h===rs.h&&si.h<94&&op.r===bu.r+bu.h){const dh=94-si.h;bu.h=si.h=rs.h=94;op.r+=dh;op.h=Math.max(BQB.T.ops.mh,op.h-dh)}saveCfg()}
     if(!BQB._ed0){BQB._ed0=1;if(b.edit){b.edit=false;saveCfg()}}
     return b},
-  CH:33,
   G:[{id:'bq-g1',n:'Achat · Simulation · Résultat',k:['buy','sim','res']},{id:'bq-g2',n:'Synthèse',k:['k1','k2','k3','k4','k5','k6','k7','cur']}],
   units(){const b=BQB.d(),on=BQB.free()&&b.grp!==false,u=[],used={};
     if(on)BQB.G.forEach(g=>{const m=b.blocks.filter(x=>g.k.includes(x.t));if(m.length<2)return;m.forEach(x=>used[x.id]=1);
@@ -8950,9 +8951,6 @@ var BQB={
       if(!e){e=document.createElement('div');e.id=g.id;e.className='panel bq-g';e.setAttribute('aria-hidden','true');mn.insertBefore(e,mn.firstChild)}});
     const t=document.querySelector('#bq-cp [data-bq="grp"]');if(t)t.textContent=b.grp===false?'▣ Regrouper les blocs':'▢ Séparer les blocs'},
   def(m){const o=[],A=(t,c,r,w,h)=>o.push({id:'q'+uid(),t,c,r,w,h});
-    if(m!=='top'){const H=BQB.CH,n=6,CUR=44,tot=n*H+CUR;
-      ['k1','k2','k3','k4','k5','k6'].forEach((k,i)=>A(k,147,1+i*H,46,H));A('cur',147,1+n*H,46,CUR);
-      A('buy',1,1,52,94);A('sim',53,1,60,94);A('res',113,1,34,94);A('ops',1,95,146,tot-94);return o}
     [['k1',1,32],['k2',33,32],['k3',65,29],['k4',94,30],['k5',124,29],['k6',153,40]].forEach(a=>A(a[0],a[1],1,a[2],33));
     A('buy',1,34,66,82);A('sim',67,34,76,82);A('res',143,34,50,82);A('ops',1,116,192,76);return o},
   free(){return innerWidth>=1100},
@@ -9002,7 +9000,7 @@ var BQB={
   +'#acw .bq-addw{position:relative}#acw .bq-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:60;min-width:240px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:2px}#acw .bq-menu[hidden]{display:none}#acw .bq-menu button{text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--text)}#acw .bq-menu button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 10%,transparent)}';
    document.head.appendChild(st)},
   tb(){const t=document.querySelector('#acw .axtb');if(!t||document.getElementById('bq-cm'))return;const w=document.createElement('span');w.className='axmn';w.id='bq-cm';
-    w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="lay-r">▥ Cartes en colonne à droite</button><button type="button" data-bq="lay-t">▤ Cartes en haut</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
+    w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="lay-t">▤ Cartes en haut</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
   bar(){const a=document.getElementById('acw'),b=BQB.d(),old=document.getElementById('bq-bar');if(old)old.remove();
     if(!a||!b.edit||!BQB.free())return;const mn=a.querySelector('.axmain');if(!mn)return;
     const miss=Object.keys(BQB.T).filter(k=>!b.blocks.some(x=>x.t===k)&&k!=='k7');
@@ -9109,7 +9107,7 @@ document.addEventListener('click',async e=>{
   if(k==='done'){b.edit=false;BQB.save();return}
   if(k==='add'){const m=document.querySelector('#bq-bar .bq-menu');m.hidden=!m.hidden;bt.setAttribute('aria-expanded',String(!m.hidden));return}
   if(k==='grp'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.grp=b.grp===false;BQB.save();return}
-  if(k==='lay-r'||k==='lay-t'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD(k==='lay-r'?'Cartes en colonne à droite':'Cartes en haut','Les blocs de l’onglet Bourse seront replacés selon cette disposition. Vos données ne sont pas modifiées.','Appliquer',false);if(!ok)return;b.blocks=BQB.def(k==='lay-r'?'right':'top');BLD.fit(b.blocks);b.edit=false;BQB.save();return}
+  if(k==='lay-t'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Cartes en haut','Les blocs de l’onglet Bourse seront replacés selon cette disposition. Vos données ne sont pas modifiées.','Appliquer',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();return}
   if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
 });
 {let _rt=0;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{if(document.getElementById('acw'))window.bqbApply()},120)})}
