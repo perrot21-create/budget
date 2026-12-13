@@ -4060,6 +4060,11 @@ html:root #acw .axmt .axcg{position:absolute;top:0;bottom:0;left:-4px;width:9px;
 html:root #acw .axmt .axcg::after{content:"";position:absolute;top:18%;bottom:18%;left:4px;width:2px;border-radius:2px;background:var(--accent);opacity:.55}
 html:root #acw .axmt .axcg:hover::after{opacity:1;width:3px;left:3px}
 body.axcdrag,body.axcdrag *{cursor:col-resize!important;user-select:none!important}
+/* v790 : Gain/perte affiché comme Cumul (montant puis %), montant plus clair */
+html:root #acw .axmt tbody td.axl3{white-space:normal!important}
+html:root #acw .axmt tbody td.axl3>b,html:root #acw .axmt tbody td.axl3>.axsb{display:block!important;vertical-align:baseline!important}
+html:root #acw .axmt tbody td.axl3>.axsb{margin:0!important}
+html:root #acw .axmt tbody td.axl3>b{opacity:.68}
 </style>
 </head>
 <body>
@@ -4368,7 +4373,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v789'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v790'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7308,7 +7313,7 @@ function hist(){
     if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td class="r axl2 axdash">–</td><td class="r axdash">–</td><td class="r axdash">–</td><td colspan="2" class="r axl3x">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
     var c=cl(s.g);
     return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
-      +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b><div class="axsb"><span class="axpill '+c+'" style="margin-left:0">'+pct(s.taux)+'</span></div></td>'
+      +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b><div class="axsb">'+pct(s.taux)+'</div></td>'
       +'<td class="r axcu" title="'+pct(k.t)+'"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
   });
