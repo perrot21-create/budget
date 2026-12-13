@@ -4146,6 +4146,39 @@ html:root #acw.bqf .axtwo>section.axbp{grid-template-rows:minmax(86px,auto) 14px
 html:root #acw.bqf .axbp .axtbar .axfs{margin-top:25px}
 html:root #acw.bqf .axbp .axtbar .axtl{padding-left:0!important}
 html:root #acw.bqf .axbp .axtbar .axtl>span{padding-left:12px}
+/* v810 : bandeau Achat — titres remontés + cellule « Poids » dédiée entre Coût total et le bouton */
+html:root #acw.bqf .axtwo>section.axbp{
+  /* 10 colonnes d'avant + 1 cellule « Poids » de 240px ; seule la colonne « Nom de l'action » (1fr) se réduit */
+  grid-template-columns:92px minmax(110px,1fr) 142px 92px 192px repeat(4,92px) 240px 160px!important;
+  grid-template-rows:60px 14px!important;
+  align-items:start!important;      /* les titres montent en haut de la bande */
+  align-content:start!important;
+  padding-top:4px!important;
+}
+html:root #acw.bqf .axbp .axqq,
+html:root #acw.bqf .axbp .axrw>label.axf:has(#ax_pa){align-self:start!important}
+
+/* nouvelle cellule « Poids » (ex-texte sous Prix de revient / Coût total) */
+html:root #acw.bqf .axbp #ax_b8{
+  grid-column:10!important;grid-row:1!important;
+  align-self:start!important;position:relative;
+  margin:18px 0 0!important;height:36px;box-sizing:border-box;
+  display:flex;align-items:center;padding:0 10px;
+  border:1px solid color-mix(in srgb,var(--mute) 35%,var(--line));
+  border-radius:7px;background:var(--panel);
+  font-size:13px!important;font-weight:700;line-height:1.2;
+  white-space:nowrap;overflow:visible;text-overflow:clip;visibility:visible!important;
+}
+html:root #acw.bqf .axbp #ax_b8::before{
+  content:"Poids du portefeuille";position:absolute;left:0;top:-18px;
+  font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap;
+}
+html:root #acw.bqf .axbp #ax_b8:empty::after{content:"–";color:var(--mute);font-weight:400}
+
+/* le bloc Solde / Fonds / bouton passe en colonne 11 */
+html:root #acw.bqf .axbp #ax_save{grid-column:11!important;grid-row:1!important;align-self:end!important}
+html:root #acw.bqf .axbp .axtbar .axpcs{grid-column:11!important;grid-row:1!important;align-self:start!important}
+html:root #acw.bqf .axbp .axtbar .axfs{grid-column:11!important;grid-row:1!important;align-self:start!important;margin-top:13px!important}  
 </style>
 </head>
 <body>
