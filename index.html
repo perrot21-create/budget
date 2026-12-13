@@ -4097,6 +4097,12 @@ html:root #acw.bqf .axbp .axstp:hover{background:var(--alk);color:var(--text)}
 html:root #acw.bqf .axbp .axstp:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
 html:root #acw.bqf .axbp #ax_q{padding-left:40px!important;padding-right:6px!important}
 html:root #acw.bqf .axbp .axfx .axlk:focus,html:root #acw.bqf .axbp .axfx .axlk:focus-visible{outline:none!important}
+/* v799 : barre Achat — fonds blancs, montants encadrés, cellule du nom plus large, sans « PEA » */
+html:root #acw.bqf .axtwo>section.axbp::after{background:transparent!important}
+html:root #acw.bqf .axtwo>section.axbp{background:var(--panel)!important;grid-template-columns:92px minmax(110px,1.45fr) 142px 84px 104px repeat(4,minmax(74px,1fr)) 160px!important}
+html:root #acw.bqf .axbp .axfp,html:root #acw.bqf .axbp .axband,html:root #acw.bqf .axbp .axtbar{background:transparent!important}
+html:root #acw.bqf .axbp .axtot,html:root #acw.bqf .axbp .axband b{border:1px solid color-mix(in srgb,var(--mute) 35%,var(--line));border-radius:7px;padding:0 10px!important;display:flex!important;align-items:center;box-sizing:border-box;background:var(--panel);white-space:nowrap;font-size:15px!important}
+html:root #acw.bqf .axbp .axtbar .axpcs{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -4405,7 +4411,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v798'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v799'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6834,7 +6840,7 @@ function html(){
   +'<p class="hint" style="margin:8px 0 0">Ces frais sont déduits automatiquement du solde du compte à chaque échéance, depuis la date du premier prélèvement. Ils apparaissent dans le registre du compte.</p>'
   +'<p class="axn" id="ax_ns" hidden></p></section>'
   +'<div class="axmain">'
-  +'<div class="axtwo"><section class="panel axbp"><div class="axsh axbh"><h3>Achat <span class="axktag" id="ax_kt"></span></h3><span class="axlmw"><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true" aria-label="Mes listes" title="Mes listes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
+  +'<div class="axtwo"><section class="panel axbp"><div class="axsh axbh"><h3>Achat</h3><span class="axlmw"><button type="button" class="axin axlmb" id="ax_lmg" aria-haspopup="true" aria-label="Mes listes" title="Mes listes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg><span>Mes listes</span></button></span></div>'
   +'<div class="axrw axr4 axr4b"><label class="axf"><span>Date d’achat</span><input class="axin" type="date" id="ax_dt"></label>'
   +'<label class="axf"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist>'
   +'<label class="axf"><span>Nombre</span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" class="axstp axsm" data-axstp="-1" aria-label="Moins un" tabindex="-1">−</button><button type="button" class="axstp axsp" data-axstp="1" aria-label="Plus un" tabindex="-1">+</button></label>'
@@ -6925,7 +6931,7 @@ document.addEventListener("input",function(e){var i=e.target;if(i&&i.id==="ax_nm
 function maxQ(){var ac=curAcc(),pa=pn("ax_pa");if(!ac||!(pa>0))return 0;var sd=solde(ac),q=Math.floor(sd/pa),n=0;while(q>0&&n++<60){var r=res({q:q,pa:pa,pv:0,j:false});if(r.tot+r.fa<=sd+0.004)break;q--}return q>0?q:0}
 function calcBuy(){
   NH="";var q=pn("ax_q"),pa=pn("ax_pa"),r=res({q:q,pa:pa,pv:0,j:false}),ok=q>0&&pa>0,ac=curAcc(),cto=isCTO(ac),dB=$("ax_dt").value;
-  $("ax_kt").textContent=ac?KL[kindOf(ac)]:"";$("acw").classList.toggle("axcto",cto);$("ax_srdw").hidden=!cto;if(!cto)$("ax_srd").checked=false;
+  $("acw").classList.toggle("axcto",cto);$("ax_srdw").hidden=!cto;if(!cto)$("ax_srd").checked=false;
   var sx=cto&&$("ax_srd").checked&&/^\d{4}-\d{2}-\d{2}$/.test(dB),lq=sx?liqFor(dB):"",com=sx&&ok?srdCom(r.tot,dB,lq):0;
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
