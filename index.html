@@ -4090,6 +4090,13 @@ html:root #acw.bqf .axbp .axstp:hover{color:var(--text)}
 html:root #acw.bqf .axbp .axtbar .axpcs{grid-column:9 / 11!important;margin:-4px 0 0 0!important}
 html:root #acw.bqf .axbp .axpcs b{font-weight:700}
 html:root #acw.bqf .axbp .axinf{grid-column:2/9!important}
+/* v798 : pas − / + sans cadre de focus, boutons nets ; bandeau centré verticalement si le bloc est plus haut */
+html:root #acw.bqf .axbp .axstp{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent;bottom:7px;height:22px;width:15px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-size:13px;line-height:19px;font-weight:600}
+html:root #acw.bqf .axbp .axstp.axsm{left:4px}html:root #acw.bqf .axbp .axstp.axsp{left:21px}
+html:root #acw.bqf .axbp .axstp:hover{background:var(--alk);color:var(--text)}
+html:root #acw.bqf .axbp .axstp:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
+html:root #acw.bqf .axbp #ax_q{padding-left:40px!important;padding-right:6px!important}
+html:root #acw.bqf .axbp .axfx .axlk:focus,html:root #acw.bqf .axbp .axfx .axlk:focus-visible{outline:none!important}
 </style>
 </head>
 <body>
@@ -4398,7 +4405,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v797'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v798'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
