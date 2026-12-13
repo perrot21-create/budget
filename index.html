@@ -1915,6 +1915,16 @@ html:root #acw .axom.axsg{width:max-content;min-width:100%;max-width:340px}
 html:root #acw .axom .axomN{justify-content:flex-start!important;gap:6px;text-align:left}
 html:root #acw .axom.axsg .axomN{white-space:nowrap}
 html:root #acw .axom .axsc{font-size:12px;color:var(--mute);font-weight:400;margin-left:2px}
+/* v728 : regroupement par secteur - bandeaux repliables */
+html:root #acw .axmt tbody tr.axsec>td{background:var(--accent);color:var(--on-accent);font-size:13.5px;padding:8px 12px;cursor:pointer;border-bottom:0;user-select:none}
+html:root #acw .axmt tbody tr.axsec>td b{font-weight:700;margin-right:10px}
+html:root #acw .axmt tbody tr.axsec>td span{opacity:.9;font-size:12.5px;color:inherit!important}
+html:root #acw .axmt tbody tr.axsec>td em{float:right;font-style:normal;font-weight:700;font-size:14px}
+html:root #acw .axmt tbody tr.axsec>td .axtri{display:inline-block;width:16px;font-style:normal;font-size:11px;transition:transform .15s}
+html:root #acw .axmt tbody tr.axsec.axcol>td .axtri{transform:rotate(-90deg)}
+html:root #acw .axmt tbody tr.axsec:focus-visible>td{outline:2px solid var(--on-accent);outline-offset:-3px}
+#ax_hl .axmt tbody tr.axhid{display:none}
+#ax_hl.axsecv .axmt tbody tr.axz>td{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -4189,7 +4199,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v727'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v728'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6640,7 +6650,7 @@ function html(){
   +'<div class="axft"><span class="hint axfh axsd" id="ax_sdt"></span><button type="button" class="btn p" id="ax_sell">Vendre</button></div></section><div class="axidle" id="ax_idl"><div><i>👆</i>Choisissez une ligne dans le tableau,<br>puis « Simuler la revente ».<br><span>La simulation et le résultat s’afficheront ici.</span></div></div></div>'
   +'<section class="panel axops"><div class="axopi"><div class="axoh"><div><h3>Opérations enregistrées</h3><div class="axsub" id="ax_sum"></div></div>'
   +'<div class="axchips" id="ax_chips" role="group" aria-label="Filtrer les lignes"></div><span class="axsp"></span>'
-  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><optgroup label="Date de vente"><option value="sn">Vente · plus récentes d’abord</option><option value="so">Vente · plus anciennes d’abord</option></optgroup><optgroup label="Date d’achat"><option value="bn">Achat · plus récents d’abord</option><option value="bo">Achat · plus anciens d’abord</option></optgroup><optgroup label="Filtrer"><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></optgroup></select>'
+  +'<select id="ax_sort" aria-label="Trier ou filtrer les opérations"><optgroup label="Date de vente"><option value="sn">Vente · plus récentes d’abord</option><option value="so">Vente · plus anciennes d’abord</option></optgroup><optgroup label="Date d’achat"><option value="bn">Achat · plus récents d’abord</option><option value="bo">Achat · plus anciens d’abord</option></optgroup><optgroup label="Regrouper"><option value="sec">Par secteur d’activité</option></optgroup><optgroup label="Filtrer"><option value="pos">Gains seulement</option><option value="neg">Pertes seulement</option></optgroup></select>'
   +'<button type="button" class="btn sm" id="ax_arb" hidden></button><div class="axmn"><button type="button" class="btn sm" id="ax_mnb" aria-label="Plus d’actions" aria-haspopup="true">⋯</button><div class="axmp" id="ax_mnp" hidden><button type="button" id="ax_arch">🗄 Archiver les lignes vendues…</button></div></div></div>'
   +'<div class="axres4 axtl" id="ax_tiles"></div>'
   +'<div id="ax_hl"></div>'
@@ -7098,7 +7108,7 @@ function hist(){
   $("ax_tiles").innerHTML="";
   $("ax_tiles").hidden=true;
   $("ax_sort").style.visibility=VIEW==="c"?"hidden":"";
-  hl.classList.toggle("axsm",!!SIM&&!!lotOf());
+  hl.classList.toggle("axsm",!!SIM&&!!lotOf());hl.classList.toggle("axsecv",SORT==="sec");
   if(VIEW==="c"){chartView(hl);return}
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
@@ -7111,9 +7121,15 @@ function hist(){
   if(FILT==="hold")L=L.filter(function(x){return!x.l.sale});else if(FILT==="sold")L=L.filter(function(x){return x.l.sale});
   if(SORT==="pos")L=L.filter(function(x){return x.l.sale&&x.l.sale.g>0});else if(SORT==="neg")L=L.filter(function(x){return x.l.sale&&x.l.sale.g<0});
   if(!L.length){hl.innerHTML='<p class="hint">Aucune ligne ne correspond à ce filtre.</p>';return}
-  var td=isoOf(Date.now()),rg=0,rc=0;
+  var td=isoOf(Date.now()),rg=0,rc=0,SECUM=null,secKey=function(l){return sectOf(l.nm)||"Autres"},SG={};
+  if(SORT==="sec"){
+    SECUM={};var sc={};
+    L.map(function(x){return x.l}).filter(function(l){return l.sale}).sort(function(a,b){return a.sale.d<b.sale.d?-1:a.sale.d>b.sale.d?1:0}).forEach(function(l){var k=secKey(l),o=sc[k]||(sc[k]={g:0,c:0});o.g+=l.sale.g;o.c+=l.sale.cost;SECUM[l.id]={g:o.g,t:o.c?o.g/o.c*100:0}});
+    L.forEach(function(x){var k=secKey(x.l),o=SG[k]||(SG[k]={n:0,g:0,h:0,s:0});o.n++;if(x.l.sale){o.g+=x.l.sale.g;o.s++}else o.h++});
+    L.sort(function(a,b){var ka=secKey(a.l),kb=secKey(b.l);if(ka!==kb){if(ka==="Autres")return 1;if(kb==="Autres")return -1;return SG[kb].g-SG[ka].g||ka.localeCompare(kb,"fr")}
+      var sa=a.l.sale,sb=b.l.sale;if(!sa!==!sb)return sa?-1:1;if(sa&&sa.d!==sb.d)return sa.d<sb.d?1:-1;return a.l.d<b.l.d?1:a.l.d>b.l.d?-1:0})}
   var rowA=L.map(function(x){
-    var l=x.l,s=l.sale,k=s&&cum[l.id],st,cls,sp=!s&&l.srd&&l.srd.liq>td;
+    var l=x.l,s=l.sale,k=s&&(SECUM?SECUM[l.id]:cum[l.id]),st,cls,sp=!s&&l.srd&&l.srd.liq>td;
     if(s){rg+=s.g;rc+=s.cost;var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+durj(dys(l));cls="c1"}
     else if(sp){st="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+durj(dTo(l.d,td));cls="c3"}
     var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'">'+esc(l.nm)+(listLabel(l.nm)?' <small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
@@ -7130,7 +7146,12 @@ function hist(){
   L.forEach(function(x){var k=keyOf(x.l);if(k)yrs[k.slice(0,4)]=1});
   var byY=Object.keys(yrs).length>1,labOf=function(k){return!k?"En portefeuille":byY?k.slice(0,4):MO[+k.slice(5,7)-1]+" "+k.slice(0,4)},grpOf=function(k){return!k?"p":byY?k.slice(0,4):k.slice(0,7)};
   var gst={};L.forEach(function(x){var g=grpOf(keyOf(x.l)),o=gst[g]||(gst[g]={n:0,g:0,s:0});o.n++;if(x.l.sale){o.g+=x.l.sale.g;o.s++}});
-  var rows="",lg=null,zi=0;
+  var rows="",lg=null,zi=0,SC=(AX().secc||{});
+  if(SORT==="sec"){
+    L.forEach(function(x,i){var k=secKey(x.l);
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k];rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'"><td colspan="10"><i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' ligne'+(o.n>1?'s':'')+(o.h?' · '+o.h+' en portefeuille':'')+'</span>'+(o.s?'<em>'+sg(o.g)+'</em>':'')+'</td></tr>'}
+      var r=rowA[i];r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
+  }else
   L.forEach(function(x,i){var k=keyOf(x.l),g=grpOf(k);
     if(g!==lg){lg=g;var o=gst[g];rows+='<tr class="axgs"><td colspan="10"><b>'+labOf(k)+'</b><span>'+o.n+' ligne'+(o.n>1?'s':'')+(o.s?' · <i class="'+cl(o.g)+'">'+sg(o.g)+'</i>':'')+'</span></td></tr>'}
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
@@ -7366,9 +7387,12 @@ document.addEventListener("change",function(e){
     cfg().ttf=v/100;bqSave();calc();note("ax_ns","");
   }
 });
+function secToggle(sh){var sk=sh.getAttribute("data-ax-sec"),A0=AX();A0.secc=A0.secc||{};if(A0.secc[sk])delete A0.secc[sk];else A0.secc[sk]=1;bqSave();hist();var n=document.querySelector('#ax_hl tr.axsec[data-ax-sec="'+sk.replace(/"/g,'\\"')+'"]');if(n)n.focus({preventScroll:true})}
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#ax_hl tr.axsec")){e.preventDefault();secToggle(e.target)}});
 document.addEventListener("click",function(e){
   if(!inAct(e))return;
   var trr=e.target.closest("#ax_hl tr.axrh");if(trr&&!e.target.closest("button,a,input,select,label")){var sb=trr.querySelector("[data-ax-sim]");if(sb){var sid=sb.getAttribute("data-ax-sim");if(SIM===sid){SIM=null;calcSim();hist()}else startSim(sid);return}}
+  var sh=e.target.closest("#ax_hl tr.axsec");if(sh){secToggle(sh);return}
   var t=e.target.closest("button");if(!t)return;
   if(t.id==="ax_qall"){var l0=lotOf();if(l0){$("ax_sq").value=ns(l0.q);calcSim()}}
   else if(t.hasAttribute("data-ax-pct")){setPct(+t.getAttribute("data-ax-pct"))}
