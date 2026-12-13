@@ -4326,7 +4326,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v758'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v759'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6677,7 +6677,7 @@ var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits
 var SBF120=["Abivax", "Accor", "Aéroports de Paris", "Air France-KLM", "Air Liquide", "Airbus", "Alstom", "Alten", "Amundi", "Aperam", "ArcelorMittal", "Argan", "Arkema", "Atos", "Axa", "Ayvens", "Bic", "bioMérieux", "BNP Paribas", "Bolloré", "Bouygues", "Bureau Veritas", "Capgemini", "Carmila", "Carrefour", "Clariane", "Coface", "Covivio", "Crédit Agricole", "Danone", "Dassault Aviation", "Dassault Systèmes", "DBV Technologies", "Derichebourg", "Edenred", "Eiffage", "Elis", "Emeis", "Engie", "Eramet", "EssilorLuxottica", "Eurazeo", "Eurofins Scientific", "Euronext", "Eutelsat", "Exail Technologies", "Exosens", "FDJ United", "Forvia", "Gecina", "Genfit", "Getlink", "Gaztransport & Technigaz", "Hermès", "Icade", "ID Logistics", "Imerys", "Inventiva", "Ipsen", "Ipsos", "JCDecaux", "Kering", "Klépierre", "L’Oréal", "Legrand", "Lisi", "LVMH", "Maurel & Prom", "MedinCell", "Mercialys", "Mersen", "Métropole Télévision (M6)", "Michelin", "Nanobiotix", "Nexans", "OPmobility", "Orange", "Pernod Ricard", "Pluxee", "Publicis", "Rémy Cointreau", "Renault", "Rexel", "Rubis", "SEB", "Safran", "Saint-Gobain", "Sanofi", "Sartorius Stedim Biotech", "Schneider Electric", "SCOR", "SES", "Société Générale", "Sodexo", "Soitec", "Solvay", "Sopra Steria", "Spie", "Stellantis", "STMicroelectronics", "Technip Energies", "Teleperformance", "TF1", "Thales", "TotalEnergies", "Trigano", "Ubisoft", "Unibail-Rodamco-Westfield", "Valeo", "Vallourec", "Valneva", "Veolia", "Vicat", "Vinci", "Virbac", "Viridien", "Vivendi", "Vusion", "Wendel", "Worldline"];
 var ETFPEA=["Amundi PEA Monde (MSCI World)", "iShares MSCI World Swap PEA", "Amundi MSCI World (CW8)", "Amundi PEA S&P 500", "BNP Paribas Easy S&P 500 PEA", "Amundi PEA Nasdaq-100", "Amundi PEA MSCI USA ESG Selection", "Amundi PEA Japon (TOPIX)", "Amundi PEA Émergents (MSCI Emerging) ESG Transition", "Amundi CAC 40", "iShares Core EURO STOXX 50", "Xtrackers EURO STOXX 50", "Lyxor EURO STOXX 50 (DR)", "Amundi MSCI EMU ESG", "BNP Paribas Easy STOXX Europe 600", "Amundi PEA Immobilier Europe", "Lyxor DAX (DR)"];
 var CAC40=["Accor","Air Liquide","Airbus","ArcelorMittal","Axa","BNP Paribas","Bouygues","Bureau Veritas","Capgemini","Carrefour","Crédit Agricole","Danone","Dassault Systèmes","Eiffage","Engie","EssilorLuxottica","Eurofins Scientific","Euronext","Hermès","Kering","Legrand","L’Oréal","LVMH","Michelin","Orange","Pernod Ricard","Publicis","Renault","Safran","Saint-Gobain","Sanofi","Schneider Electric","Société Générale","Stellantis","STMicroelectronics","Thales","TotalEnergies","Unibail-Rodamco-Westfield","Veolia","Vinci"];
-var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all",VIEW="t",PER="all",SECKEYS_G=[];
+var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sec",FILT="hold",VIEW="t",PER="all",SECKEYS_G=[];
 var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}];
 var $=function(i){return document.getElementById(i)};
 function isoOf(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -7463,6 +7463,7 @@ function render(){
   if(!$("axsty")){var s=document.createElement("style");s.id="axsty";s.textContent=CSS;document.head.appendChild(s)}
   AX();document.getElementById("view").innerHTML="<div class=\"page\">"+html()+"</div>";
   $("ax_set").hidden=!SETO;$("ax_setb").setAttribute("aria-expanded",String(SETO));
+  if(FILT==="hold"&&!myLots().some(function(l){return!l.arch&&!l.sale}))FILT="all";
   $("ax_sort").value=SORT;$("ax_dt").value=today();MAN=false;PCT=5;
   paint();
   if(window.bqbApply)window.bqbApply();
