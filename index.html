@@ -1942,6 +1942,7 @@ html:root #acw .axmt .axbd.c3{background:color-mix(in srgb,var(--pos) 16%,transp
 #acw .axmt td.axdt{white-space:nowrap}#acw .axmt td.axdt .axd{font-size:13px!important;color:var(--text)}
 #acw .axmt td.axdash{color:var(--mute);text-align:center!important}
 #acw .axmt td.axl3x{text-align:right}
+html:root #acw.bqf .axtwo>section.axbp,html:root #acw .axtwo>section.axbp{justify-content:space-between}html:root #acw.bqf .axtwo>section.axbp .axft,html:root #acw .axtwo>section.axbp .axft{margin-top:0!important;padding-top:0!important}html:root #acw.bqf .axbp .axinf{margin:0!important}
 #acw.bqf:not(.bqrdy) .axmain{opacity:0;animation:bqshow 0s 1s forwards}@keyframes bqshow{to{opacity:1}}
 #acw #ax_kpi .axc6{display:flex!important;flex-direction:column!important;align-items:stretch!important}#acw #ax_kpi .axc6>.axcth{width:100%;box-sizing:border-box}#acw #ax_kpi .axc6>.axc2{width:100%!important;margin-left:0!important;position:static!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}@media (max-width:1300px){html:root #acw .axmt thead th:not(.axga):not(.axgv):not(.axgr3){letter-spacing:0!important;padding-left:5px;padding-right:5px}#acw .axmt td.r .axsb{font-size:10.5px}}#acw .axmt td.r .axsb{white-space:nowrap}
 #acw .axmt td.act button[data-ax-det]{color:var(--accent)}
@@ -4223,7 +4224,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v740'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v742'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -8928,6 +8929,7 @@ var BQB={
     if(!cfg.bqb||typeof cfg.bqb!=='object')cfg.bqb={blocks:null,edit:false};const b=cfg.bqb;
     if(!Array.isArray(b.blocks)||!b.blocks.length){b.blocks=BQB.def();BLD.fit(b.blocks)}
     if(b.blocks.some(x=>x&&x.t==='k1'&&x.c===147&&x.w===46)&&b.blocks.some(x=>x&&x.t==='k2'&&x.c===147)){b.blocks=BQB.def();BLD.fit(b.blocks)}
+    {const O=[['k1',1,32],['k2',33,32],['k3',65,29],['k4',94,30],['k5',124,29],['k6',153,40]];if(O.every(o=>b.blocks.some(x=>x&&x.t===o[0]&&x.c===o[1]&&x.w===o[2]&&x.r===1))){const N=BQB.def();O.forEach(o=>{const x=b.blocks.find(y=>y.t===o[0]),n=N.find(y=>y.t===o[0]);x.c=n.c;x.w=n.w})}}
     const seen={};
     for(let i=b.blocks.length-1;i>=0;i--){const x=b.blocks[i];if(!x||typeof x!=='object'||!BQB.T[x.t]||seen[x.t]){b.blocks.splice(i,1);continue}seen[x.t]=1}
     b.blocks.forEach(x=>{const D=BQB.T[x.t],w=Math.round(+x.w),h=Math.round(+x.h);x.w=w>0&&w<=192?w:(w>192?192:D.w);x.h=h>0&&h<=3000?h:(h>3000?3000:D.h);x.c=Number.isFinite(+x.c)&&+x.c>=1?Math.round(+x.c):0;x.r=Number.isFinite(+x.r)&&+x.r>=1?Math.round(+x.r):0;if(typeof x.id!=='string'||!x.id)x.id='q'+uid()});
@@ -8952,7 +8954,7 @@ var BQB={
       if(!e){e=document.createElement('div');e.id=g.id;e.className='panel bq-g';e.setAttribute('aria-hidden','true');mn.insertBefore(e,mn.firstChild)}});
     const t=document.querySelector('#bq-cp [data-bq="grp"]');if(t)t.textContent=b.grp===false?'▣ Regrouper les blocs':'▢ Séparer les blocs'},
   def(m){const o=[],A=(t,c,r,w,h)=>o.push({id:'q'+uid(),t,c,r,w,h});
-    [['k1',1,32],['k2',33,32],['k3',65,29],['k4',94,30],['k5',124,29],['k6',153,40]].forEach(a=>A(a[0],a[1],1,a[2],33));
+    [['k1',1,31],['k2',32,31],['k3',63,31],['k4',94,31],['k5',125,31],['k6',156,37]].forEach(a=>A(a[0],a[1],1,a[2],33));
     A('buy',1,34,66,82);A('sim',67,34,76,82);A('res',143,34,50,82);A('ops',1,116,192,76);return o},
   free(){return innerWidth>=1100},
   css(){const b=BQB.d();let t='';
