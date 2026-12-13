@@ -2239,15 +2239,15 @@ html:root #view .panel:not(.panel .panel):not(#acw.bqg .axmain .panel){outline:1
 
 /* v163 : seconde ligne d'en-tête en teintes pâles, une par groupe */
 #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,#1f6f69 13%,var(--panel));color:color-mix(in srgb,#1f6f69 55%,var(--text));border-left:0}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+8){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+6):nth-child(-n+8){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+9){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
 #acw .axmt thead tr:not(.axgr) th.axl2,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:2px solid var(--line)}
 #acw .axmt thead .axgr th:last-child,#acw .axmt thead .axgr th.axgr3{border-top-right-radius:10px}
 
 /* v165 : séparateurs en pointillé fin sur toute la hauteur, bleu pâle plus net */
 #acw .axmt td.axl2,#acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,#2a4f8f 38%,var(--line))}
 #acw .axmt td.axl3,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,#3d3d7a 38%,var(--line))}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+6):nth-child(-n+8){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
 
 /* v166 : couleurs du tableau des opérations selon le thème (Origine / Menthe / Océan) */
 html{--tga:#1d6f69;--tgv:#27688c;--tgr:#2f4a7a}
@@ -2257,15 +2257,15 @@ html #acw .axmt .axga,html #acw .axmt thead .axgr th.axga{background:var(--tga)!
 html #acw .axmt .axgv{background:var(--tgv)!important}
 html #acw .axmt .axgr3{background:var(--tgr)!important}
 html #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 14%,var(--panel))!important;color:color-mix(in srgb,var(--tga) 70%,var(--text))!important}
-html #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
-html #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+6):nth-child(-n+8){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+9){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
 html #acw .axmt td.axl2,html #acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,var(--tgv) 45%,var(--line))!important}
 html #acw .axmt td.axl3,html #acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,var(--tgr) 45%,var(--line))!important}
 html #acw .axmt td.axl3{background:color-mix(in srgb,var(--tgr) 5%,transparent)!important}
 html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}
-html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
-html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
-@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+8){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+6):nth-child(-n+8){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+9){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
+@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+6):nth-child(-n+8){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+9){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
 /* v167 : pied de tableau, fond uniforme (Gain/perte = Cumul), tous thèmes */
 #chips .ac.bq2 .vl{font-size:10.5px;color:var(--mute);font-weight:600;margin-bottom:-2px}
 
@@ -4026,8 +4026,8 @@ html:root #acw .axmt tbody tr.axsec>td:last-child{border-radius:0 10px 10px 0!im
 html:root #acw .axmt tbody tr.axsec>td:first-child{border-radius:10px 0 0 10px!important}
 html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:first-child{padding-left:calc(var(--axpl,0px) + 14px)!important}
 html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 5%,var(--panel))!important}
-html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+5):nth-child(-n+7){background:color-mix(in srgb,var(--tgv) 10%,var(--panel))!important}
-html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+8){background:color-mix(in srgb,var(--tgr) 13%,var(--panel))!important}
+html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+6):nth-child(-n+8){background:color-mix(in srgb,var(--tgv) 10%,var(--panel))!important}
+html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+9){background:color-mix(in srgb,var(--tgr) 13%,var(--panel))!important}
 html:root #acw .axmt tbody tr.axsec>td{border-bottom:0!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,var(--line))!important}
 html:root #acw .axmt tbody tr.axsec>td:first-child{box-shadow:inset 5px 0 0 var(--accent),inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,var(--line))!important}
 html:root #acw .axmt tbody tr.axsec>td.axsk{font-weight:700;font-size:14px;color:var(--accent-2);white-space:nowrap}
@@ -4346,7 +4346,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v772'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v773'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7282,7 +7282,7 @@ function hist(){
     else if(sp){st="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+durj(dTo(l.d,td));cls="c3"}
     var left='<td class="axdt"><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div></td><td class="axnc"><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'">'+esc(l.nm)+(listLabel(l.nm)?' <small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
-      +'<td class="r" title="revient '+eur(l.pru)+'">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
+      +'<td class="r">'+eur(l.pa)+'</td><td class="r">'+eur(l.pru)+'</td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
     if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td class="r axl2 axdash">–</td><td class="r axdash">–</td><td class="r axdash">–</td><td colspan="2" class="r axl3x">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
     var c=cl(s.g);
     return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
@@ -7293,14 +7293,14 @@ function hist(){
   var rows="",lg=null,zi=0,SC=(AX().secc||{});
   if(SORT==="sec"){
     L.forEach(function(x,i){var k=secKey(x.l);
-      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="4">':'<td colspan="8">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span></td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td colspan="2"></td></tr>'}
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="5">':'<td colspan="9">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span></td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td colspan="2"></td></tr>'}
       var r=rowA[i];if(SG[k].s<2)r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
   }else
   L.forEach(function(x,i){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
-  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:7.5%"><col style="width:29%"><col style="width:5%"><col style="width:8%"><col style="width:7.5%"><col style="width:5%"><col style="width:7%"><col style="width:7.5%"><col style="width:9%"><col style="width:7%"><col style="width:7.5%"></colgroup><thead>'
-   +'<tr class="axgr"><th colspan="5" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
-   +'<tr><th>Date</th><th>Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
+  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:7%"><col style="width:23%"><col style="width:5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:5.5%"><col style="width:6.5%"><col style="width:7.5%"><col style="width:8.5%"><col style="width:6.5%"><col style="width:8%"></colgroup><thead>'
+   +'<tr class="axgr"><th colspan="6" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
+   +'<tr><th>Date</th><th>Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Prix de revient</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody></table></div>';
 }
 function applySale(l,v){
