@@ -4018,6 +4018,9 @@ html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(2){padding-l
 html:root #acw .axmt thead tr:not(.axgr) th:first-child{padding-left:calc(var(--axpl,0px) + 4px)!important}
 html:root #acw .axmt tfoot td{border-top:14px solid transparent!important;background-clip:padding-box!important;height:70px}
 html:root #acw .axmt tfoot td:first-child{border-radius:10px 0 0 10px}html:root #acw .axmt tfoot td:last-child{border-radius:0 10px 10px 0}
+/* v760 : puces alignées en colonne */
+html:root #acw .axmt td.axnc .axnm{display:grid!important;grid-template-columns:minmax(0,14em) max-content!important;gap:10px!important;align-items:center!important;justify-content:start!important}
+html:root #acw .axmt td.axnc .axnm .axbd{position:static!important;transform:none!important;margin:0!important;justify-self:start!important;white-space:nowrap!important}
 </style>
 </head>
 <body>
@@ -4326,7 +4329,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v759'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v760'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7279,7 +7282,7 @@ function hist(){
   L.forEach(function(x,i){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
   var foot=rc?'<tfoot><tr><td colspan="5"></td><td colspan="3" class="r axl2">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
-  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:9.5%"><col style="width:16.5%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:8%"><col style="width:11%"></colgroup><thead>'
+  hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:8%"><col style="width:22%"><col style="width:5.5%"><col style="width:8.5%"><col style="width:8%"><col style="width:5.5%"><col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:7.5%"><col style="width:9%"></colgroup><thead>'
    +'<tr class="axgr"><th colspan="5" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
    +'<tr><th>Date</th><th>Action</th><th class="r">Nombre</th><th class="r">Prix unitaire</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix unitaire</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody>'+foot+'</table></div>';
