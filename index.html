@@ -1879,6 +1879,11 @@ html:root #acw .axsim .axrpg .axrv{padding:0 5px;font-size:12px}
 html:root #acw .axsim .axrpg span{font-size:11px}
 html:root #acw.bqf .axtwo>section.axsim{gap:18px!important}
 html:root #acw .axsim .axck.axttb{padding-top:12px;padding-bottom:12px}
+/* v721 : lisibilite - minimum 12px (grands ecrans) et textes grises plus contrastes (Bourse) */
+html:root #acw>*{--mute:color-mix(in srgb,var(--mute) 80%,var(--text))}
+@media (min-width:1880px){
+html:root #acw .axall,html:root #acw .bb-pl,html:root #acw i.axbd,html:root #acw .axbd,html:root #acw .axdu,html:root #acw .axtg,html:root #acw .axchip,html:root #acw .axci,html:root #acw .axpill,html:root #acw .axsb .axpill,html:root #acw .axnm .axbd,html:root #acw .bqc-s,html:root #acw .vh,html:root #acw .axmt thead th,html:root #acw .axmt thead th.axga,html:root #acw .axmt thead th.axgv,html:root #acw .axmt thead th.axgr3,html:root #acw .axrpg span,html:root #acw .axgz .axgq{font-size:12px!important}
+}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -4150,7 +4155,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v720'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v721'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
