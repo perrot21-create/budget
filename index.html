@@ -4222,7 +4222,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v738'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v739'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9000,7 +9000,7 @@ var BQB={
   +'#acw .bq-addw{position:relative}#acw .bq-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:60;min-width:240px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:2px}#acw .bq-menu[hidden]{display:none}#acw .bq-menu button{text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--text)}#acw .bq-menu button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 10%,transparent)}';
    document.head.appendChild(st)},
   tb(){const t=document.querySelector('#acw .axtb');if(!t||document.getElementById('bq-cm'))return;const w=document.createElement('span');w.className='axmn';w.id='bq-cm';
-    w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="lay-t">▤ Cartes en haut</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
+    w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
   bar(){const a=document.getElementById('acw'),b=BQB.d(),old=document.getElementById('bq-bar');if(old)old.remove();
     if(!a||!b.edit||!BQB.free())return;const mn=a.querySelector('.axmain');if(!mn)return;
     const miss=Object.keys(BQB.T).filter(k=>!b.blocks.some(x=>x.t===k)&&k!=='k7');
@@ -9109,7 +9109,6 @@ document.addEventListener('click',async e=>{
   if(k==='done'){b.edit=false;BQB.save();return}
   if(k==='add'){const m=document.querySelector('#bq-bar .bq-menu');m.hidden=!m.hidden;bt.setAttribute('aria-expanded',String(!m.hidden));return}
   if(k==='grp'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.grp=b.grp===false;BQB.save();return}
-  if(k==='lay-t'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Cartes en haut','Les blocs de l’onglet Bourse seront replacés selon cette disposition. Vos données ne sont pas modifiées.','Appliquer',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();return}
   if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
 });
 {let _rt=0;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{if(document.getElementById('acw'))window.bqbApply()},120)})}
