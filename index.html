@@ -1922,7 +1922,7 @@ html:root #acw .axmt tbody tr.axsec:hover>td{background:color-mix(in srgb,var(--
 html:root #acw .axmt tbody tr.axsec:focus-visible>td{outline:2px solid var(--accent);outline-offset:-3px}
 html:root #acw .axmt tbody tr.axsec>td{vertical-align:middle!important;height:34px;line-height:1.2;padding-top:4px!important;padding-bottom:4px!important}
 html:root #acw .axmt tbody tr.axsec>td.axsg2{white-space:nowrap}
-html:root #acw .axmt tbody tr.axsec~tr.axsec>td{border-top:16px solid var(--panel)!important;background-clip:padding-box;height:50px}html:root #acw .axmt tbody tr.axsec~tr.axsec>td:first-child{box-shadow:none;border-left:4px solid var(--accent)!important;border-image:linear-gradient(var(--panel) 0 16px,var(--accent) 16px 100%) 1}
+html:root #acw .axmt tbody tr.axsec~tr.axsec>td{border-top:14px solid transparent!important;background-clip:padding-box!important;height:68px}
 html:root #acw .axmt tbody tr.axsec>td.axsg2 em,html:root #acw .axmt tbody tr.axsec>td.axsg2 small{display:inline!important}
 html:root #acw .axmt tbody tr.axsec>td.axsg2 small{margin-left:8px}
 html:root #acw .axmt tbody tr.axsec>td .axtri{line-height:1;vertical-align:middle;position:relative;top:-1px;margin-right:2px}
@@ -4311,7 +4311,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v752'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v753'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
