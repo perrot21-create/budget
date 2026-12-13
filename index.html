@@ -1897,6 +1897,18 @@ html:root #acw .axall,html:root #acw .bb-pl,html:root #acw i.axbd,html:root #acw
 #ax_hl .axcpa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #ax_hl .axctp{position:absolute;pointer-events:none;background:var(--text);color:var(--panel);font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:5}
 #acw .axch.axcvb{margin-left:4px}
+/* v723 : tableau - ligne selectionnee, separateurs de periode, zebrage */
+html:root #acw .axmt tbody tr.axsel>td{background:color-mix(in srgb,var(--accent) 15%,var(--panel))!important}
+html:root #acw .axmt tbody tr.axsel>td:first-child{box-shadow:inset 8px 0 0 var(--accent)!important}
+html:root #acw .axmt tbody tr.axsel>td{border-top:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,var(--line))}
+#ax_hl.axsm .axmt tbody tr:not(.axsel):not(.axgs){opacity:.66;transition:opacity .15s}
+#ax_hl.axsm .axmt tbody tr:not(.axsel):not(.axgs):hover{opacity:1}
+#ax_hl .axmt tbody tr{scroll-margin-top:calc(var(--axgh,26px)*2 + 6px);scroll-margin-bottom:46px}
+html:root #acw .axmt tbody tr.axz>td{background:color-mix(in srgb,var(--text) 3.5%,transparent)}
+html:root #acw .axmt tbody tr.axgs>td{padding:6px 14px;font-size:12.5px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-bottom:1px solid var(--line);color:var(--text)}
+html:root #acw .axmt tbody tr.axgs>td b{font-weight:700;margin-right:10px}
+html:root #acw .axmt tbody tr.axgs>td span{color:var(--mute)}
+html:root #acw .axmt tbody tr.axgs>td i{font-style:normal;font-weight:600}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -4168,7 +4180,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v722'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v723'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6762,6 +6774,7 @@ function startSim(id){
   SIM=id;PCT=5;MAN=false;$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_sd").disabled=false;
   $("ax_sq").value=ns(l.q);$("ax_sd").value=today();$("ax_pv").value=ns(pvOf(l.pa,PCT));
   note("ax_ne","");calcSim();hist();
+  try{var sr=document.querySelector("#ax_hl tr.axsel");if(sr)sr.scrollIntoView({block:"nearest"})}catch(e){}
   $("ax_simp").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function fd(d){var p=String(d).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
@@ -7072,6 +7085,7 @@ function hist(){
   $("ax_tiles").innerHTML="";
   $("ax_tiles").hidden=true;
   $("ax_sort").style.visibility=VIEW==="c"?"hidden":"";
+  hl.classList.toggle("axsm",!!SIM&&!!lotOf());
   if(VIEW==="c"){chartView(hl);return}
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
@@ -7085,20 +7099,28 @@ function hist(){
   if(SORT==="pos")L=L.filter(function(x){return x.l.sale&&x.l.sale.g>0});else if(SORT==="neg")L=L.filter(function(x){return x.l.sale&&x.l.sale.g<0});
   if(!L.length){hl.innerHTML='<p class="hint">Aucune ligne ne correspond à ce filtre.</p>';return}
   var td=isoOf(Date.now()),rg=0,rc=0;
-  var rows=L.map(function(x){
+  var rowA=L.map(function(x){
     var l=x.l,s=l.sale,k=s&&cum[l.id],st,cls,sp=!s&&l.srd&&l.srd.liq>td;
     if(s){rg+=s.g;rc+=s.cost;var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+durj(dys(l));cls="c1"}
     else if(sp){st="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+durj(dTo(l.d,td));cls="c3"}
     var left='<td><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'">'+esc(l.nm)+(listLabel(l.nm)?' <small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span><i class="axbd '+cls+'">'+st+'</i></div></td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
       +'<td class="r" title="revient '+eur(l.pru)+'">'+eur(l.pa)+'<div class="axsb">revient '+eur(l.pru)+'</div></td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
-    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+'">'+left+'<td colspan="5" class="r axl2">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
+    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td colspan="5" class="r axl2">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+'<button type="button" class="btn sm'+(SIM===l.id?' p':'')+'" data-ax-sim="'+l.id+'">'+(SIM===l.id?'Simulée ci-dessus':'Simuler la revente')+'</button></td><td class="act"><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
     var c=cl(s.g);
     return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eur(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
       +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b><div class="axsb"><span class="axpill '+c+'" style="margin-left:0">'+pct(s.taux)+'</span></div></td>'
       +'<td class="r axcu" title="'+pct(k.t)+'"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
-  }).join("");
+  });
+  var MO=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],keyOf=function(l){var d=bySale?(l.sale?l.sale.d:""):l.d;return d},yrs={};
+  L.forEach(function(x){var k=keyOf(x.l);if(k)yrs[k.slice(0,4)]=1});
+  var byY=Object.keys(yrs).length>1,labOf=function(k){return!k?"En portefeuille":byY?k.slice(0,4):MO[+k.slice(5,7)-1]+" "+k.slice(0,4)},grpOf=function(k){return!k?"p":byY?k.slice(0,4):k.slice(0,7)};
+  var gst={};L.forEach(function(x){var g=grpOf(keyOf(x.l)),o=gst[g]||(gst[g]={n:0,g:0,s:0});o.n++;if(x.l.sale){o.g+=x.l.sale.g;o.s++}});
+  var rows="",lg=null,zi=0;
+  L.forEach(function(x,i){var k=keyOf(x.l),g=grpOf(k);
+    if(g!==lg){lg=g;var o=gst[g];rows+='<tr class="axgs"><td colspan="10"><b>'+labOf(k)+'</b><span>'+o.n+' ligne'+(o.n>1?'s':'')+(o.s?' · <i class="'+cl(o.g)+'">'+sg(o.g)+'</i>':'')+'</span></td></tr>'}
+    var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
   var foot=rc?'<tfoot><tr><td colspan="4"></td><td colspan="3" class="r axl2">Total des reventes affichées</td><td class="r axl3"><b class="'+cl(rg)+'">'+sg(rg)+'</b></td><td class="r axcu"><b class="'+cl(rg)+'">'+pct(rg/rc*100)+'</b></td><td></td></tr></tfoot>':"";
   hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup><col style="width:21%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:10%"><col style="width:7%"></colgroup><thead>'
    +'<tr class="axgr"><th colspan="4" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
@@ -7333,7 +7355,7 @@ document.addEventListener("change",function(e){
 });
 document.addEventListener("click",function(e){
   if(!inAct(e))return;
-  var trr=e.target.closest("#ax_hl tr.axrh");if(trr&&!e.target.closest("button,a,input,select,label")){var sb=trr.querySelector("[data-ax-sim]");if(sb){startSim(sb.getAttribute("data-ax-sim"));return}}
+  var trr=e.target.closest("#ax_hl tr.axrh");if(trr&&!e.target.closest("button,a,input,select,label")){var sb=trr.querySelector("[data-ax-sim]");if(sb){var sid=sb.getAttribute("data-ax-sim");if(SIM===sid){SIM=null;calcSim();hist()}else startSim(sid);return}}
   var t=e.target.closest("button");if(!t)return;
   if(t.id==="ax_qall"){var l0=lotOf();if(l0){$("ax_sq").value=ns(l0.q);calcSim()}}
   else if(t.hasAttribute("data-ax-pct")){setPct(+t.getAttribute("data-ax-pct"))}
