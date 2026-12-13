@@ -4123,6 +4123,15 @@ html:root #acw.bqf .axbp .axmode{float:none}
 html:root #acw.bqf .axtwo>section.axbp{align-content:space-evenly!important;row-gap:0!important;padding-top:6px!important;padding-bottom:6px!important}
 html:root #acw.bqf .axbp .axfx,html:root #acw.bqf .axbp .axrs{margin-top:4px!important}
 html:root #acw.bqf .axbp .axtbar .axpcs{margin-top:2px!important}
+/* v804 : solde au-dessus du bouton, avec « Fonds suffisants » / « Fonds insuffisants » entre les deux */
+html:root #acw.bqf .axbp .axtbar .axpcs{grid-column:10!important;grid-row:1!important;align-self:start!important;justify-self:start!important;margin:0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;font-size:11px!important;line-height:13px!important;color:var(--mute)!important;white-space:nowrap}
+html:root #acw.bqf .axbp .axtbar .axpcs b{color:var(--text);font-size:11px!important}
+html:root #acw.bqf .axbp .axtbar .axfs{grid-column:10;grid-row:1;align-self:start;justify-self:start;margin:13px 0 0;font-size:11px;line-height:13px;font-weight:700;white-space:nowrap;z-index:1;position:relative}
+html:root #acw.bqf .axbp .axtbar .axfs.ok{color:var(--pos,#1a7f4b)}
+html:root #acw.bqf .axbp .axtbar .axfs.ko{color:var(--neg,#c0392b)}
+html:root #acw.bqf .axbp .axtbar .axfs[hidden]{display:none}
+html:root #acw.bqf .axbp #ax_save{height:32px}
+#acw:not(.bqf) .axfs{display:none!important}
 </style>
 </head>
 <body>
@@ -4431,7 +4440,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v803'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v804'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6865,7 +6874,7 @@ function html(){
   +'<label class="axf"><span>Nom de l’action</span><span class="axnmw"><input class="axin" id="ax_nm" autocomplete="off" placeholder="Ex. Air Liquide"></span></label><datalist id="ax_nml"></datalist>'
   +'<label class="axf"><span>Nombre<button type="button" class="axmode" data-axmode title="Saisir un montant en € au lieu d’un nombre d’actions" tabindex="-1">€ ⇄</button></span><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"><input class="axin" id="ax_qm" inputmode="decimal" autocomplete="off" placeholder="0,00" hidden><button type="button" class="axstp axsm" data-axstp="-1" aria-label="Moins un" tabindex="-1">−</button><button type="button" class="axstp axsp" data-axstp="1" aria-label="Plus un" tabindex="-1">+</button></label>'
   +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><button type="button" class="axrs" id="ax_rst" title="Vider tous les champs pour saisir une autre ligne">↺ Vider</button><span class="axfx" id="ax_hn"></span><span class="axfx" id="ax_hd"></span><span class="axfx" id="ax_hq"></span><span class="axfx" id="ax_hp"></span></div>'
-  +'<div class="axck axtbar"><div class="axf axtl"><span>Montant brut</span><b class="axtot" id="ax_tot">–</b></div><span class="axfx axbs" id="ax_b6"></span><span class="axvd" aria-hidden="true"></span><span class="axpcs" id="ax_pcs" hidden></span><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label></div>'
+  +'<div class="axck axtbar"><div class="axf axtl"><span>Montant brut</span><b class="axtot" id="ax_tot">–</b></div><span class="axfx axbs" id="ax_b6"></span><span class="axvd" aria-hidden="true"></span><span class="axpcs" id="ax_pcs" hidden></span><span class="axfs" id="ax_fs" hidden></span><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label></div>'
   +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
   +'<div class="axfp"><div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div><small>Prix de revient unit.</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div><span class="axfx axbs" id="ax_b7"></span><span class="axfx axbs" id="ax_b8"></span></div>'
   +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
@@ -6960,7 +6969,7 @@ function calcBuy(){
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
-  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;if($("ax_addlw").hidden){if(ok&&sd0>0){var pp0=tt0/sd0*100;pcs.hidden=false;pcs.innerHTML="Solde <b>"+eur(sd0)+"</b>"+(tt0>sd0+0.004?" · insuffisant":" ✓");pcs.title=pp0.toFixed(1).replace(".",",")+" % du solde disponible";pcs.classList.toggle("warn",tt0>sd0+0.004)}else{pcs.hidden=false;pcs.innerHTML=sd0>0?"Solde <b>"+eur(sd0)+"</b>":"<b>–</b>";pcs.title="";pcs.classList.remove("warn")}}else pcs.hidden=true;
+  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;var fsE=$("ax_fs");if($("ax_addlw").hidden){var pp0=sd0>0?tt0/sd0*100:0;pcs.hidden=false;pcs.innerHTML="Solde disponible <b>"+eur(sd0)+"</b>";pcs.title=ok&&sd0>0?pp0.toFixed(1).replace(".",",")+" % du solde disponible":"";if(ok){var good=tt0<=sd0+0.004;fsE.hidden=false;fsE.className="axfs "+(good?"ok":"ko");fsE.textContent=good?"Fonds suffisants ✓":"Fonds insuffisants ✗"}else{fsE.hidden=true;fsE.textContent=""}}else{pcs.hidden=true;fsE.hidden=true}
   if(nm0)myLots().forEach(function(l){if(!l.sale&&l.nm.toLowerCase()===nm0){held+=l.q;hn=l.nm}});
   $("ax_inf").innerHTML=inf.length?inf.join(" · "):"";
   try{var nmv=$("ax_nm").value.trim(),pav=pn("ax_pa"),qv=pn("ax_q"),ll=nmv?listLabel(nmv):"",td=today(),yd=isoOf(Date.now()-864e5);
