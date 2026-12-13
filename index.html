@@ -4065,6 +4065,10 @@ html:root #acw .axmt tbody td.axl3{white-space:normal!important}
 html:root #acw .axmt tbody td.axl3>b,html:root #acw .axmt tbody td.axl3>.axsb{display:block!important;vertical-align:baseline!important}
 html:root #acw .axmt tbody td.axl3>.axsb{margin:0!important}
 html:root #acw .axmt tbody td.axl3>b{opacity:.68}
+/* v793 : bande « Total opération » — libellés alignés, marge intérieure, pastille dans la bande */
+html:root #acw.bqf .axtwo>section.axbp::after{inset:0 0 0 0}
+html:root #acw.bqf .axbp .axtbar .axtl{padding-left:12px!important}
+html:root #acw.bqf .axbp .axband small{position:relative;top:2px}
 </style>
 </head>
 <body>
@@ -4373,7 +4377,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v792'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v793'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
