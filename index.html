@@ -1884,6 +1884,19 @@ html:root #acw>*{--mute:color-mix(in srgb,var(--mute) 80%,var(--text))}
 @media (min-width:1880px){
 html:root #acw .axall,html:root #acw .bb-pl,html:root #acw i.axbd,html:root #acw .axbd,html:root #acw .axdu,html:root #acw .axtg,html:root #acw .axchip,html:root #acw .axci,html:root #acw .axpill,html:root #acw .axsb .axpill,html:root #acw .axnm .axbd,html:root #acw .bqc-s,html:root #acw .vh,html:root #acw .axmt thead th,html:root #acw .axmt thead th.axga,html:root #acw .axmt thead th.axgv,html:root #acw .axmt thead th.axgr3,html:root #acw .axrpg span,html:root #acw .axgz .axgq{font-size:12px!important}
 }
+/* v722 : onglet Courbes (capital + gains realises cumules) */
+#ax_hl .axcv{display:flex;flex-direction:column;gap:10px;height:100%;min-height:190px;padding:2px 0 4px}
+#ax_hl .axcvt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#ax_hl .axcvn{font-size:12px;color:var(--mute)}
+#ax_hl .axcvp{display:flex;gap:14px;flex:1 1 0;min-height:0}
+#ax_hl .axcpn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}
+#ax_hl .axcph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px}
+#ax_hl .axcph strong{font-size:17px}
+#ax_hl .axcph em{font-style:normal;font-size:12px;margin-left:auto}
+#ax_hl .axcpa{position:relative;flex:1 1 0;min-height:90px}
+#ax_hl .axcpa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ax_hl .axctp{position:absolute;pointer-events:none;background:var(--text);color:var(--panel);font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:5}
+#acw .axch.axcvb{margin-left:4px}
 /* v713 : alertes de coherence */
 html:root #acw .axgz+.axwn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 html:root #acw .axwn p{margin:0;padding:4px 12px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--panel));text-align:center}
@@ -4155,7 +4168,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v721'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v722'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6506,7 +6519,7 @@ var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits
 var SBF120=["Abivax", "Accor", "Aéroports de Paris", "Air France-KLM", "Air Liquide", "Airbus", "Alstom", "Alten", "Amundi", "Aperam", "ArcelorMittal", "Argan", "Arkema", "Atos", "Axa", "Ayvens", "Bic", "bioMérieux", "BNP Paribas", "Bolloré", "Bouygues", "Bureau Veritas", "Capgemini", "Carmila", "Carrefour", "Clariane", "Coface", "Covivio", "Crédit Agricole", "Danone", "Dassault Aviation", "Dassault Systèmes", "DBV Technologies", "Derichebourg", "Edenred", "Eiffage", "Elis", "Emeis", "Engie", "Eramet", "EssilorLuxottica", "Eurazeo", "Eurofins Scientific", "Euronext", "Eutelsat", "Exail Technologies", "Exosens", "FDJ United", "Forvia", "Gecina", "Genfit", "Getlink", "Gaztransport & Technigaz", "Hermès", "Icade", "ID Logistics", "Imerys", "Inventiva", "Ipsen", "Ipsos", "JCDecaux", "Kering", "Klépierre", "L’Oréal", "Legrand", "Lisi", "LVMH", "Maurel & Prom", "MedinCell", "Mercialys", "Mersen", "Métropole Télévision (M6)", "Michelin", "Nanobiotix", "Nexans", "OPmobility", "Orange", "Pernod Ricard", "Pluxee", "Publicis", "Rémy Cointreau", "Renault", "Rexel", "Rubis", "SEB", "Safran", "Saint-Gobain", "Sanofi", "Sartorius Stedim Biotech", "Schneider Electric", "SCOR", "SES", "Société Générale", "Sodexo", "Soitec", "Solvay", "Sopra Steria", "Spie", "Stellantis", "STMicroelectronics", "Technip Energies", "Teleperformance", "TF1", "Thales", "TotalEnergies", "Trigano", "Ubisoft", "Unibail-Rodamco-Westfield", "Valeo", "Vallourec", "Valneva", "Veolia", "Vicat", "Vinci", "Virbac", "Viridien", "Vivendi", "Vusion", "Wendel", "Worldline"];
 var ETFPEA=["Amundi PEA Monde (MSCI World)", "iShares MSCI World Swap PEA", "Amundi MSCI World (CW8)", "Amundi PEA S&P 500", "BNP Paribas Easy S&P 500 PEA", "Amundi PEA Nasdaq-100", "Amundi PEA MSCI USA ESG Selection", "Amundi PEA Japon (TOPIX)", "Amundi PEA Émergents (MSCI Emerging) ESG Transition", "Amundi CAC 40", "iShares Core EURO STOXX 50", "Xtrackers EURO STOXX 50", "Lyxor EURO STOXX 50 (DR)", "Amundi MSCI EMU ESG", "BNP Paribas Easy STOXX Europe 600", "Amundi PEA Immobilier Europe", "Lyxor DAX (DR)"];
 var CAC40=["Accor","Air Liquide","Airbus","ArcelorMittal","Axa","BNP Paribas","Bouygues","Bureau Veritas","Capgemini","Carrefour","Crédit Agricole","Danone","Dassault Systèmes","Eiffage","Engie","EssilorLuxottica","Eurofins Scientific","Euronext","Hermès","Kering","Legrand","L’Oréal","LVMH","Michelin","Orange","Pernod Ricard","Publicis","Renault","Safran","Saint-Gobain","Sanofi","Schneider Electric","Société Générale","Stellantis","STMicroelectronics","Thales","TotalEnergies","Unibail-Rodamco-Westfield","Veolia","Vinci"];
-var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all";
+var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="sn",FILT="all",VIEW="t",PER="all";
 var DEF=[{min:500,max:1000,fee:1.9},{min:1000,max:2000,fee:2.9},{min:2000,max:4000,fee:3.8}];
 var $=function(i){return document.getElementById(i)};
 function isoOf(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -6986,8 +6999,64 @@ async function repSrd(id){
   l.srd.liq=nl;l.srd.rep=(l.srd.rep||0)+1;l.srd.fees=(l.srd.fees||0)+fee;l.pru0+=fee/l.q;l.pru+=fee/l.q;
   bqSave();hist();toast("Position reportée",sn);
 }
+var CHS=null;
+function addM(iso,n){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1+n,+p[2]);return isoOf(d.getTime())}
+function chartSer(per){
+  var a=curAcc();if(!a)return null;var t0=isoOf(Date.now()),L=myLots(),ds={};
+  S.tx.forEach(function(x){if(x.acc===a.id&&x.date<=t0)ds[x.date]=1});
+  L.forEach(function(l){[l.d,l.sale&&l.sale.d].forEach(function(d){if(d&&d<=t0)ds[d]=1})});
+  var all=Object.keys(ds).sort();if(!all.length)return null;
+  var first=all[0],st=per==="all"?first:addM(t0,-({m3:3,m6:6,a1:12})[per]);if(st<first)st=first;
+  var D=all.filter(function(d){return d>st&&d<t0});D.unshift(st);if(t0>st)D.push(t0);
+  if(D.length<2)return{n:0,st:st,t0:t0};
+  var cap=function(d){var s0=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=d}).reduce(function(m,x){return m+x.v},0),hh=0;L.forEach(function(l){if(l.d<=d&&!(l.sale&&l.sale.d<=d))hh+=l.pru0*l.q});return s0+hh},
+  gai=function(d){return L.reduce(function(m,l){return m+(l.sale&&l.sale.d<=d?l.sale.g:0)},0)};
+  return{n:D.length,st:st,t0:t0,cap:D.map(function(d){return[d,cap(d)]}),gai:D.map(function(d){return[d,gai(d)]})};
+}
+function chartFmt(v,rg){return v.toLocaleString("fr-FR",{minimumFractionDigits:rg<10?2:0,maximumFractionDigits:rg<10?2:0}).replace(/ /g," ")+" €"}
+function chartView(hl){
+  var sr=chartSer(PER);
+  $("ax_sum").textContent=sr&&sr.n?"Du "+fd(sr.st)+" au "+fd(sr.t0):"Courbes";
+  var pb=[["m3","3 mois"],["m6","6 mois"],["a1","1 an"],["all","Depuis l’ouverture"]].map(function(c){return'<button type="button" class="axch'+(PER===c[0]?" on":"")+'" data-ax-per="'+c[0]+'" aria-pressed="'+(PER===c[0])+'">'+c[1]+'</button>'}).join("");
+  var head='<div class="axcvt"><div class="axchips" role="group" aria-label="Période">'+pb+'</div><span class="axcvn">Capital = solde + lignes au prix de revient · gains réalisés cumulés</span></div>';
+  if(!sr||!sr.n){CHS=null;hl.innerHTML='<div class="axcv">'+head+'<p class="hint">'+(sr?"Pas assez d’opérations sur cette période.":"Aucune opération enregistrée pour l’instant.")+'</p></div>';return}
+  var mk=function(id,ti,ser){var f=ser[0][1],l=ser[ser.length-1][1],d=l-f;return'<div class="axcpn"><div class="axcph"><b>'+ti+'</b><strong>'+eur(l)+'</strong><em class="'+cl(d)+'">'+sg(d)+' sur la période</em></div><div class="axcpa" id="'+id+'"><svg aria-hidden="true"></svg><div class="axctp" hidden></div></div></div>'};
+  CHS={sr:sr,pn:{axcp1:{ser:sr.cap,col:"var(--accent)",z:false},axcp2:{ser:sr.gai,col:null,z:true}}};
+  hl.innerHTML='<div class="axcv">'+head+'<div class="axcvp">'+mk("axcp1","Capital du compte",sr.cap)+mk("axcp2","Gains réalisés cumulés",sr.gai)+'</div></div>';
+  chartDraw();
+}
+function chartDraw(){
+  if(!CHS)return;
+  Object.keys(CHS.pn).forEach(function(id){
+    var box=$(id);if(!box)return;var W=box.clientWidth,H=box.clientHeight;if(W<80||H<50)return;
+    var P=CHS.pn[id],ser=P.ser.map(function(q){return[Date.parse(q[0]),q[1]]}),pl=58,pr=8,pt=8,pb=20,x0=ser[0][0],x1=ser[ser.length-1][0]||x0+1;
+    var vs=ser.map(function(q){return q[1]}),mn=Math.min.apply(0,vs),mx=Math.max.apply(0,vs);if(P.z){mn=Math.min(mn,0);mx=Math.max(mx,0)}
+    var sp=(mx-mn)||Math.max(1,Math.abs(mx)*.02);mn-=P.z&&mn===0?0:sp*.08;mx+=P.z&&mx===0?0:sp*.08;var rg=mx-mn;
+    var X=function(t){return pl+(x1>x0?(t-x0)/(x1-x0):0)*(W-pl-pr)},Y=function(v){return pt+(mx-v)/rg*(H-pt-pb)};
+    var col=P.col||(vs[vs.length-1]>=0?"#1b8a5a":"#c4503b"),d="M"+X(ser[0][0]).toFixed(1)+" "+Y(ser[0][1]).toFixed(1);
+    for(var i=1;i<ser.length;i++)d+=" H"+X(ser[i][0]).toFixed(1)+" V"+Y(ser[i][1]).toFixed(1);
+    var base=P.z?Y(0):H-pb,area=d+" V"+base.toFixed(1)+" H"+X(ser[0][0]).toFixed(1)+"Z",g="";
+    for(var k=0;k<4;k++){var v=mn+rg*k/3,y=Y(v);g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="var(--mute)">'+chartFmt(v,rg)+'</text>'}
+    if(P.z&&mn<0&&mx>0)g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--mute)" stroke-dasharray="4 3"/>';
+    var xl=[[0,"start"],[.5,"middle"],[1,"end"]].map(function(q){var t=x0+(x1-x0)*q[0];return'<text x="'+(pl+q[0]*(W-pl-pr)).toFixed(1)+'" y="'+(H-4)+'" text-anchor="'+q[1]+'" font-size="12" fill="var(--mute)">'+fd(isoOf(t))+'</text>'}).join("");
+    box.querySelector("svg").innerHTML=g+xl+'<path d="'+area+'" fill="'+col+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round"/>'+'<line class="axcvl" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--mute)" stroke-dasharray="3 3" display="none"/><circle class="axcvd" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="2" display="none"/>';
+    P.g={W:W,H:H,X:X,Y:Y,ser:ser,pl:pl,pr:pr,x0:x0,x1:x1}
+  })
+}
+function chartHover(e){
+  var box=e.target.closest&&e.target.closest("#ax_hl .axcpa");
+  document.querySelectorAll("#ax_hl .axcpa").forEach(function(b){if(b!==box){var l=b.querySelector(".axcvl"),c=b.querySelector(".axcvd"),t=b.querySelector(".axctp");if(l)l.setAttribute("display","none");if(c)c.setAttribute("display","none");if(t)t.hidden=true}});
+  if(!box||!CHS)return;var P=CHS.pn[box.id];if(!P||!P.g)return;var G=P.g,r=box.getBoundingClientRect(),sc=r.width/box.clientWidth||1,px=(e.clientX-r.left)/sc;
+  var t=G.x1>G.x0?G.x0+(px-G.pl)/(G.W-G.pl-G.pr)*(G.x1-G.x0):G.x0,q=G.ser[0];G.ser.forEach(function(s){if(s[0]<=t)q=s});
+  var x=G.X(q[0]),y=G.Y(q[1]),l=box.querySelector(".axcvl"),c=box.querySelector(".axcvd"),tp=box.querySelector(".axctp");
+  l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("display","");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("display","");
+  tp.hidden=false;tp.textContent=fd(isoOf(q[0]))+" · "+eur(q[1]);tp.style.left=Math.min(Math.max(4,x-60),G.W-150)+"px";tp.style.top=(y>40?y-34:y+12)+"px";
+}
+document.addEventListener("mousemove",chartHover);
+(function(){var hl=document.getElementById("ax_hl");var go=function(){if(!window.ResizeObserver)return;var h=$("ax_hl");if(!h||h._ro)return;h._ro=1;var lw=0,lh=0,tm=0;new ResizeObserver(function(){var w=h.clientWidth,hh=h.clientHeight;if(w===lw&&hh===lh)return;lw=w;lh=hh;clearTimeout(tm);tm=setTimeout(function(){if(VIEW==="c")chartDraw()},60)}).observe(h)};window.__axro=go})();
 function hist(){
   xfList();
+  if(window.__axro)window.__axro();
   kpi();if(SIM&&!lotOf())calcSim();
   var Lt=myLots().filter(function(l){return!l.arch}),hl=$("ax_hl");
   archBtn();
@@ -6997,11 +7066,13 @@ function hist(){
   Lt.map(function(l,i){return{l:l,i:i}}).filter(function(x){return x.l.sale}).sort(function(a,b){return a.l.sale.d<b.l.sale.d?-1:a.l.sale.d>b.l.sale.d?1:a.l.d<b.l.d?-1:a.l.d>b.l.d?1:a.i-b.i}).forEach(function(x){
     cg+=x.l.sale.g;cc+=x.l.sale.cost;cum[x.l.id]={g:cg,t:cc?cg/cc*100:0}});
   Lt.forEach(function(l){if(l.sale){nS++;tg+=l.sale.g;tc+=l.sale.cost;dj+=dTo(l.d,l.sale.d)}else{nH++;hold+=l.pru0*l.q}});
-  $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){return'<button type="button" class="axch'+(FILT===c[0]?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+(FILT===c[0])+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("");
+  $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){var on=VIEW!=="c"&&FILT===c[0];return'<button type="button" class="axch'+(on?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+on+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("")+'<button type="button" class="axch axcvb'+(VIEW==="c"?" on":"")+'" data-ax-view="c" aria-pressed="'+(VIEW==="c")+'">📈 Courbes</button>';
   $("ax_sum").textContent=Lt.length+" ligne"+(Lt.length>1?"s":"")+" · "+nH+" en portefeuille · "+nS+" vendue"+(nS>1?"s":"");
   var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
   $("ax_tiles").innerHTML="";
   $("ax_tiles").hidden=true;
+  $("ax_sort").style.visibility=VIEW==="c"?"hidden":"";
+  if(VIEW==="c"){chartView(hl);return}
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
   var bySale=SORT==="sn"||SORT==="so"||SORT==="pos"||SORT==="neg",desc=SORT!=="so"&&SORT!=="bo";
@@ -7269,7 +7340,9 @@ document.addEventListener("click",function(e){
   else if(t.hasAttribute("data-ax-sim")){startSim(t.getAttribute("data-ax-sim"))}
   else if(t.id==="ax_sclr"){SIM=null;calcSim();hist()}
   else if(t.id==="ax_sell"){sellNow()}
-  else if(t.hasAttribute("data-ax-filt")){FILT=t.getAttribute("data-ax-filt");hist()}
+  else if(t.hasAttribute("data-ax-filt")){FILT=t.getAttribute("data-ax-filt");VIEW="t";hist()}
+  else if(t.hasAttribute("data-ax-view")){VIEW="c";hist()}
+  else if(t.hasAttribute("data-ax-per")){PER=t.getAttribute("data-ax-per");hist()}
   else if(t.id==="ax_mnb"){var mp=$("ax_mnp");mp.hidden=!mp.hidden}
   else if(t.id==="ax_xfb"){xfDlg()}
   else if(t.id==="ax_accn"||t.id==="ax_accn2"){accDlg(null)}
