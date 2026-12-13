@@ -4368,7 +4368,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v788'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v789'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9309,7 +9309,7 @@ document.addEventListener('click',async e=>{
 </script>
 <script>
 /* v785 : largeur des colonnes du tableau des operations (menu Personnaliser) */
-var AXCW0=[6.5,13.5,11.5,5,6.5,6.5,7,5,6,6.5,11.5,6,8];
+var AXCW0=[5.8,12.8,11.1,5,7.3,7.1,6.4,5,6.3,6.5,10.1,8.6,8];
 function axcw(){try{var c=BQB.d().cw;if(Array.isArray(c)&&c.length===AXCW0.length&&c.every(function(x){return x>0}))return c}catch(e){}return AXCW0}
 window.axColGrips=function(){
   var t=document.querySelector('#ax_hl .axmt');if(!t)return;
