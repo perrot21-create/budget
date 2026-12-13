@@ -4358,7 +4358,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v781'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v782'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7305,8 +7305,8 @@ function hist(){
   var rows="",lg=null,zi=0,SC=(AX().secc||{});
   if(SORT==="sec"){
     L.forEach(function(x,i){var k=secKey(x.l);
-      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span></td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td colspan="2"></td></tr>'}
-      var r=rowA[i];if(SG[k].s<2)r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span></td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
+      var r=rowA[i];r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
   }else
   L.forEach(function(x,i){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
