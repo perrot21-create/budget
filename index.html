@@ -4099,7 +4099,7 @@ html:root #acw.bqf .axbp #ax_q{padding-left:40px!important;padding-right:6px!imp
 html:root #acw.bqf .axbp .axfx .axlk:focus,html:root #acw.bqf .axbp .axfx .axlk:focus-visible{outline:none!important}
 /* v799 : barre Achat — fonds blancs, montants encadrés, cellule du nom plus large, sans « PEA » */
 html:root #acw.bqf .axtwo>section.axbp::after{background:transparent!important}
-html:root #acw.bqf .axtwo>section.axbp{background:var(--panel)!important;grid-template-columns:92px minmax(110px,1.45fr) 142px 84px 104px repeat(4,minmax(74px,1fr)) 160px!important}
+html:root #acw.bqf .axtwo>section.axbp{background:var(--panel)!important;grid-template-columns:92px minmax(110px,1fr) 142px 84px 104px repeat(4,minmax(74px,118px)) 160px!important}
 html:root #acw.bqf .axbp .axfp,html:root #acw.bqf .axbp .axband,html:root #acw.bqf .axbp .axtbar{background:transparent!important}
 html:root #acw.bqf .axbp .axtot,html:root #acw.bqf .axbp .axband b{border:1px solid color-mix(in srgb,var(--mute) 35%,var(--line));border-radius:7px;padding:0 10px!important;display:flex!important;align-items:center;box-sizing:border-box;background:var(--panel);white-space:nowrap;font-size:15px!important}
 html:root #acw.bqf .axbp .axtbar .axpcs{background:var(--panel)}
@@ -4431,7 +4431,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v802'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v803'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
