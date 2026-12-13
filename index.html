@@ -4070,6 +4070,9 @@ html:root #acw.bqf .axtwo>section.axbp::after{inset:0 0 0 0}
 html:root #acw.bqf .axbp .axtbar .axtl{padding-left:12px!important}
 html:root #acw.bqf .axbp .axband small{position:relative;top:2px}
 html:root #acw.bqf .axbp .axfh{grid-column:2/6!important}
+/* v796 : pendant une simulation, Achat est masqué ; Simulation et Résultat se partagent la hauteur des trois blocs */
+html:root #acw.bqsim .axtwo>section.axsim,html:root #acw.bqsim .axtwo>section.axres{align-content:center!important}
+html:root #acw.bqsim .axtwo>section.axres{align-content:start!important;padding-top:20px!important}
 </style>
 </head>
 <body>
@@ -4378,7 +4381,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v795'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v796'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -6937,7 +6940,7 @@ function calcSim(){
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
     $("ax_lg").innerHTML='<p class="axlh"><span class="axlhi">👆</span> Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';SDT="";NV="";NE="";sfh();return}
   setIdle(false);
-  ch.textContent=l.nm+(listLabel(l.nm)?" ("+listLabel(l.nm)+")":"")+" · "+l.q+" action(s) · revient "+eur(l.pru0);ch.title=l.nm+" · achat du "+fd(l.d);
+  ch.textContent=l.nm+(listLabel(l.nm)?" ("+listLabel(l.nm)+")":"");ch.title=l.nm+" · "+l.q+" action(s) · revient "+eur(l.pru0)+" · achat du "+fd(l.d);
   var li=function(k,v,pl){return'<div class="axli"><span>'+k+'</span><i aria-hidden="true">→</i><b'+(pl?' class="axpl2"':'')+'>'+v+'</b></div>'},co=function(t,a){return'<div class="axlc"><h4>'+t+'</h4>'+a+'</div>'};
   $("ax_lp").textContent="Variation · base "+eur(l.pa);
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
@@ -9110,6 +9113,10 @@ var BQB={
   idle(){const a=document.getElementById('acw'),s=document.getElementById('ax_simp');if(!a||!s)return;const b=BQB.d(),g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),re=g('res'),op=g('ops');
     const on=!!(s.classList.contains('idle')&&bu&&si&&re&&op&&!b.edit&&a.classList.contains('bqf')&&bu.w===192&&si.w===192&&re.w===192&&si.r===bu.r+bu.h&&re.r===si.r+si.h&&op.r===re.r+re.h);
     a.classList.toggle('bqidle',on);const sh=on?si.h+re.h:0;
+    {const act=!!(!on&&!s.classList.contains('idle')&&bu&&si&&re&&!b.edit&&a.classList.contains('bqf')&&bu.c===si.c&&si.c===re.c&&bu.w===si.w&&si.w===re.w&&si.r===bu.r+bu.h&&re.r===si.r+si.h);
+      a.classList.toggle('bqsim',act);const eb=a.querySelector(BQB.T.buy.s),es=a.querySelector(BQB.T.sim.s),er=a.querySelector(BQB.T.res.s);
+      if(act&&eb&&es&&er){const H=bu.h+si.h+re.h,h1=Math.ceil(H/2);eb.style.setProperty('display','none','important');es.style.setProperty('grid-row',bu.r+' / span '+h1,'important');er.style.setProperty('grid-row',(bu.r+h1)+' / span '+(H-h1),'important')}
+      else[eb,es,er].forEach(function(e){if(e){e.style.removeProperty('display');e.style.removeProperty('grid-row')}})}
     b.blocks.forEach(x=>{const T=BQB.T[x.t];if(!T)return;const el=a.querySelector(T.s);if(!el||x===bu||x===si||x===re)return;
       if(on&&x.r>=op.r){const fl=(x.t==='ops'||x.t==='cur')&&x.fill!==false;el.style.setProperty('grid-row',(x.r-sh)+' / span '+(x.h+(fl?sh:0)),'important')}else el.style.removeProperty('grid-row')});
     const gf=document.getElementById('bq-g1');if(gf){if(on)gf.style.setProperty('grid-row',bu.r+' / span '+bu.h,'important');else gf.style.removeProperty('grid-row')}},
