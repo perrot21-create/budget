@@ -9496,6 +9496,7 @@ window.axColGrips=function(){
   document.addEventListener('pointercancel',end,true);
 })();
 </script>
+  <script> 
   <!doctype html>
 <html lang="fr">
 <head>
@@ -9552,7 +9553,7 @@ function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'ap
 function openForm(kind='credit',id=''){let a=state.accounts.find(x=>x.id===id)||{};openModal(`<button class="close" onclick="closeModal()">Fermer ✕</button><div class="eyebrow">${id?'Modifier':'Nouvel élément'}</div><h2>${id?'Modifier la fiche':'Ajouter un crédit ou un prêt'}</h2><form onsubmit="submitAccount(event,'${id}')"><div class="form-grid"><div class="field full"><label>Type</label><select name="kind" id="formKind" onchange="toggleFields()"><option value="credit" ${a.kind==='credit'||(!a.kind&&kind==='credit')?'selected':''}>Crédit bancaire</option><option value="lent" ${a.kind==='lent'||kind==='lent'?'selected':''}>Argent prêté à un proche</option><option value="borrowed" ${a.kind==='borrowed'||kind==='borrowed'?'selected':''}>Argent emprunté à un proche</option></select></div><div class="field"><label id="nameLabel">${a.kind==='credit'?'Nom / catégorie':'Nom de la personne'}</label><input name="name" required value="${safe(a.name||'')}" placeholder="Ex. Logement ou Lucas"></div><div class="field"><label>Libellé</label><input name="sub" value="${safe(a.sub||'')}" placeholder="Ex. Crédit immobilier"></div><div class="field"><label>Montant initial (€)</label><input name="original" type="number" min="0" step="0.01" required value="${a.original??''}"></div><div class="field"><label>Solde restant (€)</label><input name="balance" type="number" min="0" step="0.01" required value="${a.balance??''}"></div><div class="field"><label id="payLabel">${a.kind==='credit'?'Mensualité (€)':'Remboursement prévu (€)'}</label><input name="payment" type="number" min="0" step="0.01" value="${a.payment??''}"></div><div class="field"><label>Prochaine échéance</label><input name="next" value="${safe(a.next||'')}" placeholder="Ex. 5 janvier 2027"></div></div><div class="actions"><button type="button" class="secondary" onclick="closeModal()">Annuler</button><button class="primary">Enregistrer</button></div></form>`)}
 const openFormBase=openForm;openForm=function(kind='credit',id=''){openFormBase(kind,id);toggleFields()};
 render();
-</script></body></html>
+</script>
 
 </body>
 </html>
