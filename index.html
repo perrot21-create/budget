@@ -4146,39 +4146,6 @@ html:root #acw.bqf .axtwo>section.axbp{grid-template-rows:minmax(86px,auto) 14px
 html:root #acw.bqf .axbp .axtbar .axfs{margin-top:25px}
 html:root #acw.bqf .axbp .axtbar .axtl{padding-left:0!important}
 html:root #acw.bqf .axbp .axtbar .axtl>span{padding-left:12px}
-/* v810 : bandeau Achat — titres remontés + cellule « Poids » dédiée entre Coût total et le bouton */
-html:root #acw.bqf .axtwo>section.axbp{
-  /* 10 colonnes d'avant + 1 cellule « Poids » de 240px ; seule la colonne « Nom de l'action » (1fr) se réduit */
-  grid-template-columns:92px minmax(110px,1fr) 142px 92px 192px repeat(4,92px) 240px 160px!important;
-  grid-template-rows:60px 14px!important;
-  align-items:start!important;      /* les titres montent en haut de la bande */
-  align-content:start!important;
-  padding-top:4px!important;
-}
-html:root #acw.bqf .axbp .axqq,
-html:root #acw.bqf .axbp .axrw>label.axf:has(#ax_pa){align-self:start!important}
-
-/* nouvelle cellule « Poids » (ex-texte sous Prix de revient / Coût total) */
-html:root #acw.bqf .axbp #ax_b8{
-  grid-column:10!important;grid-row:1!important;
-  align-self:start!important;position:relative;
-  margin:18px 0 0!important;height:36px;box-sizing:border-box;
-  display:flex;align-items:center;padding:0 10px;
-  border:1px solid color-mix(in srgb,var(--mute) 35%,var(--line));
-  border-radius:7px;background:var(--panel);
-  font-size:13px!important;font-weight:700;line-height:1.2;
-  white-space:nowrap;overflow:visible;text-overflow:clip;visibility:visible!important;
-}
-html:root #acw.bqf .axbp #ax_b8::before{
-  content:"Poids du portefeuille";position:absolute;left:0;top:-18px;
-  font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap;
-}
-html:root #acw.bqf .axbp #ax_b8:empty::after{content:"–";color:var(--mute);font-weight:400}
-
-/* le bloc Solde / Fonds / bouton passe en colonne 11 */
-html:root #acw.bqf .axbp #ax_save{grid-column:11!important;grid-row:1!important;align-self:end!important}
-html:root #acw.bqf .axbp .axtbar .axpcs{grid-column:11!important;grid-row:1!important;align-self:start!important}
-html:root #acw.bqf .axbp .axtbar .axfs{grid-column:11!important;grid-row:1!important;align-self:start!important;margin-top:13px!important}  
 </style>
 </head>
 <body>
@@ -4270,7 +4237,7 @@ const P={
 const NAV=[
  {id:'dashboard',t:'Tableau de bord',i:'dash'},
  {g:'GÉRER'},
- {id:'comptes',t:'Comptes',i:'bank'},{id:'credits',t:'Crédits',i:'bank'},{id:'echeances',t:'Échéances',i:'cal'},
+ {id:'comptes',t:'Comptes',i:'bank'},{id:'echeances',t:'Échéances',i:'cal'},
  {id:'prets',t:'Prêts entre proches',i:'people'},{id:'vehicules',t:'Véhicules',i:'car'},
  {g:'PILOTER'},
  {id:'budget',t:'Budget annuel',i:'target'},{id:'stats',t:'Statistiques',i:'chart'},
@@ -8378,25 +8345,7 @@ document.addEventListener('change',e=>{if(cur!=='vehicules')return;const t=e.tar
   else if(t.id==='vhc'){VQ.c=t.value;vhT()}else if(t.id==='vhs'){VQ.s=t.value;vhT()}
   else if(t.id==='vhm'){VQ.m=+t.value;drawVeh()}else if(t.id==='vhy'){VQ.y=+t.value;drawVeh()}});
 
-/* Suivi des crédits bancaires. Les prêts entre proches restent dans leur onglet existant et sont récapitulés ici. */
-let CRMODE='',CRID='';
-function crData(){S.credits=S.credits&&typeof S.credits==='object'?S.credits:{accounts:[],ops:[]};S.credits.accounts=Array.isArray(S.credits.accounts)?S.credits.accounts:[];S.credits.ops=Array.isArray(S.credits.ops)?S.credits.ops:[];return S.credits}
-function crEsc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function crMoney(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0)}
-function crDate(s){if(!s)return 'À définir';if(/^\d{4}-\d{2}-\d{2}$/.test(s))return new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});return crEsc(s)}
-function crStyle(){if(document.getElementById('cr-style'))return;const s=document.createElement('style');s.id='cr-style';s.textContent='.cr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 22px}.cr-kpi{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.cr-kpi small{display:block;color:var(--mute)}.cr-kpi b{display:block;font-size:21px;margin:5px 0}.cr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}.cr-card{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.cr-card h4{margin:0 0 4px;font-size:15px}.cr-card .cr-bal{font-size:22px;font-weight:750;margin:12px 0 0}.cr-card .cr-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.cr-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.cr-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute)}.cr-form input,.cr-form select{min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.cr-span{grid-column:1/-1}.cr-table{width:100%;border-collapse:collapse}.cr-table td,.cr-table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.cr-table th{font-size:11px;color:var(--mute)}.cr-modal{position:fixed;inset:0;z-index:80;background:#0007;display:grid;place-items:center;padding:18px}.cr-dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}.cr-dialog-head{display:flex;justify-content:space-between;align-items:center}.cr-dialog-head h3{margin:0}.cr-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}@media(max-width:850px){.cr-kpis{grid-template-columns:repeat(2,1fr)}.cr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cr-grid,.cr-form{grid-template-columns:1fr}.cr-span{grid-column:auto}.cr-kpi b{font-size:18px}}';document.head.appendChild(s)}
-function crLoanForm(a){return `<form class="cr-form" data-cr-form="loan"><label>Nom du crédit<input name="name" required maxlength="60" value="${crEsc(a?.name)}" placeholder="Ex. Logement"></label><label>Catégorie<select name="category"><option ${a?.category==='Logement'?'selected':''}>Logement</option><option ${a?.category==='Voiture'?'selected':''}>Voiture</option><option ${a?.category==='Consommation'?'selected':''}>Consommation</option><option ${a?.category==='Autre'?'selected':''}>Autre</option></select></label><label>Montant initial (€)<input name="original" type="number" min="0" step="0.01" required value="${a?.original??''}"></label><label>Solde restant (€)<input name="balance" type="number" min="0" step="0.01" required value="${a?.balance??''}"></label><label>Mensualité (€)<input name="payment" type="number" min="0" step="0.01" value="${a?.payment??''}"></label><label>Prochaine échéance<input name="next" type="date" value="${crEsc(a?.next)}"></label><div class="cr-span" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-cr-cancel>Annuler</button><button class="btn p">${a?'Enregistrer':'Ajouter le crédit'}</button></div></form>`}
-function crRender(){crStyle();const D=crData(),G=typeof prGroups==='function'?prGroups():[],due=G.filter(x=>x.bal>0).reduce((s,x)=>s+x.bal,0),owe=G.filter(x=>x.bal<0).reduce((s,x)=>s-x.bal,0),total=D.accounts.reduce((s,a)=>s+(+a.balance||0),0),monthly=D.accounts.reduce((s,a)=>s+(+a.payment||0),0),a=CRMODE==='edit'?D.accounts.find(x=>x.id===CRID):null;
- const cards=D.accounts.length?`<div class="cr-grid">${D.accounts.map(x=>`<article class="cr-card"><div style="display:flex;justify-content:space-between;gap:8px"><h4>${crEsc(x.name)}</h4><span class="hint">${crEsc(x.category||'Crédit')}</span></div><div class="hint">Capital restant dû</div><div class="cr-bal">${crMoney(x.balance)}</div><div class="hint">Sur ${crMoney(x.original)} · mensualité ${crMoney(x.payment)}</div><div class="hint">Prochaine échéance : ${crDate(x.next)}</div><div class="cr-actions"><button class="btn sm" data-cr-pay="${crEsc(x.id)}">Enregistrer un paiement</button><button class="btn sm" data-cr-edit="${crEsc(x.id)}">Modifier</button><button class="btn sm" data-cr-del="${crEsc(x.id)}">Supprimer</button></div></article>`).join('')}</div>`:`<div class="cr-empty">Aucun crédit bancaire enregistré. Ajoute ton crédit logement, auto ou consommation avec le bouton ci-dessus.</div>`;
- const peer=G.length?`<div class="cr-grid">${G.filter(x=>x.bal!==0).map(x=>`<article class="cr-card"><div style="display:flex;justify-content:space-between"><h4>${crEsc(x.name)}</h4><span class="hint">${x.bal>0?'On me doit':'Je dois'}</span></div><div class="cr-bal">${crMoney(Math.abs(x.bal))}</div><div class="hint">${x.n} opération(s) · géré dans Prêts entre proches</div><div class="cr-actions"><button class="btn sm" data-go="prets">Ouvrir le suivi</button></div></article>`).join('')}`:`<div class="cr-empty">Aucun prêt entre proches en cours. Tu pourras en ajouter dans l’onglet « Prêts entre proches ».</div>`;
- const ops=[...D.ops.map(o=>({...o,source:D.accounts.find(x=>x.id===o.accountId)?.name||'Crédit'})),...(S.prets?.ops||[]).map(o=>({date:o.date,title:({pret:'Prêt accordé',recu:'Remboursement reçu',emp:'Emprunt reçu',rendu:'Remboursement versé'})[o.k]+' · '+o.who,amount:o.v,flow:['pret','rendu'].includes(o.k)?'out':'in',source:'Prêts entre proches'}))].sort((x,y)=>String(y.date).localeCompare(String(x.date))).slice(0,8);
- const history=ops.length?`<div style="overflow:auto"><table class="cr-table"><thead><tr><th>Date</th><th>Opération</th><th>Élément</th><th style="text-align:right">Montant</th></tr></thead><tbody>${ops.map(o=>`<tr><td>${crDate(o.date)}</td><td>${crEsc(o.title)}</td><td>${crEsc(o.source)}</td><td style="text-align:right;color:${o.flow==='in'?'var(--pos)':'var(--neg)'}">${o.flow==='in'?'+':'−'}${crMoney(o.amount)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="cr-empty">Les paiements et remboursements récents apparaîtront ici.</div>';
- $('#view').innerHTML=`<div class="page cr-page"><div class="panel"><div class="lhead"><div><h3>Crédits et prêts</h3><p class="hint">Vue d’ensemble des crédits bancaires et des prêts entre proches.</p></div><button class="btn p" data-cr-new>＋ Ajouter un crédit</button></div><div class="cr-kpis"><div class="cr-kpi"><small>Crédits restants</small><b>${crMoney(total)}</b><small>${D.accounts.length} crédit(s) bancaire(s)</small></div><div class="cr-kpi"><small>Mensualités de crédits</small><b>${crMoney(monthly)}</b><small>Montant mensuel saisi</small></div><div class="cr-kpi"><small>À récupérer</small><b>${crMoney(due)}</b><small>${G.filter(x=>x.bal>0).length} proche(s)</small></div><div class="cr-kpi"><small>À rembourser</small><b>${crMoney(owe)}</b><small>${G.filter(x=>x.bal<0).length} proche(s)</small></div></div><h3>Mes crédits bancaires</h3>${CRMODE==='new'||CRMODE==='edit'?crLoanForm(a):''}${cards}<h3 style="margin-top:24px">Prêts entre proches</h3>${peer}<h3 style="margin-top:24px">Dernières opérations</h3>${history}</div>${CRMODE==='pay'?crPayModal():''}</div>`}
-function crPayModal(){const a=crData().accounts.find(x=>x.id===CRID);if(!a)return'';return `<div class="cr-modal"><div class="cr-dialog"><div class="cr-dialog-head"><h3>Enregistrer un paiement · ${crEsc(a.name)}</h3><button class="btn sm" data-cr-cancel>Fermer</button></div><p class="hint">Solde actuel : ${crMoney(a.balance)}</p><form class="cr-form" data-cr-form="pay"><label>Montant payé (€)<input name="amount" type="number" min="0.01" max="${a.balance}" step="0.01" required></label><label>Date<input name="date" type="date" value="${today()}" required></label><label class="cr-span">Note<input name="title" placeholder="Mensualité de ..."></label><div class="cr-span" style="display:flex;justify-content:flex-end"><button class="btn p">Enregistrer</button></div></form></div></div>`}
-function drawCredits(){CRMODE='';crRender()}
-document.addEventListener('submit',e=>{const f=e.target;if(!f.matches('[data-cr-form]'))return;e.preventDefault();const d=Object.fromEntries(new FormData(f)),D=crData();if(f.dataset.crForm==='loan'){const a=CRMODE==='edit'?D.accounts.find(x=>x.id===CRID):null,obj={id:a?.id||uid(),name:d.name.trim(),category:d.category,original:+d.original,balance:+d.balance,payment:+(d.payment||0),next:d.next||''};if(a)Object.assign(a,obj);else D.accounts.push(obj);CRMODE='';CRID='';save();crRender();toast(a?'Crédit modifié':'Crédit ajouté')}else if(f.dataset.crForm==='pay'){const a=D.accounts.find(x=>x.id===CRID),amount=+d.amount;if(!a||amount>a.balance){toast('Le montant dépasse le solde restant');return}a.balance=Math.max(0,Math.round((a.balance-amount)*100)/100);D.ops.push({id:uid(),accountId:a.id,title:d.title.trim()||'Paiement de crédit',date:d.date,amount,flow:'out'});CRMODE='';save();crRender();toast('Paiement enregistré')}});
-document.addEventListener('click',async e=>{if(cur!=='credits')return;const b=e.target.closest('[data-cr-new],[data-cr-edit],[data-cr-pay],[data-cr-del],[data-cr-cancel]');if(!b)return;if(b.hasAttribute('data-cr-new')){CRMODE='new';crRender()}else if(b.hasAttribute('data-cr-edit')){CRID=b.dataset.crEdit;CRMODE='edit';crRender()}else if(b.hasAttribute('data-cr-pay')){CRID=b.dataset.crPay;CRMODE='pay';crRender()}else if(b.hasAttribute('data-cr-cancel')){CRMODE='';CRID='';crRender()}else if(b.hasAttribute('data-cr-del')){const id=b.dataset.crDel,a=crData().accounts.find(x=>x.id===id);if(!a||!confirm('Supprimer ce crédit et son historique ?'))return;const D=crData();D.accounts=D.accounts.filter(x=>x.id!==id);D.ops=D.ops.filter(x=>x.accountId!==id);save();crRender();toast('Crédit supprimé')}});
-const VIEWS={dashboard:()=>DB.draw(),abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>drawPrets(),vehicules:()=>drawVeh(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),credits:()=>drawCredits(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
+const VIEWS={dashboard:()=>DB.draw(),abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>drawPrets(),vehicules:()=>drawVeh(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
 /* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
 {const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
@@ -9514,6 +9463,5 @@ window.axColGrips=function(){
   document.addEventListener('pointercancel',end,true);
 })();
 </script>
-
 </body>
 </html>
