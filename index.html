@@ -4767,7 +4767,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v833'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v834'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9596,7 +9596,7 @@ var BQB={
     k5:{n:'Frais de transaction',s:'#ax_kpi>.axck:nth-child(5)',w:32,h:31,mw:14,mh:20},
     k6:{n:'Meilleure / pire opération',s:'#ax_kpi>.axck:nth-child(6)',w:32,h:31,mw:14,mh:20},
     k7:{n:'Règlement différé en cours',s:'#ax_kpi>.axck:nth-child(7)',w:64,h:31,mw:14,mh:20,hid:1},
-    buy:{n:'Achat',s:'.axtwo>.axbp',w:192,h:17,mw:100,mh:12},
+    buy:{n:'Achat · Simuler la vente',s:'.axtwo>.axbp',w:192,h:17,mw:100,mh:12},
     sim:{n:'Simulation',s:'.axtwo>#ax_simp',w:192,h:17,mw:100,mh:12},
     res:{n:'Résultat de la vente',s:'.axtwo>#ax_resp',w:192,h:17,mw:100,mh:12},
     ops:{n:'Opérations enregistrées',s:'.axmain>.axops',w:192,h:88,mw:60,mh:40},
@@ -9607,7 +9607,7 @@ var BQB={
     if(!Array.isArray(b.blocks)||!b.blocks.length){b.blocks=BQB.def();BLD.fit(b.blocks)}
     if(b.blocks.some(x=>x&&x.t==='k1'&&x.c===147&&x.w===46)&&b.blocks.some(x=>x&&x.t==='k2'&&x.c===147)){b.blocks=BQB.def();BLD.fit(b.blocks)}
     {const O=[['k1',1,32],['k2',33,32],['k3',65,29],['k4',94,30],['k5',124,29],['k6',153,40]];if(O.every(o=>b.blocks.some(x=>x&&x.t===o[0]&&x.c===o[1]&&x.w===o[2]&&x.r===1))){const N=BQB.def();O.forEach(o=>{const x=b.blocks.find(y=>y.t===o[0]),n=N.find(y=>y.t===o[0]);x.c=n.c;x.w=n.w})}}
-    if(b.blocks.some(x=>x&&x.t==='buy'&&x.w===66&&x.r===34)&&b.blocks.some(x=>x&&x.t==='sim'&&x.w===76&&x.r===34)&&b.blocks.some(x=>x&&x.t==='res'&&x.w===50&&x.r===34)){const N=BQB.def();['buy','sim','res','ops'].forEach(t=>{const x=b.blocks.find(y=>y.t===t),n=N.find(y=>y.t===t);if(x&&n){x.c=n.c;x.r=n.r;x.w=n.w;x.h=n.h}})}
+    if(b.blocks.some(x=>x&&x.t==='buy'&&x.w===66&&x.r===34)&&b.blocks.some(x=>x&&x.t==='sim'&&x.w===76&&x.r===34)&&b.blocks.some(x=>x&&x.t==='res'&&x.w===50&&x.r===34)){const N=BQB.def();b.blocks=b.blocks.filter(x=>x&&x.t!=='sim'&&x.t!=='res');['buy','ops'].forEach(t=>{const x=b.blocks.find(y=>y.t===t),n=N.find(y=>y.t===t);if(x&&n){x.c=n.c;x.r=n.r;x.w=n.w;x.h=n.h}})}
     const seen={};
     for(let i=b.blocks.length-1;i>=0;i--){const x=b.blocks[i];if(!x||typeof x!=='object'||!BQB.T[x.t]||seen[x.t]){b.blocks.splice(i,1);continue}seen[x.t]=1}
     b.blocks.forEach(x=>{const D=BQB.T[x.t],w=Math.round(+x.w),h=Math.round(+x.h);x.w=w>0&&w<=192?w:(w>192?192:D.w);x.h=h>0&&h<=3000?h:(h>3000?3000:D.h);x.c=Number.isFinite(+x.c)&&+x.c>=1?Math.round(+x.c):0;x.r=Number.isFinite(+x.r)&&+x.r>=1?Math.round(+x.r):0;if(typeof x.id!=='string'||!x.id)x.id='q'+uid()});
@@ -9620,6 +9620,12 @@ var BQB={
       if(bu&&si&&rs&&op&&bu.w===192&&si.w===192&&rs.w===192&&bu.h<=17&&si.r===bu.r+bu.h&&rs.r===si.r+si.h&&op.r===rs.r+rs.h&&op.h>BQB.T.ops.mh+6){const d=4;bu.h+=d;si.r+=d;rs.r+=d;op.r+=d;op.h-=d}saveCfg()}
     if(!b.v806){b.v806=1;const g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),rs=g('res'),op=g('ops');
       if(bu&&si&&rs&&op&&bu.w===192&&si.w===192&&rs.w===192&&bu.h<=21&&si.r===bu.r+bu.h&&rs.r===si.r+si.h&&op.r===rs.r+rs.h&&op.h>BQB.T.ops.mh+6){const d=3;bu.h+=d;si.r+=d;rs.r+=d;op.r+=d;op.h-=d}saveCfg()}
+    /* v834 : Achat, Simulation et Résultat ne forment plus qu'un bloc (la simulation prend la place de l'achat) */
+    {const K=['buy','sim','res'],m=b.blocks.filter(x=>K.includes(x.t));if(m.some(x=>x.t!=='buy')){
+      const oth=b.blocks.filter(x=>!K.includes(x.t)),r0=Math.min(...m.map(x=>x.r)),r1=Math.max(...m.map(x=>x.r+x.h));let c0=Math.min(...m.map(x=>x.c)),c1=Math.max(...m.map(x=>x.c+x.w));
+      if(!oth.some(x=>x.r<r1&&x.r+x.h>r0&&(x.c>=c1||x.c+x.w<=c0))){c0=1;c1=193}
+      const low=oth.filter(x=>x.r>r0&&x.c<c1&&x.c+x.w>c0),bu=m.find(x=>x.t==='buy')||{id:'q'+uid(),t:'buy'};
+      bu.c=c0;bu.w=c1-c0;bu.r=r0;bu.h=Math.max(1,(low.length?Math.min(...low.map(x=>x.r)):r1)-r0);delete bu.ah;b.blocks=oth.concat(bu)}}
     if(!BQB._ed0){BQB._ed0=1;if(b.edit){b.edit=false;saveCfg()}}
     return b},
   G:[{id:'bq-g1',n:'Achat · Simulation · Résultat',k:['buy','sim','res']},{id:'bq-g2',n:'Synthèse',k:['k1','k2','k3','k4','k5','k6','k7','cur']}],
@@ -9627,7 +9633,7 @@ var BQB={
     if(on)BQB.G.forEach(g=>{const m=b.blocks.filter(x=>g.k.includes(x.t));if(m.length<2)return;m.forEach(x=>used[x.id]=1);
       const c0=Math.min.apply(0,m.map(x=>x.c)),r0=Math.min.apply(0,m.map(x=>x.r)),c1=Math.max.apply(0,m.map(x=>x.c+x.w)),r1=Math.max.apply(0,m.map(x=>x.r+x.h)),w=c1-c0,h=r1-r0;
       u.push({id:'g:'+g.id,n:g.n,m:m,c:c0,r:r0,w:w,h:h,mw:Math.max.apply(0,m.map(x=>Math.ceil(w*BQB.T[x.t].mw/x.w))),mh:Math.max.apply(0,m.map(x=>Math.ceil(h*BQB.T[x.t].mh/x.h))),grp:1})});
-    b.blocks.forEach(x=>{if(used[x.id])return;const D=BQB.T[x.t];u.push({id:x.id,n:D.n,m:[x],c:x.c,r:x.r,w:x.w,h:x.h,mw:D.mw,mh:D.mh,rm:x.t!=='k7'})});return u},
+    b.blocks.forEach(x=>{if(used[x.id])return;const D=BQB.T[x.t];u.push({id:x.id,n:D.n,m:[x],c:x.c,r:x.r,w:x.w,h:x.h,mw:D.mw,mh:D.mh,rm:x.t!=='k7'&&x.t!=='buy'})});return u},
   unit(id){return BQB.units().find(x=>x.id===id)},
   put(U,tc,tr,tw,th){const sx=tw/U.w,sy=th/U.h;U.m.forEach(x=>{const l=Math.round((x.c-U.c)*sx),rr=Math.round((x.c+x.w-U.c)*sx),t=Math.round((x.r-U.r)*sy),bb=Math.round((x.r+x.h-U.r)*sy);x.c=tc+l;x.w=Math.max(1,rr-l);x.r=tr+t;x.h=Math.max(1,bb-t)});U.m.forEach(x=>{if(x.t==='ops'||x.t==='cur')x.fill=(x.r+x.h-1>=(BQB._av||0))})},
   grp(){const a=document.getElementById('acw'),mn=a&&a.querySelector('.axmain');if(!mn)return;const b=BQB.d(),on=BQB.free()&&b.grp!==false;
@@ -9637,23 +9643,23 @@ var BQB={
     const t=document.querySelector('#bq-cp [data-bq="grp"]');if(t)t.textContent=b.grp===false?'▣ Regrouper les blocs':'▢ Séparer les blocs';const ta=document.querySelector('#bq-cp [data-bq="auto"]');if(ta)ta.textContent=b.autoh?'⇕ Hauteur du tableau : automatique':'⇕ Hauteur du tableau : manuelle';const tc=document.querySelector('#bq-cp [data-bq="cols"]');if(tc)tc.textContent=b.colEdit?'✓ Largeur des colonnes : terminer':'↔ Largeur des colonnes : ajuster';if(window.axColGrips)window.axColGrips()},
   def(m){const o=[],A=(t,c,r,w,h)=>o.push({id:'q'+uid(),t,c,r,w,h});
     [['k1',1,31],['k2',32,31],['k3',63,31],['k4',94,31],['k5',125,31],['k6',156,37]].forEach(a=>A(a[0],a[1],1,a[2],33));
-    A('buy',1,34,192,17);A('sim',1,51,192,17);A('res',1,68,192,17);A('ops',1,85,192,76);return o},
+    A('buy',1,34,192,31);A('ops',1,65,192,96);return o},
   /* Achat et simulation partagent la même zone, quelle que soit la disposition enregistrée : sans simulation seule la carte Achat est visible, pendant une simulation le bloc « Simuler la vente » la remplace. Les blocs placés dessous remontent ou descendent. */
-  idle(){const a=document.getElementById('acw'),s=document.getElementById('ax_simp');if(!a||!s)return;const b=BQB.d(),mn=a.querySelector('.axmain'),K=['buy','sim','res'],m=b.blocks.filter(x=>K.includes(x.t)),oth=b.blocks.filter(x=>!K.includes(x.t)),ok=!!(mn&&m.length&&!b.edit&&BQB.free()&&a.classList.contains('bqf')),id=s.classList.contains('idle');
+  idle(){const a=document.getElementById('acw'),s=document.getElementById('ax_simp');if(!a||!s)return;const b=BQB.d(),mn=a.querySelector('.axmain'),K=['buy','sim','res'],m=b.blocks.filter(x=>K.includes(x.t)),oth=b.blocks.filter(x=>!K.includes(x.t)),ok=!!(mn&&m.length&&BQB.free()&&a.classList.contains('bqf')),id=!!b.edit||s.classList.contains('idle');
     a.classList.toggle('bqidle',ok&&id);a.classList.toggle('bqsim',ok&&!id);
     const el=t=>a.querySelector(BQB.T[t].s),pos=(e,c,r)=>{if(!e)return;if(c)e.style.setProperty('grid-column',c,'important');else e.style.removeProperty('grid-column');if(r)e.style.setProperty('grid-row',r,'important');else e.style.removeProperty('grid-row')},
       eb=el('buy'),es=el('sim'),er=el('res'),gf=document.getElementById('bq-g1');
     if(eb)eb.style.removeProperty('display');
     let nt=document.getElementById('bq-noops');if(nt)nt.remove();
-    if(!ok){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
-    let c0=Math.min(...m.map(x=>x.c)),c1=Math.max(...m.map(x=>x.c+x.w));const r0=Math.min(...m.map(x=>x.r)),r1=Math.max(...m.map(x=>x.r+x.h));
-    if(!oth.some(x=>x.r<r1&&x.r+x.h>r0&&(x.c>=c1||x.c+x.w<=c0))){c0=1;c1=193}
+    if(!ok||b.edit){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
+    const c0=m[0].c,c1=c0+m[0].w,rm=m[0].r;
     const W=mn.offsetWidth*(c1-c0)/192-16,sc=Math.round((c1-c0)*.52),sw=mn.offsetWidth*sc/192-40,u=Math.min(sw/680,1), /* v831 : réglages à gauche (52 %), résultat à droite, sur la même hauteur */
-      hb=b.blocks.some(x=>x.t==='buy')?Math.round(258*Math.min(W/2576,.61)/5):0,H=id?hb:Math.ceil((a.classList.contains('axal')?226:202)*u/5),col=c0+' / span '+(c1-c0),
-      low=oth.filter(x=>x.r+x.h>r0&&x.r>=r0&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
+      hb=BQB.hb(mn.offsetWidth,c1-c0),H=id?hb:Math.ceil((a.classList.contains('axal')?226:202)*u/5),col=c0+' / span '+(c1-c0),
+      op=b.autoh?b.blocks.find(x=>x.t==='ops'&&x.w===192):null,ab=!!op&&rm>=op.r+22,ho=ab?Math.max(22,Math.min(BQB._nh||op.h,(oth.some(x=>x.r>rm)?rm-op.r:Math.max(rm-op.r,(BQB._av||0)-op.r+1-hb))-(H-hb))):0,r0=ab?op.r+ho:rm,
+      low=oth.filter(x=>x.r+x.h>rm&&x.r>=rm&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
     if(id){pos(eb,col,r0+' / span '+Math.max(1,hb));pos(es);pos(er);pos(gf,col,r0+' / span '+Math.max(1,hb))}
     else{if(eb)eb.style.setProperty('display','none','important');a.style.setProperty('--sk',u.toFixed(4)+'px');a.style.setProperty('--svh',(63*Math.min(.61,(W-37)/2496)).toFixed(2)+'px');a.style.setProperty('--slw',Math.floor(sw)+'px');pos(es,c0+' / span '+sc,r0+' / span '+H);pos(er,(c0+sc)+' / span '+(c1-c0-sc),r0+' / span '+H);pos(gf)}
-    const op=b.autoh?b.blocks.find(x=>x.t==='ops'&&x.w===192):null,un=op?oth.filter(y=>y!==op&&y.r>=op.r+op.h):[],hh=op?Math.max(22,Math.min(BQB._nh||op.h,(BQB._mx||op.h)-sh)):0,gp=un.length?Math.min(...un.map(y=>y.r))-op.r-hh:0; /* tableau ajusté : les blocs du dessous remontent */
+    const un=op&&!ab?oth.filter(y=>y!==op&&y.r>=op.r+op.h):[],hh=ab?ho:op?Math.max(22,Math.min(BQB._nh||op.h,(BQB._mx||op.h)-sh)):0,gp=un.length?Math.min(...un.map(y=>y.r))-op.r-hh:0; /* tableau ajusté : les blocs du dessous remontent */
     oth.forEach(x=>{const e=el(x.t),d=(low.includes(x)?sh:0)-(un.includes(x)?gp:0);if(!d&&x!==op){pos(e);return}const fl=(x.t==='ops'||x.t==='cur')&&x.fill!==false;pos(e,'',(x.r+d)+' / span '+(x===op?hh:fl?Math.max(22,x.h-d):x.h))});
     if(!b.blocks.some(x=>x.t==='ops')){nt=document.createElement('div');nt.id='bq-noops';nt.className='panel';nt.innerHTML='<span>Le tableau « Opérations enregistrées » est masqué dans votre disposition.</span><button type="button" class="btn sm p">Réafficher le tableau</button>';
       nt.style.cssText='grid-column:1/-1;grid-row:'+Math.max(r0+H,...oth.map(x=>x.r+x.h+(low.includes(x)?sh:0)))+' / span 12;margin:8px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px';
@@ -9708,7 +9714,7 @@ var BQB={
     w.innerHTML='<button type="button" class="bb-ti" id="bq-cb" aria-haspopup="true" aria-expanded="false">⚙ Personnaliser</button><div class="bb-pop" id="bq-cp" hidden><div class="bb-pl">Disposition</div><div class="bb-pb"><button type="button" data-bq="edit">✎ Modifier la disposition</button><button type="button" data-bq="grp">▢ Séparer les blocs</button><button type="button" data-bq="auto">⇕ Hauteur du tableau : manuelle</button><button type="button" data-bq="cols">↔ Largeur des colonnes : ajuster</button><button type="button" data-bq="colscopy">📋 Copier les largeurs actuelles</button><button type="button" data-bq="colseq">⇔ Égaliser les colonnes similaires</button><button type="button" data-bq="colsreset">↺ Largeur des colonnes d’origine</button><button type="button" data-bq="reset">↺ Disposition d’origine</button></div></div>';t.insertBefore(w,t.firstChild)},
   bar(){const a=document.getElementById('acw'),b=BQB.d(),old=document.getElementById('bq-bar');if(old)old.remove();
     if(!a||!b.edit||!BQB.free())return;const mn=a.querySelector('.axmain');if(!mn)return;
-    const miss=Object.keys(BQB.T).filter(k=>!b.blocks.some(x=>x.t===k)&&k!=='k7');
+    const miss=Object.keys(BQB.T).filter(k=>!b.blocks.some(x=>x.t===k)&&!['k7','sim','res'].includes(k));
     const bar=document.createElement('div');bar.id='bq-bar';bar.className='bq-bar';
     bar.innerHTML='<b>Modification de la disposition</b><span style="flex:1"></span><span class="bq-addw"><button type="button" class="btn sm" data-bq="add" aria-haspopup="true" aria-expanded="false"'+(miss.length?'':' disabled')+'>+ Ajouter un bloc</button><div class="bq-menu" hidden>'+miss.map(k=>'<button type="button" data-bq-add="'+k+'">'+BQB.T[k].n+'</button>').join('')+'</div></span><button type="button" class="btn sm p" data-bq="done">✓ Terminer</button>';
     mn.parentNode.insertBefore(bar,mn)},
@@ -9727,15 +9733,15 @@ var BQB={
       fl=b.blocks.filter(x=>(x.t==='ops'||x.t==='cur')&&x.fill!==false),
       need=Math.max(0,...b.blocks.map(x=>x.r+(fl.includes(x)?22:x.h)-1)),real=Math.floor(space/rh),
       av=Math.max(need,real);BQB._av=av;a.classList.toggle('bqns',real>=need);
-    fl.forEach(x=>{const below=b.blocks.some(y=>y!==x&&y.r>=x.r+x.h&&y.c<x.c+x.w&&y.c+y.w>x.c);if(!below)x.h=Math.max(22,av-x.r+1)});
+    fl.forEach(x=>{const lo=b.blocks.filter(y=>y!==x&&y.r>=x.r+22&&y.c<x.c+x.w&&y.c+y.w>x.c);x.h=lo.length?Math.max(22,Math.min(...lo.map(y=>y.r))-x.r):Math.max(22,av-x.r+1)});
     if(b.autoh&&!b.edit){const op=b.blocks.find(x=>x.t==='ops'),el=a.querySelector('.axmain>.axops'),hl=document.getElementById('ax_hl'),tb=hl&&hl.querySelector('table');
       if(op&&el&&hl&&tb){const chrome=el.getBoundingClientRect().height-hl.getBoundingClientRect().height,nat=chrome+tb.getBoundingClientRect().height+18*z;const un=b.blocks.filter(y=>y!==op&&y.r>=op.r+22&&y.c<op.c+op.w&&y.c+y.w>op.c),mx=un.length?Math.min(...un.map(y=>y.r))-op.r:av-op.r+1;BQB._nh=Math.ceil(nat/rh);BQB._mx=mx;op.h=Math.max(22,Math.min(BQB._nh,mx))}}
     mn.style.minHeight=b.autoh&&!b.edit?'0px':(av*5)+'px'},
   /* carte Achat : hauteur proportionnelle à la largeur (232 / 2576) ; les blocs du dessous suivent */
-  ach(){const b=BQB.d(),mn=document.querySelector('#acw .axmain'),g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),re=g('res'),op=g('ops');
-    if(!mn||!mn.offsetWidth||!BQB.free()||b.edit||!bu||!si||!re||!op||!(bu.w===192&&si.w===192&&re.w===192&&si.r===bu.r+bu.h&&re.r===si.r+si.h&&op.r===re.r+re.h))return;
-    const n=Math.round(258*Math.min((mn.offsetWidth-16)/2576,.61)/5);if(bu.h===n||(bu.h>n&&bu.h>24&&bu.ah!==bu.h))return;
-    const d=n-bu.h,r0=bu.r+bu.h;b.blocks.forEach(x=>{if(x.r>=r0)x.r+=d});bu.h=bu.ah=n;op.h=Math.max(22,op.h-d)},
+  ach(){const b=BQB.d(),mn=document.querySelector('#acw .axmain'),bu=b.blocks.find(x=>x.t==='buy');if(!mn||!mn.offsetWidth||!BQB.free()||!bu)return;
+    const n=BQB.hb(mn.offsetWidth,bu.w),d=n-bu.h,r0=bu.r+bu.h;if(!d)return;
+    if(d>0||!b.blocks.some(x=>x!==bu&&x.r<r0&&x.r+x.h>r0+d))b.blocks.forEach(x=>{if(x!==bu&&x.r>=r0){x.r+=d;if(x.t==='ops')x.h=Math.max(22,x.h-d)}});bu.h=n},
+  hb(W,w){return Math.max(12,Math.round(258*Math.min((W*w/192-16)/2576,.61)/5))},
   grow(){const b=BQB.d(),mn=document.querySelector('#acw .axmain');if(!mn||!BQB.free())return false;
     const g=t=>b.blocks.find(x=>x.t===t),T=['buy','sim','res'].map(g),op=g('ops');
     if(T.some(x=>!x)||!op||!(T[0].r===T[1].r&&T[1].r===T[2].r&&T[0].h===T[1].h&&T[1].h===T[2].h&&op.r===T[0].r+T[0].h))return false;
@@ -9757,7 +9763,7 @@ var BQB={
         const p=BLD.near(oth,w0,h0,qc,qr);tc=p[0];tr=Math.max(1,Math.min(p[1],Math.max(1,AV-h0+1)))}
       else{tw=Math.max(D.mw,Math.min(193-c0,w0+Math.round((ev.clientX-x0)/cw)));
         if(!ev.altKey){let bd=4,bs=0;oth.forEach(x=>{[x.c+x.w-c0,x.c-c0].forEach(q=>{const dd=Math.abs(tw-q);if(dd<bd&&q>=D.mw){bd=dd;bs=q}})});if(bd<4)tw=Math.min(193-c0,bs)}
-        th=Math.max(D.mh,Math.min(Math.max(AV-r0+1,h0),h0+Math.round((ev.clientY-y0)/rh)));const q=BLD.clip(oth,c0,r0,tw,th,D.mw,D.mh);tw=q[0];th=q[1]}
+        th=Math.max(D.mh,Math.min(Math.max(AV-r0+1,h0),h0+Math.round((ev.clientY-y0)/rh)));if(bl.m[0].t==='buy')th=h0; /* hauteur calculée d'après la largeur */const q=BLD.clip(oth,c0,r0,tw,th,D.mw,D.mh);tw=q[0];th=bl.m[0].t==='buy'?h0:q[1]}
       place()};
     const end=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);document.body.style.cursor='';ph.remove();
       if(moved){BQB.put(bl,tc,tr,tw,th);if(kind==='rz'&&th!==h0)bl.m.forEach(x=>{if(x.t==='ops'||x.t==='cur'){if(th>=AV-r0+1)delete x.fill;else x.fill=false}});BQB.save()}};
@@ -9817,7 +9823,7 @@ document.addEventListener('click',async e=>{
   if(x){const b=BQB.d(),id=x.closest('.bq-fr').dataset.q;b.blocks=b.blocks.filter(q=>q.id!==id);BQB.save();return}
   if(ad){const b=BQB.d(),k=ad.dataset.bqAdd,D=BQB.T[k];if(!D||b.blocks.some(q=>q.t===k))return;b.blocks.push({id:'q'+uid(),t:k,c:0,r:0,w:D.w,h:D.h});BLD.fit(b.blocks);BQB.save();return}
   if(!bt)return;const b=BQB.d(),k=bt.dataset.bq;
-  if(k==='edit'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.edit=true;BQB.save();return}
+  if(k==='edit'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;if(document.getElementById('acw').classList.contains('bqsim')){const c=document.getElementById('ax_sclr');if(c)c.click()}b.edit=true;BQB.save();return}
   if(k==='done'){b.edit=false;BQB.save();return}
   if(k==='add'){const m=document.querySelector('#bq-bar .bq-menu');m.hidden=!m.hidden;bt.setAttribute('aria-expanded',String(!m.hidden));return}
   if(k==='grp'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.grp=b.grp===false;BQB.save();return}
