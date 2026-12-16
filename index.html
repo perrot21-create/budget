@@ -4312,8 +4312,46 @@ html:root #acw.bqf.bqsim .axtwo>section#ax_simp#ax_simp,html:root #acw.bqf.bqsim
 #acw .axmt .axsec .axpds{display:inline-flex;align-items:center;gap:7px;margin-left:14px;white-space:nowrap}#acw .axmt .axsec .axpds i{width:70px;height:6px;border-radius:9px;background:linear-gradient(to right,var(--accent) var(--w),var(--line) var(--w))}#acw .axmt .axsec .axpds b{color:var(--text)!important;min-width:0!important;margin:0!important;font-size:14px!important}#acw .axmt .axsec .axpds em{font-style:normal}@media (max-width:1439px){#acw .axmt .axsec.axcol .axpds em{display:none}}#acw .axmt .axsec.axcol .axpds{margin-left:8px}#acw .axmt .axsec.axcol .axpds i{display:none}@media (max-width:1300px){#acw .axmt .axsec .axpds{margin-left:8px}#acw .axmt .axsec .axpds i{display:none}}
 /* v820 : mode compact - la carte Achat reste dans la grille des blocs */
 html.compact:root #acw.bqf .axtwo:has(.axsim.idle){display:contents!important}html.compact:root #acw.bqf .axtwo>.axidle{display:none!important}
-/* v822 : calcul resserré sous les trois champs, signes centrés entre les montants */
-html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvt{padding:0 calc(var(--k)*16)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child){display:grid!important;grid-template-columns:minmax(calc(var(--k)*26),1fr) max-content!important;grid-template-rows:auto auto!important;column-gap:0!important;row-gap:calc(var(--k)*4)!important;flex:1 1 auto!important;align-items:center!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child)::before{position:static!important;transform:none!important;grid-column:1!important;grid-row:1 / 3!important;justify-self:center!important;align-self:center!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child)>span:not(.axod),html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child)>label{grid-column:2!important;grid-row:1!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child)>b{grid-column:2!important;grid-row:2!important}
+/* v823 : simulation - champs compacts, sept variations, calcul sur une seule ligne, première et dernière lignes aérées */
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axsh{margin:calc(var(--k)*20) 0 calc(var(--k)*20)!important;gap:calc(var(--k)*20)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp #ax_held{margin-left:calc(var(--k)*8)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axrw.axr4{grid-template-columns:calc(var(--k)*140) calc(var(--k)*136) calc(var(--k)*146) minmax(0,1fr)!important;column-gap:calc(var(--k)*16)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axin{height:calc(var(--k)*36)!important;padding:0 calc(var(--k)*11)!important;border-radius:calc(var(--k)*9)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp #ax_sd::-webkit-calendar-picker-indicator{top:calc(var(--k)*9)!important;right:calc(var(--k)*10)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp #ax_sqn{height:calc(var(--k)*36)!important;line-height:calc(var(--k)*36)!important;right:calc(var(--k)*11)!important;font-size:calc(var(--k)*12.5)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp #ax_qall:not([hidden]){bottom:calc(var(--k)*6)!important;right:calc(var(--k)*7)!important;height:calc(var(--k)*24)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axs{height:calc(var(--k)*36)!important;border-radius:calc(var(--k)*9)!important;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.25fr) repeat(4,minmax(0,1fr))!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axs button.axng{color:var(--neg)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axs button.axng[aria-pressed=true]{background:var(--neg)!important;color:#fff!important}
+html:root:root[data-theme=dark] #acw.bqf.bqsim .axtwo>section.axsim#ax_simp .axs button.axng[aria-pressed=true]{color:var(--on-accent)!important}
+html:root #acw:not(.bqsim) .axs button.axng{color:var(--neg)}html:root #acw:not(.bqsim) .axs button.axng[aria-pressed=true]{background:var(--neg)!important;color:#fff!important}html:root #acw:not(.bqsim) .axs{height:auto!important;flex-wrap:wrap}html:root #acw:not(.bqsim) .axsim .axr4 .axs button{flex:1 1 22%;height:34px}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp{grid-template-columns:minmax(max-content,1.7fr) 12px minmax(max-content,1fr) 12px minmax(96px,.42fr)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvt{height:calc(var(--k)*44)!important;margin:calc(var(--k)*16) 0 0!important;padding:0 calc(var(--k)*14)!important;border-radius:calc(var(--k)*10)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr{display:flex!important;flex-direction:row!important;align-items:center!important;gap:calc(var(--k)*7)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child){flex:1 1 auto!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child)::before{position:static!important;transform:none!important;flex:1 1 0!important;min-width:calc(var(--k)*24)!important;text-align:center!important;font-size:calc(var(--k)*18)!important;line-height:1!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr>b{font-size:calc(var(--k)*15)!important;line-height:calc(var(--k)*20)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr>b.axv1{font-size:calc(var(--k)*15)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr>b.axv2{font-size:calc(var(--k)*13.5)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr.axvn>b{font-size:calc(var(--k)*17)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr.axvn>b.axv1{font-size:calc(var(--k)*16)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr.axvn>b.axv2{font-size:calc(var(--k)*14)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr>span,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axt2{line-height:calc(var(--k)*20)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axhero{flex-direction:row!important;align-items:center!important;gap:calc(var(--k)*10)!important;height:calc(var(--k)*44)!important;margin:calc(var(--k)*16) 0 0!important;padding:0 calc(var(--k)*12)!important;border-radius:calc(var(--k)*10)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_bg small{margin:0!important;align-self:center!important;line-height:calc(var(--k)*20)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_g{font-size:calc(var(--k)*18)!important;line-height:calc(var(--k)*22)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_g.axv1{font-size:calc(var(--k)*16)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_g.axv2{font-size:calc(var(--k)*14.5)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_bt{position:static!important;align-self:center!important;margin:0 0 0 auto!important;height:calc(var(--k)*24)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_tx{height:calc(var(--k)*24)!important;line-height:calc(var(--k)*24)!important;padding:0 calc(var(--k)*9)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_sell{height:calc(var(--k)*44)!important;margin:calc(var(--k)*16) 0 0!important;border-radius:calc(var(--k)*10)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axlot{margin:calc(var(--k)*20) 0 0!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_sdt,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_sdt:not(.warn){margin:calc(var(--k)*20) 0 0!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_lg,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axgn{gap:calc(var(--k)*28)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axlot{width:0!important;min-width:100%!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_sdt,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_sdt:not(.warn){width:0!important;min-width:48%!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axhero{min-width:0!important}
+@container (max-width:1420px){html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr:not(:first-child)::before{min-width:calc(var(--k)*15)!important;font-size:calc(var(--k)*16)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr{gap:calc(var(--k)*5)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvt{padding:0 calc(var(--k)*10)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axvr>span,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axt2,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_tl,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_bg small{font-size:calc(var(--k)*12.5)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axhero{gap:calc(var(--k)*7)!important;padding:0 calc(var(--k)*9)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_tx{font-size:calc(var(--k)*12)!important;padding:0 calc(var(--k)*7)!important}}
 </style>
 </head>
 <body>
@@ -4622,7 +4660,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v822'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v823'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7070,10 +7108,10 @@ function html(){
   +'<div class="axfp"><div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div title="Prix de revient unitaire"><small>Prix de revient</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div><div class="axpw" title="Part de cette action dans le portefeuille après l’achat (prix de revient)"><small>Poids du portefeuille</small><b id="ax_pw" class="axmu">— 0,00 %</b></div><span class="axfx axbs" id="ax_b7"></span><span class="axfx axbs" id="ax_b8"></span></div>'
   +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
-  +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3><span class="axod">Simulation</span><span class="axnw">Simuler la vente</span></h3><span class="axchip" id="ax_chip"></span><span class="axnw" id="ax_held"></span><button type="button" class="btn sm axclr" id="ax_sclr" title="Fermer la simulation" aria-label="Fermer la simulation"><span class="axod">Effacer</span><span class="axnw">✕</span></button><button type="button" class="axnw" id="ax_srst" title="Date du jour, toute la quantité, +5 %">Réinitialiser</button></div>'
+  +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3><span class="axod">Simulation</span><span class="axnw">Simuler la vente</span></h3><span class="axchip" id="ax_chip"></span><span class="axnw" id="ax_held"></span><button type="button" class="btn sm axclr" id="ax_sclr" title="Fermer la simulation" aria-label="Fermer la simulation"><span class="axod">Effacer</span><span class="axnw">✕</span></button><button type="button" class="axnw" id="ax_srst" title="Date du jour, toute la quantité, +4 %">Réinitialiser</button></div>'
   +'<div class="axrw axr4"><label class="axf"><span><span class="axod">Nb à vendre</span><span class="axnw">Nombre à vendre</span></span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"><button type="button" class="axall" id="ax_qall" title="Vendre toute la quantité détenue" hidden>Tout</button><span class="axnw" id="ax_sqn"></span></label>'
-  +'<label class="axf"><span><span class="axod">Prix de vente (€)</span><span class="axnw">Prix de vente par action</span></span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
-  +'<div class="axf"><span id="ax_lp">Variation</span><div class="axs" role="group" aria-labelledby="ax_lp" title="Les pourcentages s’appliquent au prix d’achat"><button type="button" data-ax-pct="-5" aria-pressed="false">−5 %</button><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="5" aria-pressed="true">+5 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
+  +'<label class="axf"><span><span class="axod">Prix de vente (€)</span><span class="axnw">Prix de vente unitaire</span></span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+  +'<div class="axf"><span id="ax_lp">Variation</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" class="axng" data-ax-pct="-4" aria-pressed="false">−4 %</button><button type="button" class="axng" data-ax-pct="-2" aria-pressed="false">−2 %</button><button type="button" data-ax-pct="eq" aria-pressed="false">Équilibre</button><button type="button" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" data-ax-pct="4" aria-pressed="false">+4 %</button><button type="button" data-ax-pct="6" aria-pressed="false">+6 %</button><button type="button" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
   +'<label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
   +'<div class="axck axttb"><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF</label><span class="axvd" aria-hidden="true"></span><div class="axttf"><span>Coût de la TTF</span><b id="ax_ttv">–</b></div><input type="checkbox" id="ax_mj" hidden></div>'
   +'</section>'
@@ -7118,7 +7156,7 @@ function beOf(l,q,d){
   return be
 }
 function dec(){
-  var l=lotOf(),s=l?String(l.pa):"",i=s.indexOf(".");return i<0?2:Math.min(8,Math.max(2,s.length-i-1))
+  var l=lotOf(),s=l?String(l.pa):"",i=s.indexOf(".");return Math.max(l&&l.pa<1?4:2,i<0?2:Math.min(8,s.length-i-1))
 }
 function pe(v){var d=dec();return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)+" €"}
 function pvOf(pa,p){var k=Math.pow(10,dec());return Math.round(pa*(1+p/100)*k)/k}
@@ -7194,8 +7232,10 @@ function setIdle(on){
   $("ax_pv").placeholder=on?"–":"0,00";$("ax_sq").placeholder=on?"–":"";
   if(window.bqbApply){clearTimeout(window._bqT);window._bqT=setTimeout(function(){try{window.bqbApply()}catch(e){}},30)}
 }
+/* Prix d'équilibre arrondi au-dessus (au moins 4 décimales sous 1 €), pour ne jamais vendre à perte à ce prix */
+function eqP(l,be){if(be===null||!isFinite(be)||!(be>0))return l.pru0;var k=Math.pow(10,Math.min(4,Math.max(dec(),be<1?4:2)));return Math.ceil(be*k-1e-7)/k}
 function gauge(l,pv,be){
-  var eq=(be!==null&&isFinite(be)&&be>0)?Math.ceil(be*Math.pow(10,dec()))/Math.pow(10,dec()):l.pru0,d=pv-eq,pc=eq>0?d/eq*100:0,cls=d>0.00001?"pos":d<-0.00001?"neg":"",
+  var eq=eqP(l,be),d=pv-eq,pc=eq>0?d/eq*100:0,cls=d>0.00001?"pos":d<-0.00001?"neg":"",
     k=Math.max(-1,Math.min(1,pc/20)),x1=50,x2=50+k*36,ps=Math.abs(pc)<0.05?"":" · <b class=\""+cls+"\">"+(pc>0?"+":"−")+Math.abs(pc).toFixed(1).replace(".",",")+" %</b>";
   return'<div class="axgz"><div class="axgb" role="img" aria-label="Prix de vente '+eurP(pv)+' pour un prix d’équilibre de '+eurP(eq)+'"><i class="trk"></i><i class="fil '+cls+'" style="left:'+Math.min(x1,x2)+'%;width:'+Math.abs(x2-x1)+'%"></i><i class="tk" style="left:'+x1+'%"><span>Équilibre '+eurP(eq)+'</span></i><i class="dt '+cls+'" style="left:'+x2+'%"><span'+(x2>68?' style="left:auto;right:-8px;transform:none"':x2<32?' style="left:-8px;transform:none"':'')+'>Vente '+eurP(pv)+ps+'</span></i></div></div>'
     +'<div class="axnw axgn" role="img" aria-label="Prix de vente '+eurP(pv)+' pour un prix d’équilibre de '+eurP(eq)+'"><span>Prix d’équilibre <b>'+eurP(eq)+'</b></span><i class="'+cls+'" style="--p:'+x2+'%"></i><span>Votre prix est <b class="'+cls+'">'+(Math.abs(pc)<0.05?"au seuil":Math.abs(pc).toFixed(1).replace(".",",")+" % "+(pc>0?"au-dessus":"en dessous"))+'</b></span></div>'}
@@ -7212,9 +7252,10 @@ function calcSim(){
   var li=function(k,v,pl){return'<div class="axli"><span>'+k+'</span><i aria-hidden="true">→</i><b'+(pl?' class="axpl2"':'')+'>'+v+'</b></div>'},co=function(t,a){return'<div class="axlc"><h4>'+t+'</h4>'+a+'</div>'};
   $("ax_lp").innerHTML='<span class="axod">Variation · base '+eurP(l.pa)+'</span><span class="axnw">Ou variation par rapport au prix d’achat</span>';$("ax_held").textContent=l.q+" action"+(l.q>1?"s détenues":" détenue")+" · prix d’achat "+eurP(l.pa);$("ax_sqn").textContent="sur "+l.q;
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
-  document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&PCT===+b.getAttribute("data-ax-pct")))});
+  document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&String(PCT)===b.getAttribute("data-ax-pct")))});
   $("ax_mj").checked=okd&&d===l.d;$("ax_tt2").checked=!noT();$("ax_tt2").disabled=$("ax_mj").checked;$("ax_tl").textContent=$("ax_mj").checked?"Sans TTF (même jour)":"Soumise à la TTF";
   $("ax_qall").hidden=(q===l.q);$("ax_sqn").hidden=(q!==l.q);
+  if(!MAN&&PCT==="eq"&&q>0&&q<=l.q){pv=eqP(l,beOf(l,q,d));$("ax_pv").value=ns(pv)}
   var ok=q>0&&q<=l.q&&pv>0&&okd,rs="";
   if(!(q>0))rs="Indiquez le nombre d’actions à vendre.";else if(q>l.q)rs="Vous détenez "+l.q+" action(s), pas "+q+".";else if(!(pv>0))rs="Indiquez le prix de vente.";else if(!okd)rs="Indiquez la date de vente.";
   AL="";
@@ -7225,7 +7266,7 @@ function calcSim(){
     $("ax_ttv").innerHTML=eur(r.tf)+(noT()?'<span class="axod">'+($("ax_mj").checked?" · sortie le jour même":" · non soumise")+'</span>':"");$("ax_ttv").className=noT()?"zr":"";
     $("ax_net").textContent=eur(r.net);$("ax_vb").textContent=eur(r.vb);$("ax_fv").innerHTML='<span class="axod">− </span>'+eur(r.fv);$("ax_rtf").innerHTML='<span class="axod">− </span>'+eur(r.tf);$("ax_g").textContent=sg(r.g);$("ax_tx").textContent=pct(r.taux);
     $("ax_jr").textContent=durj(Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5)),1);
-    var nj=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5));$("ax_gl").textContent=(r.g<0?"Perte estimée":"Gain estimé")+" · "+(nj?nj+" jour"+(nj>1?"s":""):"intraday");
+    var nj=Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5));$("ax_gl").textContent=(r.g<0?"Perte estimée":"Gain estimé")+" · "+(nj?nj+" j":"intraday");
     ["ax_vb","ax_fv","ax_rtf","ax_net","ax_g"].forEach(function(i){var n=$(i).textContent.length;$(i).classList.toggle("axv1",n>11&&n<14);$(i).classList.toggle("axv2",n>=14)});
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb axpl "+c;
     var wn=[AL,msg(r.vb)].filter(Boolean);$("ax_lg").innerHTML=gauge(l,pv,be)+(wn.length?'<div class="axwn" role="alert">'+wn.map(function(t){return'<p>⚠ '+t+'</p>'}).join("")+'</div>':"");
@@ -7239,10 +7280,10 @@ function calcSim(){
   if(window.bqbApply){clearTimeout(window._bqT);window._bqT=setTimeout(function(){try{window.bqbApply()}catch(e){}},80)}
 }
 function calc(){calcBuy();calcSim()}
-function setPct(p){var l=lotOf();if(!l)return;PCT=p;MAN=false;$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
+function setPct(p){var l=lotOf();if(!l)return;PCT=p==="eq"?p:+p;MAN=false;if(p==="eq"){calcSim();return}$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
 function startSim(id){
   var l=AX().lots.filter(function(x){return x.id===id&&!x.sale})[0];if(!l)return;
-  SIM=id;PCT=5;MAN=false;$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_sd").disabled=false;
+  SIM=id;PCT=4;MAN=false;$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_sd").disabled=false;
   $("ax_sq").value=ns(l.q);$("ax_sd").value=today();$("ax_pv").value=ns(pvOf(l.pa,PCT));
   note("ax_ne","");calcSim();hist();
   try{var sr=document.querySelector("#ax_hl tr.axsel");if(sr)sr.scrollIntoView({block:"nearest"})}catch(e){}
@@ -7852,7 +7893,7 @@ function render(){
   AX();document.getElementById("view").innerHTML="<div class=\"page\">"+html()+"</div>";
   $("ax_set").hidden=!SETO;$("ax_setb").setAttribute("aria-expanded",String(SETO));
   if(FILT==="hold"&&!myLots().some(function(l){return!l.arch&&!l.sale}))FILT="all";
-  $("ax_sort").value=SORT;$("ax_dt").value=today();MAN=false;PCT=5;
+  $("ax_sort").value=SORT;$("ax_dt").value=today();MAN=false;PCT=4;
   paint();
   if(window.bqbApply)window.bqbApply();
   if(AX().mig){AX().mig=false;bqSave()}
@@ -7931,7 +7972,7 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_rst"){["ax_nm","ax_q","ax_qm","ax_pa"].forEach(function(i){$(i).value=""});DRV="q";calcBuy();$("ax_nm").focus()}
   else if(t.hasAttribute("data-axmax")){$("ax_q").value=t.getAttribute("data-axmax");$("ax_q").dispatchEvent(new Event("input",{bubbles:true}))}
   else if(t.hasAttribute("data-axlast")){$("ax_pa").value=ns(+t.getAttribute("data-axlast"));$("ax_pa").dispatchEvent(new Event("input",{bubbles:true}))}
-  else if(t.hasAttribute("data-ax-pct")){setPct(+t.getAttribute("data-ax-pct"))}
+  else if(t.hasAttribute("data-ax-pct")){setPct(t.getAttribute("data-ax-pct"))}
   else if(t.hasAttribute("data-ax-sim")){startSim(t.getAttribute("data-ax-sim"))}
   else if(t.id==="ax_srst"){if(SIM)startSim(SIM)}
   else if(t.id==="ax_sclr"){SIM=null;calcSim();hist()}
@@ -9467,7 +9508,7 @@ var BQB={
     if(!ok){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
     let c0=Math.min(...m.map(x=>x.c)),c1=Math.max(...m.map(x=>x.c+x.w));const r0=Math.min(...m.map(x=>x.r)),r1=Math.max(...m.map(x=>x.r+x.h));
     if(!oth.some(x=>x.r<r1&&x.r+x.h>r0&&(x.c>=c1||x.c+x.w<=c0))){c0=1;c1=193}
-    const W=mn.offsetWidth*(c1-c0)/192-16,u=Math.min(W/1288,1),h1=Math.ceil(129*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(232*Math.min(W/2576,.61)/5):0,H=id?hb:h1+Math.ceil(137*u/5),col=c0+' / span '+(c1-c0),
+    const W=mn.offsetWidth*(c1-c0)/192-16,u=Math.min(W/1288,1),h1=Math.ceil(131*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(232*Math.min(W/2576,.61)/5):0,H=id?hb:h1+Math.ceil(122*u/5),col=c0+' / span '+(c1-c0),
       low=oth.filter(x=>x.r+x.h>r0&&x.r>=r0&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
     if(id){pos(eb,col,r0+' / span '+Math.max(1,hb));pos(es);pos(er);pos(gf,col,r0+' / span '+Math.max(1,hb))}
     else{if(eb)eb.style.setProperty('display','none','important');pos(es,col,r0+' / span '+h1);pos(er,col,(r0+h1)+' / span '+(H-h1));pos(gf)}
