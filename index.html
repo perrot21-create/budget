@@ -4360,6 +4360,39 @@ html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp #ax_bt{margin-left:0!impor
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axcash{grid-column:4!important;grid-row:1!important;display:flex;align-items:center;gap:calc(var(--k)*10);height:calc(var(--k)*44);box-sizing:border-box;margin:calc(var(--k)*16) 0 0 12px;padding:0 calc(var(--k)*14);border-radius:calc(var(--k)*10);background:color-mix(in srgb,var(--mute) 6%,var(--panel));white-space:nowrap;align-self:start}
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axcash>span{font-size:calc(var(--k)*13);line-height:calc(var(--k)*20);color:var(--mute)}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axcash>b{font-size:calc(var(--k)*17);line-height:calc(var(--k)*22);font-weight:700;color:var(--text);letter-spacing:-.01em}
 @container (max-width:1560px){html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axcash{display:none!important}}
+/* v826 : couleurs du thème - à remplir (bleu clair), calculé (blanc), saisie en cours et titres (vif) ; carte Achat avec son titre au-dessus des champs */
+#acw{--fin:color-mix(in srgb,var(--ocard,var(--accent)) 30%,var(--panel));--fib:color-mix(in srgb,var(--accent) 48%,var(--panel));--fou:color-mix(in srgb,var(--mute) 26%,var(--panel));--fvi:var(--tgr,var(--accent));--fga:var(--pos)}
+html[data-t="MIN"] #acw{--fga:#78BE20}
+html[data-theme=dark] #acw{--fin:color-mix(in srgb,var(--accent) 17%,var(--panel))}@media (prefers-color-scheme:dark){html:not([data-theme]) #acw{--fin:color-mix(in srgb,var(--accent) 17%,var(--panel))}}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axin,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_qm:not(:focus){background:var(--fin)!important;border-color:var(--fib)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axin,html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axs{background:var(--fin)!important;border-color:var(--fib)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axs button:not([aria-pressed=true]){background:var(--fin)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axs button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--accent) 22%,var(--panel))!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axs button+button{border-left-color:var(--fib)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axin:focus,html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axin:focus,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_qm:focus{outline:0!important;background:var(--panel)!important;border-color:var(--fvi)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--fvi) 32%,transparent)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtot,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axband b,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_tot,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_pru,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_ca,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_fa,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_pw{background:var(--panel)!important;border-color:var(--fou)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_ca{color:color-mix(in srgb,var(--accent) 88%,var(--text))!important;font-weight:700!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axvt,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axcash{background:var(--panel)!important;box-shadow:inset 0 0 0 1px var(--fou)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axhero{background:var(--panel)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axhero:has(#ax_bg.pos){box-shadow:inset 0 0 0 2px var(--fga)!important}html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axhero:has(#ax_bg.neg){box-shadow:inset 0 0 0 2px var(--neg)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axbh>h3,html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axsh>h3{text-decoration:underline 3px var(--fvi)!important;text-underline-offset:6px!important;overflow:visible!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy{grid-template-rows:auto auto auto!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axbh>h3{grid-column:1 / 3!important;grid-row:1!important;justify-self:start!important;margin:0!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axrs{grid-column:1 / 4!important;grid-row:1!important;justify-self:start!important;align-self:center!important;margin:0 0 0 calc(var(--u)*125)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axf,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axqq,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axband>div,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axtl{grid-row:2!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axqq .axf{grid-row:1!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axf,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axband>div{height:calc(var(--u)*98)!important;margin:calc(var(--u)*32) 0 0!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axqq{margin:0!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axf>span:first-child,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axband small,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axtl>span{margin:0 0 calc(var(--u)*9)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axr4b>.axf:has(#ax_nm){grid-column:1 / 3!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axlmw{grid-column:1 / 3!important;grid-row:2!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axfx,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axfh,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axinf,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axsrd{grid-row:3!important;margin:calc(var(--u)*9) 0 0!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_hn{grid-column:1 / 3!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axfh,html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axinf{grid-column:1 / 12!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axsrd{grid-column:1 / 8!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axpcs{grid-row:1!important;align-self:center!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axfs:not([hidden]){grid-column:9 / 12!important;grid-row:1!important;justify-self:end!important;align-self:center!important;margin:0 calc(var(--u)*26) 0 0!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_save{grid-row:2!important;height:calc(var(--u)*63)!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy:has(#ax_addlw:not([hidden])) .axfh:not(:empty){display:block!important;grid-column:6 / -1!important;text-align:right!important}
 </style>
 </head>
 <body>
@@ -4668,7 +4701,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v825'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v826'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7211,7 +7244,7 @@ function calcBuy(){
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
-  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;var fsE=$("ax_fs");if($("ax_addlw").hidden){var pp0=sd0>0?tt0/sd0*100:0;pcs.hidden=false;pcs.innerHTML="Solde disponible<i> :</i> <b>"+eur(sd0)+"</b>";pcs.classList.toggle("axv1",eur(sd0).length===10);pcs.classList.toggle("axv2",eur(sd0).length>10);pcs.title=ok&&sd0>0?pp0.toFixed(1).replace(".",",")+" % du solde disponible":"";if(ok){var good=tt0<=sd0+0.004;fsE.hidden=false;fsE.className="axfs "+(good?"ok":"ko");fsE.innerHTML=good?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fonds suffisants ✓':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round"/></svg>Fonds insuffisants'}else{fsE.hidden=true;fsE.textContent=""}}else{pcs.hidden=true;fsE.hidden=true}
+  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;var fsE=$("ax_fs");if($("ax_addlw").hidden||$("acw").classList.contains("bqf")){var pp0=sd0>0?tt0/sd0*100:0;pcs.hidden=false;pcs.innerHTML="Solde disponible<i> :</i> <b>"+eur(sd0)+"</b>";pcs.classList.toggle("axv1",eur(sd0).length===10);pcs.classList.toggle("axv2",eur(sd0).length>10);pcs.title=ok&&sd0>0?pp0.toFixed(1).replace(".",",")+" % du solde disponible":"";if(ok){var good=tt0<=sd0+0.004;fsE.hidden=false;fsE.className="axfs "+(good?"ok":"ko");fsE.innerHTML=good?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fonds suffisants ✓':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round"/></svg>Fonds insuffisants'}else{fsE.hidden=true;fsE.textContent=""}}else{pcs.hidden=true;fsE.hidden=true}
   if(nm0)myLots().forEach(function(l){if(!l.sale&&l.nm.toLowerCase()===nm0){held+=l.q;hn=l.nm}});
   $("ax_inf").innerHTML=inf.length?inf.join(" · "):"";
   try{var nmv=$("ax_nm").value.trim(),pav=pn("ax_pa"),qv=pn("ax_q"),ll=nmv?listLabel(nmv):"",td=today(),yd=isoOf(Date.now()-864e5);
@@ -9518,7 +9551,7 @@ var BQB={
     if(!ok){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
     let c0=Math.min(...m.map(x=>x.c)),c1=Math.max(...m.map(x=>x.c+x.w));const r0=Math.min(...m.map(x=>x.r)),r1=Math.max(...m.map(x=>x.r+x.h));
     if(!oth.some(x=>x.r<r1&&x.r+x.h>r0&&(x.c>=c1||x.c+x.w<=c0))){c0=1;c1=193}
-    const W=mn.offsetWidth*(c1-c0)/192-16,u=Math.min(W/1288,1),h1=Math.ceil(131*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(232*Math.min(W/2576,.61)/5):0,H=id?hb:h1+Math.ceil(122*u/5),col=c0+' / span '+(c1-c0),
+    const W=mn.offsetWidth*(c1-c0)/192-16,u=Math.min(W/1288,1),h1=Math.ceil(131*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(258*Math.min(W/2576,.61)/5):0,H=id?hb:h1+Math.ceil(122*u/5),col=c0+' / span '+(c1-c0),
       low=oth.filter(x=>x.r+x.h>r0&&x.r>=r0&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
     if(id){pos(eb,col,r0+' / span '+Math.max(1,hb));pos(es);pos(er);pos(gf,col,r0+' / span '+Math.max(1,hb))}
     else{if(eb)eb.style.setProperty('display','none','important');pos(es,col,r0+' / span '+h1);pos(er,col,(r0+h1)+' / span '+(H-h1));pos(gf)}
@@ -9602,7 +9635,7 @@ var BQB={
   /* carte Achat : hauteur proportionnelle à la largeur (232 / 2576) ; les blocs du dessous suivent */
   ach(){const b=BQB.d(),mn=document.querySelector('#acw .axmain'),g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),re=g('res'),op=g('ops');
     if(!mn||!mn.offsetWidth||!BQB.free()||b.edit||!bu||!si||!re||!op||!(bu.w===192&&si.w===192&&re.w===192&&si.r===bu.r+bu.h&&re.r===si.r+si.h&&op.r===re.r+re.h))return;
-    const n=Math.round(232*Math.min((mn.offsetWidth-16)/2576,.61)/5);if(bu.h===n||(bu.h>n&&bu.h>24&&bu.ah!==bu.h))return;
+    const n=Math.round(258*Math.min((mn.offsetWidth-16)/2576,.61)/5);if(bu.h===n||(bu.h>n&&bu.h>24&&bu.ah!==bu.h))return;
     const d=n-bu.h,r0=bu.r+bu.h;b.blocks.forEach(x=>{if(x.r>=r0)x.r+=d});bu.h=bu.ah=n;op.h=Math.max(22,op.h-d)},
   grow(){const b=BQB.d(),mn=document.querySelector('#acw .axmain');if(!mn||!BQB.free())return false;
     const g=t=>b.blocks.find(x=>x.t===t),T=['buy','sim','res'].map(g),op=g('ops');
