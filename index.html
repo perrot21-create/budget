@@ -4399,6 +4399,20 @@ html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy:has(#ax_addlw:not([h
 .lsnd .lsn button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;line-height:1.35;text-align:left;padding:6px 10px;border-radius:7px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
 .lsnd .lsn button:hover,.lsnd .lsn button:focus-visible{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);outline:0}
 .lsnd .lsned{border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0;white-space:nowrap}
+/* v828 : prix d'équilibre dans l'en-tête, bloc moins haut ; la ligne du bas ne sert plus qu'aux alertes */
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp #ax_held{margin-right:0!important;flex:none!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp #ax_chip{flex:0 1 auto!important;min-width:calc(var(--k)*70)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp #ax_gh{flex:1 1 0!important;min-width:min-content!important;display:flex!important;justify-content:center!important;margin:0!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn{display:flex!important;align-items:center!important;gap:calc(var(--k)*18)!important;justify-content:center!important;flex:1 1 auto!important;min-width:min-content!important;font-size:calc(var(--k)*13)!important;line-height:calc(var(--k)*28)!important;white-space:nowrap!important;color:var(--mute)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn>span{flex:none!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn b{color:var(--text)!important;font-weight:700!important;margin:0!important;font-size:inherit!important}html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn b.pos{color:var(--pos)!important}html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn b.neg{color:var(--neg)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn i{--gc:var(--mute);display:block!important;position:relative!important;flex:1 1 calc(var(--k)*60)!important;width:calc(var(--k)*60)!important;min-width:calc(var(--k)*60)!important;max-width:calc(var(--k)*300)!important;height:calc(var(--k)*7)!important;border-radius:99px!important;margin:0!important;background:linear-gradient(to right,color-mix(in srgb,var(--gc) 48%,var(--panel)) var(--p),color-mix(in srgb,var(--mute) 22%,var(--panel)) var(--p))!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn i.pos{--gc:var(--pos)}html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn i.neg{--gc:var(--neg)}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn i::before{content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:2px!important;height:calc(var(--k)*15)!important;background:var(--text)!important;transform:translate(-50%,-50%)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp .axgn i::after{content:""!important;position:absolute!important;left:var(--p)!important;top:50%!important;width:calc(var(--k)*10)!important;height:calc(var(--k)*10)!important;border:calc(var(--k)*2) solid var(--panel)!important;box-sizing:content-box!important;border-radius:50%!important;background:var(--gc)!important;transform:translate(-50%,-50%)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axwn{justify-content:flex-start!important;margin:0!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp #ax_sdt:not(.warn){display:none!important}
+html:root #acw.bqf.bqsim:not(.axal) .axtwo>section.axres#ax_resp#ax_resp#ax_resp .axlot{display:none!important}
 </style>
 </head>
 <body>
@@ -4707,7 +4721,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v827'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v828'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7155,7 +7169,7 @@ function html(){
   +'<div class="axfp"><div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div title="Prix de revient unitaire"><small>Prix de revient</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div><div class="axpw" title="Part de cette action dans le portefeuille après l’achat (prix de revient)"><small>Poids du portefeuille</small><b id="ax_pw" class="axmu">— 0,00 %</b></div><span class="axfx axbs" id="ax_b7"></span><span class="axfx axbs" id="ax_b8"></span></div>'
   +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
-  +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3><span class="axod">Simulation</span><span class="axnw">Simuler la vente</span></h3><span class="axchip" id="ax_chip"></span><span class="axnw" id="ax_held"></span><button type="button" class="btn sm axclr" id="ax_sclr" title="Fermer la simulation" aria-label="Fermer la simulation"><span class="axod">Effacer</span><span class="axnw">✕</span></button><button type="button" class="axnw" id="ax_srst" title="Date du jour, toute la quantité, +4 %">Réinitialiser</button></div>'
+  +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3><span class="axod">Simulation</span><span class="axnw">Simuler la vente</span></h3><span class="axchip" id="ax_chip"></span><span class="axnw" id="ax_held"></span><span class="axnw" id="ax_gh"></span><button type="button" class="btn sm axclr" id="ax_sclr" title="Fermer la simulation" aria-label="Fermer la simulation"><span class="axod">Effacer</span><span class="axnw">✕</span></button><button type="button" class="axnw" id="ax_srst" title="Date du jour, toute la quantité, +4 %">Réinitialiser</button></div>'
   +'<div class="axrw axr4"><label class="axf"><span><span class="axod">Nb à vendre</span><span class="axnw">Nombre à vendre</span></span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"><button type="button" class="axall" id="ax_qall" title="Vendre toute la quantité détenue" hidden>Tout</button><span class="axnw" id="ax_sqn"></span></label>'
   +'<label class="axf"><span><span class="axod">Prix de vente (€)</span><span class="axnw">Prix de vente unitaire</span></span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf"><span id="ax_lp">Variation</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" class="axng" data-ax-pct="-4" aria-pressed="false">−4 %</button><button type="button" class="axng" data-ax-pct="-2" aria-pressed="false">−2 %</button><button type="button" data-ax-pct="eq" aria-pressed="false">Équilibre</button><button type="button" class="axps" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" class="axps" data-ax-pct="4" aria-pressed="false">+4 %</button><button type="button" class="axps" data-ax-pct="6" aria-pressed="false">+6 %</button><button type="button" class="axps" data-ax-pct="10" aria-pressed="false">+10 %</button></div></div>'
@@ -7222,10 +7236,11 @@ function hint(){
   var T=sorted(cfg()),tr=T.length?T.map(function(t){return"de "+eurS(t.min)+" à "+eurS(t.max)+" : "+(t.u==="p"?ns(t.fee)+" %":eur(t.fee))}).join(" · "):"aucune tranche définie";
   return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
 }
-var NA="",NH="",NV="",NE="",SDT="",NG="",AL="",BUYC=0,BLK=false;
+var NA="",NH="",NV="",NE="",NG="",AL="",BUYC=0,BLK=false;
 function fh(){var e=$("ax_fh");if(!e)return;var a=curAcc(),t=NH||NA;
   e.textContent=t||"";e.className="hint axfh"+(t?" warn":"");var b7=$("ax_b7");if(b7&&!t&&NG){b7.textContent="Hors barème";b7.title=NG}else if(b7)b7.title=""}
-function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||SDT||(SIM?"Simulation · rien n’est enregistré avant « Vendre »":"");e.className="hint axfh"+(NE?" warn":"");var sb=$("ax_sell");if(sb)sb.setAttribute("aria-disabled",SIM?"false":"true")}
+function sfh(){var e=$("ax_sdt");if(!e)return;e.textContent=NE||(SIM?"Simulation · rien n’est enregistré avant « Vendre »":"");e.className="hint axfh"+(NE?" warn":"");var sb=$("ax_sell");if(sb)sb.setAttribute("aria-disabled",SIM?"false":"true");
+  var w=$("acw"),al=!!(SIM&&(NE||document.querySelector("#ax_lg .axwn,#ax_lg .axlh")));if(w&&w.classList.contains("axal")!==al){w.classList.toggle("axal",al);if(window.bqbApply){clearTimeout(window._bqT);window._bqT=setTimeout(function(){try{window.bqbApply()}catch(e){}},80)}}}
 function note(id,t){
   if(id==="ax_na"){NA=t||"";fh();return}if(id==="ax_nh"){NH=t||"";fh();return}
   if(id==="ax_nv"){NV=t||"";sfh();return}if(id==="ax_ne"){NE=t||"";sfh();return}
@@ -7284,8 +7299,11 @@ function eqP(l,be){if(be===null||!isFinite(be)||!(be>0))return l.pru0;var k=Math
 function gauge(l,pv,be){
   var eq=eqP(l,be),d=pv-eq,pc=eq>0?d/eq*100:0,cls=d>0.00001?"pos":d<-0.00001?"neg":"",
     k=Math.max(-1,Math.min(1,pc/20)),x1=50,x2=50+k*36,ps=Math.abs(pc)<0.05?"":" · <b class=\""+cls+"\">"+(pc>0?"+":"−")+Math.abs(pc).toFixed(1).replace(".",",")+" %</b>";
-  return'<div class="axgz"><div class="axgb" role="img" aria-label="Prix de vente '+eurP(pv)+' pour un prix d’équilibre de '+eurP(eq)+'"><i class="trk"></i><i class="fil '+cls+'" style="left:'+Math.min(x1,x2)+'%;width:'+Math.abs(x2-x1)+'%"></i><i class="tk" style="left:'+x1+'%"><span>Équilibre '+eurP(eq)+'</span></i><i class="dt '+cls+'" style="left:'+x2+'%"><span'+(x2>68?' style="left:auto;right:-8px;transform:none"':x2<32?' style="left:-8px;transform:none"':'')+'>Vente '+eurP(pv)+ps+'</span></i></div></div>'
-    +'<div class="axnw axgn" role="img" aria-label="Prix de vente '+eurP(pv)+' pour un prix d’équilibre de '+eurP(eq)+'"><span>Prix d’équilibre <b>'+eurP(eq)+'</b></span><i class="'+cls+'" style="--p:'+x2+'%"></i><span>Votre prix est <b class="'+cls+'">'+(Math.abs(pc)<0.05?"au seuil":Math.abs(pc).toFixed(1).replace(".",",")+" % "+(pc>0?"au-dessus":"en dessous"))+'</b></span></div>'}
+  return'<div class="axgz"><div class="axgb" role="img" aria-label="Prix de vente '+eurP(pv)+' pour un prix d’équilibre de '+eurP(eq)+'"><i class="trk"></i><i class="fil '+cls+'" style="left:'+Math.min(x1,x2)+'%;width:'+Math.abs(x2-x1)+'%"></i><i class="tk" style="left:'+x1+'%"><span>Équilibre '+eurP(eq)+'</span></i><i class="dt '+cls+'" style="left:'+x2+'%"><span'+(x2>68?' style="left:auto;right:-8px;transform:none"':x2<32?' style="left:-8px;transform:none"':'')+'>Vente '+eurP(pv)+ps+'</span></i></div></div>'}
+/* v828 : ligne du prix d'équilibre, dans l'en-tête de « Simuler la vente » */
+function gaugeL(l,pv,be){
+  var eq=eqP(l,be),d=pv-eq,pc=eq>0?d/eq*100:0,cls=d>0.00001?"pos":d<-0.00001?"neg":"",x2=50+Math.max(-1,Math.min(1,pc/20))*36;
+  return'<div class="axgn" role="img" aria-label="Prix de vente '+eurP(pv)+' pour un prix d’équilibre de '+eurP(eq)+'"><span>Prix d’équilibre <b>'+eurP(eq)+'</b></span><i class="'+cls+'" style="--p:'+x2+'%"></i><span>Votre prix est <b class="'+cls+'">'+(Math.abs(pc)<0.05?"au seuil":Math.abs(pc).toFixed(1).replace(".",",")+" % "+(pc>0?"au-dessus":"en dessous"))+'</b></span></div>'}
 function calcSim(){
   var l=lotOf(),ch=$("ax_chip"),R=["ax_net","ax_g","ax_tx","ax_jr","ax_vb","ax_fv","ax_rtf"];
   if(!l){
@@ -7293,7 +7311,7 @@ function calcSim(){
     ["ax_sq","ax_pv","ax_sd"].forEach(function(i){$(i).value=""});$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_ttv").textContent="–";
     R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
-    $("ax_lg").innerHTML='<p class="axlh"><span class="axlhi">👆</span> Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';SDT="";NV="";NE="";sfh();return}
+    $("ax_lg").innerHTML='<p class="axlh"><span class="axlhi">👆</span> Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';$("ax_gh").innerHTML="";NV="";NE="";sfh();return}
   setIdle(false);
   ch.textContent=l.nm+(listLabel(l.nm)?" · "+listLabel(l.nm):"");ch.title=l.nm+" · "+l.q+" action(s) · revient "+eurP(l.pru0)+" · achat du "+fd(l.d);
   var li=function(k,v,pl){return'<div class="axli"><span>'+k+'</span><i aria-hidden="true">→</i><b'+(pl?' class="axpl2"':'')+'>'+v+'</b></div>'},co=function(t,a){return'<div class="axlc"><h4>'+t+'</h4>'+a+'</div>'};
@@ -7318,11 +7336,10 @@ function calcSim(){
     ["ax_vb","ax_fv","ax_rtf","ax_net","ax_g"].forEach(function(i){var n=$(i).textContent.length;$(i).classList.toggle("axv1",n>11&&n<14);$(i).classList.toggle("axv2",n>=14)});
     if(ac)$("ax_csh").textContent=eur(solde(ac)+Math.round(r.net*100)/100);
     $("ax_bg").className="axb "+c;$("ax_bt").className="axb axpl "+c;
-    var wn=[AL,msg(r.vb)].filter(Boolean);$("ax_lg").innerHTML=gauge(l,pv,be)+(wn.length?'<div class="axwn" role="alert">'+wn.map(function(t){return'<p>⚠ '+t+'</p>'}).join("")+'</div>':"");
-    SDT=noT()?"Sans TTF ("+($("ax_mj").checked?"sortie le jour même":"action non soumise")+")":"";
+    var wn=[AL,msg(r.vb)].filter(Boolean);$("ax_gh").innerHTML=gaugeL(l,pv,be);$("ax_lg").innerHTML=gauge(l,pv,be)+(wn.length?'<div class="axwn" role="alert">'+wn.map(function(t){return'<p>⚠ '+t+'</p>'}).join("")+'</div>':"");
     note("ax_nv","");
   }else{
-    R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";SDT="";note("ax_nv","");
+    R.forEach(function(i){$(i).textContent="–"});$("ax_bg").className="axb";$("ax_bt").className="axb axpl";$("ax_gh").innerHTML="";note("ax_nv","");
     $("ax_lg").innerHTML=rs?'<p class="axlh axlw"><span>⚠ '+rs+'</span></p>':'<p class="axlh"><span>Renseignez le nombre, le prix et la date de vente pour voir où se situe votre vente par rapport au prix d’équilibre.</span></p>';
   }
   sfh();buyFmt();
@@ -9563,7 +9580,7 @@ var BQB={
     if(!ok){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
     let c0=Math.min(...m.map(x=>x.c)),c1=Math.max(...m.map(x=>x.c+x.w));const r0=Math.min(...m.map(x=>x.r)),r1=Math.max(...m.map(x=>x.r+x.h));
     if(!oth.some(x=>x.r<r1&&x.r+x.h>r0&&(x.c>=c1||x.c+x.w<=c0))){c0=1;c1=193}
-    const W=mn.offsetWidth*(c1-c0)/192-16,u=Math.min(W/1288,1),h1=Math.ceil(131*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(258*Math.min(W/2576,.61)/5):0,H=id?hb:h1+Math.ceil(122*u/5),col=c0+' / span '+(c1-c0),
+    const W=mn.offsetWidth*(c1-c0)/192-16,u=Math.min(W/1288,1),h1=Math.ceil(131*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(258*Math.min(W/2576,.61)/5):0,H=id?hb:h1+Math.ceil((a.classList.contains('axal')?112:79)*u/5),col=c0+' / span '+(c1-c0),
       low=oth.filter(x=>x.r+x.h>r0&&x.r>=r0&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
     if(id){pos(eb,col,r0+' / span '+Math.max(1,hb));pos(es);pos(er);pos(gf,col,r0+' / span '+Math.max(1,hb))}
     else{if(eb)eb.style.setProperty('display','none','important');pos(es,col,r0+' / span '+h1);pos(er,col,(r0+h1)+' / span '+(H-h1));pos(gf)}
