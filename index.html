@@ -4304,6 +4304,8 @@ html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp:has(#ax_sdt.warn) .axwn{di
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axwn{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:calc(var(--k)*14)!important;margin:0 0 0 auto!important;padding:0!important;min-width:0!important;flex:1 1 0!important;border:0!important;background:none!important}
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axwn p{margin:0!important;padding:0!important;font-size:calc(var(--k)*12.5)!important;line-height:calc(var(--k)*22)!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;border:0!important;background:none!important}
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axlh{margin:0!important;font-size:calc(var(--k)*13.5)!important;line-height:calc(var(--k)*22)!important;padding:0!important;text-align:left!important}
+/* v816 : petits écrans - lignes du résultat à leur hauteur naturelle (elles se chevauchaient) */
+html:root #acw:not(.bqf) .axres .axvt{flex:none}html:root #acw:not(.bqf) .axres .axvr{flex:none;min-height:24px}
 </style>
 </head>
 <body>
@@ -4612,7 +4614,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v815'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v816'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4980,7 +4982,7 @@ const snap=()=>JSON.stringify(S);
 function undoTo(j){S=norm(JSON.parse(j));save();afterData();toast('Modification annulée.')}
 function afterData(){
   updNb();
-  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();else if(cur==='prets')drawPrets();else if(cur==='vehicules')drawVeh();else if(cur==='stats')SV.draw();else if(cur==='abonnements')drawAbo();else if(cur==='dashboard')DB.draw();
+  if(cur==='comptes')refreshAcc();else if(cur==='sauvegarde')drawSav();else if(cur==='recherche')drawRes();else if(cur==='echeances')drawEch();else if(cur==='prets')drawPrets();else if(cur==='vehicules')drawVeh();else if(cur==='stats')SV.draw();else if(cur==='abonnements')drawAbo();else if(cur==='dashboard')DB.draw();else if(cur==='bourse')BQ.draw();
 }
 function dlg(title,body,o={}){
   return new Promise(res=>{
@@ -7530,7 +7532,7 @@ function hist(){
   setTimeout(hlOv,30);setTimeout(hlOv,350);if(cfg.bqb&&cfg.bqb.autoh)setTimeout(function(){if(window.bqbApply)window.bqbApply()},80);
   xfList();
   if(window.__axro)window.__axro();
-  kpi();if(SIM&&!lotOf())calcSim();
+  kpi();calcBuy();if(SIM&&!lotOf())calcSim();
   var Lt=myLots().filter(function(l){return!l.arch}),hl=$("ax_hl");
   archBtn();
   $("ax_mnb").hidden=!Lt.some(function(l){return l.sale});$("ax_mnp").hidden=true;
