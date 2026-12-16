@@ -4309,7 +4309,7 @@ html:root #acw:not(.bqf) .axres .axvt{flex:none}html:root #acw:not(.bqf) .axres 
 /* v817 : simulation en un seul cadre, aussi quand les blocs sont séparés (pas de trait au milieu) */
 html:root #acw.bqf.bqsim .axtwo>section#ax_simp#ax_simp,html:root #acw.bqf.bqsim .axtwo>section#ax_resp#ax_resp{outline:0!important;border-color:var(--accent)!important}
 /* v818 : poids de chaque secteur dans le portefeuille */
-#acw .axmt .axsec .axpds{display:inline-flex;align-items:center;gap:7px;margin-left:14px;white-space:nowrap}#acw .axmt .axsec .axpds i{width:70px;height:6px;border-radius:9px;background:linear-gradient(to right,var(--accent) var(--w),var(--line) var(--w))}#acw .axmt .axsec .axpds b{color:var(--text)!important;min-width:0!important;margin:0!important;font-size:14px!important}@media (max-width:1300px){#acw .axmt .axsec .axpds{margin-left:8px}#acw .axmt .axsec .axpds i{display:none}}
+#acw .axmt .axsec .axpds{display:inline-flex;align-items:center;gap:7px;margin-left:14px;white-space:nowrap}#acw .axmt .axsec .axpds i{width:70px;height:6px;border-radius:9px;background:linear-gradient(to right,var(--accent) var(--w),var(--line) var(--w))}#acw .axmt .axsec .axpds b{color:var(--text)!important;min-width:0!important;margin:0!important;font-size:14px!important}#acw .axmt .axsec .axpds em{font-style:normal}@media (max-width:1439px){#acw .axmt .axsec.axcol .axpds em{display:none}}#acw .axmt .axsec.axcol .axpds{margin-left:8px}#acw .axmt .axsec.axcol .axpds i{display:none}@media (max-width:1300px){#acw .axmt .axsec .axpds{margin-left:8px}#acw .axmt .axsec .axpds i{display:none}}
 </style>
 </head>
 <body>
@@ -4618,7 +4618,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v818'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v819'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7589,7 +7589,7 @@ function hist(){
   var rows="",lg=null,zi=0,SC=(AX().secc||{});
   if(SORT==="sec"){
     L.forEach(function(x,i){var k=secKey(x.l);
-      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b> du portefeuille</span>':'')+'</td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b><em>du portefeuille</em></span>':'')+'</td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
       var r=rowA[i];r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
   }else
   L.forEach(function(x,i){
