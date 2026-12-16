@@ -4498,6 +4498,18 @@ html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_re
 html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axvt.axvt.axvt.axvt{padding:0 calc(var(--k)*26)!important}
 html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axgp.axgp{margin:0 calc(var(--k)*16)!important;padding:0 calc(var(--k)*18)!important}
 html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axhero.axhero.axhero.axhero{margin:0 calc(var(--k)*16)!important;padding:0 calc(var(--k)*18)!important}
+/* v839 : page Bourse agrandie (marges latérales réduites), petits textes plus lisibles, titre « Résultat » dans les bleus du tableau */
+html:not(.reduced) .view>.page.page:has(#acw.bqf){zoom:var(--bgz,.96)!important;width:var(--bgw,96%)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axsk.axsk{font-size:calc(var(--k)*13.4)!important}html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axsk.axsk{line-height:calc(var(--k)*17)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axr4.axr4>.axf.axf>span:first-child,html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axprh.axprh,html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp #ax_sqn#ax_sqn#ax_sqn{font-size:calc(var(--k)*13.5)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axvr.axvr>span,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axt2.axt2,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_tl#ax_tl,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axgp.axgp,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axcash.axcash.axcash>span,html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_bg#ax_bg small{font-size:calc(var(--k)*13.5)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_tx#ax_tx{font-size:calc(var(--k)*13.2)!important}
+html:root #acw.bqf .axnote.axnote,html:root #acw.bqf .axnote.axnote b,html:root #acw.bqf .axdisc.axdisc,html:root #acw.bqf .axdisc.axdisc b,html:root #acw.bqf .axnote.axnote .axtag{font-size:13.3px!important}
+html:root #acw .axmt thead tr.axgr.axgr th.axgr3{background-color:#1b5597!important;box-shadow:inset 0 -4px 0 var(--tgr,var(--accent))!important}
+html:root #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,#1b5597 15%,var(--panel))!important;color:color-mix(in srgb,#1b5597 70%,var(--text))!important}
+html:root[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}}
+html:root[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(-n+7){color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(-n+7){color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}}
+html:root #acw .axmt td.axl3,html:root #acw .axmt thead tr:not(.axgr) th.axl3,html:root #acw .axmt td.act,html:root #acw .axmt thead tr:not(.axgr) th:last-child{border-left-color:color-mix(in srgb,#1b5597 40%,var(--line))!important}
 </style>
 </head>
 <body>
@@ -4806,7 +4818,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v838'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v839'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9581,7 +9593,7 @@ try{if(!cfg.bld350){cfg.bld350=1;if(cfg.build){cfg.build.on=true;cfg.build.adopt
 try{if(typeof cur!=='undefined'&&cur==='comptes'&&BLD.en()&&!document.documentElement.classList.contains('bld'))drawChips()}catch(e){}}catch(e){console.error(e)}
 
 try{if(!cfg.bld358){cfg.bld358=1;const b=cfg.build;if(b){['fw','fo','fs'].forEach(k=>delete b[k]);(b.L||[]).forEach(l=>{if(l.d)['fw','fo','fs'].forEach(k=>delete l.d[k])})}saveCfg()}}catch(e){console.error(e)}
-function applyPgw(){const v=+cfg.pgw;document.documentElement.style.setProperty('--pgw',v>=60&&v<=100?v+'%':'80%')}
+function applyPgw(){const v=+cfg.pgw,w=v>=60&&v<=100?v:80,bw=Math.max(w,Math.min(96,w*1.2)),R=document.documentElement.style;R.setProperty('--pgw',w+'%');R.setProperty('--bgw',bw+'%');R.setProperty('--bgz',(.8*bw/w).toFixed(4)) /* v839 : Bourse agrandie de 20 % au plus, en prenant sur les marges */}
 try{applyPgw()}catch(e){}
 try{if(!cfg.bld407){cfg.bld407=1;const K=['oacc','oto','otier','ocat','osub','opay'],cl=o=>{if(o&&o.fw)K.forEach(k=>{delete o.fw[k]});if(o&&o.vk)Object.keys(o.vk).forEach(g=>cl(o.vk[g]))};const b=cfg.build;if(b){cl(b);(b.L||[]).forEach(x=>cl(x.d))}saveCfg()}}catch(e){}
 try{if(!cfg.bld408){cfg.bld408=1;const cl=o=>{if(o&&o.fw)delete o.fw.onote;if(o&&o.vk)Object.keys(o.vk).forEach(g=>cl(o.vk[g]))};const b=cfg.build;if(b){cl(b);(b.L||[]).forEach(x=>cl(x.d))}saveCfg()}}catch(e){}
