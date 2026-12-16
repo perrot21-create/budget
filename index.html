@@ -4491,6 +4491,13 @@ html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax
 html:root #acw.bqf.bqsim:not(.sim1) .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_g#ax_g{font-size:calc(var(--k)*18)!important}html:root #acw.bqf.bqsim:not(.sim1) .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_g#ax_g.axv1{font-size:calc(var(--k)*15)!important}html:root #acw.bqf.bqsim:not(.sim1) .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_g#ax_g.axv2{font-size:calc(var(--k)*13.5)!important}html:root #acw.bqf.bqsim:not(.sim1) .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axgp>b{font-size:calc(var(--k)*14)!important}
 html:root #acw.bqf.bqsim:not(.sim1) .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axsk.mid{display:none!important}
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp::after{content:""!important;display:block!important;position:static!important;grid-column:3!important;grid-row:1 / -1!important;width:1px!important;height:auto!important;margin:calc(var(--k)*4) 0!important;background:var(--fou)!important;border:0!important;justify-self:start!important;pointer-events:none!important;inset:auto!important}
+/* v838 : champs rapprochés, curseur un peu plus court, calcul et gains plus larges, nom de l'action centré */
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axsh.axsh #ax_chip{margin-left:auto!important}html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axsh.axsh .axprh{margin-right:auto!important}html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axsh.axsh #ax_srst#ax_srst{margin-left:0!important}
+html:root #acw.bqf.bqsim.sim1 .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp#ax_simp .axr4.axr4.axr4.axr4.axr4{grid-template-columns:calc(var(--k)*134) calc(var(--k)*16) auto calc(var(--k)*16) calc(var(--k)*122) minmax(0,1fr)!important}
+html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp.axres{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) calc(var(--k)*190)!important}
+html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axvt.axvt.axvt.axvt{padding:0 calc(var(--k)*26)!important}
+html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axgp.axgp{margin:0 calc(var(--k)*16)!important;padding:0 calc(var(--k)*18)!important}
+html:root #acw.bqf.bqsim.sim1 .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp .axhero.axhero.axhero.axhero{margin:0 calc(var(--k)*16)!important;padding:0 calc(var(--k)*18)!important}
 </style>
 </head>
 <body>
@@ -4799,7 +4806,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v837'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v838'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9687,7 +9694,7 @@ var BQB={
     let nt=document.getElementById('bq-noops');if(nt)nt.remove();
     if(!ok||b.edit){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
     const c0=m[0].c,c1=c0+m[0].w,rm=m[0].r;
-    const W=mn.offsetWidth*(c1-c0)/192-16,one=W>=1560,sc=Math.round((c1-c0)*(one?.63:.52)),sw=mn.offsetWidth*sc/192-40,u=Math.min(W/1420,1), /* v837 : réglages et curseur, calcul, gains, vente */
+    const W=mn.offsetWidth*(c1-c0)/192-16,one=W>=1560,sc=Math.round((c1-c0)*(one?.535:.52)),sw=mn.offsetWidth*sc/192-40,u=Math.min(W/1420,1), /* v837 : réglages et curseur, calcul, gains, vente */
       hb=BQB.hb(mn.offsetWidth,c1-c0),H=id?hb:Math.ceil((a.classList.contains('axal')?168:152)*u/5),col=c0+' / span '+(c1-c0),
       op=b.autoh?b.blocks.find(x=>x.t==='ops'&&x.w===192):null,ab=!!op&&rm>=op.r+22,ho=ab?Math.max(22,Math.min(BQB._nh||op.h,(oth.some(x=>x.r>rm)?rm-op.r:Math.max(rm-op.r,(BQB._av||0)-op.r+1-hb))-(H-hb))):0,r0=ab?op.r+ho:rm,
       low=oth.filter(x=>x.r+x.h>rm&&x.r>=rm&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H+BQB.gap2(m[0])-Math.min(...low.map(x=>x.r)):0;
