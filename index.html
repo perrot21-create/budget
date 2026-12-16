@@ -4459,6 +4459,15 @@ html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp .a
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp .axcash.axcash{grid-column:2!important;grid-row:2!important;margin:0 calc(var(--k)*10)!important;padding:0 calc(var(--k)*4)!important;height:calc(var(--k)*34)!important;border:0!important}
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp #ax_sell#ax_sell{grid-row:3!important;height:var(--svh)!important;min-height:0!important;margin:0 calc(var(--k)*10) calc(var(--k)*10)!important}
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp:has(#ax_cash[hidden]) #ax_sell#ax_sell{margin-top:calc(var(--k)*10)!important}
+/* v835 : champs à la largeur de leur contenu, « sur » centré, Réinitialiser à droite */
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp .axrw.axr4.axr4.axr4{grid-template-columns:calc(var(--k)*134) auto calc(var(--k)*122) calc(var(--k)*122) minmax(0,1fr)!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp .axr4.axr4>.axf:has(#ax_sq){width:calc(var(--k)*(54 + 17*var(--qn,6)))!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp #ax_sqn#ax_sqn{left:0!important;right:0!important;padding:0 calc(var(--k)*11)!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp #ax_sqn>span{grid-column:2!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp #ax_sqn>button{transform:translateY(1px)!important;grid-column:3!important;justify-self:end!important;pointer-events:auto!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;width:auto!important;font:inherit!important;font-size:calc(var(--k)*14)!important;font-weight:600!important;color:inherit!important;cursor:pointer!important;white-space:nowrap!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp #ax_sqn.part>button,html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp #ax_sqn>button:hover{color:var(--accent)!important;text-decoration:underline!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp #ax_qall#ax_qall{display:none!important}
+html:root #acw.bqf.bqsim .axtwo>section.axsim#ax_simp#ax_simp#ax_simp#ax_simp .axsh #ax_srst#ax_srst{order:9!important;margin-left:auto!important}
 </style>
 </head>
 <body>
@@ -4767,7 +4776,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v834'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v835'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7219,7 +7228,7 @@ function html(){
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
   +'<section class="panel axsim idle" id="ax_simp"><div class="axsh"><h3><span class="axod">Simulation</span><span class="axnw">Simuler la vente</span></h3><span class="axchip" id="ax_chip"></span><button type="button" class="btn sm axclr" id="ax_sclr" title="Fermer la simulation" aria-label="Fermer la simulation"><span class="axod">Effacer</span><span class="axnw">✕</span></button><button type="button" class="axnw" id="ax_srst" title="Date du jour, toute la quantité, +4 %">Réinitialiser</button></div>'
   +'<div class="axrw axr4"><label class="axf"><span><span class="axod">Nb à vendre</span><span class="axnw">Nombre à vendre</span></span><input class="axin" id="ax_sq" inputmode="numeric" autocomplete="off"><button type="button" class="axall" id="ax_qall" title="Vendre toute la quantité détenue" hidden>Tout</button><span class="axnw" id="ax_sqn"></span></label>'
-  +'<label class="axf"><span><span class="axod">Prix de vente (€)</span><span class="axnw">Prix de vente unitaire</span></span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
+  +'<label class="axf"><span><span class="axod">Prix de vente (€)</span><span class="axnw" title="Prix de vente d’une action">Prix de vente</span></span><input class="axin" id="ax_pv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axf"><span id="ax_lp">Variation</span><div class="axs" role="group" aria-labelledby="ax_lp"><button type="button" class="axng" data-ax-pct="-4" aria-pressed="false">−4 %</button><button type="button" class="axng" data-ax-pct="-2" aria-pressed="false">−2 %</button><button type="button" data-ax-pct="eq" aria-pressed="false">Équilibre</button><button type="button" class="axps" data-ax-pct="2" aria-pressed="false">+2 %</button><button type="button" class="axps" data-ax-pct="4" aria-pressed="false">+4 %</button><button type="button" class="axps" data-ax-pct="6" aria-pressed="false">+6 %</button><button type="button" class="axps" data-ax-pct="10" aria-pressed="false">+10 %</button></div><div class="axnw axsld" id="ax_rgw"><i class="trk"></i><i class="fil"></i><i class="zer"></i><input type="range" id="ax_rg" min="-20" max="20" step="0.1" value="0" aria-label="Variation du prix de vente par rapport au prix d’équilibre"><i class="dot"></i><b class="bul" id="ax_rgb" aria-hidden="true"></b><button type="button" tabindex="-1" class="axsk" data-ax-rg="-20" style="--x:0">−20 %</button><button type="button" tabindex="-1" class="axsk mid" data-ax-rg="-10" style="--x:0.25">−10 %</button><button type="button" tabindex="-1" class="axsk eq" data-ax-rg="0" style="--x:0.5" id="ax_rge">Équilibre</button><button type="button" tabindex="-1" class="axsk mid" data-ax-rg="10" style="--x:0.75">+10 %</button><button type="button" tabindex="-1" class="axsk" data-ax-rg="20" style="--x:1">+20 %</button></div></div>'
   +'<div class="axf axnw axpr" title="Prix de revient unitaire, frais d’achat compris"><span>PRU</span><output id="ax_spr"></output></div><label class="axf"><span>Date de vente</span><input class="axin" type="date" id="ax_sd"></label></div>'
   +'<div class="axck axttb"><label><input type="checkbox" id="ax_tt" checked> Action soumise à la TTF</label><span class="axvd" aria-hidden="true"></span><div class="axttf"><span>Coût de la TTF</span><b id="ax_ttv">–</b></div><input type="checkbox" id="ax_mj" hidden></div>'
@@ -7380,13 +7389,13 @@ function calcSim(){
     document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed","false")});
     $("ax_lg").innerHTML='<p class="axlh"><span class="axlhi">👆</span> Choisissez une ligne dans le tableau, puis « Simuler la revente ». Ses détails s’afficheront ici.</p>';slid(0,0);NV="";NE="";sfh();return}
   setIdle(false);
-  ch.textContent=l.nm+(listLabel(l.nm)?" · "+listLabel(l.nm):"");ch.title=l.nm+" · "+l.q+" action(s) · revient "+eurP(l.pru0)+" · achat du "+fd(l.d);
+  ch.textContent=l.nm+(listLabel(l.nm)?" ("+listLabel(l.nm)+")":"");ch.title=l.nm+" · "+l.q+" action(s) · revient "+eurP(l.pru0)+" · achat du "+fd(l.d);
   var li=function(k,v,pl){return'<div class="axli"><span>'+k+'</span><i aria-hidden="true">→</i><b'+(pl?' class="axpl2"':'')+'>'+v+'</b></div>'},co=function(t,a){return'<div class="axlc"><h4>'+t+'</h4>'+a+'</div>'};
-  $("ax_lp").innerHTML='<span class="axod">Variation · base '+eurP(l.pa)+'</span><span class="axnw">Ou variation par rapport au prix d’achat</span>';$("ax_spr").textContent=eurP(l.pru0);$("ax_sqn").textContent="sur "+nq(l.q);
+  $("ax_lp").innerHTML='<span class="axod">Variation · base '+eurP(l.pa)+'</span><span class="axnw">Ou variation par rapport au prix d’achat</span>';$("ax_spr").textContent=eurP(l.pru0);$("ax_sqn").innerHTML='<span>sur</span><button type="button" tabindex="-1" data-axall title="Vendre toute la quantité détenue">'+nq(l.q)+'</button>';$("ax_sqn").parentNode.style.setProperty("--qn",Math.max(6,nq(l.q).length));
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&String(PCT)===b.getAttribute("data-ax-pct")))});
   $("ax_mj").checked=okd&&d===l.d;$("ax_tt2").checked=!noT();$("ax_tt2").disabled=$("ax_mj").checked;$("ax_tl").textContent=$("ax_mj").checked?"Sans TTF (même jour)":"Soumise à la TTF";$("ax_tl").parentNode.title=$("ax_tt").parentNode.title=l.nm+(ttfIs(l.nm)?" figure":" ne figure pas")+" dans la liste officielle "+TTFAN+" des sociétés soumises à la TTF. Vous pouvez changer la case.";
-  $("ax_qall").hidden=(q===l.q);$("ax_sqn").hidden=(q!==l.q);
+  $("ax_qall").hidden=(q===l.q);$("ax_sqn").classList.toggle("part",q!==l.q);
   if(!MAN&&PCT==="eq"&&q>0&&q<=l.q){pv=eqP(l,beOf(l,q,d));$("ax_pv").value=ns(pv)}
   slid(q>0&&q<=l.q&&okd?eqP(l,beOf(l,q,d)):0,pv);
   var ok=q>0&&q<=l.q&&pv>0&&okd,rs="",ac=curAcc();
@@ -8106,6 +8115,7 @@ document.addEventListener("click",function(e){
   var sh=e.target.closest("#ax_hl tr.axsec");if(sh){secToggle(sh);return}
   if(e.target.closest("#ax_secall")){var A1=AX();A1.secc=A1.secc||{};var ks=SECKEYS_G||[],anyOpen=ks.some(function(k){return!A1.secc[k]});ks.forEach(function(k){if(anyOpen)A1.secc[k]=1;else delete A1.secc[k]});bqSave();hist();return}
   var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-axall")){e.preventDefault();$("ax_qall").click();return}
   if(t.id==="ax_qall"){var l0=lotOf();if(l0){$("ax_sq").value=ns(l0.q);calcSim()}}
   else if(t.hasAttribute("data-axstp")){var qq=Math.max(0,Math.round(pn("ax_q"))+(+t.getAttribute("data-axstp")));$("ax_q").value=qq?String(qq):"";$("ax_q").dispatchEvent(new Event("input",{bubbles:true}))}
   else if(t.hasAttribute("data-axday")){var dv=t.getAttribute("data-axday")==="1"?isoOf(Date.now()-864e5):today();$("ax_dt").value=dv;calcBuy()}
@@ -9656,7 +9666,7 @@ var BQB={
     const W=mn.offsetWidth*(c1-c0)/192-16,sc=Math.round((c1-c0)*.52),sw=mn.offsetWidth*sc/192-40,u=Math.min(sw/680,1), /* v831 : réglages à gauche (52 %), résultat à droite, sur la même hauteur */
       hb=BQB.hb(mn.offsetWidth,c1-c0),H=id?hb:Math.ceil((a.classList.contains('axal')?226:202)*u/5),col=c0+' / span '+(c1-c0),
       op=b.autoh?b.blocks.find(x=>x.t==='ops'&&x.w===192):null,ab=!!op&&rm>=op.r+22,ho=ab?Math.max(22,Math.min(BQB._nh||op.h,(oth.some(x=>x.r>rm)?rm-op.r:Math.max(rm-op.r,(BQB._av||0)-op.r+1-hb))-(H-hb))):0,r0=ab?op.r+ho:rm,
-      low=oth.filter(x=>x.r+x.h>rm&&x.r>=rm&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
+      low=oth.filter(x=>x.r+x.h>rm&&x.r>=rm&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H+BQB.gap2(m[0])-Math.min(...low.map(x=>x.r)):0;
     if(id){pos(eb,col,r0+' / span '+Math.max(1,hb));pos(es);pos(er);pos(gf,col,r0+' / span '+Math.max(1,hb))}
     else{if(eb)eb.style.setProperty('display','none','important');a.style.setProperty('--sk',u.toFixed(4)+'px');a.style.setProperty('--svh',(63*Math.min(.61,(W-37)/2496)).toFixed(2)+'px');a.style.setProperty('--slw',Math.floor(sw)+'px');pos(es,c0+' / span '+sc,r0+' / span '+H);pos(er,(c0+sc)+' / span '+(c1-c0-sc),r0+' / span '+H);pos(gf)}
     const un=op&&!ab?oth.filter(y=>y!==op&&y.r>=op.r+op.h):[],hh=ab?ho:op?Math.max(22,Math.min(BQB._nh||op.h,(BQB._mx||op.h)-sh)):0,gp=un.length?Math.min(...un.map(y=>y.r))-op.r-hh:0; /* tableau ajusté : les blocs du dessous remontent */
@@ -9739,8 +9749,19 @@ var BQB={
     mn.style.minHeight=b.autoh&&!b.edit?'0px':(av*5)+'px'},
   /* carte Achat : hauteur proportionnelle à la largeur (232 / 2576) ; les blocs du dessous suivent */
   ach(){const b=BQB.d(),mn=document.querySelector('#acw .axmain'),bu=b.blocks.find(x=>x.t==='buy');if(!mn||!mn.offsetWidth||!BQB.free()||!bu)return;
-    const n=BQB.hb(mn.offsetWidth,bu.w),d=n-bu.h,r0=bu.r+bu.h;if(!d)return;
-    if(d>0||!b.blocks.some(x=>x!==bu&&x.r<r0&&x.r+x.h>r0+d))b.blocks.forEach(x=>{if(x!==bu&&x.r>=r0){x.r+=d;if(x.t==='ops')x.h=Math.max(22,x.h-d)}});bu.h=n},
+    const n=BQB.hb(mn.offsetWidth,bu.w),d=n-bu.h,r0=bu.r+bu.h;if(!d){BQB.gapFix(bu);return}
+    if(d>0||!b.blocks.some(x=>x!==bu&&x.r<r0&&x.r+x.h>r0+d))b.blocks.forEach(x=>{if(x!==bu&&x.r>=r0){x.r+=d;if(x.t==='ops')x.h=Math.max(22,x.h-d)}});bu.h=n;BQB.gapFix(bu)},
+  gapFix(bu){const b=BQB.d(),lo=BQB.lows(bu);if(!lo.length)return;const bt=bu.r+bu.h,d=BQB.gap2(bu)-(Math.min(...lo.map(x=>x.r))-bt);
+    if(!d||(d<0&&b.blocks.some(x=>x!==bu&&x.r<bt&&x.r+x.h>bt&&!lo.includes(x))))return;
+    b.blocks.forEach(x=>{if(x!==bu&&x.r>=bt){x.r+=d;if(x.t==='ops')x.h=Math.max(22,x.h-d)}})},
+  /* v835 : espace sous le bloc Achat = espace au-dessus, sauf réglage à la main (b.gm) */
+  lows(bu){return BQB.d().blocks.filter(x=>x!==bu&&x.r>=bu.r+bu.h&&x.c<bu.c+bu.w&&x.c+x.w>bu.c)},
+  gap1(bu){const up=BQB.d().blocks.filter(x=>x!==bu&&x.r+x.h<=bu.r&&x.c<bu.c+bu.w&&x.c+x.w>bu.c);if(!up.length)return 0;const m=Math.max(...up.map(x=>x.r+x.h));return up.some(x=>x.t==='ops'&&x.r+x.h===m)?0:Math.min(60,bu.r-m)},
+  gap2(bu){const b=BQB.d();return Number.isFinite(b.gm)?Math.max(0,b.gm):BQB.gap1(bu)},
+  moveTo(U,tc,tr,tw,th,push){const b=BQB.d(),bu=b.blocks.find(x=>x.t==='buy'),me=!!bu&&U.m.includes(bu),lo=bu?BQB.lows(bu):[],top=lo.length?Math.min(...lo.map(x=>x.r)):0,first=!me&&U.m.some(x=>lo.includes(x)&&x.r===top),r0=U.r;
+    if(me&&push){const bt=bu.r+bu.h;b.blocks.forEach(x=>{if(x!==bu&&x.r>=bt)x.r+=tr-r0})}
+    BQB.put(U,tc,tr,tw,th);
+    if(first){const l2=BQB.lows(bu);if(l2.length&&U.m.some(x=>l2.includes(x))){const g=Math.min(...l2.map(x=>x.r))-bu.r-bu.h;if(g===BQB.gap1(bu))delete b.gm;else b.gm=g}}},
   hb(W,w){return Math.max(12,Math.round(258*Math.min((W*w/192-16)/2576,.61)/5))},
   grow(){const b=BQB.d(),mn=document.querySelector('#acw .axmain');if(!mn||!BQB.free())return false;
     const g=t=>b.blocks.find(x=>x.t===t),T=['buy','sim','res'].map(g),op=g('ops');
@@ -9755,18 +9776,20 @@ var BQB={
     const mn=document.querySelector('#acw .axmain'),ov=mn&&mn.querySelector('.bq-ov'),b=BQB.d(),bl=BQB.unit(id);if(!mn||!ov||!bl)return;
     const R=mn.getBoundingClientRect(),cw=R.width/192,rh=5*((R.width/mn.offsetWidth)||1),AV=BQB._av||900,D=bl,x0=e.clientX,y0=e.clientY,c0=bl.c,r0=bl.r,w0=bl.w,h0=bl.h,oth=b.blocks.filter(x=>!bl.m.includes(x));
     let tc=c0,tr=r0,tw=w0,th=h0,moved=false;const ph=document.createElement('div');ph.className='bq-ph';
+    const isB=bl.m.length===1&&bl.m[0].t==='buy',isO=bl.m.length===1&&bl.m[0].t==='ops',bu=b.blocks.find(x=>x.t==='buy'),loB=isB?BQB.lows(bu):[],lim=isO?Math.min(AV+1,...oth.filter(x=>x.r>=r0+h0&&x.c<c0+w0&&x.c+x.w>c0).map(x=>x.r)):0;let push=false;
     const place=()=>{ph.style.left=((tc-1)/192*100)+'%';ph.style.top=((tr-1)*5)+'px';ph.style.width='calc('+(tw/192*100)+'% - 14px)';ph.style.height=(th*5-14)+'px'};
     const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<4)return;
       if(!moved){moved=true;ov.appendChild(ph);document.body.style.cursor=kind==='mv'?'grabbing':'nwse-resize'}
       if(kind==='mv'){let qc=Math.round(c0+(ev.clientX-x0)/cw),qr=Math.round(r0+(ev.clientY-y0)/rh);
-        if(!ev.altKey){let bd=4,bs=0;oth.forEach(x=>{[x.c,x.c+x.w,x.c+x.w-w0,x.c-w0].forEach(q=>{const dd=Math.abs(qc-q);if(dd<bd){bd=dd;bs=q}})});if(bd<4&&bs>=1)qc=bs;let br=4,rs=0;oth.forEach(x=>{[x.r,x.r+x.h,x.r+x.h-h0,x.r-h0].forEach(q=>{const dd=Math.abs(qr-q);if(dd<br){br=dd;rs=q}})});if(br<4&&rs>=1)qr=rs}
-        const p=BLD.near(oth,w0,h0,qc,qr);tc=p[0];tr=Math.max(1,Math.min(p[1],Math.max(1,AV-h0+1)))}
+        if(!ev.altKey){let bd=4,bs=0;oth.forEach(x=>{[x.c,x.c+x.w,x.c+x.w-w0,x.c-w0].forEach(q=>{const dd=Math.abs(qc-q);if(dd<bd){bd=dd;bs=q}})});if(bd<4&&bs>=1)qc=bs;let br=isB||isO?2:4,rs=0;oth.forEach(x=>{[x.r,x.r+x.h,x.r+x.h-h0,x.r-h0].forEach(q=>{const dd=Math.abs(qr-q);if(dd<br){br=dd;rs=q}})});if(br<(isB||isO?2:4)&&rs>=1)qr=rs;if(isO&&bu){const q=bu.r+bu.h+BQB.gap1(bu);if(Math.abs(qr-q)<2)qr=q}}
+        push=isB&&loB.length>0&&Math.abs(qr-r0)<=40; /* Achat : petit déplacement = le tableau suit */
+        const hh=isO&&qr>r0&&lim-qr>=22?Math.min(h0,lim-qr):h0,p=BLD.near(push?oth.filter(x=>x.r<bu.r+bu.h):oth,w0,hh,qc,qr);tc=p[0];th=hh;tr=Math.max(1,Math.min(p[1],Math.max(1,(push?AV-21:AV)-hh+1)));if(isO&&tr<r0&&r0+h0-1>=AV)th=h0+r0-tr}
       else{tw=Math.max(D.mw,Math.min(193-c0,w0+Math.round((ev.clientX-x0)/cw)));
         if(!ev.altKey){let bd=4,bs=0;oth.forEach(x=>{[x.c+x.w-c0,x.c-c0].forEach(q=>{const dd=Math.abs(tw-q);if(dd<bd&&q>=D.mw){bd=dd;bs=q}})});if(bd<4)tw=Math.min(193-c0,bs)}
         th=Math.max(D.mh,Math.min(Math.max(AV-r0+1,h0),h0+Math.round((ev.clientY-y0)/rh)));if(bl.m[0].t==='buy')th=h0; /* hauteur calculée d'après la largeur */const q=BLD.clip(oth,c0,r0,tw,th,D.mw,D.mh);tw=q[0];th=bl.m[0].t==='buy'?h0:q[1]}
       place()};
     const end=()=>{window.removeEventListener('pointermove',mv,true);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);document.body.style.cursor='';ph.remove();
-      if(moved){BQB.put(bl,tc,tr,tw,th);if(kind==='rz'&&th!==h0)bl.m.forEach(x=>{if(x.t==='ops'||x.t==='cur'){if(th>=AV-r0+1)delete x.fill;else x.fill=false}});BQB.save()}};
+      if(moved){BQB.moveTo(bl,tc,tr,tw,th,push);if(kind==='rz'&&th!==h0)bl.m.forEach(x=>{if(x.t==='ops'||x.t==='cur'){if(th>=AV-r0+1)delete x.fill;else x.fill=false}});BQB.save()}};
     window.addEventListener('pointermove',mv,true);window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true)},
   series(n){const A=(S.acc||[]).filter(a=>a.bourse),cur=(S.actions&&S.actions.cur)||'',a=A.find(x=>x.id===cur)||A.find(x=>!x.arch)||A[0];if(!a)return null;
     const pad=v=>String(v).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),td=iso(new Date()),n0=new Date(),MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -9811,7 +9834,8 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#acw .bq-h');if(!h||!/^Arrow/.test(e.key))return;e.preventDefault();
   const b=BQB.d(),bl=BQB.unit(h.closest('.bq-fr').dataset.q);if(!bl)return;const st=e.shiftKey?10:1,oth=b.blocks.filter(x=>!bl.m.includes(x));
   const dc=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dr=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0,tc=Math.max(1,Math.min(193-bl.w,bl.c+dc)),tr=Math.max(1,bl.r+dr);
-  if(BLD.free(oth,bl.w,bl.h,tc,tr)){BQB.put(bl,tc,tr,bl.w,bl.h);BQB.save();const nh=document.querySelector('#acw .bq-fr[data-q="'+bl.id+'"] .bq-h');if(nh)nh.focus()}});
+  const ps=bl.m.length===1&&bl.m[0].t==='buy',bb=bl.r+bl.h,dn=bl.m[0].t==='ops'&&dr>0?Math.max(22,bl.h-dr):bl.h;
+  if(BLD.free(ps?oth.filter(x=>x.r<bb):oth,bl.w,dn,tc,tr)){BQB.moveTo(bl,tc,tr,bl.w,dn,ps);BQB.save();const nh=document.querySelector('#acw .bq-fr[data-q="'+bl.id+'"] .bq-h');if(nh)nh.focus()}});
 document.addEventListener('click',async e=>{
   const t=e.target.closest?e.target:null;if(!t)return;const a=t.closest('#acw');
   const cp=document.getElementById('bq-cp');
@@ -9832,7 +9856,7 @@ document.addEventListener('click',async e=>{
   if(k==='colseq'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const c=axcw().slice();[[3,7],[10,11]].forEach(function(g){const m=g.reduce(function(a,i){return a+c[i]},0)/g.length;g.forEach(function(i){c[i]=Math.round(m*100)/100})});{const P=[4,5,8],C=[6,9],S=P.concat(C).reduce(function(a,i){return a+c[i]},0),d=1,pw=(S-2*d)/5;P.forEach(function(i){c[i]=Math.round(pw*100)/100});C.forEach(function(i){c[i]=Math.round((pw+d)*100)/100})}b.cw=c;BQB.save();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(e,i){if(c[i])e.style.width=c[i]+'%'});toast('Colonnes égalisées : Nombre, Prix (égaux), Coût total et Net encaissé (un peu plus larges), Gain/Cumul.');return}
   if(k==='colsreset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;delete b.cw;b.colEdit=false;BQB.save();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(c,i){if(AXCW0[i])c.style.width=AXCW0[i]+'%'});toast('Largeur des colonnes d’origine rétablie.');return}
   if(k==='auto'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.autoh=!b.autoh;BQB.save();return}
-  if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
+  if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();delete b.gm;BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
 });
 {let _rt=0;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{if(document.getElementById('acw'))window.bqbApply()},120)})}
 </script>
