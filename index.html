@@ -2217,6 +2217,10 @@ html:root #view .panel:not(.panel .panel):not(#acw.bqg .axmain .panel){outline:1
 @media (min-width:1101px){#acw #ax_kpi.axkg{grid-template-columns:minmax(var(--axm1,0px),1.02fr) minmax(var(--axm2,0px),1.02fr) minmax(var(--axm3,0px),.92fr) minmax(var(--axm4,0px),.92fr) minmax(var(--axm5,0px),.92fr) minmax(0,1.2fr)}}
 
 /* v156 : Meilleure / Pire cliquables */
+/* v810 : gain par jour - ligne cliquable de la carte Gains / Pertes et fenêtre de détail */
+#acw #ax_kpi .axgj{cursor:pointer;border-radius:6px;white-space:nowrap}#acw #ax_kpi .axgj b{font-weight:700}#acw #ax_kpi .axgj .pos{color:var(--pos)}#acw #ax_kpi .axgj .neg{color:var(--neg)}#acw #ax_kpi .axgj:hover,#acw #ax_kpi .axgj:focus-visible{text-decoration:underline;outline:none}
+.axgjp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mute)}.axgjp input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
+@media (max-width:600px){.axtp.axgjt{font-size:13px}.axtp.axgjt th:nth-child(3),.axtp.axgjt td:nth-child(3){display:none}.axtp.axgjt th,.axtp.axgjt td{padding-left:4px;padding-right:4px}.axgjp input{width:118px;box-sizing:border-box}}
 #acw #ax_kpi .axc2>div[data-top]{cursor:pointer;border-radius:8px;transition:background .12s}#acw #ax_kpi .axc2>div[data-top]:hover,#acw #ax_kpi .axc2>div[data-top]:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:none}
 .axtp{width:100%;border-collapse:collapse;font-size:14px}.axtp th{text-align:left;font-weight:600;font-size:12px;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}.axtp td{padding:9px 8px;border-bottom:1px solid var(--line)}.axtp .r{text-align:right;white-space:nowrap}.axtp th.r{text-align:right}.axtp .axtpn{color:var(--mute);width:22px}.axtp .pos{color:var(--pos)}.axtp .neg{color:var(--neg)}
 
@@ -4454,7 +4458,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v809'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v810'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7478,7 +7482,31 @@ function detDlg(id){
   el.addEventListener("mousedown",function(e){if(e.target===el)done()});
   document.body.append(el);el.querySelector("[data-c]").focus();
 }
+/* Gain par jour : ventes réalisées entre deux dates (incluses) ÷ nombre de jours calendaires */
+function gpj(d1,d2){var g=0,n=0,j=dTo(d1,d2)+1;myLots().forEach(function(l){if(l.sale&&l.sale.d>=d1&&l.sale.d<=d2){g+=l.sale.g;n++}});return{g:g,n:n,j:j,m:Math.round(g/j*100)/100||0}}
+function gpjDlg(){
+  var t0=isoOf(Date.now()),y0=t0.slice(0,4)+"-01-01",m6=addM(t0,-6),ok=function(d){return/^\d{4}-\d{2}-\d{2}$/.test(d||"")},sv=AX().gpj||{},p1=ok(sv.d1)?sv.d1:t0.slice(0,8)+"01",p2=ok(sv.d2)?sv.d2:t0;
+  var cells=function(r){return'<td class="r '+cl(r.g)+'">'+sg(r.g)+'</td><td class="r">'+r.n+'</td><td class="r">'+r.j+'</td><td class="r '+cl(r.m)+'"><b>'+sg(r.m)+'</b></td>'},
+  row=function(ti,d1){return'<tr><td><b>'+ti+'</b><br><span class="hint">Du '+fd(d1)+' au '+fd(t0)+'</span></td>'+cells(gpj(d1,t0))+'</tr>'};
+  var el=document.createElement("div");el.className="ov show";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Gain par jour");
+  el.innerHTML='<div class="modal" style="max-width:680px;width:92vw"><div class="mh"><h3>Gain par jour</h3><button class="x" type="button" aria-label="Fermer">✕</button></div><div style="padding:4px 20px 6px;overflow-x:auto"><table class="axtp axgjt"><thead><tr><th>Période</th><th class="r">Gain / perte</th><th class="r">Ventes</th><th class="r">Jours</th><th class="r">Par jour</th></tr></thead><tbody>'+row("Depuis le début de l’année",y0)+row("6 derniers mois",m6)+'<tr id="ax_gjr"></tr></tbody></table><p class="axn" id="ax_gje" role="alert" hidden></p><p class="hint" style="margin:8px 0 0">Gains et pertes des ventes, nets de frais et de TTF, divisés par le nombre de jours calendaires (premier et dernier jour inclus).</p></div><div class="mf" style="padding:10px 20px 16px;border:0"><button type="button" class="btn p" data-c>Fermer</button></div></div>';
+  var tr=el.querySelector("#ax_gjr"),er=el.querySelector("#ax_gje");
+  tr.innerHTML='<td><b>Période</b><div class="axgjp">Du <input type="date" id="ax_gj1" max="'+t0+'" value="'+p1+'" aria-label="Début de la période"> au <input type="date" id="ax_gj2" max="'+t0+'" value="'+p2+'" aria-label="Fin de la période"></div></td>';
+  var upd=function(sav){
+    var d1=el.querySelector("#ax_gj1").value,d2=el.querySelector("#ax_gj2").value,m=!ok(d1)||!ok(d2)?"Renseignez les deux dates de la période.":d2<d1?"La date de fin ne peut pas précéder la date de début.":d2>t0?"La date de fin ne peut pas dépasser aujourd’hui.":"";
+    while(tr.children.length>1)tr.lastChild.remove();
+    tr.insertAdjacentHTML("beforeend",m?'<td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td>':cells(gpj(d1,d2)));
+    er.textContent=m;er.hidden=!m;if(sav&&!m){AX().gpj={d1:d1,d2:d2};save()}};
+  upd(false);tr.addEventListener("change",function(){upd(true)});
+  var back=document.activeElement,done=function(){el.remove();document.removeEventListener("keydown",kd,true);if(back&&back.focus&&document.contains(back))back.focus()},
+  kd=function(e){if(e.key==="Escape"){e.stopPropagation();done()}};
+  document.addEventListener("keydown",kd,true);
+  el.querySelector(".x").onclick=el.querySelector("[data-c]").onclick=done;
+  el.addEventListener("mousedown",function(e){if(e.target===el)done()});
+  document.body.append(el);el.querySelector("[data-c]").focus();
+}
 function topDlg(kind){
+  if(kind==="jour"){gpjDlg();return}
   var best=kind==="best",A=myLots().filter(function(l){return l.sale}).sort(function(x,y){return best?y.sale.g-x.sale.g:x.sale.g-y.sale.g}).slice(0,6);if(!A.length)return;
   var rows=A.map(function(l,i){var s=l.sale,r=s.cost?s.g/s.cost*100:0;return'<tr><td class="axtpn">'+(i+1)+'</td><td><b>'+esc(l.nm||"—")+'</b></td><td>'+fd(s.d)+'</td><td class="r">'+l.q+'</td><td class="r '+cl(s.g)+'"><b>'+sg(s.g)+'</b></td><td class="r '+cl(s.g)+'">'+pct(r)+'</td></tr>'}).join("");
   var ti=(A.length>1?A.length+" ":"")+(best?(A.length>1?"meilleures opérations":"meilleure opération"):(A.length>1?"pires opérations":"pire opération"))+" réalisées";
@@ -7538,10 +7566,11 @@ function kpi(){
     K.addEventListener("click",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp){topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i){e.stopPropagation();openI(i)}else if(!e.target.closest(".axcpop"))closeI()});
     K.addEventListener("keydown",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openI(i)}else if(e.key==="Escape")closeI()});
     document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#ax_kpi"))closeI()})}
+  var gj=gpj(t0.slice(0,4)+"-01-01",t0);
   K.innerHTML=ck("axc1","stk","#d4efe6;color:#1d7a5f","Capital total","Solde disponible + actions en portefeuille (au prix de revient). La flèche indique si le compte est en hausse (verte) ou en baisse (rouge) par rapport à ce que vous y avez versé.",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+arw+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
     +ck("axc2b axsd","bil","#d6e8f8;color:#2b6cb0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<div class="axcrow"><strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'</div><div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div>'+(engg>0?'<div class="axdsp"><span>Disponible pour acheter</span><b>'+eur(Math.max(0,so-engg))+'</b></div><div class="axdsq">dont '+eur(engg)+' engagés en SRD (règlement '+fd(nlq)+')</div>':'')+'<div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
     +ck("axc3","cam","#e6dcf7;color:#6b46b0","Portefeuille","Actions détenues, valorisées au prix de revient (frais d’achat inclus).",'<div class="axcrow"><strong class="axcv">'+eur(hold)+'</strong>'+pill(pcs(hold),"vio")+'</div><div class="axcs">Prix de revient : '+eur(hold)+'<br>'+(nh?nh+" ligne"+(nh>1?"s":"")+" en portefeuille":"Aucune ligne")+'</div>')
-    +ck("axc4","bal","#fbdcdc;color:#c0453f","Gains / Pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+'</div>')
+    +ck("axc4","bal","#fbdcdc;color:#c0453f","Gains / Pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+(ns2?'<div class="axgj" data-top="jour" tabindex="0" role="button" title="Gain par jour depuis le 1er janvier. Cliquez pour voir les 6 derniers mois ou choisir une période."><b class="'+cl(gj.m)+'">'+sg(gj.m)+'</b> / jour cette année ›</div>':"")+'</div>')
     +ck("axc5","pct","#fdebc8;color:#a8681a","Frais de transaction","Courtage, TTF, frais SRD et frais de tenue de compte payés.",'<div class="axcrow"><strong class="axcv">'+eur(ft)+'</strong>'+pill(ft>=.005?pcs(ft):"","blu")+'</div><div class="axcs">'+(det.length?"Dont "+det.join(" · "):"Aucun frais enregistré")+'</div>')
     +ck("axc6","med","#d9f0d2;color:#3b8a2e","Meilleure / Pire opération","Vente la plus profitable et vente la plus déficitaire.",best)
     +(sl.length?ck("axc7 axsrdt","stk","#dcdff5;color:#3d3d7a","Engagé en SRD","Achats au règlement différé, à régler à la date de liquidation.",'<div class="axcrow"><strong class="axcv">'+eur(engg)+'</strong><span class="axcs">à régler le '+fd(nlq)+'</span></div>'):"");
