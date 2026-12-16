@@ -2218,7 +2218,8 @@ html:root #view .panel:not(.panel .panel):not(#acw.bqg .axmain .panel){outline:1
 
 /* v156 : Meilleure / Pire cliquables */
 /* v810 : gain par jour - ligne cliquable de la carte Gains / Pertes et fenêtre de détail */
-#acw #ax_kpi .axgj{cursor:pointer;border-radius:6px;white-space:nowrap}#acw #ax_kpi .axgj b{font-weight:700}#acw #ax_kpi .axgj .pos{color:var(--pos)}#acw #ax_kpi .axgj .neg{color:var(--neg)}#acw #ax_kpi .axgj:hover,#acw #ax_kpi .axgj:focus-visible{text-decoration:underline;outline:none}
+/* v811 : bouton Gain par jour à côté de Courbes, ligne de la carte présentée comme un bouton */
+#acw #ax_kpi .axgj{cursor:pointer;display:table;border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-top:2px;white-space:nowrap}#acw #ax_kpi .axgj b{font-weight:700}#acw #ax_kpi .axgj .pos{color:var(--pos)}#acw #ax_kpi .axgj .neg{color:var(--neg)}#acw #ax_kpi .axgj:hover,#acw #ax_kpi .axgj:focus-visible{border-color:var(--accent);outline:none}
 .axgjp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mute)}.axgjp input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
 @media (max-width:600px){.axtp.axgjt{font-size:13px}.axtp.axgjt th:nth-child(3),.axtp.axgjt td:nth-child(3){display:none}.axtp.axgjt th,.axtp.axgjt td{padding-left:4px;padding-right:4px}.axgjp input{width:118px;box-sizing:border-box}}
 #acw #ax_kpi .axc2>div[data-top]{cursor:pointer;border-radius:8px;transition:background .12s}#acw #ax_kpi .axc2>div[data-top]:hover,#acw #ax_kpi .axc2>div[data-top]:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:none}
@@ -4458,7 +4459,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v810'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v811'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7376,7 +7377,7 @@ function hist(){
   Lt.map(function(l,i){return{l:l,i:i}}).filter(function(x){return x.l.sale}).sort(function(a,b){return a.l.sale.d<b.l.sale.d?-1:a.l.sale.d>b.l.sale.d?1:a.l.d<b.l.d?-1:a.l.d>b.l.d?1:a.i-b.i}).forEach(function(x){
     cg+=x.l.sale.g;cc+=x.l.sale.cost;cum[x.l.id]={g:cg,t:cc?cg/cc*100:0}});
   Lt.forEach(function(l){if(l.sale){nS++;tg+=l.sale.g;tc+=l.sale.cost;dj+=dTo(l.d,l.sale.d)}else{nH++;hold+=l.pru0*l.q}});
-  $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){var on=VIEW!=="c"&&FILT===c[0];return'<button type="button" class="axch'+(on?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+on+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("")+'<button type="button" class="axch axcvb'+(VIEW==="c"?" on":"")+'" data-ax-view="c" aria-pressed="'+(VIEW==="c")+'">📈 Courbes</button>';
+  $("ax_chips").innerHTML=[["all","Toutes",Lt.length],["hold","En portefeuille",nH],["sold","Vendues",nS]].map(function(c){var on=VIEW!=="c"&&FILT===c[0];return'<button type="button" class="axch'+(on?" on":"")+'" data-ax-filt="'+c[0]+'" aria-pressed="'+on+'">'+c[1]+' <b>'+c[2]+'</b></button>'}).join("")+'<button type="button" class="axch axcvb'+(VIEW==="c"?" on":"")+'" data-ax-view="c" aria-pressed="'+(VIEW==="c")+'">📈 Courbes</button><button type="button" class="axch axcvb" data-ax-gpj aria-haspopup="dialog" title="Depuis le début de l’année, 6 derniers mois ou période au choix">📅 Gain par jour</button>';
   $("ax_sum").textContent="";$("ax_sum").hidden=true;
   var tile=function(lab,val,c){return'<div class="axb '+(c||"")+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'};
   $("ax_tiles").innerHTML="";
@@ -7720,6 +7721,7 @@ document.addEventListener("click",function(e){
   else if(t.id==="ax_sell"){sellNow()}
   else if(t.hasAttribute("data-ax-filt")){FILT=t.getAttribute("data-ax-filt");VIEW="t";hist()}
   else if(t.hasAttribute("data-ax-view")){VIEW="c";hist()}
+  else if(t.hasAttribute("data-ax-gpj")){gpjDlg()}
   else if(t.hasAttribute("data-ax-per")){PER=t.getAttribute("data-ax-per");hist()}
   else if(t.id==="ax_mnb"){var mp=$("ax_mnp");mp.hidden=!mp.hidden}
   else if(t.id==="ax_xfb"){xfDlg()}
