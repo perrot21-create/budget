@@ -4306,6 +4306,8 @@ html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axwn p{margin:0!important
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp .axlh{margin:0!important;font-size:calc(var(--k)*13.5)!important;line-height:calc(var(--k)*22)!important;padding:0!important;text-align:left!important}
 /* v816 : petits écrans - lignes du résultat à leur hauteur naturelle (elles se chevauchaient) */
 html:root #acw:not(.bqf) .axres .axvt{flex:none}html:root #acw:not(.bqf) .axres .axvr{flex:none;min-height:24px}
+/* v817 : simulation en un seul cadre, aussi quand les blocs sont séparés (pas de trait au milieu) */
+html:root #acw.bqf.bqsim .axtwo>section#ax_simp#ax_simp,html:root #acw.bqf.bqsim .axtwo>section#ax_resp#ax_resp{outline:0!important;border-color:var(--accent)!important}
 </style>
 </head>
 <body>
@@ -4614,7 +4616,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v816'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v817'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
