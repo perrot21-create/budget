@@ -4310,6 +4310,8 @@ html:root #acw:not(.bqf) .axres .axvt{flex:none}html:root #acw:not(.bqf) .axres 
 html:root #acw.bqf.bqsim .axtwo>section#ax_simp#ax_simp,html:root #acw.bqf.bqsim .axtwo>section#ax_resp#ax_resp{outline:0!important;border-color:var(--accent)!important}
 /* v818 : poids de chaque secteur dans le portefeuille */
 #acw .axmt .axsec .axpds{display:inline-flex;align-items:center;gap:7px;margin-left:14px;white-space:nowrap}#acw .axmt .axsec .axpds i{width:70px;height:6px;border-radius:9px;background:linear-gradient(to right,var(--accent) var(--w),var(--line) var(--w))}#acw .axmt .axsec .axpds b{color:var(--text)!important;min-width:0!important;margin:0!important;font-size:14px!important}#acw .axmt .axsec .axpds em{font-style:normal}@media (max-width:1439px){#acw .axmt .axsec.axcol .axpds em{display:none}}#acw .axmt .axsec.axcol .axpds{margin-left:8px}#acw .axmt .axsec.axcol .axpds i{display:none}@media (max-width:1300px){#acw .axmt .axsec .axpds{margin-left:8px}#acw .axmt .axsec .axpds i{display:none}}
+/* v820 : mode compact - la carte Achat reste dans la grille des blocs */
+html.compact:root #acw.bqf .axtwo:has(.axsim.idle){display:contents!important}html.compact:root #acw.bqf .axtwo>.axidle{display:none!important}
 </style>
 </head>
 <body>
@@ -4618,7 +4620,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v819'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v820'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9443,16 +9445,24 @@ var BQB={
   def(m){const o=[],A=(t,c,r,w,h)=>o.push({id:'q'+uid(),t,c,r,w,h});
     [['k1',1,31],['k2',32,31],['k3',63,31],['k4',94,31],['k5',125,31],['k6',156,37]].forEach(a=>A(a[0],a[1],1,a[2],33));
     A('buy',1,34,192,17);A('sim',1,51,192,17);A('res',1,68,192,17);A('ops',1,85,192,76);return o},
-  idle(){const a=document.getElementById('acw'),s=document.getElementById('ax_simp');if(!a||!s)return;const b=BQB.d(),g=t=>b.blocks.find(x=>x.t===t),bu=g('buy'),si=g('sim'),re=g('res'),op=g('ops');
-    const on=!!(s.classList.contains('idle')&&bu&&si&&re&&op&&!b.edit&&a.classList.contains('bqf')&&bu.w===192&&si.w===192&&re.w===192&&si.r===bu.r+bu.h&&re.r===si.r+si.h&&op.r===re.r+re.h);
-    a.classList.toggle('bqidle',on);const sh=on?si.h+re.h:0;let sm=0;
-    {const act=!!(!on&&!s.classList.contains('idle')&&bu&&si&&re&&!b.edit&&a.classList.contains('bqf')&&bu.c===si.c&&si.c===re.c&&bu.w===si.w&&si.w===re.w&&si.r===bu.r+bu.h&&re.r===si.r+si.h);
-      a.classList.toggle('bqsim',act);const eb=a.querySelector(BQB.T.buy.s),es=a.querySelector(BQB.T.sim.s),er=a.querySelector(BQB.T.res.s);
-      if(act&&eb&&es&&er){const u=(a.querySelector('.axmain').offsetWidth-16)/1288,h1=Math.ceil(129*u/5),H=h1+Math.ceil(137*u/5);sm=H-bu.h-si.h-re.h;eb.style.setProperty('display','none','important');es.style.setProperty('grid-row',bu.r+' / span '+h1,'important');er.style.setProperty('grid-row',(bu.r+h1)+' / span '+(H-h1),'important')}
-      else[eb,es,er].forEach(function(e){if(e){e.style.removeProperty('display');e.style.removeProperty('grid-row')}})}
-    b.blocks.forEach(x=>{const T=BQB.T[x.t];if(!T)return;const el=a.querySelector(T.s);if(!el||x===bu||x===si||x===re)return;
-      if(on&&x.r>=op.r){const fl=(x.t==='ops'||x.t==='cur')&&x.fill!==false;el.style.setProperty('grid-row',(x.r-sh)+' / span '+(x.h+(fl?sh:0)),'important')}else if(sm&&op&&x.r>=op.r){const fl=(x.t==='ops'||x.t==='cur')&&x.fill!==false;el.style.setProperty('grid-row',(x.r+sm)+' / span '+(fl?Math.max(22,x.h-sm):x.h),'important')}else el.style.removeProperty('grid-row')});
-    const gf=document.getElementById('bq-g1');if(gf){if(on)gf.style.setProperty('grid-row',bu.r+' / span '+bu.h,'important');else gf.style.removeProperty('grid-row')}},
+  /* Achat et simulation partagent la même zone, quelle que soit la disposition enregistrée : sans simulation seule la carte Achat est visible, pendant une simulation le bloc « Simuler la vente » la remplace. Les blocs placés dessous remontent ou descendent. */
+  idle(){const a=document.getElementById('acw'),s=document.getElementById('ax_simp');if(!a||!s)return;const b=BQB.d(),mn=a.querySelector('.axmain'),K=['buy','sim','res'],m=b.blocks.filter(x=>K.includes(x.t)),oth=b.blocks.filter(x=>!K.includes(x.t)),ok=!!(mn&&m.length&&!b.edit&&BQB.free()&&a.classList.contains('bqf')),id=s.classList.contains('idle');
+    a.classList.toggle('bqidle',ok&&id);a.classList.toggle('bqsim',ok&&!id);
+    const el=t=>a.querySelector(BQB.T[t].s),pos=(e,c,r)=>{if(!e)return;if(c)e.style.setProperty('grid-column',c,'important');else e.style.removeProperty('grid-column');if(r)e.style.setProperty('grid-row',r,'important');else e.style.removeProperty('grid-row')},
+      eb=el('buy'),es=el('sim'),er=el('res'),gf=document.getElementById('bq-g1');
+    if(eb)eb.style.removeProperty('display');
+    let nt=document.getElementById('bq-noops');if(nt)nt.remove();
+    if(!ok){[eb,es,er,gf].forEach(e=>pos(e));oth.forEach(x=>pos(el(x.t)));return}
+    let c0=Math.min(...m.map(x=>x.c)),c1=Math.max(...m.map(x=>x.c+x.w));const r0=Math.min(...m.map(x=>x.r)),r1=Math.max(...m.map(x=>x.r+x.h));
+    if(!oth.some(x=>x.r<r1&&x.r+x.h>r0&&(x.c>=c1||x.c+x.w<=c0))){c0=1;c1=193}
+    const W=mn.offsetWidth*(c1-c0)/192-16,u=W/1288,h1=Math.ceil(129*u/5),hb=b.blocks.some(x=>x.t==='buy')?Math.round(W*232/2576/5):0,H=id?hb:h1+Math.ceil(137*u/5),col=c0+' / span '+(c1-c0),
+      low=oth.filter(x=>x.r+x.h>r0&&x.r>=r0&&x.c<c1&&x.c+x.w>c0),sh=low.length?r0+H-Math.min(...low.map(x=>x.r)):0;
+    if(id){pos(eb,col,r0+' / span '+Math.max(1,hb));pos(es);pos(er);pos(gf,col,r0+' / span '+Math.max(1,hb))}
+    else{if(eb)eb.style.setProperty('display','none','important');pos(es,col,r0+' / span '+h1);pos(er,col,(r0+h1)+' / span '+(H-h1));pos(gf)}
+    oth.forEach(x=>{const e=el(x.t);if(!low.includes(x)||!sh){pos(e);return}const fl=(x.t==='ops'||x.t==='cur')&&x.fill!==false;pos(e,'',(x.r+sh)+' / span '+(fl?Math.max(22,x.h-sh):x.h))});
+    if(!b.blocks.some(x=>x.t==='ops')){nt=document.createElement('div');nt.id='bq-noops';nt.className='panel';nt.innerHTML='<span>Le tableau « Opérations enregistrées » est masqué dans votre disposition.</span><button type="button" class="btn sm p">Réafficher le tableau</button>';
+      nt.style.cssText='grid-column:1/-1;grid-row:'+Math.max(r0+H,...oth.map(x=>x.r+x.h+(low.includes(x)?sh:0)))+' / span 12;margin:8px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px';
+      nt.querySelector('button').onclick=()=>{const D=BQB.T.ops;b.blocks.push({id:'q'+uid(),t:'ops',c:1,r:Math.max(...b.blocks.map(x=>x.r+x.h)),w:D.w,h:D.h});BQB.save();toast('Tableau réaffiché')};mn.appendChild(nt)}},
   free(){return innerWidth>=1100},
   css(){const b=BQB.d();let t='';
     b.blocks.forEach(x=>{t+='#acw.bqf '+BQB.T[x.t].s+'{grid-column:'+x.c+' / span '+x.w+'!important;grid-row:'+x.r+' / span '+x.h+'!important}'});
