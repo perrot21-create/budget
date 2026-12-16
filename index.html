@@ -4393,6 +4393,12 @@ html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axpcs{grid-
 html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy .axtbar .axfs:not([hidden]){grid-column:9 / 12!important;grid-row:1!important;justify-self:end!important;align-self:center!important;margin:0 calc(var(--u)*26) 0 0!important}
 html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_save{grid-row:2!important;height:calc(var(--u)*63)!important}
 html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy:has(#ax_addlw:not([hidden])) .axfh:not(:empty){display:block!important;grid-column:6 / -1!important;text-align:right!important}
+/* v827 : noms cliquables dans les fenêtres de listes */
+.lsnd .lsnh{margin:0 0 6px}
+.lsnd .lsn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;max-height:min(340px,50vh);overflow-y:auto;margin:0 -10px}
+.lsnd .lsn button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;line-height:1.35;text-align:left;padding:6px 10px;border-radius:7px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.lsnd .lsn button:hover,.lsnd .lsn button:focus-visible{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);outline:0}
+.lsnd .lsned{border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4701,7 +4707,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v826'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v827'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7490,9 +7496,15 @@ function listLabels(n){var k=normS(n),o=[],f=function(a){return a.some(function(
 function fillAdl(){var s=$("ax_adl");if(!s)return;var ns=(AX().lists||[]).map(function(l){return l.n});if(!ns.length)ns=["Mes entreprises"];var sg=ns.join("\u0001");if(s.dataset.s===sg)return;var cur=s.value;s.dataset.s=sg;s.innerHTML=ns.map(function(n){return'<option>'+esc(n)+'</option>'}).join("");if(ns.indexOf(cur)>-1)s.value=cur}
 function lmClose(){var m=$("ax_lm");if(m)m.remove()}
 function lmToggle(){if($("ax_lm")){lmClose();return}var sec=$("ax_lmg")&&$("ax_lmg").parentNode;if(!sec)return;var ls=AX().lists||[],m=document.createElement("div");m.id="ax_lm";m.className="axlm";
-  m.innerHTML='<p class="axlmh">Listes officielles (consultation)</p>'+[["cac","CAC 40",CAC40.length],["sbf","SBF 120",SBF120.length],["etf","ETF PEA",ETFPEA.length]].map(function(x){return'<button type="button" class="axlmi" data-lm="f:'+x[0]+'">'+x[1]+' <small>'+x[2]+'</small></button>'}).join("")+'<p class="axlmh">Mes listes</p>'+(ls.length?ls.map(function(l,i){return'<button type="button" class="axlmi" data-lm="c:'+i+'">'+esc(l.n)+' <small>'+l.items.length+'</small></button>'}).join(""):'<p class="hint" style="margin:2px 10px 6px">Aucune liste personnelle.</p>')+'<button type="button" class="axlmi axlmn" data-lm="new">+ Nouvelle liste</button>';
+  m.innerHTML='<p class="axlmh">Listes officielles</p>'+[["cac","CAC 40",CAC40.length],["sbf","SBF 120",SBF120.length],["etf","ETF PEA",ETFPEA.length]].map(function(x){return'<button type="button" class="axlmi" data-lm="f:'+x[0]+'">'+x[1]+' <small>'+x[2]+'</small></button>'}).join("")+'<p class="axlmh">Mes listes</p>'+(ls.length?ls.map(function(l,i){return'<button type="button" class="axlmi" data-lm="c:'+i+'">'+esc(l.n)+' <small>'+l.items.length+'</small></button>'}).join(""):'<p class="hint" style="margin:2px 10px 6px">Aucune liste personnelle.</p>')+'<button type="button" class="axlmi axlmn" data-lm="new">+ Nouvelle liste</button>';
   sec.appendChild(m)}
-function lmPick(v){lmClose();if(v==="new"){listDlg(-1);return}var p=v.split(":");if(p[0]==="c"){listDlg(+p[1]);return}var nm={cac:["CAC 40",CAC40],sbf:["SBF 120",SBF120],etf:["ETF PEA",ETFPEA]}[p[1]];if(!nm)return;dlg(nm[0]+" (liste officielle)",'<p class="hint" style="margin:0 0 6px">Liste figée : '+nm[1].length+' entreprises, non modifiable.</p><div style="max-height:320px;overflow:auto;columns:2;font-size:13px;line-height:1.7">'+nm[1].map(function(n){return'<div>'+esc(n)+'</div>'}).join("")+'</div>',{ok:"Fermer",cancel:"Annuler",get:function(){return true}})}
+/* v827 : fenêtre d'une liste - un clic sur une entreprise remplit « Nom de l'action » ; les listes perso gardent « Modifier la liste » */
+function lmShow(title,names,ed){var ch=null;
+  dlg(title,'<p class="hint lsnh">'+names.length+' entreprise'+(names.length>1?"s":"")+' · cliquez sur un nom pour le choisir.'+(ed?' <button type="button" class="lsned" data-lsned>Modifier la liste</button>':"")+'</p><div class="lsn">'+names.map(function(n){return'<button type="button" data-lsn="'+esc(n)+'">'+esc(n)+'</button>'}).join("")+'</div>',{ok:"Fermer",cancel:"Annuler",cls:"lsnd",get:function(){return ch||true}}).then(function(v){
+    if(!v||!v.k)return;if(v.k==="ed"){ed();return}
+    var i=$("ax_nm");if(!i)return;i.value=v.n;i.dispatchEvent(new Event("input",{bubbles:true}));var q=$("ax_pa");if(q)q.focus()});
+  var m=document.querySelector(".lsnd");if(!m)return;m.addEventListener("click",function(e){var b=e.target.closest("[data-lsn],[data-lsned]");if(!b)return;ch=b.hasAttribute("data-lsn")?{k:"nm",n:b.getAttribute("data-lsn")}:{k:"ed"};m.querySelector("form").requestSubmit()})}
+function lmPick(v){lmClose();if(v==="new"){listDlg(-1);return}var p=v.split(":");if(p[0]==="c"){var l=(AX().lists||[])[+p[1]];if(l&&l.items.length)lmShow("Liste « "+l.n+" »",l.items,function(){listDlg(+p[1])});else listDlg(+p[1]);return}var nm={cac:["CAC 40",CAC40],sbf:["SBF 120",SBF120],etf:["ETF PEA",ETFPEA]}[p[1]];if(nm)lmShow(nm[0]+" (liste officielle)",nm[1])}
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;if(!t.closest("#ax_lm")&&!t.closest("#ax_lmg"))lmClose()},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")lmClose()});
 function activeNames(){var k=listKey();if(k==="etf")return ETFPEA.slice();if(k==="sbf")return SBF120.slice();if(k==="cac")return CAC40.slice();return listNames2()}
