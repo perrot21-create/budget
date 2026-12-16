@@ -4760,7 +4760,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v831'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v832'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7112,6 +7112,8 @@ const BQ=(function(){
 "use strict";
 var eurS=function(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+"\u00a0€"};
 var SBF120=["Abivax", "Accor", "Aéroports de Paris", "Air France-KLM", "Air Liquide", "Airbus", "Alstom", "Alten", "Amundi", "Aperam", "ArcelorMittal", "Argan", "Arkema", "Atos", "Axa", "Ayvens", "Bic", "bioMérieux", "BNP Paribas", "Bolloré", "Bouygues", "Bureau Veritas", "Capgemini", "Carmila", "Carrefour", "Clariane", "Coface", "Covivio", "Crédit Agricole", "Danone", "Dassault Aviation", "Dassault Systèmes", "DBV Technologies", "Derichebourg", "Edenred", "Eiffage", "Elis", "Emeis", "Engie", "Eramet", "EssilorLuxottica", "Eurazeo", "Eurofins Scientific", "Euronext", "Eutelsat", "Exail Technologies", "Exosens", "FDJ United", "Forvia", "Gecina", "Genfit", "Getlink", "Gaztransport & Technigaz", "Hermès", "Icade", "ID Logistics", "Imerys", "Inventiva", "Ipsen", "Ipsos", "JCDecaux", "Kering", "Klépierre", "L’Oréal", "Legrand", "Lisi", "LVMH", "Maurel & Prom", "MedinCell", "Mercialys", "Mersen", "Métropole Télévision (M6)", "Michelin", "Nanobiotix", "Nexans", "OPmobility", "Orange", "Pernod Ricard", "Pluxee", "Publicis", "Rémy Cointreau", "Renault", "Rexel", "Rubis", "SEB", "Safran", "Saint-Gobain", "Sanofi", "Sartorius Stedim Biotech", "Schneider Electric", "SCOR", "SES", "Société Générale", "Sodexo", "Soitec", "Solvay", "Sopra Steria", "Spie", "Stellantis", "STMicroelectronics", "Technip Energies", "Teleperformance", "TF1", "Thales", "TotalEnergies", "Trigano", "Ubisoft", "Unibail-Rodamco-Westfield", "Valeo", "Vallourec", "Valneva", "Veolia", "Vicat", "Vinci", "Virbac", "Viridien", "Vivendi", "Vusion", "Wendel", "Worldline"];
+/* Sociétés soumises à la TTF en 2026 (annexe BOI-ANNX-000467 du 17/12/2025 : 121 sociétés françaises de plus d'un milliard d'euros), avec leurs variantes d'écriture. À mettre à jour chaque année en décembre. */
+var TTFAN=2026,TTFL="Abivax|Accor|Aéroports de Paris|ADP|Groupe ADP|Aéroports de Paris ADP|Air France-KLM|Air Liquide|L’Air Liquide|Alstom|Altamir|Altarea|Alten|Amundi|Antin Infrastructure Partners|Argan|Arkema|Axa|Ayvens|ALD|ALD Automotive|Bic|Société Bic|bioMérieux|BNP Paribas|BNP|Bolloré|Bouygues|Bureau Veritas|Compagnie du Cambodge|Cambodge|Capgemini|Carmila|Carrefour|Christian Dior|Clariane|Coface|Compagnie de l’Odet|Financière de l’Odet|Compagnie des Alpes|Covivio|Covivio Hotels|Crédit Agricole|Danone|Dassault Aviation|Dassault Systèmes|Edenred|Eiffage|Électricité de Strasbourg|Elis|Emeis|Orpea|Engie|Eramet|EssilorLuxottica|Eurazeo|Eutelsat|Eutelsat Communications|Exail Technologies|Exosens|FDJ United|FDJ|La Française des Jeux|Financière Moncey|Forvia|Faurecia|Gecina|Getlink|Gaztransport & Technigaz|Gaztransport et Technigaz|GTT|Hermès|Hermès International|Icade|ID Logistics|Imerys|Interparfums|Ipsen|Ipsos|JCDecaux|Kering|Klépierre|L’Oréal|Lagardère|LDC|Legrand|Lisi|LVMH|LVMH Moët Hennessy Louis Vuitton|LVMH Moët Hennessy|M6|Métropole Télévision|Métropole Télévision (M6)|M6 Métropole Télévision|Mercialys|Michelin|Compagnie Générale des Établissements Michelin|Neurones|Nexans|OPmobility|Plastic Omnium|Orange|OVH|OVHcloud|Pernod Ricard|Peugeot Invest|Planisware|Publicis|Rémy Cointreau|Renault|Rexel|Robertet|Rubis|Safran|Saint-Gobain|Compagnie de Saint-Gobain|Sanofi|Sartorius Stedim Biotech|Schneider Electric|Schneider|SCOR|SEB|Société Générale|Société Industrielle et Financière de l’Artois|Sodexo|Sopra Steria|Spie|Stef|Tarkett|Teleperformance|TF1|Thales|Tikehau Capital|TotalEnergies|Trigano|Unibail-Rodamco-Westfield|URW|Valeo|Vallourec|Veolia|Veolia Environnement|Verallia|Vicat|Viel et Compagnie|Viel & Cie|Vinci|Virbac|Vivendi|Vusion|VusionGroup|Wavestone|Wendel|74Software".split("|");
 var ETFPEA=["Amundi PEA Monde (MSCI World)", "iShares MSCI World Swap PEA", "Amundi MSCI World (CW8)", "Amundi PEA S&P 500", "BNP Paribas Easy S&P 500 PEA", "Amundi PEA Nasdaq-100", "Amundi PEA MSCI USA ESG Selection", "Amundi PEA Japon (TOPIX)", "Amundi PEA Émergents (MSCI Emerging) ESG Transition", "Amundi CAC 40", "iShares Core EURO STOXX 50", "Xtrackers EURO STOXX 50", "Lyxor EURO STOXX 50 (DR)", "Amundi MSCI EMU ESG", "BNP Paribas Easy STOXX Europe 600", "Amundi PEA Immobilier Europe", "Lyxor DAX (DR)"];
 var CAC40=["Accor","Air Liquide","Airbus","ArcelorMittal","Axa","BNP Paribas","Bouygues","Bureau Veritas","Capgemini","Carrefour","Crédit Agricole","Danone","Dassault Systèmes","Eiffage","Engie","EssilorLuxottica","Eurofins Scientific","Euronext","Hermès","Kering","Legrand","L’Oréal","LVMH","Michelin","Orange","Pernod Ricard","Publicis","Renault","Safran","Saint-Gobain","Sanofi","Schneider Electric","Société Générale","Stellantis","STMicroelectronics","Thales","TotalEnergies","Unibail-Rodamco-Westfield","Veolia","Vinci"];
 var J=false,MAN=false,SETO=false,PCT=10,EXP={},SORT="bo",FILT="hold",VIEW="t",PER="all",SECKEYS_G=[];
@@ -7244,6 +7246,9 @@ function simVals(l){
 }
 function noT(){return $("ax_mj").checked||!$("ax_tt").checked}
 /* TTF : ajoutée à la vente (pas à l'achat), calculée sur le montant d'achat des actions vendues ; nulle si sortie le jour même ou action non soumise */
+function ttfK(n){return normS(String(n).replace(/\./g,"").replace(/[\s,]+(sa|se|sca|s a|group|groupe|group sa|groupe sa|group se|groupe se)\s*$/i,""))}
+function ttfIs(n){var k=ttfK(n);return!!k&&TTFL.some(function(x){return ttfK(x)===k})}
+function nq(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:8}).format(n)}
 function ttfOf(l,q,nt){return nt?0:q*l.pa*cfg().ttf}
 function sim1(l,q,pv,nt){
   var vb=q*pv,fv=fee(vb)||0,tf=ttfOf(l,q,nt),net=vb-fv-tf,cost=l.pru0*q,g=net-cost;
@@ -7271,9 +7276,9 @@ function msg(m){
   return"Aucun barème de frais défini pour "+eur(m)+" (tranches de "+eurS(lo)+" à "+eurS(hi)+") : frais comptés à 0 €."
 }
 function hint(){
-  if(cfg().mode==="pct")return"Courtage : "+ns(cfg().pct)+" % du montant"+(cfg().min>0?", minimum "+eur(cfg().min):"")+(cfg().max>0?", maximum "+eur(cfg().max):"")+", identique à l’achat et à la revente. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues.";
+  if(cfg().mode==="pct")return"Courtage : "+ns(cfg().pct)+" % du montant"+(cfg().min>0?", minimum "+eur(cfg().min):"")+(cfg().max>0?", maximum "+eur(cfg().max):"")+", identique à l’achat et à la revente. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. La case est cochée d’après la liste officielle 2026 des sociétés soumises à la TTF ; vous pouvez la changer. Taux de rentabilité = gain net ÷ prix de revient des actions vendues.";
   var T=sorted(cfg()),tr=T.length?T.map(function(t){return"de "+eurS(t.min)+" à "+eurS(t.max)+" : "+(t.u==="p"?ns(t.fee)+" %":eur(t.fee))}).join(" · "):"aucune tranche définie";
-  return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
+  return"Frais par tranche du total de l’opération ("+tr+"). Les mêmes frais s’appliquent à l’achat et à la revente. Si deux tranches se touchent à la même valeur, la tranche la plus basse s’applique. TTF de "+ttfTxt()+" ajoutée à la vente (et non à l’achat), calculée sur le montant d’achat des actions vendues, hors frais ; elle n’est pas comptée si l’action sort le jour même ou n’est pas soumise à la TTF. La case est cochée d’après la liste officielle 2026 des sociétés soumises à la TTF ; vous pouvez la changer. Taux de rentabilité = gain net ÷ prix de revient des actions vendues. Les opérations déjà enregistrées conservent leurs montants d’origine."
 }
 var NA="",NH="",NV="",NE="",NG="",AL="",BUYC=0,BLK=false;
 function fh(){var e=$("ax_fh");if(!e)return;var a=curAcc(),t=NH||NA;
@@ -7292,9 +7297,10 @@ function qmSync(){var q=qFor(pn("ax_qm"));$("ax_q").value=q?String(q):"";calcBuy
 /* Carte Achat : « € » après le prix et le montant hors saisie, taille réduite pour les valeurs longues */
 function buyFmt(){
   ["ax_pa","ax_qm","ax_pv"].forEach(function(i){var e=$(i),v=parse(e.value);if(e!==document.activeElement&&isFinite(v))e.value=new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:8}).format(v)+" €"});
+  {var sq=$("ax_sq"),nsq=parse(sq.value);if(sq!==document.activeElement&&isFinite(nsq))sq.value=nq(nsq)}
   ["ax_pa","ax_q","ax_qm","ax_tot","ax_fa","ax_pru","ax_ca","ax_pw"].forEach(function(i){var e=$(i),n=(e.value===undefined?e.textContent:e.value).length+(i==="ax_q"?5:0);e.classList.toggle("axv1",n>9&&n<12);e.classList.toggle("axv2",n>=12)})}
-document.addEventListener("focusin",function(e){var t=e.target;if(t&&(t.id==="ax_pa"||t.id==="ax_qm"||t.id==="ax_pv")&&/€/.test(t.value)){t.value=t.value.replace(/[\s€]/g,"");t.select()}});
-document.addEventListener("focusout",function(e){var t=e.target;if(t&&(t.id==="ax_pa"||t.id==="ax_qm"||t.id==="ax_pv"))setTimeout(function(){if($("ax_pa"))buyFmt()},0)});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.id==="ax_sq"&&/\s/.test(t.value)){t.value=t.value.replace(/\s/g,"");t.select()}if(t&&(t.id==="ax_pa"||t.id==="ax_qm"||t.id==="ax_pv")&&/€/.test(t.value)){t.value=t.value.replace(/[\s€]/g,"");t.select()}});
+document.addEventListener("focusout",function(e){var t=e.target;if(t&&(t.id==="ax_pa"||t.id==="ax_qm"||t.id==="ax_pv"||t.id==="ax_sq"))setTimeout(function(){if($("ax_pa"))buyFmt()},0)});
 function qmShow(){var q=pn("ax_q"),pa=pn("ax_pa");$("ax_qm").value=q&&pa?ns(Math.round(q*pa*100)/100):"";buyFmt()}
 function maxQ(){var ac=curAcc(),pa=pn("ax_pa");if(!ac||!(pa>0))return 0;var sd=solde(ac),q=Math.floor(sd/pa),n=0;while(q>0&&n++<60){var r=res({q:q,pa:pa,pv:0,j:false});if(r.tot+r.fa<=sd+0.004)break;q--}return q>0?q:0}
 function calcBuy(){
@@ -7369,16 +7375,16 @@ function calcSim(){
   setIdle(false);
   ch.textContent=l.nm+(listLabel(l.nm)?" · "+listLabel(l.nm):"");ch.title=l.nm+" · "+l.q+" action(s) · revient "+eurP(l.pru0)+" · achat du "+fd(l.d);
   var li=function(k,v,pl){return'<div class="axli"><span>'+k+'</span><i aria-hidden="true">→</i><b'+(pl?' class="axpl2"':'')+'>'+v+'</b></div>'},co=function(t,a){return'<div class="axlc"><h4>'+t+'</h4>'+a+'</div>'};
-  $("ax_lp").innerHTML='<span class="axod">Variation · base '+eurP(l.pa)+'</span><span class="axnw">Ou variation par rapport au prix d’achat</span>';$("ax_held").textContent=l.q+" action"+(l.q>1?"s détenues":" détenue")+" · prix d’achat "+eurP(l.pa);$("ax_sqn").textContent="sur "+l.q;
+  $("ax_lp").innerHTML='<span class="axod">Variation · base '+eurP(l.pa)+'</span><span class="axnw">Ou variation par rapport au prix d’achat</span>';$("ax_held").textContent=nq(l.q)+" action"+(l.q>1?"s détenues":" détenue")+" · prix d’achat "+eurP(l.pa);$("ax_sqn").textContent="sur "+nq(l.q);
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&String(PCT)===b.getAttribute("data-ax-pct")))});
-  $("ax_mj").checked=okd&&d===l.d;$("ax_tt2").checked=!noT();$("ax_tt2").disabled=$("ax_mj").checked;$("ax_tl").textContent=$("ax_mj").checked?"Sans TTF (même jour)":"Soumise à la TTF";
+  $("ax_mj").checked=okd&&d===l.d;$("ax_tt2").checked=!noT();$("ax_tt2").disabled=$("ax_mj").checked;$("ax_tl").textContent=$("ax_mj").checked?"Sans TTF (même jour)":"Soumise à la TTF";$("ax_tl").parentNode.title=$("ax_tt").parentNode.title=l.nm+(ttfIs(l.nm)?" figure":" ne figure pas")+" dans la liste officielle "+TTFAN+" des sociétés soumises à la TTF. Vous pouvez changer la case.";
   $("ax_qall").hidden=(q===l.q);$("ax_sqn").hidden=(q!==l.q);
   if(!MAN&&PCT==="eq"&&q>0&&q<=l.q){pv=eqP(l,beOf(l,q,d));$("ax_pv").value=ns(pv)}
   slid(q>0&&q<=l.q&&okd?eqP(l,beOf(l,q,d)):0,pv);
   var ok=q>0&&q<=l.q&&pv>0&&okd,rs="",ac=curAcc();
   $("ax_cash").hidden=!ok||!ac||!!l.srd||!!l.nb; /* SRD : l’achat n’est pas encore débité, le montant serait trompeur */
-  if(!(q>0))rs="Indiquez le nombre d’actions à vendre.";else if(q>l.q)rs="Vous détenez "+l.q+" action(s), pas "+q+".";else if(!(pv>0))rs="Indiquez le prix de vente.";else if(!okd)rs="Indiquez la date de vente.";
+  if(!(q>0))rs="Indiquez le nombre d’actions à vendre.";else if(q>l.q)rs="Vous détenez "+nq(l.q)+" action(s), pas "+nq(q)+".";else if(!(pv>0))rs="Indiquez le prix de vente.";else if(!okd)rs="Indiquez la date de vente.";
   AL="";
   if(ok){if(d<l.d)AL="Date de vente antérieure à l’achat ("+fd(l.d)+").";else if(l.pa>0&&Math.abs(pv/l.pa-1)>.5){var vr=(pv/l.pa-1)*100;AL="Prix à "+(vr>0?"+":"−")+Math.abs(vr).toFixed(0)+" % de l’achat : vérifiez la virgule."}}
   if(!ok)$("ax_ttv").textContent="–";
@@ -7404,7 +7410,7 @@ function calc(){calcBuy();calcSim()}
 function setPct(p){var l=lotOf();if(!l)return;PCT=p==="eq"?p:+p;MAN=false;if(p==="eq"){calcSim();return}$("ax_pv").value=ns(pvOf(l.pa,p)).replace(/^(\d+)$/,"$1");calcSim()}
 function startSim(id){
   var l=AX().lots.filter(function(x){return x.id===id&&!x.sale})[0];if(!l)return;
-  SIM=id;PCT=4;MAN=false;$("ax_mj").checked=false;$("ax_tt").checked=true;$("ax_sd").disabled=false;
+  SIM=id;PCT=4;MAN=false;$("ax_mj").checked=false;$("ax_tt").checked=ttfIs(l.nm);$("ax_sd").disabled=false; /* v832 : TTF cochée seulement pour les sociétés de la liste officielle */
   $("ax_sq").value=ns(l.q);$("ax_sd").value=today();$("ax_pv").value=ns(pvOf(l.pa,PCT));
   note("ax_ne","");calcSim();hist();
   try{var sr=document.querySelector("#ax_hl tr.axsel");if(sr)sr.scrollIntoView({block:"nearest"})}catch(e){}
@@ -7514,7 +7520,7 @@ function archView(){
     var rows=L.filter(function(l){return l.arch===b.id}).sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0}),g=0,c=0;
     rows.forEach(function(l){if(l.sale){g+=l.sale.g;c+=l.sale.cost}});
     out+='<tr class="axbt"><td colspan="3">📁 '+esc(b.name)+' · archivée le '+fd(b.d)+' · '+rows.length+' ligne'+(rows.length>1?'s':'')+'</td><td colspan="2" class="r"><b class="'+cl(g)+'">'+sg(g)+'</b>'+(c?' · '+pct(g/c*100):'')+'</td><td class="act"><button type="button" class="btn sm" data-ax-rest="'+b.id+'">↩ Restaurer</button></td></tr>'
-     +rows.map(function(l){var s=l.sale;return'<tr><td>'+fd(l.d)+' <b>'+esc(l.nm)+'</b></td><td class="r">'+l.q+'</td><td class="r">'+eurP(l.pa)+'</td><td class="r">'+(s?eurP(s.pv):"–")+'</td><td class="r">'+(s?'<b class="'+cl(s.g)+'">'+sg(s.g)+'</b>':"–")+'</td><td></td></tr>'}).join("")
+     +rows.map(function(l){var s=l.sale;return'<tr><td>'+fd(l.d)+' <b>'+esc(l.nm)+'</b></td><td class="r">'+nq(l.q)+'</td><td class="r">'+eurP(l.pa)+'</td><td class="r">'+(s?eurP(s.pv):"–")+'</td><td class="r">'+(s?'<b class="'+cl(s.g)+'">'+sg(s.g)+'</b>':"–")+'</td><td></td></tr>'}).join("")
   });
   box.hidden=false;
   box.innerHTML='<div class="axoh"><h3 class="axxh">🔓 Archives <span class="axsub">lecture seule</span></h3><span class="axsp"></span><button type="button" class="btn sm" id="ax_acsv">Exporter CSV</button><button type="button" class="btn sm" id="ax_alk">Verrouiller</button></div><div class="sv-tw"><table class="axmt axat" aria-label="Archives"><thead><tr><th>Date · Action</th><th class="r">Nombre</th><th class="r">Prix d’achat</th><th class="r">Prix de vente</th><th class="r">Gain / perte</th><th></th></tr></thead><tbody>'+out+'</tbody></table></div>'
@@ -7756,11 +7762,11 @@ function hist(){
     if(s){var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+durj(dys(l));cls="c1"}
     else if(sp){st="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+durj(dTo(l.d,td));cls="c3"}
     var left='<td class="axdt"><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div></td><td class="axnc"><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'"><span class="axn1">'+esc(l.nm)+'</span>'+(listLabel(l.nm)?'<small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span></div></td><td class="axbs"><i class="axbd '+cls+'">'+st+'</i></td>'
-      +'<td class="r">'+(s&&l.qo&&l.qo>l.q?l.q+' <span class="axsb">sur '+l.qo+'</span>':l.q)+'</td>'
+      +'<td class="r">'+(s&&l.qo&&l.qo>l.q?nq(l.q)+' <span class="axsb">sur '+nq(l.qo)+'</span>':nq(l.q))+'</td>'
       +'<td class="r">'+eurP(l.pa)+'</td><td class="r">'+eurP(l.pru)+'</td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
     if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td class="r axl2 axdash"></td><td class="r axdash"></td><td class="r axdash"></td><td colspan="2" class="r axl3x">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+''+(SIM===l.id?'<span class="axsmd" data-ax-sim="'+l.id+'">Simulation en cours</span>':'<button type="button" class="btn sm" data-ax-sim="'+l.id+'">Simuler la revente</button>')+'</td><td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-ed="'+l.id+'" aria-label="Modifier l’opération" title="Modifier l’opération">'+IC.ed+'</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
     var c=cl(s.g);
-    return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+l.q+'</td><td class="r">'+eurP(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
+    return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+nq(l.q)+'</td><td class="r">'+eurP(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
       +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b><div class="axsb">'+pct(s.taux)+'</div></td>'
       +'<td class="r axcu" title="'+pct(k.t)+'"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
@@ -7891,7 +7897,7 @@ function gpjDlg(){
 function topDlg(kind){
   if(kind==="jour"){gpjDlg();return}
   var best=kind==="best",A=myLots().filter(function(l){return l.sale}).sort(function(x,y){return best?y.sale.g-x.sale.g:x.sale.g-y.sale.g}).slice(0,6);if(!A.length)return;
-  var rows=A.map(function(l,i){var s=l.sale,r=s.cost?s.g/s.cost*100:0;return'<tr><td class="axtpn">'+(i+1)+'</td><td><b>'+esc(l.nm||"—")+'</b></td><td>'+fd(s.d)+'</td><td class="r">'+l.q+'</td><td class="r '+cl(s.g)+'"><b>'+sg(s.g)+'</b></td><td class="r '+cl(s.g)+'">'+pct(r)+'</td></tr>'}).join("");
+  var rows=A.map(function(l,i){var s=l.sale,r=s.cost?s.g/s.cost*100:0;return'<tr><td class="axtpn">'+(i+1)+'</td><td><b>'+esc(l.nm||"—")+'</b></td><td>'+fd(s.d)+'</td><td class="r">'+nq(l.q)+'</td><td class="r '+cl(s.g)+'"><b>'+sg(s.g)+'</b></td><td class="r '+cl(s.g)+'">'+pct(r)+'</td></tr>'}).join("");
   var ti=(A.length>1?A.length+" ":"")+(best?(A.length>1?"meilleures opérations":"meilleure opération"):(A.length>1?"pires opérations":"pire opération"))+" réalisées";
   var el=document.createElement("div");el.className="ov show";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
   el.innerHTML='<div class="modal" style="max-width:640px;width:92vw"><div class="mh"><h3>'+esc(ti.charAt(0).toUpperCase()+ti.slice(1))+'</h3><button class="x" type="button" aria-label="Fermer">✕</button></div><div style="padding:4px 20px 6px"><table class="axtp"><thead><tr><th></th><th>Action</th><th>Vente</th><th class="r">Quantité</th><th class="r">Gain / perte</th><th class="r">Rentabilité</th></tr></thead><tbody>'+rows+'</tbody></table><p class="hint" style="margin:8px 0 0">Gains et pertes nets de frais et de TTF, classés du plus '+(best?"élevé":"faible")+'.</p></div><div class="mf" style="padding:10px 20px 16px;border:0"><button type="button" class="btn p" data-c>Fermer</button></div></div>';
