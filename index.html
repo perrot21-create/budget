@@ -4637,7 +4637,7 @@ html:root:root:root .ot.ec-t .ec-rs.pos{color:var(--pos)!important}html:root:roo
 .cr-p .pq-ac{margin:0;justify-content:flex-end}.cr-p .amt{text-align:right;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .cr-2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:stretch}.cr-2>.panel{min-width:0}
 .cr-ev{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.cr-ev>span:first-child{flex:none;width:78px;color:var(--mute);font-size:13px}.cr-ev>span:nth-child(2){flex:1;min-width:0}.cr-ev>b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.cr-ch{position:relative}.cr-ch svg{display:block;width:100%;height:auto;touch-action:pan-y}.cr-ch text{font-size:11px;fill:var(--mute);stroke:none;font-family:inherit}
+.cr-ch{position:relative}.cr-ch svg{display:block;width:100%;height:auto;touch-action:pan-y}.cr-ch text{font-size:12px;fill:var(--mute);stroke:none;font-family:inherit}
 .cr-tip{position:absolute;top:0;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:7px;padding:4px 9px;font-size:12px;white-space:nowrap;pointer-events:none}
 .cr-f5{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:16px 0}.cr-f5 b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
 .cr-l{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.cr-l>b,.cr-l>span:last-child{text-align:right;min-width:0}
@@ -4654,12 +4654,34 @@ html:root:root:root .ot.ec-t .ec-rs.pos{color:var(--pos)!important}html:root:roo
 .cr-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
 .cr-pv{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--text);min-height:20px}
 .form1 .cr-ck{flex-direction:row!important;align-items:center;gap:8px;color:var(--text);font-weight:500;font-size:14px}.form1 .cr-ck input{width:16px;height:16px;flex:none;margin:0;padding:0}
-@media (max-width:1100px){.cr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.cr-p{grid-template-columns:minmax(0,1fr) auto}.cr-p .cr-pg,.cr-p .pq-ac{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:760px){.cr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.cr-p{grid-template-columns:minmax(0,1fr) auto}.cr-p .cr-pg,.cr-p .pq-ac{grid-column:1/-1;justify-content:flex-start}}
 @media (max-width:760px){.cr-t .o{display:none}.cr-kc{padding:10px 12px}.cr-kc b{font-size:17px}.cr-k{gap:10px}.cr-g2{grid-template-columns:minmax(0,1fr)}.cr-am td,.cr-am th{padding:7px 5px;font-size:12.5px}.cr-root>.panel{padding:14px}}
 .cr-p .pq-mn summary{display:block}.cr-p .pq-mn{align-self:center;line-height:normal}.cr-p .pq-mm button{white-space:nowrap}
 .crw #cpv{position:sticky;bottom:0;z-index:3;box-shadow:0 -6px 12px color-mix(in srgb,var(--panel) 80%,transparent)}
 @media (max-width:760px){.cr-top h2{display:none}}
+/* v865 : la page Crédits et prêts ne défile pas, seuls les blocs défilent (ordinateur et tablette) */
+@media (min-width:761px){
+.view.cfit{overflow:hidden;display:flex;flex-direction:column;padding-top:16px;padding-bottom:16px}
+.view.cfit>.cr-root{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:14px}
+.cfit .cr-root>*{flex:none}
+.cfit .cr-root>.panel{padding:12px 16px}.cfit .cr-2>.panel{padding:12px 16px}
+.cfit .cr-root>.cr-sc{flex:0 1000 auto;min-height:128px;display:flex;flex-direction:column}
+.cfit .cr-root>.cr-sc.gr{flex:1 1000 0}
+.cfit .cr-sc>*{flex:none}
+.cfit .cr-sc>.cr-bd{flex:0 1 auto;min-height:0;overflow:auto;max-height:none}
+.cfit .cr-bd .cr-t thead th{position:sticky;top:0;z-index:2}
+.cfit .cr-bd .cr-t tfoot td{position:sticky;bottom:0;z-index:2;background:var(--panel);box-shadow:0 -1px 0 var(--line)}
+.cfit .cr-bd .cr-t td{padding-top:9px;padding-bottom:9px}.cfit .cr-am.cr-bd .cr-t td{padding-top:7px;padding-bottom:7px}
+.cfit .cr-root>.cr-2{flex:1 1 0;min-height:215px;grid-template-rows:minmax(0,1fr)}
+.cfit .cr-root.fi>.cr-2{flex:1 1 0;min-height:200px}
+.cfit .cr-2>.panel{display:flex;flex-direction:column;min-height:0}.cfit .cr-2>.panel>*{flex:none}
+.cfit .cr-2>.panel>.cr-bd{flex:1 1 0;min-height:0;overflow:auto}
+.cfit .cr-2>.panel>.cr-gr{flex:1 1 0;min-height:0}.cfit .cr-gr{overflow:hidden}
+.cfit .cr-f5{margin:10px 0}
+.cfit .cr-root>.cr-fo{flex:0 1 auto;min-height:0;overflow:auto}
+.cfit .pq-mm{right:calc(100% + 6px);top:50%;transform:translateY(-50%);flex-direction:row;min-width:0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+}
 </style>
 </head>
 <body>
@@ -4970,7 +4992,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v864'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v865'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4994,7 +5016,7 @@ function go(id){try{if(id!=='comptes'&&cfg.build&&cfg.build.edit){cfg.build.edit
   if(id==='bourse'&&cur!=='bourse'){try{BQ.reset()}catch(e){}}
   cur=id;markOn();
   $('#title').textContent=TITLES[id];
-  $('#view').classList.toggle('fit',id==='comptes');$('#view').classList.toggle('dfit',id==='dashboard');$('#view').classList.toggle('efit',id==='echeances');$('#view').classList.toggle('vfit',id==='vehicules');$('#view').classList.toggle('w80',id!=='budget'&&id!=='comptes');
+  $('#view').classList.toggle('fit',id==='comptes');$('#view').classList.toggle('dfit',id==='dashboard');$('#view').classList.toggle('efit',id==='echeances');$('#view').classList.toggle('vfit',id==='vehicules');$('#view').classList.toggle('cfit',id==='prets');$('#view').classList.toggle('w80',id!=='budget'&&id!=='comptes');
   if(id==='reglages')$('#view').innerHTML=settingsView2();
   else if(VIEWS[id])VIEWS[id]();
   else $('#view').innerHTML=`<div class="empty"><div class="ic">${P[ICON[id]||'dash']}</div><strong>Aucune donnée pour le moment</strong>Cet onglet est vide : ${TITLES[id].toLowerCase()} apparaîtra ici.</div>`;
@@ -7142,17 +7164,20 @@ const crIc=t=>`<span class="cr-ic cr-${t}" aria-hidden="true"><svg viewBox="0 0 
 const crPg=(p,t)=>`<div class="cr-pg cr-${t}" role="img" aria-label="${Math.round(p)} % remboursé"><i><i style="width:${p}%"></i></i><span>${Math.round(p)} %</span></div>`;
 const crDur=n=>{const a=Math.floor(n/12),m=n%12;return[a?a+' an'+(a>1?'s':''):'',m?m+' mois':''].filter(Boolean).join(' ')||'0 mois'};
 /* Courbe : points mensuels, avec lecture au survol */
-function crChart(id,pts,col){if(pts.length<2)return'<p class="hint">Pas assez de mois à afficher.</p>';
-  const sm=innerWidth<760,W=sm?360:760,H=sm?200:230,L=70,R=14,T=12,B=26,mx0=Math.max(...pts.map(p=>p[1]),1),e=Math.pow(10,Math.floor(Math.log10(mx0/4))),st=[1,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*e).find(k=>k*4>=mx0)||mx0/4,mx=st*4;
-  const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-v/mx);CRCH[id]={pts,X,Y,W};
+function crChart(id,pts,col,bw,bh){if(pts.length<2)return'<p class="hint">Pas assez de mois à afficher.</p>';
+  const sm=innerWidth<760,W=bw||(sm?360:760),H=bh||(sm?200:230),L=74,R=14,T=12,B=26,mx0=Math.max(...pts.map(p=>p[1]),1),e=Math.pow(10,Math.floor(Math.log10(mx0/4))),st=[1,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*e).find(k=>k*4>=mx0)||mx0/4,mx=st*4;
+  const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-v/mx);CRCH[id]={pts,X,Y,W,col};
   let g='';for(let k=0;k<=4;k++)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(st*k)}" y2="${Y(st*k)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(st*k)+4}" text-anchor="end">${Math.round(st*k).toLocaleString('fr-FR')} €</text>`;
-  const yr=[];pts.forEach((p,i)=>{const y=p[0].slice(0,4);if(i&&pts[i-1][0].slice(0,4)!==y)yr.push([i,y])});const ev=Math.max(1,Math.ceil(yr.length/(sm?5:9)));
+  const yr=[];pts.forEach((p,i)=>{const y=p[0].slice(0,4);if(i&&pts[i-1][0].slice(0,4)!==y)yr.push([i,y])});const ev=Math.max(1,Math.ceil(yr.length/Math.max(2,Math.floor((W-L)/64))));
   const lx=yr.length>1?yr.filter((_,i)=>i%ev===0).map(([i,y])=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${y}</text>`).join(''):`<text x="${L}" y="${H-6}">${crMY(pts[0][0])}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${crMY(pts[pts.length-1][0])}</text>`;
   const d=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
   return`<div class="cr-ch" data-cr-ch="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Capital restant dû, de ${eur(pts[0][1])} en ${crMY(pts[0][0])} à ${eur(pts[pts.length-1][1])} en ${crMY(pts[pts.length-1][0])}">${g}<polygon points="${L},${Y(0)} ${d} ${W-R},${Y(0)}" fill="${col}" fill-opacity=".13" style="stroke:none"/><polyline points="${d}" fill="none" stroke="${col}" stroke-width="2.4"/>${lx}<line class="hl" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/><circle class="hc" r="4" fill="${col}" visibility="hidden"/></svg><div class="cr-tip" hidden></div></div>`}
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('[data-cr-ch]');document.querySelectorAll('.cr-tip:not([hidden])').forEach(t=>{if(t.parentElement!==b){t.hidden=true;t.parentElement.querySelectorAll('.hl,.hc').forEach(x=>x.setAttribute('visibility','hidden'))}});
-  if(!b)return;const D=CRCH[b.dataset.crCh];if(!D)return;const q=b.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*D.W,i=Math.max(0,Math.min(D.pts.length-1,Math.round((x-D.X(0))/(D.X(D.pts.length-1)-D.X(0))*(D.pts.length-1)))),p=D.pts[i],l=b.querySelector('.hl'),c=b.querySelector('.hc'),t=b.querySelector('.cr-tip');
-  l.setAttribute('x1',D.X(i));l.setAttribute('x2',D.X(i));c.setAttribute('cx',D.X(i));c.setAttribute('cy',D.Y(p[1]));l.setAttribute('visibility','visible');c.setAttribute('visibility','visible');t.hidden=false;t.textContent=crMY(p[0])+' : '+eur(p[1]);t.style.left=Math.max(16,Math.min(84,D.X(i)/D.W*100))+'%'});
+  if(!b)return;const D=CRCH[b.dataset.crCh];if(!D)return;const q=b.getBoundingClientRect(),sv=b.querySelector('svg'),vb=sv.viewBox.baseVal,sr=sv.getBoundingClientRect(),k=Math.min(sr.width/vb.width,sr.height/vb.height),x0=sr.left+(sr.width-k*vb.width)/2,x=(e.clientX-x0)/k,i=Math.max(0,Math.min(D.pts.length-1,Math.round((x-D.X(0))/(D.X(D.pts.length-1)-D.X(0))*(D.pts.length-1)))),p=D.pts[i],l=b.querySelector('.hl'),c=b.querySelector('.hc'),t=b.querySelector('.cr-tip');
+  l.setAttribute('x1',D.X(i));l.setAttribute('x2',D.X(i));c.setAttribute('cx',D.X(i));c.setAttribute('cy',D.Y(p[1]));l.setAttribute('visibility','visible');c.setAttribute('visibility','visible');t.hidden=false;t.textContent=crMY(p[0])+' : '+eur(p[1]);t.style.left=Math.max(14,Math.min(86,(x0+D.X(i)*k-q.left)/q.width*100))+'%'});
+/* Dessine les courbes à la taille réelle de leur bloc */
+function crFit(){document.querySelectorAll('.cfit .cr-gr').forEach(b=>{const c=b.querySelector('[data-cr-ch]'),D=c&&CRCH[c.dataset.crCh];if(!D)return;c.hidden=true;const w=b.clientWidth,h=b.clientHeight;c.hidden=false;if(innerWidth>760&&w>120&&h>60)b.innerHTML=crChart(c.dataset.crCh,D.pts,D.col,w,h)})}
+addEventListener('resize',()=>{if(cur==='prets')requestAnimationFrame(crFit)});
 function crTotal(L){const t=today(),end=L.map(x=>x.s.end).sort().pop();if(!end)return[];const out=[[t,r2(L.reduce((a,x)=>a+x.s.crd,0))]];let d=crD(t.slice(0,8)+'01',1),g=0;
   while(g++<720){const m=d.slice(0,7);out.push([d,r2(L.reduce((a,x)=>{let b=x.s.crd;for(const r of x.s.fut){if(r.date.slice(0,7)<=m)b=r.bal;else break}return a+b},0))]);if(m>=end.slice(0,7))break;d=crD(d,1)}return out}
 
@@ -7166,25 +7191,25 @@ function drawPrets(){
   const T=r2(act.reduce((a,x)=>a+x.s.crd,0)),TM=r2(act.reduce((a,x)=>a+(x.s.next?x.s.next.tot:0),0)),TI=r2(act.reduce((a,x)=>a+x.s.intL,0)),end=act.map(x=>x.s.end).sort().pop(),ins=act.some(x=>x.c.ins);
   const LA=L.filter(x=>!x.s.done),kp=(l,v,s,c)=>`<div class="cr-kc"><span class="hint">${l}</span><b class="${c||''}">${v}</b><span class="hint">${s}</span></div>`;
   const row=({c,s})=>`<tr data-cr-open="${esc(c.id)}"><td><div class="cr-n">${crIc(c.t)}<span><button type="button">${esc(c.n)}</button><span class="hint">${CRT[c.t][0]}${c.b?' · '+esc(c.b):''}</span></span></div></td><td class="o">${crPg(s.pct,c.t)}</td><td class="r"><b>${eur(s.crd)}</b></td><td class="r">${s.next?eur(s.next.tot):'—'}</td><td class="r o">${crRate(c)}</td><td class="r o">${s.next?fdate(s.next.date):'—'}</td><td class="r o">${s.done?'<span class="pq-bd">Terminé</span>':crMY(s.end)}</td></tr>`;
-  const tab=L.length?`<div class="cr-tw"><table class="cr-t"><thead><tr><th scope="col">Crédit</th><th scope="col" class="o">Remboursé</th><th scope="col" class="r">Reste dû</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r o">Taux</th><th scope="col" class="r o">Prochaine</th><th scope="col" class="r o">Fin</th></tr></thead><tbody>${L.map(row).join('')}</tbody>${LA.length>1?`<tfoot><tr><td>Total</td><td class="o"></td><td class="r">${eur(LA.reduce((a,x)=>a+x.s.crd,0))}</td><td class="r">${eur(LA.reduce((a,x)=>a+(x.s.next?x.s.next.tot:0),0))}</td><td class="o"></td><td class="o"></td><td class="o"></td></tr></tfoot>`:''}</table></div>`:`<div class="cr-emp"><p>${CRF&&ALL.length?'Aucun crédit de ce type.':'Aucun crédit pour l’instant. Ajoutez un crédit logement, auto, consommation ou autre : la mensualité, le capital restant dû et la date de fin sont calculés pour vous.'}</p><button type="button" class="btn p" data-cr-new>+ Ajouter un crédit</button></div>`;
-  const t=today(),ev=[...act.filter(x=>x.s.next).map(x=>({d:x.s.next.date,n:x.c.n,s:'mensualité',v:-x.s.next.tot})),...G.filter(g=>g.bal&&g.due).map(g=>({d:g.due,n:g.name,s:g.bal>0?'à recevoir':'à rendre',v:g.bal}))].sort((a,b)=>a.d.localeCompare(b.d)).slice(0,7);
-  const sCr=CRF!=='pr',sPr=!CRF||CRF==='pr',hist=CRH||!!PQF.w;CRCH={};
+  const tab=L.length?`<div class="cr-tw cr-bd"><table class="cr-t"><thead><tr><th scope="col">Crédit</th><th scope="col" class="o">Remboursé</th><th scope="col" class="r">Reste dû</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r o">Taux</th><th scope="col" class="r o">Prochaine</th><th scope="col" class="r o">Fin</th></tr></thead><tbody>${L.map(row).join('')}</tbody>${LA.length>1?`<tfoot><tr><td>Total</td><td class="o"></td><td class="r">${eur(LA.reduce((a,x)=>a+x.s.crd,0))}</td><td class="r">${eur(LA.reduce((a,x)=>a+(x.s.next?x.s.next.tot:0),0))}</td><td class="o"></td><td class="o"></td><td class="o"></td></tr></tfoot>`:''}</table></div>`:`<div class="cr-emp"><p>${CRF&&ALL.length?'Aucun crédit de ce type.':'Aucun crédit pour l’instant. Ajoutez un crédit logement, auto, consommation ou autre : la mensualité, le capital restant dû et la date de fin sont calculés pour vous.'}</p><button type="button" class="btn p" data-cr-new>+ Ajouter un crédit</button></div>`;
+  const t=today(),ev=[...act.filter(x=>x.s.next).map(x=>({d:x.s.next.date,n:x.c.n,s:'mensualité',v:-x.s.next.tot})),...G.filter(g=>g.bal&&g.due).map(g=>({d:g.due,n:g.name,s:g.bal>0?'à recevoir':'à rendre',v:g.bal}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const sCr=CRF!=='pr',sPr=!CRF||CRF==='pr',hist=(CRH||!!PQF.w)&&!form;CRCH={};
   $('#view').innerHTML=`<div class="page pq-root cr-root">
   <div class="cr-top"><h2>Crédits et prêts</h2><div class="cr-bt"><button type="button" class="btn" data-pq-new aria-expanded="${!!form}">${form&&!ed?'Fermer':'+ Prêt entre proches'}</button><button type="button" class="btn p" data-cr-new>+ Crédit</button></div></div>
   <div class="cr-k">${kp('Reste à rembourser',eur(T),act.length?act.length+' crédit'+(act.length>1?'s':'')+' en cours':'aucun crédit en cours')}${kp('Mensualités',eur(TM),'par mois'+(ins?', assurance comprise':''))}${kp('Intérêts à venir',eur(TI),end?'jusqu’à '+crMY(end):'—')}${kp('Entre proches',pqSg(net),'on me doit '+eur(due)+', je dois '+eur(owe),net>0?'pq-pos':net<0?'pq-neg':'')}</div>
-  ${form?`<section class="panel"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération entre proches'}</h3></div>${form}</section>`:''}
+  ${form?`<section class="panel cr-fo"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération entre proches'}</h3></div>${form}</section>`:''}
   <div class="cr-chips" role="group" aria-label="Filtrer">${[['','Tout'],...Object.keys(CRT).map(k=>[k,CRT[k][0]]),['pr','Proches']].map(([k,l])=>`<button type="button" data-cr-f="${k}" aria-pressed="${CRF===k}">${l}</button>`).join('')}</div>
-  ${sCr?`<section class="panel"><div class="pq-fh"><h3>Crédits</h3></div>${tab}</section>`:''}
-  ${sPr?`<section class="panel"><div class="pq-fh"><h3>Prêts entre proches</h3><div class="cr-bt">${G.some(g=>!g.bal)?`<label class="pq-chk"><input type="checkbox" id="pqhd"${PQH?' checked':''}>Masquer les soldés</label>`:''}${ops.length?`<button type="button" class="btn sm" data-cr-hist aria-expanded="${hist}">${hist?'Masquer l’historique':'Historique'}</button>`:''}</div></div><div id="pqc"></div>
-   <details class="pq-info" style="margin:10px 0 0"><summary>ℹ Lien avec vos comptes</summary><p>Une opération entre proches n’apparaît ailleurs dans l’application que si vous choisissez un compte : elle y est alors inscrite comme opération non pointée, avec le proche comme tiers et la catégorie « Remboursement » (modifiable dans le menu ⋯ du proche), et suit ensuite vos modifications. En espèces, « Autre » ou sans compte, rien n’est inscrit.</p></details></section>`:''}
-  ${sPr&&hist?`<section class="panel" id="crhist"><div class="pq-fh"><h3>Historique entre proches</h3><button type="button" class="btn sm" data-pq-csv>⬇ Export CSV</button></div>
+  ${sCr?`<section class="panel cr-sc${CRF?' gr':''}"><div class="pq-fh"><h3>Crédits</h3></div>${tab}</section>`:''}
+  ${sPr?`<section class="panel cr-sc"><div class="pq-fh"><h3>Prêts entre proches</h3><div class="cr-bt">${G.some(g=>!g.bal)?`<label class="pq-chk"><input type="checkbox" id="pqhd"${PQH?' checked':''}>Masquer les soldés</label>`:''}${ops.length?`<button type="button" class="btn sm" data-cr-hist aria-expanded="${hist}">${hist?'Masquer l’historique':'Historique'}</button>`:''}</div></div><div class="cr-bd"><div id="pqc"></div>
+   <details class="pq-info" style="margin:10px 0 0"><summary>ℹ Lien avec vos comptes</summary><p>Une opération entre proches n’apparaît ailleurs dans l’application que si vous choisissez un compte : elle y est alors inscrite comme opération non pointée, avec le proche comme tiers et la catégorie « Remboursement » (modifiable dans le menu ⋯ du proche), et suit ensuite vos modifications. En espèces, « Autre » ou sans compte, rien n’est inscrit.</p></details></div></section>`:''}
+  ${sPr&&hist?`<section class="panel cr-sc gr" id="crhist"><div class="pq-fh"><h3>Historique entre proches</h3><button type="button" class="btn sm" data-pq-csv>⬇ Export CSV</button></div>
     <div class="pq-fb"><input id="pqq" type="search" placeholder="Rechercher (nom, note, montant…)" value="${esc(PQF.q)}" aria-label="Rechercher">
     <select id="pqt" aria-label="Sens"><option value="">Entrées et sorties</option><option value="out"${PQF.t==='out'?' selected':''}>Sorties</option><option value="in"${PQF.t==='in'?' selected':''}>Entrées</option></select>
     <select id="pqw" aria-label="Proche"><option value="">Tous les proches</option>${G.map(g=>`<option value="${esc(g.key)}"${g.key===PQF.w?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
-    <div id="pqhl"></div></section>`:''}
-  ${!CRF&&(act.length||ev.length)?`<div class="cr-2"${act.length?'':' style="grid-template-columns:minmax(0,1fr)"'}>${act.length?`<section class="panel"><div class="pq-fh"><h3>Ma dette dans le temps</h3></div>${crChart('tot',crTotal(act),'var(--accent)')}</section>`:''}<section class="panel"><div class="pq-fh"><h3>Prochaines échéances</h3></div>${ev.length?ev.map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span><b>${esc(x.n)}</b> <span class="hint">${x.s}</span>${x.d<t?' '+pqDue(x.d):''}</span><b class="${x.v>0?'pq-pos':x.s==='à rendre'?'pq-neg':''}">${pqSg(x.v)}</b></div>`).join(''):'<p class="hint">Aucune échéance à venir.</p>'}</section></div>`:''}
+    <div id="pqhl" class="cr-bd"></div></section>`:''}
+  ${!CRF&&!form&&!hist&&(act.length||ev.length)?`<div class="cr-2"${act.length?'':' style="grid-template-columns:minmax(0,1fr)"'}>${act.length?`<section class="panel"><div class="pq-fh"><h3>Ma dette dans le temps</h3></div><div class="cr-gr">${crChart('tot',crTotal(act),'var(--accent)')}</div></section>`:''}<section class="panel"><div class="pq-fh"><h3>Prochaines échéances</h3></div><div class="cr-bd">${ev.length?ev.map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span><b>${esc(x.n)}</b> <span class="hint">${x.s}</span>${x.d<t?' '+pqDue(x.d):''}</span><b class="${x.v>0?'pq-pos':x.s==='à rendre'?'pq-neg':''}">${pqSg(x.v)}</b></div>`).join(''):'<p class="hint">Aucune échéance à venir.</p>'}</div></section></div>`:''}
   </div>`;
-  pqCards();pqHist();const f0=$('#pqf');if(f0)pqAcHint(f0);
+  pqCards();pqHist();const f0=$('#pqf');if(f0)pqAcHint(f0);crFit();
 }
 
 /* Fiche d’un crédit */
@@ -7195,23 +7220,22 @@ function drawCred(c){
   const R=CRALL?s.rows:s.rows.filter(r=>r.date>t).slice(0,6),ins=!!c.ins,pts=[[c.d,c.P],...s.rows.map(r=>[r.date,r.bal])];
   const tr=r=>(r.ep?`<tr class="epr"><td class="o"></td><td colspan="${ins?5:4}">Remboursement anticipé</td><td class="r">−${eur(r.ep)}</td></tr>`:'')+(r.fin?'':`<tr class="${r.date<=t?'old':''}"><td class="o">${r.j}</td><td>${fdate(r.date)}</td><td class="r">${eur(r.tot)}</td><td class="r">${eur(r.cap)}</td><td class="r">${eur(r.int)}</td>${ins?`<td class="r">${eur(r.ins)}</td>`:''}<td class="r"><b>${eur(r.bal)}</b></td></tr>`);
   const er=e&&s.rows.find(r=>r.date.slice(0,7)===e.next.slice(0,7)&&!r.fin),dif=er&&er.tot>0&&Math.abs(Math.abs(vMo(e))-er.tot)>.005;
-  $('#view').innerHTML=`<div class="page pq-root cr-root">
+  $('#view').innerHTML=`<div class="page pq-root cr-root fi">
   <div class="cr-top"><button type="button" class="btn" data-cr-back>‹ Crédits et prêts</button><div class="cr-bt">${c.tx==='var'&&!s.done?'<button type="button" class="btn" data-cr-rate>Nouveau taux</button>':''}<button type="button" class="btn" data-cr-edit>Modifier</button><button type="button" class="btn" data-cr-del>Supprimer</button></div></div>
   <section class="panel"><div class="cr-n">${crIc(c.t)}<span><h3 style="font-size:19px">${esc(c.n)}</h3><span class="hint">${info}</span></span></div>${opt2?`<div style="margin-top:10px">${opt2}</div>`:''}
    <div class="cr-f5">${f('Reste dû',eur(s.crd))}${f('Prochaine mensualité',s.next?eur(s.next.tot):'—')}${f('Taux',crRate(c))}${f('Intérêts à venir',eur(s.intL))}${f('Intérêts au total',eur(s.int))}${f(s.done?'Terminé en':'Fin',crMY(s.end))}</div>${crPg(s.pct,c.t)}
    <p class="hint" style="margin:8px 0 0">${s.done?'Ce crédit est entièrement remboursé.':s.paid+' mensualité'+(s.paid>1?'s':'')+' passée'+(s.paid>1?'s':'')+', '+s.fut.length+' à venir'}${ins&&!s.done?' · dont assurance : '+eur(c.ins)+' par mois':''}${c.tx==='var'&&!s.done?' · calcul fait au dernier taux connu':''}${c.note?' · '+esc(c.note):''}</p></section>
-  <div class="cr-2"><section class="panel"><div class="pq-fh"><h3>Capital restant dû</h3></div><div class="cr-${c.t}">${crChart('c',pts,'var(--cc)')}</div></section>
-   <section class="panel"><div class="pq-fh"><h3>Relié à</h3></div>
+  <div class="cr-2"><section class="panel"><div class="pq-fh"><h3>Capital restant dû</h3></div><div class="cr-gr cr-${c.t}">${crChart('c',pts,'var(--cc)')}</div></section>
+   <section class="panel"><div class="pq-fh"><h3>Relié à</h3></div><div class="cr-bd">
     <div class="cr-l"><span class="hint">Échéance</span>${e?`<b>${eur(Math.abs(e.v))}, le ${fdate(e.next)}</b>`:`<span>${s.done?'—':'<button type="button" class="btn sm" data-cr-link>Créer ou relier</button>'}</span>`}</div>
     ${e?`<div class="cr-l"><span class="hint">Compte</span><b>${A?esc(A.name):'—'}</b></div><div class="cr-l"><span class="hint">${c.auto?'Le montant suit le crédit':'Montant géré dans Échéances'}</span><button type="button" class="btn sm" data-cr-unlink>Détacher</button></div>`:''}
     ${c.t==='auto'?`<div class="cr-l"><span class="hint">Véhicule</span><b>${V?esc((V.brand+' '+V.model).trim()):'—'}</b></div>`:''}
-    ${dif&&!c.auto?`<div class="cr-warn"><span>L’échéance est de ${eur(Math.abs(e.v))}, le crédit calcule ${eur(er.tot)}.</span><button type="button" class="btn sm" data-cr-fix>Aligner l’échéance</button></div>`:''}</section></div>
+    ${dif&&!c.auto?`<div class="cr-warn"><span>L’échéance est de ${eur(Math.abs(e.v))}, le crédit calcule ${eur(er.tot)}.</span><button type="button" class="btn sm" data-cr-fix>Aligner l’échéance</button></div>`:''}${(c.ep||[]).length?`<h3 style="margin:16px 0 8px">Remboursements anticipés</h3>${c.ep.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span class="hint">${x.m==='duree'&&!(c.mo==='pal'||c.df!=='non')?'Pour réduire la durée':x.m==='duree'?'Réduit la durée, ou les mensualités suivantes pendant un différé ou un palier':'Pour réduire la mensualité'}</span><b>${eur(x.v)}</b><span class="pq-x"><button type="button" data-cr-epd="${esc(x.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></div>`).join('')}`:''}</div></section></div>
   ${s.done?'':`<section class="panel cr-sim"><div><h3>Et si je remboursais plus tôt ?</h3><span class="hint">Indemnités éventuelles de la banque non comptées</span></div>
    <label>Versement (€)<input id="crsv" inputmode="decimal" autocomplete="off" placeholder="Ex : 2 000" value="${esc(CRSIM.v)}"></label><label>Pour réduire<select id="crsm"><option value="duree"${CRSIM.m==='duree'?' selected':''}>la durée</option><option value="mens"${CRSIM.m==='mens'?' selected':''}>la mensualité</option></select></label><div id="crsr" role="status"></div><button type="button" class="btn" data-cr-ep>Enregistrer un remboursement</button></section>`}
-  ${(c.ep||[]).length?`<section class="panel"><div class="pq-fh"><h3>Remboursements anticipés</h3></div>${c.ep.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span>${x.m==='duree'&&!(c.mo==='pal'||c.df!=='non')?'Pour réduire la durée':x.m==='duree'?'Réduit la durée, ou les mensualités suivantes pendant un différé ou un palier':'Pour réduire la mensualité'}</span><b>${eur(x.v)}</b><span class="pq-x"><button type="button" data-cr-epd="${esc(x.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></div>`).join('')}</section>`:''}
-  <section class="panel"><div class="pq-fh"><h3>Tableau d’amortissement</h3><div class="cr-bt"><button type="button" class="btn sm" data-cr-csv>⬇ Export CSV</button><button type="button" class="btn sm" data-cr-all>${CRALL?'Voir les 6 prochaines':'Voir les '+n+' lignes'}</button></div></div>
-   <div class="cr-tw cr-am"><table class="cr-t"><thead><tr><th scope="col" class="o">N°</th><th scope="col">Date</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r">Capital</th><th scope="col" class="r">Intérêts</th>${ins?'<th scope="col" class="r">Assurance</th>':''}<th scope="col" class="r">Reste dû</th></tr></thead><tbody>${R.map(tr).join('')||`<tr><td colspan="7" class="hint">Aucune mensualité à venir.</td></tr>`}</tbody></table></div></section></div>`;
-  crSimU();
+  <section class="panel cr-sc"><div class="pq-fh"><h3>Tableau d’amortissement</h3><div class="cr-bt"><button type="button" class="btn sm" data-cr-csv>⬇ Export CSV</button><button type="button" class="btn sm" data-cr-all>${CRALL?'Voir les 6 prochaines':'Voir les '+n+' lignes'}</button></div></div>
+   <div class="cr-tw cr-am cr-bd"><table class="cr-t"><thead><tr><th scope="col" class="o">N°</th><th scope="col">Date</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r">Capital</th><th scope="col" class="r">Intérêts</th>${ins?'<th scope="col" class="r">Assurance</th>':''}<th scope="col" class="r">Reste dû</th></tr></thead><tbody>${R.map(tr).join('')||`<tr><td colspan="7" class="hint">Aucune mensualité à venir.</td></tr>`}</tbody></table></div></section></div>`;
+  crSimU();crFit();if(CRALL){const b=$('.cr-am'),n=b&&b.querySelector('tbody tr:not(.old):not(.epr)');if(n&&innerWidth>760){const h=b.querySelector('thead');b.scrollTop+=(n.getBoundingClientRect().top-b.getBoundingClientRect().top)*(b.clientHeight/b.getBoundingClientRect().height)-h.offsetHeight-60}}
 }
 function crSimU(){const el=$('#crsr'),c=CR().find(x=>x.id===CRV);if(!el||!c)return;const v=num(CRSIM.v),a=crStat(c);
   if(!(v>0)){el.innerHTML='<span class="hint">Saisissez un montant pour voir l’effet.</span>';return}
@@ -7286,7 +7310,7 @@ document.addEventListener('click',async e=>{if(cur!=='prets'||!e.target.closest(
   if(x=g('[data-cr-open]')){CRV=x.dataset.crOpen;CRALL=false;CRSIM={v:'',m:'duree'};drawPrets();top()}
   else if(g('[data-cr-back]')){CRV='';drawPrets();top()}
   else if(x=g('[data-cr-f]')){CRF=x.dataset.crF;drawPrets()}
-  else if(g('[data-cr-hist]')){if(CRH||PQF.w){CRH=false;PQF.w=''}else CRH=true;drawPrets();const h=$('#crhist');h&&h.scrollIntoView({block:'nearest'})}
+  else if(g('[data-cr-hist]')){if(PQO||PQE||PQP){PQO=false;PQE=null;PQP=null;CRH=true}else if(CRH||PQF.w){CRH=false;PQF.w=''}else CRH=true;drawPrets();const h=$('#crhist');h&&h.scrollIntoView({block:'nearest'})}
   else if(g('[data-cr-new]')){const r=await crDlg();if(!r)return;const sn=snap(),n={id:'k'+uid(),...r.o,ep:[],ech:'',auto:false};crW().push(n);const m=crLinkDo(n,r.l);if(CRF&&CRF!==n.t)CRF='';save();afterData();toast('Crédit ajouté'+m,sn)}
   else if(!c)return;
   else if(g('[data-cr-all]')){CRALL=!CRALL;drawPrets()}
