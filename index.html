@@ -4551,7 +4551,7 @@ html:root #acw .axmt thead .axth:focus-visible{outline:2px solid var(--accent);o
 /* v849 */
 @media (max-width:1700px){html:root #acw .axmt tbody tr.axsec>td.axsi>span:not(.axpds){font-size:11.5px!important;letter-spacing:-.01em}}
 /* v850 : case « Règlement différé » de la carte Achat (comptes CTO) */
-html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw{display:inline-flex!important;align-items:center;gap:7px;grid-row:1!important;grid-column:1 / -1!important;justify-self:start!important;align-self:center!important;margin:0 0 0 calc(var(--u)*240)!important;height:auto!important;white-space:nowrap;cursor:pointer;z-index:1}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw{display:inline-flex!important;align-items:center;gap:7px;grid-row:1!important;grid-column:8 / 11!important;justify-self:center!important;align-self:center!important;margin:0!important;width:max-content!important;height:auto!important;white-space:nowrap;cursor:pointer;z-index:1}
 html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw[hidden]{display:none!important}
 html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw b{font-size:calc(var(--u)*22)!important;font-weight:600}
 html:root #acw.bqf .axbp#ax_buy#ax_buy#ax_buy #ax_srd:checked,html:root #acw .axbp #ax_srd:checked{border-color:var(--accent)!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.3 4.3L18.5 7.5'/%3E%3C/svg%3E") center/90% no-repeat,var(--accent)!important}
@@ -4867,7 +4867,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v850'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v851'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
