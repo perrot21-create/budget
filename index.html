@@ -4867,7 +4867,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v851'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v852'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -9551,6 +9551,27 @@ function fwFitRst(){
 function FL1W(){const b=document.getElementById('fbody');return !b||b.getBoundingClientRect().width>=1150}
 function FLV(){const a=cfg.acc||{};return a.entry==='bar'?(a.flB||'2'):(a.flW||'1')}
 function FL1ON(){return !!((A.fm||A.edit||(cfg.acc&&cfg.acc.entry==='bar'))&&cfg.acc&&FLV()==='1'&&FL1W()&&!document.documentElement.classList.contains('bedit'))}
+/* v852 : bandeau réglé sur « Deux lignes » : si les cellules débordent sur une 3e ligne, on les resserre (sans couper les libellés) pour rester sur deux lignes */
+function fwTwo(){
+  const f=document.getElementById('of'),R=document.documentElement.classList;if(!f||!(cfg.acc&&cfg.acc.entry==='bar')||FLV()==='1'||!BLD.on()||R.contains('bedit')||f.clientWidth<760)return;
+  const cs=getComputedStyle(f);if(cs.display!=='flex')return;
+  const E=[],col=n=>[...n.children].forEach(c=>{const d=getComputedStyle(c);if(d.display==='contents')col(c);else if(d.display!=='none'&&d.position!=='absolute'&&c.id!=='fbrk'&&c.id!=='oprev'&&c.offsetWidth)E.push({e:c,o:+d.order||0})});col(f);
+  const bk=document.getElementById('fbrk'),bo=bk?+getComputedStyle(bk).order||0:1e9,W=fwCW(f),g=parseFloat(cs.columnGap)||0,rg=document.createRange();
+  [E.filter(x=>x.o<bo),E.filter(x=>x.o>=bo)].forEach(L=>{
+    if(L.length<2)return;const T=L.map(x=>x.e.offsetTop+x.e.offsetHeight/2);if(Math.max(...T)-Math.min(...T)<16)return;
+    L.forEach(x=>x.e.style.setProperty('flex-grow','0','important'));
+    let sm=0;L.forEach(x=>{const e=x.e;x.w=e.offsetWidth;x.m=parseFloat(getComputedStyle(e).marginLeft)||0;sm+=Math.max(0,x.m);x.s=e.matches('label.f,#opt,#osave');
+      if(!x.s){x.f=x.w;return}
+      if(e.matches('label.f')){const t=e.querySelector(':scope>span');x.d=e.querySelector('[type=date]')?112:80;x.f=Math.min(x.w,(t?t.offsetWidth:0)+x.d)}
+      else{rg.selectNodeContents(e);x.f=Math.min(x.w,rg.getBoundingClientRect().width*e.offsetWidth/(e.getBoundingClientRect().width||1)+20)}});
+    let sf=L.reduce((t,x)=>t+x.f,0);let av=W-g*(L.length-1)-1;
+    if(sf>av){L.forEach(x=>{if(x.d===80&&x.f<x.w+.5)x.f-=22});sf=L.reduce((t,x)=>t+x.f,0)}
+    let km=sm>0?Math.max(0,Math.min(1,(av-sf)/sm)):0;
+    if(sf>av+.5){L.forEach(x=>x.e.style.removeProperty('flex-grow'));return}
+    const sw=L.reduce((t,x)=>t+x.w,0);if(sm>0&&sw+sm>av)km=Math.min(km,Math.max(0,(av-sw)/sm));av-=sm*km;
+    const ex=L.reduce((t,x)=>t+x.w-x.f,0),k=ex>0?Math.min(1,(av-sf)/ex):1;
+    L.forEach(x=>{if(x.m>0&&km<1)x.e.style.setProperty('margin-left',(x.m*km).toFixed(1)+'px','important');if(x.s){x.e.style.setProperty('flex','0 0 '+(Math.floor((x.f+(x.w-x.f)*k)*10)/10)+'px','important');x.e.style.setProperty('min-width','0px','important')}})});
+}
 function fwApply(){
   document.documentElement.classList.toggle('fl1',FL1ON());
   const f=document.getElementById('of');if(!f||!BLD.on())return;try{fwSync()}catch(e){}f.style.setProperty('--fw-w',fwCW(f)+'px');
@@ -9574,6 +9595,7 @@ function fwApply(){
     if(ed&&!m){m=document.createElement('span');m.className='fw-m';m.textContent='⠿';m.title='Glisser pour déplacer la cellule';l.appendChild(m)}else if(!ed&&m)m.remove()});
   if(!f._fwmo&&typeof MutationObserver==='function'){f._fwmo=1;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(document.documentElement.classList.contains('bedit')&&fwItems(f).some(x=>!x.querySelector(':scope>.fw-m')))try{fwApply()}catch(e){}})}).observe(f,{childList:true,subtree:true})}
   try{BLD.kxApply()}catch(e){}
+  try{fwTwo()}catch(e){}
   try{fwFitRst()}catch(e){}
   try{fitForm()}catch(e){}try{BLD.colAlign()}catch(e){}
   try{segJoin()}catch(e){}
