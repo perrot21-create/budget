@@ -2244,15 +2244,15 @@ html:root #view .panel:not(.panel .panel):not(#acw.bqg .axmain .panel){outline:1
 
 /* v163 : seconde ligne d'en-tête en teintes pâles, une par groupe */
 #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,#1f6f69 13%,var(--panel));color:color-mix(in srgb,#1f6f69 55%,var(--text));border-left:0}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+9):nth-child(-n+11){background:color-mix(in srgb,#2a4f8f 13%,var(--panel));color:color-mix(in srgb,#2a4f8f 55%,var(--text))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+12){background:color-mix(in srgb,#7a5cd6 15%,var(--panel));color:color-mix(in srgb,#3d3d7a 55%,var(--text))}
 #acw .axmt thead tr:not(.axgr) th.axl2,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:2px solid var(--line)}
 #acw .axmt thead .axgr th:last-child,#acw .axmt thead .axgr th.axgr3{border-top-right-radius:10px}
 
 /* v165 : séparateurs en pointillé fin sur toute la hauteur, bleu pâle plus net */
 #acw .axmt td.axl2,#acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,#2a4f8f 38%,var(--line))}
 #acw .axmt td.axl3,#acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,#3d3d7a 38%,var(--line))}
-#acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
+#acw .axmt thead tr:not(.axgr) th:nth-child(n+9):nth-child(-n+11){background:color-mix(in srgb,#3b6fd8 15%,var(--panel))}
 
 /* v166 : couleurs du tableau des opérations selon le thème (Origine / Menthe / Océan) */
 html{--tga:#1d6f69;--tgv:#27688c;--tgr:#2f4a7a}
@@ -2262,15 +2262,15 @@ html #acw .axmt .axga,html #acw .axmt thead .axgr th.axga{background:var(--tga)!
 html #acw .axmt .axgv{background:var(--tgv)!important}
 html #acw .axmt .axgr3{background:var(--tgr)!important}
 html #acw .axmt thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 14%,var(--panel))!important;color:color-mix(in srgb,var(--tga) 70%,var(--text))!important}
-html #acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
-html #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+9):nth-child(-n+11){background:color-mix(in srgb,var(--tgv) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgv) 70%,var(--text))!important}
+html #acw .axmt thead tr:not(.axgr) th:nth-child(n+12){background:color-mix(in srgb,var(--tgr) 15%,var(--panel))!important;color:color-mix(in srgb,var(--tgr) 70%,var(--text))!important}
 html #acw .axmt td.axl2,html #acw .axmt thead tr:not(.axgr) th.axl2{border-left:1px dashed color-mix(in srgb,var(--tgv) 45%,var(--line))!important}
 html #acw .axmt td.axl3,html #acw .axmt thead tr:not(.axgr) th.axl3{border-left:1px dashed color-mix(in srgb,var(--tgr) 45%,var(--line))!important}
 html #acw .axmt td.axl3{background:color-mix(in srgb,var(--tgr) 5%,transparent)!important}
 html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}
-html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
-html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
-@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+9):nth-child(-n+11){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}
+html[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+12){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}
+@media (prefers-color-scheme:dark){html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th{color:color-mix(in srgb,var(--tga) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+9):nth-child(-n+11){color:color-mix(in srgb,var(--tgv) 35%,var(--text))!important}html:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+12){color:color-mix(in srgb,var(--tgr) 35%,var(--text))!important}}
 /* v167 : pied de tableau, fond uniforme (Gain/perte = Cumul), tous thèmes */
 #chips .ac.bq2 .vl{font-size:10.5px;color:var(--mute);font-weight:600;margin-bottom:-2px}
 
@@ -4029,8 +4029,8 @@ html:root #acw .axmt tbody tr.axsec>td:last-child{border-radius:0 10px 10px 0!im
 html:root #acw .axmt tbody tr.axsec>td:first-child{border-radius:10px 0 0 10px!important}
 html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:first-child{padding-left:calc(var(--axpl,0px) + 14px)!important}
 html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th{background:color-mix(in srgb,var(--tga) 5%,var(--panel))!important}
-html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+8):nth-child(-n+10){background:color-mix(in srgb,var(--tgv) 10%,var(--panel))!important}
-html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,var(--tgr) 13%,var(--panel))!important}
+html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+9):nth-child(-n+11){background:color-mix(in srgb,var(--tgv) 10%,var(--panel))!important}
+html:root #acw .axmt:has(tr.axsec) thead tr:not(.axgr) th:nth-child(n+12){background:color-mix(in srgb,var(--tgr) 13%,var(--panel))!important}
 html:root #acw .axmt tbody tr.axsec>td{border-bottom:0!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,var(--line))!important}
 html:root #acw .axmt tbody tr.axsec>td:first-child{box-shadow:inset 5px 0 0 var(--accent),inset 0 1px 0 color-mix(in srgb,var(--accent) 30%,var(--line))!important}
 html:root #acw .axmt tbody tr.axsec>td.axsk{font-weight:700;font-size:14px;color:var(--accent-2);white-space:nowrap}
@@ -4505,9 +4505,9 @@ html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax
 html:root #acw.bqf.bqsim .axtwo>section.axres#ax_resp#ax_resp#ax_resp#ax_resp#ax_resp #ax_tx#ax_tx{font-size:calc(var(--k)*13.2)!important}
 html:root #acw.bqf .axnote.axnote,html:root #acw.bqf .axnote.axnote b,html:root #acw.bqf .axdisc.axdisc,html:root #acw.bqf .axdisc.axdisc b,html:root #acw.bqf .axnote.axnote .axtag{font-size:13.3px!important}
 html:root #acw .axmt thead tr.axgr.axgr th.axgr3{background-color:#1b5597!important;box-shadow:inset 0 -4px 0 var(--tgr,var(--accent))!important}
-html:root #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){background:color-mix(in srgb,#1b5597 15%,var(--panel))!important;color:color-mix(in srgb,#1b5597 70%,var(--text))!important}
-html:root[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+11){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}}
-html:root[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(-n+7){color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(-n+7){color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}}
+html:root #acw .axmt thead tr:not(.axgr) th:nth-child(n+12){background:color-mix(in srgb,#1b5597 15%,var(--panel))!important;color:color-mix(in srgb,#1b5597 70%,var(--text))!important}
+html:root[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(n+12){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(n+12){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}}
+html:root[data-theme="dark"] #acw .axmt thead tr:not(.axgr) th:nth-child(-n+8){color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt thead tr:not(.axgr) th:nth-child(-n+8){color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}}
 html:root #acw .axmt td.axl3,html:root #acw .axmt thead tr:not(.axgr) th.axl3,html:root #acw .axmt td.act,html:root #acw .axmt thead tr:not(.axgr) th:last-child{border-left-color:color-mix(in srgb,#1b5597 40%,var(--line))!important}
 /* v840 : marges de Bourse choisies dans Réglages > Bourse, aussi en fenêtre réduite */
 html.reduced.bqmset .view.view>.page.page:has(#acw.bqf){zoom:var(--bgr,.8)!important;width:var(--bgw,96%)!important;margin-left:auto!important;margin-right:auto!important}
@@ -4525,8 +4525,8 @@ html:root #acw.bqf.bqsim:not(.sim1) .axtwo>section.axres#ax_resp#ax_resp#ax_resp
 #acw .axbysl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;cursor:pointer;margin:0 6px 0 0}
 #acw .axbysl input{-webkit-appearance:none;appearance:none;width:18px;height:18px;min-height:0;flex:none;margin:0;padding:0;border:1px solid color-mix(in srgb,var(--mute) 45%,var(--line));border-radius:5px;background:var(--panel);cursor:pointer}
 #acw .axbysl input:checked{border-color:var(--accent);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.3 4.3L18.5 7.5'/%3E%3C/svg%3E") center/90% no-repeat,var(--accent)}
-html:root #acw #ax_hl.axsecv .axmt.axmt.axmt thead tr:not(.axgr):not(.x) th:nth-child(n+11){background:color-mix(in srgb,#1b5597 15%,var(--panel))!important;color:color-mix(in srgb,#1b5597 70%,var(--text))!important}
-html:root[data-theme="dark"] #acw #ax_hl.axsecv .axmt.axmt.axmt thead tr:not(.axgr):not(.x) th:nth-child(n+11){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}
+html:root #acw #ax_hl.axsecv .axmt.axmt.axmt thead tr:not(.axgr):not(.x) th:nth-child(n+12){background:color-mix(in srgb,#1b5597 15%,var(--panel))!important;color:color-mix(in srgb,#1b5597 70%,var(--text))!important}
+html:root[data-theme="dark"] #acw #ax_hl.axsecv .axmt.axmt.axmt thead tr:not(.axgr):not(.x) th:nth-child(n+12){color:color-mix(in srgb,#1b5597 35%,var(--text))!important}
 html:root[data-theme="dark"] #acw #ax_hl .axmt.axmt.axmt tr.axsec.axsec td>.axtri+b{color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}
 @media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw #ax_hl .axmt.axmt.axmt tr.axsec.axsec td>.axtri+b{color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}}
 @media (max-width:760px){#acw .axbysl{flex:1 0 100%}}
@@ -4535,6 +4535,9 @@ html:root[data-theme="dark"] #acw #ax_hl .axmt.axmt.axmt tr.axsec.axsec td>.axtr
 html:root #acw .axmt tbody tr.axsec>td.axsi{white-space:nowrap!important}
 html:root #acw .axmt tbody tr.axsec>td.axsi .axpds{margin-left:0!important;display:flex!important}
 html:root #acw .axmt tbody tr.axsec>td.axsi .axpds i{display:block!important;flex:1 1 0;min-width:40px}
+/* v846 : durée dans sa propre colonne */
+html:root #acw .axmt td.axduj{white-space:nowrap!important}
+@media (max-width:1700px){html:root #acw .axmt td.axbs .axbd{padding-left:2px!important;padding-right:2px!important}}
 </style>
 </head>
 <body>
@@ -4843,7 +4846,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v845'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v846'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -4855,10 +4858,10 @@ $('#nav').innerHTML=NAV.reduce((h,n)=>{
 },'<div class="sec">')+'</div>';
 
 /* Onglets */
-var AXCW0=[5.8,12.8,10.2,5,7.3,8,6.4,5,6.3,6.5,10.1,8.6,8];
+var AXCW0=[5.8,12.8,6.4,3.8,5,7.3,8,6.4,5,6.3,6.5,10.1,8.6,8];
 /* v844 : « Gain / perte » et « Cumul » réduits à la place de « +10 000,00 € » (120 px) ; la largeur gagnée va à « Action » */
-function axcwG(c){var h=document.getElementById('ax_hl'),W=h?h.clientWidth:0,o=c.slice();if(W<900)return o;var n=Math.max(6.5,120/W*100);[10,11].forEach(function(i){if(o[i]>n){o[1]+=o[i]-n;o[i]=n}});return o.map(function(x){return Math.round(x*100)/100})}
-function axcw(){try{var b=cfg.bqb,c=b.cw;if(Array.isArray(c)&&c.length===AXCW0.length&&c.every(function(x){return x>0})){if(!b.cw844){var h=document.getElementById('ax_hl');if(h&&h.clientWidth>=900){b.cw=c=axcwG(c);b.cw844=1;saveCfg()}}return c}}catch(e){}return axcwG(AXCW0)}
+function axcwG(c){var h=document.getElementById('ax_hl'),W=h?h.clientWidth:0,o=c.slice();if(W<900)return o;var m=Math.max(0,Math.min(1.5,104/W*100-o[2]));o[2]+=m;o[6]-=m;var n=Math.max(6.5,120/W*100);[11,12].forEach(function(i){if(o[i]>n){o[1]+=o[i]-n;o[i]=n}});return o.map(function(x){return Math.round(x*100)/100})}
+function axcw(){try{var b=cfg.bqb,c=b.cw;if(Array.isArray(c)&&c.length===13){b.cw=c=c.slice();var s0=c[2];c.splice(2,1,Math.round(s0*63)/100,Math.round(s0*37)/100);saveCfg()} /* v846 : Statut séparé en Statut + Durée */if(Array.isArray(c)&&c.length===AXCW0.length&&c.every(function(x){return x>0})){if(!b.cw844){var h=document.getElementById('ax_hl');if(h&&h.clientWidth>=900){b.cw=c=axcwG(c);b.cw844=1;saveCfg()}}return c}}catch(e){}return axcwG(AXCW0)}
 window.addEventListener('resize',function(){clearTimeout(window._cwT);window._cwT=setTimeout(function(){var w=axcw();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(e,i){if(w[i])e.style.width=w[i]+'%'})},120)});
 function go(id){try{if(id!=='comptes'&&cfg.build&&cfg.build.edit){cfg.build.edit=false;saveCfg()}}catch(e){}
   if(id==='abonnements')id='echeances';
@@ -7847,10 +7850,10 @@ function hist(){
     L.sort(function(a,b){var ka=secKey(a.l),kb=secKey(b.l);if(ka!==kb){if(ka==="Autres")return 1;if(kb==="Autres")return -1;return(FILT==="hold"?(SG[kb].p||0)-(SG[ka].p||0):SG[kb].g-SG[ka].g)||ka.localeCompare(kb,"fr")}
       return 0})}
   var rowA=L.map(function(x){
-    var l=x.l,s=l.sale,k=s&&(SECUM?SECUM[l.id]:cum[l.id]),st,cls,sp=!s&&l.srd&&l.srd.liq>td;
-    if(s){var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie · "+l.q+" / "+l.qo:"Vendu · "+durj(dys(l));cls="c1"}
-    else if(sp){st="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille · "+durj(dTo(l.d,td));cls="c3"}
-    var left='<td class="axdt"><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div></td><td class="axnc"><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'"><span class="axn1">'+esc(l.nm)+'</span>'+(listLabel(l.nm)?'<small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span></div></td><td class="axbs"><i class="axbd '+cls+'">'+st+'</i></td>'
+    var l=x.l,s=l.sale,k=s&&(SECUM?SECUM[l.id]:cum[l.id]),st,cls,du=durj(s?dys(l):dTo(l.d,td),1),tt="",sp=!s&&l.srd&&l.srd.liq>td;
+    if(s){var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie":"Vendu";if(part)tt="Vendu en partie · "+l.q+" / "+l.qo;cls="c1"}
+    else if(sp){st="SRD · liq. "+fd(l.srd.liq).slice(0,5);tt="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille";cls="c3"}
+    var left='<td class="axdt"><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div></td><td class="axnc"><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'"><span class="axn1">'+esc(l.nm)+'</span>'+(listLabel(l.nm)?'<small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span></div></td><td class="axbs"><i class="axbd '+cls+'" title="'+(tt||st)+'">'+st+'</i></td><td class="r axduj" title="'+(s?"Durée entre l’achat et la vente":"Durée depuis l’achat")+'">'+du+'</td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?nq(l.q)+' <span class="axsb">sur '+nq(l.qo)+'</span>':nq(l.q))+'</td>'
       +'<td class="r">'+eurP(l.pa)+'</td><td class="r">'+eurP(l.pru)+'</td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
     if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td class="r axl2 axdash"></td><td class="r axdash"></td><td class="r axdash"></td><td colspan="2" class="r axl3x">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+''+(SIM===l.id?'<span class="axsmd" data-ax-sim="'+l.id+'">Simulation en cours</span>':'<button type="button" class="btn sm" data-ax-sim="'+l.id+'">Simuler la revente</button>')+'</td><td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-ed="'+l.id+'" aria-label="Modifier l’opération" title="Modifier l’opération">'+IC.ed+'</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
@@ -7863,14 +7866,14 @@ function hist(){
   var rows="",lg=null,zi=0,SC=(AX().secc||{}),HD=FILT==="hold"&&hl.clientWidth>=900; /* v845 : en portefeuille, le détail du secteur s'étale de « Nombre » à « Gain / perte » */
   if(SEC){
     L.forEach(function(x,i){var k=secKey(x.l);
-      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(HD?'<td colspan="3">':cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b>'+(HD?'</td><td colspan="3" class="axsi">':'')+'<span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(HD?'</td><td class="r axsk">'+(cl0?eur(o.k):'')+'</td><td colspan="3" class="axsi">':'')+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b><em>du portefeuille</em></span>':'')+'</td>'+(cl0&&!HD?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(HD?'<td colspan="4">':cl0?'<td colspan="7">':'<td colspan="11">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b>'+(HD?'</td><td colspan="3" class="axsi">':'')+'<span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(HD?'</td><td class="r axsk">'+(cl0?eur(o.k):'')+'</td><td colspan="3" class="axsi">':'')+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b><em>du portefeuille</em></span>':'')+'</td>'+(cl0&&!HD?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
       var r=rowA[i];r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
   }else
   L.forEach(function(x,i){
     var r=rowA[i];if(zi++%2)r=r.replace('<tr class="','<tr class="axz ');rows+=r});
   hl.innerHTML='<div class="sv-tw"><table class="axmt" aria-label="Opérations enregistrées"><colgroup>'+axcw().map(function(w){return'<col style="width:'+w+'%">'}).join('')+'</colgroup><thead>'
-   +'<tr class="axgr"><th colspan="7" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
-   +'<tr><th>Date</th><th>Action</th><th>Statut</th><th class="r">Nombre</th><th class="r">Prix (unitaire)</th><th class="r">Prix (revient)</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix (unitaire)</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
+   +'<tr class="axgr"><th colspan="8" class="axga">ACHAT</th><th colspan="3" class="axgv">REVENTE</th><th colspan="3" class="axgr3">RÉSULTAT</th></tr>'
+   +'<tr><th>Date</th><th>Action</th><th>Statut</th><th class="r">Durée</th><th class="r">Nombre</th><th class="r">Prix (unitaire)</th><th class="r">Prix (revient)</th><th class="r">Coût total</th><th class="r axl2">Nombre</th><th class="r">Prix (unitaire)</th><th class="r">Net encaissé</th><th class="r axl3">Gain / perte</th><th class="r">Cumul</th><th><span class="vh">Actions</span></th></tr></thead><tbody>'
    +rows+'</tbody></table></div>';
   if(window.axColGrips)window.axColGrips();
 }
@@ -9929,7 +9932,7 @@ document.addEventListener('click',async e=>{
   if(k==='grp'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.grp=b.grp===false;BQB.save();return}
   if(k==='cols'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.colEdit=!b.colEdit;BQB.save();if(b.colEdit)toast('Glissez les bords des titres de colonnes pour ajuster leur largeur.');return}
   if(k==='colscopy'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const t=JSON.stringify(axcw());try{navigator.clipboard.writeText(t)}catch(e){}toast('Largeurs : '+t+' (copié)');return}
-  if(k==='colseq'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const c=axcw().slice();[[3,7],[10,11]].forEach(function(g){const m=g.reduce(function(a,i){return a+c[i]},0)/g.length;g.forEach(function(i){c[i]=Math.round(m*100)/100})});{const P=[4,5,8],C=[6,9],S=P.concat(C).reduce(function(a,i){return a+c[i]},0),d=1,pw=(S-2*d)/5;P.forEach(function(i){c[i]=Math.round(pw*100)/100});C.forEach(function(i){c[i]=Math.round((pw+d)*100)/100})}b.cw=c;b.cw844=1;BQB.save();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(e,i){if(c[i])e.style.width=c[i]+'%'});toast('Colonnes égalisées : Nombre, Prix (égaux), Coût total et Net encaissé (un peu plus larges), Gain/Cumul.');return}
+  if(k==='colseq'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const c=axcw().slice();[[4,8],[11,12]].forEach(function(g){const m=g.reduce(function(a,i){return a+c[i]},0)/g.length;g.forEach(function(i){c[i]=Math.round(m*100)/100})});{const P=[5,6,9],C=[7,10],S=P.concat(C).reduce(function(a,i){return a+c[i]},0),d=1,pw=(S-2*d)/5;P.forEach(function(i){c[i]=Math.round(pw*100)/100});C.forEach(function(i){c[i]=Math.round((pw+d)*100)/100})}b.cw=c;b.cw844=1;BQB.save();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(e,i){if(c[i])e.style.width=c[i]+'%'});toast('Colonnes égalisées : Nombre, Prix (égaux), Coût total et Net encaissé (un peu plus larges), Gain/Cumul.');return}
   if(k==='colsreset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;delete b.cw;b.colEdit=false;BQB.save();{const w0=axcw();document.querySelectorAll('#ax_hl .axmt colgroup col').forEach(function(c,i){if(w0[i])c.style.width=w0[i]+'%'})}toast('Largeur des colonnes d’origine rétablie.');return}
   if(k==='auto'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;b.autoh=!b.autoh;BQB.save();return}
   if(k==='reset'){const p=document.getElementById('bq-cp');if(p)p.hidden=true;const ok=await confirmD('Disposition d’origine','La disposition de l’onglet Bourse sera remplacée par la disposition d’origine. Vos données ne sont pas modifiées.','Rétablir',false);if(!ok)return;b.blocks=BQB.def();delete b.gm;BLD.fit(b.blocks);b.edit=false;BQB.save();toast('Disposition d’origine rétablie.')}
