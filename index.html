@@ -4867,7 +4867,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v853'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v854'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5966,8 +5966,11 @@ function fmInit(){
 
 /* v435 : espacement régulier entre les lignes du formulaire, quel que soit l'ordre choisi (les cellules d'une même ligne restent alignées) */
 function fmSpace(){
-  const G=24,of=fmG('of'),sw=fmG('fmsw'),la=fmG('lacc'),ti=fmG('ftitle'),hi=fmG('fhint');if(!of||!sw||!la||!ti)return;
+  const G=24,of=fmG('of'),sw=fmG('fmsw'),ti=fmG('ftitle'),hi=fmG('fhint');if(!of||!sw||!ti)return;
   const ks=[...of.querySelectorAll('#fkseg>button')].filter(e=>e.getClientRects().length);if(!ks.length)return;
+  /* v854 : l'écart se règle sur la cellule qui suit vraiment les boutons (Compte, Date…), sinon elle recouvrait celle placée avant elle */
+  const od=e=>parseFloat(getComputedStyle(e).order)||0,ko=Math.max(...ks.map(od)),la=[...of.querySelectorAll(':scope>label.f')].filter(e=>e.getClientRects().length&&od(e)>ko).sort((a,b)=>od(a)-od(b))[0]||fmG('lacc');if(!la)return;
+  of.querySelectorAll(':scope>label.f').forEach(e=>{if(e._fms&&e!==la){e.style.removeProperty('margin-left');e._fms=0}});la._fms=1;
   const set=[sw,ks[0],la];set.forEach(e=>e.style.removeProperty('margin-left'));if(FL1ON())return;
   const R=e=>e.getBoundingClientRect(),ob=R(of),z=(of.offsetWidth?ob.width/of.offsetWidth:1)||1,vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';
   const te=vis(hi)?hi:ti,kL=ks[ks.length-1];
@@ -9565,13 +9568,13 @@ function fwTwo(){
     else{rg.selectNodeContents(e);x.f=Math.min(x.w,rg.getBoundingClientRect().width*e.offsetWidth/(e.getBoundingClientRect().width||1)+(e.matches('#fkseg>button')?34:20))}
     x.n=x.d===80&&x.f<x.w+.5?x.f-22:x.f});
   /* part de la largeur souhaitée qui tient sur une ligne : 1 = tout tient, < 0 = impossible */
-  const fit=(L,k)=>{const av=W-g*(L.length-1)-1,sf=sum(L,k),ex=sum(L,'w')-sf;return ex>0?(av-sf)/ex:(av>=sf?9:-9)};
-  const put=(L,k)=>{const q=Math.min(1,fit(L,k)),av=W-g*(L.length-1)-1,sm=sum(L,'m'),re=av-(sum(L,k)+(sum(L,'w')-sum(L,k))*q),km=sm>0?Math.max(0,Math.min(1,re/sm)):1;
-    L.forEach(x=>{if(x.m>0&&km<1)x.e.style.setProperty('margin-left',(x.m*km).toFixed(1)+'px','important');if(x.s){x.e.style.setProperty('flex',(x.e.querySelector('#onote')?1:0)+' 0 '+(Math.floor((x[k]+(x.w-x[k])*q)*10)/10)+'px','important');x.e.style.setProperty('min-width','0px','important')}})};
+  const fit=(L,k)=>{const av=W-g*(L.length-1)-1-sum(L,'m'),sf=sum(L,k),ex=sum(L,'w')-sf;return ex>0?(av-sf)/ex:(av>=sf?9:-9)};
+  const put=(L,k)=>{const q=Math.min(1,fit(L,k));
+    L.forEach(x=>{if(x.s){x.e.style.setProperty('flex',(x.e.querySelector('#onote')?1:0)+' 0 '+(Math.floor((x[k]+(x.w-x[k])*q)*10)/10)+'px','important');x.e.style.setProperty('min-width','0px','important')}})};
   const undo=L=>L.forEach(x=>x.e.style.removeProperty('flex-grow'));
-  if(G.length>1){G.forEach(L=>{if(rows(L)<2)return;size(L);const k=fit(L,'f')>=0?'f':'n';if(fit(L,k)>=0)put(L,k);else undo(L)});return}
+  if(G.length>1&&(rows(G[0])<2||rows(E)<3)){G.forEach(L=>{if(rows(L)<2)return;size(L);const k=fit(L,'f')>=0?'f':'n';if(fit(L,k)>=0)put(L,k);else undo(L)});return}
   /* un seul groupe : même répartition que l'affichage « Petit » (première ligne la plus remplie possible), sinon la coupure qui resserre le moins */
-  const L=G[0];if(!L||rows(L)<3)return;size(L);let b=null;
+  const L=E;if(L.length<2||rows(L)<3)return;size(L);let b=null;
   ['f','n'].forEach(k=>{if(b)return;for(let i=1;i<L.length;i++){if(!L[i].e.matches('label.f,#opt,#osave'))continue;const q=Math.min(fit(L.slice(0,i),k),fit(L.slice(i),k),1);if(q<0)continue;const pt=q>=.3&&sum(L.slice(0,i),'w')+g*(i-1)<=W*1.11;if(!b||(pt?true:!b.pt&&q>=b.q))b={i,q,k,pt}}});
   if(!b||!bk){undo(L);return}
   put(L.slice(0,b.i),b.k);put(L.slice(b.i),b.k);bk.style.setProperty('order',String(L[b.i].o),'important');
@@ -9599,9 +9602,11 @@ function fwApply(){
     if(ed&&!m){m=document.createElement('span');m.className='fw-m';m.textContent='⠿';m.title='Glisser pour déplacer la cellule';l.appendChild(m)}else if(!ed&&m)m.remove()});
   if(!f._fwmo&&typeof MutationObserver==='function'){f._fwmo=1;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(document.documentElement.classList.contains('bedit')&&fwItems(f).some(x=>!x.querySelector(':scope>.fw-m')))try{fwApply()}catch(e){}})}).observe(f,{childList:true,subtree:true})}
   try{BLD.kxApply()}catch(e){}
+  try{segJoin()}catch(e){}try{fmSpace()}catch(e){}
   try{fwTwo()}catch(e){}
+  try{fmSpace()}catch(e){}
   /* la page finit parfois de se mettre en place après ce calcul : on revérifie dès que la taille du formulaire change */
-  if(!f._fwro&&window.ResizeObserver){f._fwro=1;let w0=f.clientWidth,q=0;new ResizeObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(!f.isConnected||!f.clientWidth)return;const w=f.clientWidth;try{if(Math.abs(w-w0)>1){w0=w;fwApply()}else fwTwo()}catch(e){}})}).observe(f)}
+  if(!f._fwro&&window.ResizeObserver){f._fwro=1;let w0=f.clientWidth,q=0;new ResizeObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(!f.isConnected||!f.clientWidth)return;const w=f.clientWidth;const h=f.clientHeight;if(Math.abs(w-w0)<=1&&Math.abs(h-(f._fwh||0))<=1)return;w0=w;try{fwApply()}catch(e){}f._fwh=f.clientHeight})}).observe(f)}
   try{fwFitRst()}catch(e){}
   try{fitForm()}catch(e){}try{BLD.colAlign()}catch(e){}
   try{segJoin()}catch(e){}
