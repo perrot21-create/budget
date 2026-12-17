@@ -4537,7 +4537,8 @@ html:root #acw .axmt tbody tr.axsec>td.axsi .axpds{margin-left:0!important;displ
 html:root #acw .axmt tbody tr.axsec>td.axsi .axpds i{display:block!important;flex:1 1 0;min-width:40px}
 /* v846 : durée dans sa propre colonne */
 html:root #acw .axmt td.axduj{white-space:nowrap!important}
-@media (max-width:1700px){html:root #acw .axmt td.axbs .axbd{padding-left:2px!important;padding-right:2px!important}}
+html:root #acw .axmt td.axbs .axbd{padding-left:2px!important;padding-right:2px!important}
+@media (max-width:1700px){html:root #acw .axmt tbody td.axduj{padding-left:0!important;padding-right:4px!important}}
 </style>
 </head>
 <body>
@@ -4846,7 +4847,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v846'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v847'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
