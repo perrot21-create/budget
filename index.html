@@ -4550,6 +4550,15 @@ html:root #acw .axmt thead .axth:focus-visible{outline:2px solid var(--accent);o
 #acw .axbysl{margin:0 0 0 6px}
 /* v849 */
 @media (max-width:1700px){html:root #acw .axmt tbody tr.axsec>td.axsi>span:not(.axpds){font-size:11.5px!important;letter-spacing:-.01em}}
+/* v850 : case « Règlement différé » de la carte Achat (comptes CTO) */
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw{display:inline-flex!important;align-items:center;gap:7px;grid-row:1!important;grid-column:1 / -1!important;justify-self:start!important;align-self:center!important;margin:0 0 0 calc(var(--u)*240)!important;height:auto!important;white-space:nowrap;cursor:pointer;z-index:1}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw[hidden]{display:none!important}
+html:root #acw.bqf .axtwo>section.axbp#ax_buy#ax_buy#ax_buy #ax_srdw b{font-size:calc(var(--u)*22)!important;font-weight:600}
+html:root #acw.bqf .axbp#ax_buy#ax_buy#ax_buy #ax_srd:checked,html:root #acw .axbp #ax_srd:checked{border-color:var(--accent)!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.3 4.3L18.5 7.5'/%3E%3C/svg%3E") center/90% no-repeat,var(--accent)!important}
+html:root #acw .axmt tbody td.axl3x:has([data-ax-rep]){white-space:nowrap!important}
+html:root #acw .axmt tbody td.axl3x:has([data-ax-rep]) .btn{padding-left:7px!important;padding-right:7px!important}
+html:root[data-theme="dark"] #acw .axmt .axbd.c4{color:#b9b6f2!important;background:color-mix(in srgb,#8f8be8 24%,transparent)!important}
+@media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw .axmt .axbd.c4{color:#b9b6f2!important;background:color-mix(in srgb,#8f8be8 24%,transparent)!important}}
 </style>
 </head>
 <body>
@@ -4858,7 +4867,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v849'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v850'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -5068,6 +5077,10 @@ const PAYS=['Carte bancaire','Virement','Prélèvement','Chèque','Espèces'];
 const PAL=['#2a9d8f','#e76f51','#6c8ebf','#e9a23b','#9b6bcb','#d6567a','#5aa469','#4f86c6','#c9803a','#8c9a3d','#3fa7b8','#b5655c'];
 const mk=(n,k,subs=[])=>({id:uid(),name:n,kind:k,subs:subs.map(s=>({id:uid(),name:s}))});
 /* Comptes-titres (onglet Bourse) : les mouvements d'achat, de vente et les frais récurrents sont écrits dans le registre du compte (opérations marquées « bq »), recalculés à chaque changement. Fonction pure (utilisée par norm) : pas de référence à today/FREQ. */
+/* v850 : règlement différé. bqDu = ce qui reste à régler à la date D (achat non débité, moins la revente pas encore encaissée) */
+function bqCt(l){return l.pru0*l.q-((l.sale&&l.sale.crd)||0)}
+function bqReg(l){return l.srd?(l.srd.reg||l.srd.liq||''):''}
+function bqDu(l,D){const g=bqReg(l);if(!g||l.nb||l.d>D||g<=D)return 0;return bqCt(l)-(l.sale&&l.sale.d<=D?l.sale.net:0)}
 function bqSync(o){
   if(!o||!Array.isArray(o.tx)||!Array.isArray(o.acc))return;
   const old={};o.tx.forEach(t=>{if(t&&t.bq)old[t.bq]=t});
@@ -5078,8 +5091,8 @@ function bqSync(o){
   const out=[],add=(key,acc,date,v,note)=>{if(!v||!isFinite(v))return;const p=old[key];out.push({id:p?p.id:'q'+uid(),acc,date,v:rd(v),tier:'',cat:'',sub:'',pay:'',chq:'',note,bq:key,p:p?!!p.p:true})};
   if(A&&Array.isArray(A.lots))A.lots.forEach(l=>{
     if(!l||l.nb||!accs[l.acc])return;
-    add('b:'+l.id,l.acc,l.srd&&l.srd.liq>l.d?l.srd.liq:l.d,-(l.pru0*l.q),'Achat '+l.q+' '+l.nm+' · Bourse');
-    if(l.sale)add('s:'+l.id,l.acc,l.sale.d,l.sale.net,'Vente '+l.q+' '+l.nm+' · Bourse');
+    const rg=bqReg(l);add('b:'+l.id,l.acc,rg>l.d?rg:l.d,-bqCt(l),'Achat '+l.q+' '+l.nm+' · Bourse');
+    if(l.sale)add('s:'+l.id,l.acc,rg>l.sale.d?rg:l.sale.d,l.sale.net,'Vente '+l.q+' '+l.nm+' · Bourse');
   });
   const stepD=(d,per,k)=>{const[y,m,j]=d.split('-').map(Number),n=per==='m'?1:per==='t'?3:12,t=new Date(y,m-1+n*k,1),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getFullYear()+'-'+pd(t.getMonth()+1)+'-'+pd(Math.min(j,last))};
   Object.keys(accs).forEach(id=>{const a=accs[id],R=a.bf&&Array.isArray(a.bf.rec)?a.bf.rec:[];
@@ -5513,7 +5526,7 @@ function drawChips(){
       `<span class="fg" title="Prévisionnel : opérations à venir comprises">`+fi('Pointé',`<b>${eur(t.pt)}</b>`)+
       fi(t.un?`À pointer <em>(${t.un})</em>`:'<span class="ok">✓</span> Tout pointé',`<b class="${t.u<-0.004?'neg':t.u>0.004?'pos':''}">${sg(t.u)}</b>`)+fi('Prévisionnel',`<b class="${t.all<-0.004?'neg':''}">${eur(t.all)}</b>`)+`</span></button>`}
     if(a&&a.ep){return `<button class="ac ep${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span>${'<span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span>'}</span><span class="bdg">Épargne</span><span class="v">${eur(t.cur)}</span><span class="sub2">${!t.n?'aucun mouvement':t.un?t.un+' opération(s) à pointer':'✓ Tout pointé'}</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
-    if(a&&a.bourse){const liq=t.cur,pf=((S.actions&&S.actions.lots)||[]).filter(l=>l.acc===a.id&&!l.sale).reduce((s,l)=>s+l.pru0*l.q,0),cap=liq+pf,pp=cap>0?Math.max(0,Math.min(100,pf/cap*100)):0;
+    if(a&&a.bourse){const liq=t.cur,pf=((S.actions&&S.actions.lots)||[]).filter(l=>l.acc===a.id&&!l.sale).reduce((s,l)=>s+l.pru0*l.q,0),cap=liq+pf-((S.actions&&S.actions.lots)||[]).filter(l=>l.acc===a.id).reduce((s,l)=>s+bqDu(l,today()),0),pp=cap>0?Math.max(0,Math.min(100,pf/cap*100)):0;
       return `<button class="ac bq2${on?' on':''}${cls||''}" style="--c:${c}" data-acc="${esc(id)}" title="Clic droit : options du compte"><span class="n">${lgo(a,c)}<span class="nm">${esc(name)}</span><em class="bq">Bourse</em><span class="rb" role="button" tabindex="0" data-rec="1" title="Rapprocher">⇄</span></span><span class="vl">Capital total</span><span class="v${cap<-0.004?' neg':''}" title="Capital total = liquidités + portefeuille (au prix de revient)">${eur(cap)}</span><span class="gj" title="${Math.round(pp)} % du capital investi en portefeuille"><i style="width:${pp}%"></i></span><span class="fg">`+fi('Liquidité',`<b class="${liq<-0.004?'neg':''}">${eur(liq)}</b>`)+fi('Portefeuille',`<b>${eur(pf)}</b>`)+fi('Investi',`<b>${Math.round(pp)} %</b>`)+`</span>${on&&rs?`<span class="rline">${rs}</span>`:''}</button>`}
     const L=S.tx.filter(x=>!id||x.acc===id),pc=L.length?Math.round((L.length-L.filter(x=>!x.p).length)/L.length*100):100;
     const ln=(col,lab,val,tip)=>`<span class="ln"${tip?` title="${tip}"`:''}><i class="dt" style="background:${col}"></i><span>${lab}</span>${val}</span>`;
@@ -7236,11 +7249,20 @@ var MIGR=false;
 var KL={pea:"PEA",peapme:"PEA-PME",cto:"CTO"};
 function kindOf(a){return a&&(a.kind==="cto"||a.kind==="peapme")?a.kind:"pea"}
 function isCTO(a){return kindOf(a)==="cto"}
-function srdCfg(){var b=cfg(),s=b.srd;if(!s||typeof s!=="object")s=b.srd={};if(!(s.pct>=0))s.pct=0.03;if(!(s.min>=0))s.min=1;if(!(s.rep>=0))s.rep=0.15;if(!(s.lq>=0))s.lq=4;return s}
+function srdCfg(){var b=cfg(),s=b.srd;if(!s||typeof s!=="object")s=b.srd={};if(!s.v2){if(!(s.pct>=0)||s.pct===0.03&&s.min===1&&s.rep===0.15){s.pct=0.023;s.min=0;s.rep=0.24;s.rm=11.9}if(!(s.lq>=0)||s.lq===4)s.lq=3;s.v2=1}
+  if(!(s.pct>=0))s.pct=0.023;if(!(s.min>=0))s.min=0;if(!(s.rep>=0))s.rep=0.24;if(!(s.rm>=0))s.rm=0;if(!(s.lq>=0))s.lq=3;return s}
+/* Jours de fermeture d'Euronext Paris : 1er janvier, Vendredi saint, lundi de Pâques, 1er mai, 25 et 26 décembre */
+function ferB(t){var y=t.getUTCFullYear(),k=t.toISOString().slice(5,10);if(k==="01-01"||k==="05-01"||k==="12-25"||k==="12-26")return true;
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),j=c%4,l=(32+2*e+2*i-h-j)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,p=Date.UTC(y,Math.floor(n/31)-1,n%31+1,12),x=Math.round((t.getTime()-p)/864e5);return x===-2||x===1}
 function addD(d,n){var t=new Date(Date.parse(d+"T12:00:00Z"));t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
-function liqMonth(y,m,n){var t=new Date(Date.UTC(y,m,0,12));var wk=function(){while(t.getUTCDay()===0||t.getUTCDay()===6)t.setUTCDate(t.getUTCDate()-1)};wk();for(var i=0;i<n;i++){t.setUTCDate(t.getUTCDate()-1);wk()}return t.toISOString().slice(0,10)}
-function liqFor(d){var n=Math.round(srdCfg().lq),y=+d.slice(0,4),m=+d.slice(5,7);for(var k=0;k<4;k++){var l=liqMonth(y,m+k,n);if(l>d)return l}return liqMonth(y,m+4,n)}
+function liqMonth(y,m,n){var t=new Date(Date.UTC(y,m,0,12));var wk=function(){while(t.getUTCDay()===0||t.getUTCDay()===6||ferB(t))t.setUTCDate(t.getUTCDate()-1)};wk();for(var i=0;i<n;i++){t.setUTCDate(t.getUTCDate()-1);wk()}return t.toISOString().slice(0,10)}
+function liqFor(d){var n=Math.round(srdCfg().lq),y=+d.slice(0,4),m=+d.slice(5,7);for(var k=0;k<4;k++){var l=liqMonth(y,m+k,n);if(l>=d)return l}return liqMonth(y,m+4,n)}
+function regFor(q){return liqMonth(+q.slice(0,4),+q.slice(5,7),0)} /* règlement : dernier jour de bourse du mois */
 function srdCom(tot,d,liq){var s=srdCfg(),c=tot*s.pct/100*Math.max(0,dTo(d,liq));return c<s.min?s.min:c}
+/* Revente avant la liquidation : les jours non courus ne sont pas facturés (rien si revente le jour même) et la TTF n'est pas due */
+function crdS(l,d){var s=l.srd;if(!s||!s.com||!d||d>=s.liq||d<l.d)return 0;if(d===l.d&&!s.rep)return s.com;var c=srdCfg();return Math.max(0,Math.min(s.com-c.min,l.q*l.pa*(s.pct>=0?s.pct:c.pct)/100*dTo(d,s.liq)))}
+function costS(l,q,d){return l.pru0*q-crdS(l,d)*q/l.q}
+function srdIn(l,d){return!!(l&&l.srd&&d&&d<=l.srd.liq)}
 function defBf(k){return{mode:"tiers",tiers:grid(k),ttf:0.004,pct:0.5,min:0,max:0,rec:[]}}
 function AX(){if(!S.actions||!Array.isArray(S.actions.hist))S.actions={hist:[],last:null,cfg:null};var a=S.actions;
   if(MIGR)return a;
@@ -7294,7 +7316,7 @@ function html(){
   +'<section id="ax_set" class="panel" hidden><h3 id="ax_sett">Frais de la banque</h3>'
   +'<div class="axg3"><label class="axf"><span>Calcul du courtage</span><select class="axin" id="ax_mode"><option value="tiers">Par tranches</option><option value="pct">Pourcentage (minimum / maximum)</option></select></label>'
   +'<label class="axf"><span>TTF à la vente (%), sauf sortie le jour même</span><input class="axin" id="ax_ttf" inputmode="decimal" autocomplete="off" aria-label="TTF en pourcentage"></label></div>'
-  +'<div id="ax_srdset" hidden><h4 class="axh4">Règlement différé (SRD)</h4><div class="axg3" style="grid-template-columns:repeat(4,minmax(0,1fr))"><label class="axf"><span>Commission SRD (% par jour)</span><input class="axin" id="ax_sp" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Minimum (€)</span><input class="axin" id="ax_sm" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Frais de report (% du montant)</span><input class="axin" id="ax_sr" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Liquidation : jours ouvrés avant la fin du mois</span><input class="axin" id="ax_sl" inputmode="numeric" autocomplete="off"></label></div><p class="hint" style="margin:6px 0 10px">Barème à saisir selon votre courtier. Calcul indicatif : week-ends exclus, jours fériés non pris en compte.</p></div>'
+  +'<div id="ax_srdset" hidden><h4 class="axh4">Règlement différé (SRD)</h4><div class="axg3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="axf"><span>Commission SRD (% par jour)</span><input class="axin" id="ax_sp" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Minimum (€)</span><input class="axin" id="ax_sm" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Frais de report (% du montant)</span><input class="axin" id="ax_sr" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Report : minimum (€)</span><input class="axin" id="ax_srm" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Liquidation : jours de bourse avant le dernier du mois</span><input class="axin" id="ax_sl" inputmode="numeric" autocomplete="off"></label></div><p class="hint" style="margin:6px 0 10px">Barème d’origine : Bourse Direct. À adapter à votre courtier. Week-ends et jours de fermeture de la Bourse de Paris pris en compte.</p></div>'
   +'<div id="ax_tiersw"><div class="sv-tw"><table class="ot axt"><thead><tr><th>Total de l’opération : de (€)</th><th>à (€)</th><th>Frais</th><th>Unité des frais</th><th></th></tr></thead><tbody id="ax_tb"></tbody></table></div>'
   +'<div class="axbar" style="margin-top:10px"><button type="button" class="btn sm" id="ax_tadd">Ajouter une tranche</button><button type="button" class="btn sm" id="ax_tdef">Valeurs d’origine</button></div></div>'
   +'<div id="ax_pctw" class="axg3" hidden><label class="axf"><span>Courtage (% du montant)</span><input class="axin" id="ax_pc" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Minimum (€, 0 = aucun)</span><input class="axin" id="ax_pmin" inputmode="decimal" autocomplete="off"></label><label class="axf"><span>Maximum (€, 0 = aucun)</span><input class="axin" id="ax_pmax" inputmode="decimal" autocomplete="off"></label></div>'
@@ -7310,7 +7332,7 @@ function html(){
   +'<label class="axf"><span>Prix unitaire (€)</span><input class="axin" id="ax_pa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>'
   +'<div class="axqq"><label class="axf"><span>Nombre</span><span class="axqw"><input class="axin" id="ax_q" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" class="axstp axsm" data-axstp="-1" aria-label="Moins un" tabindex="-1">−</button><button type="button" class="axstp axsp" data-axstp="1" aria-label="Plus un" tabindex="-1">+</button></span></label><label class="axf"><span>Montant (€)</span><input class="axin" id="ax_qm" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div><button type="button" class="axrs" id="ax_rst" title="Vider tous les champs pour saisir une autre ligne">↺ Vider</button><span class="axfx" id="ax_hn"></span><span class="axfx" id="ax_hd"></span><span class="axfx" id="ax_hq"></span><span class="axfx" id="ax_hp"></span></div>'
   +'<div class="axck axtbar"><div class="axf axtl"><span>Montant brut</span><b class="axtot" id="ax_tot">–</b></div><span class="axvd" aria-hidden="true"></span><span class="axpcs" id="ax_pcs" hidden></span><span class="axfs" id="ax_fs" hidden></span><label class="axsrd" id="ax_addlw" hidden><input type="checkbox" id="ax_addl" checked><b>Ajouter cette entreprise à la liste <select id="ax_adl" class="axadl" aria-label="Liste"></select></b></label></div>'
-  +'<label class="axsrd" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Ordre à règlement différé (SRD)</b></label>'
+  +'<label class="axsrd axbysl" id="ax_srdw" hidden><input type="checkbox" id="ax_srd"><b>Règlement différé (SRD)</b></label>'
   +'<div class="axfp"><div class="axband"><div><small>Frais d’achat</small><b id="ax_fa">–</b></div><div title="Prix de revient unitaire"><small>Prix de revient</small><b id="ax_pru">–</b></div><div><small>Coût total</small><b id="ax_ca">–</b></div><div class="axpw" title="Part de cette action dans le portefeuille après l’achat (prix de revient)"><small>Poids du portefeuille</small><b id="ax_pw" class="axmu">— 0,00 %</b></div><span class="axfx axbs" id="ax_b7"></span><span class="axfx axbs" id="ax_b8"></span></div>'
   +'<div class="axinf" id="ax_inf"></div></div><span id="ax_fat" hidden></span>'
   +'<div class="axft"><span class="hint axfh" id="ax_fh"></span><button type="button" class="btn p" id="ax_save">Enregistrer l’achat</button></div></section>'
@@ -7348,18 +7370,18 @@ function simVals(l){
   if(!(p>0))return{err:"Indiquez le prix de vente unitaire."};
   return{d:d,q:q,pv:p,nt:noT()}
 }
-function noT(){return $("ax_mj").checked||!$("ax_tt").checked}
+function noT(){return $("ax_mj").checked||!$("ax_tt").checked||srdIn(lotOf(),$("ax_sd").value)}
 /* TTF : ajoutée à la vente (pas à l'achat), calculée sur le montant d'achat des actions vendues ; nulle si sortie le jour même ou action non soumise */
 function ttfK(n){return normS(String(n).replace(/\./g,"").replace(/[\s,]+(sa|se|sca|s a|group|groupe|group sa|groupe sa|group se|groupe se)\s*$/i,""))}
 function ttfIs(n){var k=ttfK(n);return!!k&&TTFL.some(function(x){return ttfK(x)===k})}
 function nq(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:8}).format(n)}
 function ttfOf(l,q,nt){return nt?0:q*l.pa*cfg().ttf}
-function sim1(l,q,pv,nt){
-  var vb=q*pv,fv=fee(vb)||0,tf=ttfOf(l,q,nt),net=vb-fv-tf,cost=l.pru0*q,g=net-cost;
+function sim1(l,q,pv,nt,d){
+  var vb=q*pv,fv=fee(vb)||0,tf=ttfOf(l,q,nt),net=vb-fv-tf,cost=costS(l,q,d),g=net-cost;
   return{vb:vb,fv:fv,tf:tf,net:net,cost:cost,g:g,taux:cost?g/cost*100:0}
 }
 function beOf(l,q,d){
-  var c=cfg(),cost=l.pru0*q+ttfOf(l,q,noT()),be=null;
+  var c=cfg(),cost=costS(l,q,d)+ttfOf(l,q,noT()),be=null;
   if(c.mode==="pct"){var lo=cost/q,hi=lo*3+1,it=0;while(it++<80){var mid=(lo+hi)/2,m=mid*q;if(m-(fee(m,c)||0)>=cost)hi=mid;else lo=mid}return hi}
   [{fee:0}].concat(c.tiers).forEach(function(x){var m=x.u==="p"?cost/(1-Math.min(99,x.fee)/100):cost+x.fee,f=fee(m,c)||0;if(Math.abs(m-f-cost)<1e-6&&(be===null||m/q<be))be=m/q});
   return be
@@ -7414,12 +7436,12 @@ function calcBuy(){
   $("ax_tot").textContent=r.tot?eur(r.tot):"–";
   $("ax_hint").textContent=hint();
   $("ax_fat").textContent=ok&&trTxt(r.tot)?"· "+trTxt(r.tot):"";
-  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;var fsE=$("ax_fs");if($("ax_addlw").hidden||$("acw").classList.contains("bqf")){var pp0=sd0>0?tt0/sd0*100:0;pcs.hidden=false;pcs.innerHTML="Solde disponible<i> :</i> <b>"+eur(sd0)+"</b>";pcs.classList.toggle("axv1",eur(sd0).length===10);pcs.classList.toggle("axv2",eur(sd0).length>10);pcs.title=ok&&sd0>0?pp0.toFixed(1).replace(".",",")+" % du solde disponible":"";if(ok){var good=tt0<=sd0+0.004;fsE.hidden=false;fsE.className="axfs "+(good?"ok":"ko");fsE.innerHTML=good?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fonds suffisants ✓':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round"/></svg>Fonds insuffisants'}else{fsE.hidden=true;fsE.textContent=""}}else{pcs.hidden=true;fsE.hidden=true}
+  var inf=[],nm0=$("ax_nm").value.trim().toLowerCase(),held=0,hn="";$("ax_addlw").hidden=!(nm0&&!knownName(nm0));if(!$("ax_addlw").hidden)fillAdl();var pcs=$("ax_pcs"),tt0=r.tot+r.fa,sd0=ac?solde(ac):0;var fsE=$("ax_fs");if($("ax_addlw").hidden||$("acw").classList.contains("bqf")){var pp0=sd0>0?tt0/sd0*100:0;pcs.hidden=false;pcs.innerHTML="Solde disponible<i> :</i> <b>"+eur(sd0)+"</b>";pcs.classList.toggle("axv1",eur(sd0).length===10);pcs.classList.toggle("axv2",eur(sd0).length>10);pcs.title=ok&&sd0>0?pp0.toFixed(1).replace(".",",")+" % du solde disponible":"";if(ok){var good=sx||tt0<=sd0+0.004;fsE.hidden=false;fsE.className="axfs "+(good?"ok":"ko");fsE.innerHTML=good?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(sx?"Débité le "+fd(regFor(lq)).slice(0,5):"Fonds suffisants ✓"):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--panel)" stroke-width="2.6" stroke-linecap="round"/></svg>Fonds insuffisants'}else{fsE.hidden=true;fsE.textContent=""}}else{pcs.hidden=true;fsE.hidden=true}
   if(nm0)myLots().forEach(function(l){if(!l.sale&&l.nm.toLowerCase()===nm0){held+=l.q;hn=l.nm}});
   $("ax_inf").innerHTML=inf.length?inf.join(" · "):"";
   try{var nmv=$("ax_nm").value.trim(),pav=pn("ax_pa"),qv=pn("ax_q"),ll=nmv?listLabel(nmv):"",td=today(),yd=isoOf(Date.now()-864e5);
-    $("ax_hd").innerHTML=sx&&ok?"Liquidation le "+fd(lq):'<button type="button" class="axlk'+(dB===td?" on":"")+'" data-axday="0">Aujourd’hui</button> · <button type="button" class="axlk'+(dB===yd?" on":"")+'" data-axday="1">Hier</button>';
-    var mq=maxQ();$("ax_hq").innerHTML=(mq>0?'<button type="button" class="axlk" data-axmax="'+mq+'">Max '+mq+'</button>':"");
+    $("ax_hd").innerHTML=sx&&ok?"<span title=\"Liquidation le "+fd(lq)+"\">Règlement le "+fd(regFor(lq))+"</span>":'<button type="button" class="axlk'+(dB===td?" on":"")+'" data-axday="0">Aujourd’hui</button> · <button type="button" class="axlk'+(dB===yd?" on":"")+'" data-axday="1">Hier</button>';
+    var mq=sx?0:maxQ();$("ax_hq").innerHTML=(mq>0?'<button type="button" class="axlk" data-axmax="'+mq+'">Max '+mq+'</button>':"");
     var lp=null;if(nmv)myLots().forEach(function(l){if(l.nm.toLowerCase()===nmv.toLowerCase()&&l.pa>0&&(!lp||l.d>=lp.d))lp=l});
     $("ax_hp").innerHTML=lp?'<button type="button" class="axlk" data-axlast="'+lp.pa+'">Dernier : '+eurP(lp.pa)+'</button>':"";
     var fp=[];if(ok){if(r.fa>0)fp.push("courtage "+eur(r.fa));if(com>0)fp.push("SRD "+eur(com))}
@@ -7431,9 +7453,10 @@ function calcBuy(){
   $("ax_fa").textContent=ok?eur(r.fa+com):"–";
   $("ax_pru").textContent=ok?eurP((r.tot+r.fa+com)/q):"–";$("ax_ca").textContent=ok?eur(r.tot+r.fa+com):"–";
   NG=ok?msg(r.tot):"";BUYC=ok&&!sx?r.tot+r.fa:0;
+  var srT="";if(sx&&ok){var t9=isoOf(Date.now()),du9=0,en9=0;myLots().forEach(function(l){var v=bqDu(l,t9);du9+=v;if(!l.sale)en9+=v});srT=en9+r.tot>5*Math.max(0,solde(ac)-du9+en9)+0.004?"Attention : vos achats différés dépasseraient 5 fois vos liquidités, la limite habituelle des courtiers.":"Règlement différé : "+eur(r.tot+r.fa+com)+" débités le "+fd(regFor(lq))+". Revente ou report possible jusqu’au "+fd(lq)+"."}
   var over=ok&&ac&&!sx&&r.tot+r.fa>solde(ac)+0.004;BLK=false;
   if(over&&!cto){BLK=true;note("ax_na","Dans un "+KL[kindOf(ac)]+", il faut avoir l’argent : il manque "+eur(r.tot+r.fa-solde(ac))+" sur le solde disponible ("+eur(solde(ac))+").")}
-  else note("ax_na",over?"Attention : cet achat dépasse le solde disponible ("+eur(solde(ac))+").":(sx&&ok?"SRD : le solde disponible ne change qu’à la liquidation du "+fd(lq)+".":""));
+  else note("ax_na",over?"Attention : cet achat dépasse le solde disponible ("+eur(solde(ac))+").":srT);
   buyFmt();$("ax_save").disabled=BLK;fh();
 }
 function setIdle(on){
@@ -7482,7 +7505,7 @@ function calcSim(){
   $("ax_lp").innerHTML='<span class="axod">Variation · base '+eurP(l.pa)+'</span><span class="axnw">Ou variation par rapport au prix d’achat</span>';$("ax_spr").textContent=eurP(l.pru0);$("ax_sqn").innerHTML='<span>sur</span><button type="button" tabindex="-1" data-axall title="Vendre toute la quantité détenue">'+nq(l.q)+'</button>';$("ax_sqn").parentNode.style.setProperty("--qn",Math.max(6,nq(l.q).length));
   var q=parse($("ax_sq").value),pv=parse($("ax_pv").value),d=$("ax_sd").value,okd=/^\d{4}-\d{2}-\d{2}$/.test(d);
   document.querySelectorAll("#acw .axs [data-ax-pct]").forEach(function(b){b.setAttribute("aria-pressed",String(!MAN&&String(PCT)===b.getAttribute("data-ax-pct")))});
-  $("ax_mj").checked=okd&&d===l.d;$("ax_tt2").checked=!noT();$("ax_tt2").disabled=$("ax_mj").checked;$("ax_tl").textContent=$("ax_mj").checked?"Sans TTF (même jour)":"Soumise à la TTF";$("ax_tl").parentNode.title=$("ax_tt").parentNode.title=l.nm+(ttfIs(l.nm)?" figure":" ne figure pas")+" dans la liste officielle "+TTFAN+" des sociétés soumises à la TTF. Vous pouvez changer la case.";
+  $("ax_mj").checked=okd&&d===l.d;$("ax_tt2").checked=!noT();$("ax_tt2").disabled=$("ax_mj").checked||srdIn(l,d);$("ax_tl").textContent=$("ax_mj").checked?"Sans TTF (même jour)":srdIn(l,d)?"Sans TTF (différé)":"Soumise à la TTF";$("ax_tl").parentNode.title=$("ax_tt").parentNode.title=l.nm+(ttfIs(l.nm)?" figure":" ne figure pas")+" dans la liste officielle "+TTFAN+" des sociétés soumises à la TTF. Vous pouvez changer la case.";
   $("ax_qall").hidden=(q===l.q);$("ax_sqn").classList.toggle("part",q!==l.q);
   if(!MAN&&PCT==="eq"&&q>0&&q<=l.q){pv=eqP(l,beOf(l,q,d));$("ax_pv").value=ns(pv)}
   slid(q>0&&q<=l.q&&okd?eqP(l,beOf(l,q,d)):0,pv);
@@ -7493,7 +7516,7 @@ function calcSim(){
   if(ok){if(d<l.d)AL="Date de vente antérieure à l’achat ("+fd(l.d)+").";else if(l.pa>0&&Math.abs(pv/l.pa-1)>.5){var vr=(pv/l.pa-1)*100;AL="Prix à "+(vr>0?"+":"−")+Math.abs(vr).toFixed(0)+" % de l’achat : vérifiez la virgule."}}
   if(!ok)$("ax_ttv").textContent="–";
   if(ok){
-    var r=sim1(l,q,pv,noT()),g0=Math.round(r.g*100)/100,c=!MAN&&PCT==="eq"?"":cl(g0),be=beOf(l,q,d);
+    var r=sim1(l,q,pv,noT(),d),g0=Math.round(r.g*100)/100,c=!MAN&&PCT==="eq"?"":cl(g0),be=beOf(l,q,d);
     $("ax_ttv").innerHTML=eur(r.tf)+(noT()?'<span class="axod">'+($("ax_mj").checked?" · sortie le jour même":" · non soumise")+'</span>':"");$("ax_ttv").className=noT()?"zr":"";
     $("ax_net").textContent=$("ax_net2").textContent=eur(r.net);$("ax_vb").textContent=eur(r.vb);$("ax_fv").innerHTML='<span class="axod">− </span>'+eur(r.fv);$("ax_rtf").innerHTML='<span class="axod">− </span>'+eur(r.tf);$("ax_g").textContent=sg(g0);$("ax_tx").textContent=pct(r.taux);
     $("ax_jr").textContent=durj(Math.max(0,Math.round((Date.parse(d)-Date.parse(l.d))/864e5)),1);
@@ -7758,10 +7781,10 @@ function nmList(kind){
 function durj(n,cap){return n===0?(cap?"Intraday":"intraday"):n+" j"}
 async function repSrd(id){
   var l=AX().lots.filter(function(x){return x.id===id})[0];if(!l||!l.srd)return;
-  var s=srdCfg(),fee=l.pru0*l.q*s.rep/100,nl=liqFor(addD(l.srd.liq,1));
-  var ok=await confirmD("Reporter la position","Reporter "+l.q+" "+l.nm+" de la liquidation du "+fd(l.srd.liq)+" à celle du "+fd(nl)+" ? Frais de report : "+eur(fee)+" (ajoutés au prix de revient).","Reporter",false);
+  var s=srdCfg(),fee=Math.max(s.rm,l.pa*l.q*s.rep/100),nl=liqFor(addD(l.srd.liq,1)),c2=srdCom(l.pa*l.q,l.srd.liq,nl);
+  var ok=await confirmD("Reporter la position","Reporter "+l.q+" "+l.nm+" de la liquidation du "+fd(l.srd.liq)+" à celle du "+fd(nl)+" ? Frais de report : "+eur(fee)+", plus "+eur(c2)+" de commission jusqu’à cette date (ajoutés au prix de revient). Le paiement passe au "+fd(regFor(nl))+".","Reporter",false);
   if(!ok)return;var sn=snap();
-  l.srd.liq=nl;l.srd.rep=(l.srd.rep||0)+1;l.srd.fees=(l.srd.fees||0)+fee;l.pru0+=fee/l.q;l.pru+=fee/l.q;
+  l.srd=Object.assign({},l.srd,{liq:nl,reg:regFor(nl),rep:(l.srd.rep||0)+1,fees:(l.srd.fees||0)+fee,com:(l.srd.com||0)+c2});l.pru0+=(fee+c2)/l.q;l.pru+=(fee+c2)/l.q;
   bqSave();hist();toast("Position reportée",sn);
 }
 var CHS=null;
@@ -7774,7 +7797,7 @@ function chartSer(per){
   var first=all[0],st=per==="all"?first:addM(t0,-({m3:3,m6:6,a1:12})[per]);if(st<first)st=first;
   var D=all.filter(function(d){return d>st&&d<t0});D.unshift(st);if(t0>st)D.push(t0);
   if(D.length<2)return{n:0,st:st,t0:t0};
-  var cap=function(d){var s0=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=d}).reduce(function(m,x){return m+x.v},0),hh=0;L.forEach(function(l){if(l.d<=d&&!(l.sale&&l.sale.d<=d))hh+=l.pru0*l.q});return s0+hh},
+  var cap=function(d){var s0=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=d}).reduce(function(m,x){return m+x.v},0),hh=0;L.forEach(function(l){if(l.d<=d&&!(l.sale&&l.sale.d<=d))hh+=l.pru0*l.q;hh-=bqDu(l,d)});return s0+hh},
   gai=function(d){return L.reduce(function(m,l){return m+(l.sale&&l.sale.d<=d?l.sale.g:0)},0)};
   return{n:D.length,st:st,t0:t0,cap:D.map(function(d){return[d,cap(d)]}),gai:D.map(function(d){return[d,gai(d)]})};
 }
@@ -7845,7 +7868,7 @@ function hist(){
   if(!Lt.length){hl.innerHTML='<p class="hint">'+(myLots().length?"Toutes les opérations sont archivées.":"Aucune opération enregistrée pour l’instant.")+'</p>';return}
   var L=Lt.map(function(l,i){return{l:l,i:i}});
   /* v848 : tri par les titres de colonnes ; les cases vides restent en bas, à égalité on garde l'ordre d'achat */
-  var SK={d:function(l){return l.d},nm:function(l){return l.nm},st:function(l){return l.sale?(l.qo&&l.qo>l.q?"Vendu en partie":"Vendu"):l.srd&&l.srd.liq>isoOf(Date.now())?"SRD":l.solde?"Solde restant":"En portefeuille"},du:function(l){return l.sale?dys(l):dTo(l.d,isoOf(Date.now()))},q:function(l){return l.q},pa:function(l){return l.pa},pru:function(l){return l.pru},ct:function(l){return l.pru0*l.q},
+  var SK={d:function(l){return l.d},nm:function(l){return l.nm},st:function(l){return l.sale?(l.qo&&l.qo>l.q?"Vendu en partie":"Vendu"):bqReg(l)>isoOf(Date.now())?"Différé":l.solde?"Solde restant":"En portefeuille"},du:function(l){return l.sale?dys(l):dTo(l.d,isoOf(Date.now()))},q:function(l){return l.q},pa:function(l){return l.pa},pru:function(l){return l.pru},ct:function(l){return bqCt(l)},
     vq:function(l){return l.sale?l.q:null},pv:function(l){return l.sale?l.sale.pv:null},net:function(l){return l.sale?l.sale.net:null},g:function(l){return l.sale?l.sale.g:null},cu:function(l){return l.sale&&!SEC?cum[l.id].g:null}},skf=SK[SORT.k]||SK.d;
   L.sort(function(a,b){
     var x=skf(a.l),y=skf(b.l),c;
@@ -7860,18 +7883,18 @@ function hist(){
   if(SEC){
     SECUM={};var sc={};
     L.map(function(x){return x.l}).filter(function(l){return l.sale}).sort(function(a,b){return a.sale.d<b.sale.d?-1:a.sale.d>b.sale.d?1:0}).forEach(function(l){var k=secKey(l),o=sc[k]||(sc[k]={g:0,c:0});o.g+=l.sale.g;o.c+=l.sale.cost;SECUM[l.id]={g:o.g,t:o.c?o.g/o.c*100:0}});
-    L.forEach(function(x){var k=secKey(x.l),o=SG[k]||(SG[k]={n:0,g:0,h:0,s:0});o.n++;o.k=(o.k||0)+x.l.pru0*x.l.q;if(!x.l.sale)o.p=(o.p||0)+x.l.pru0*x.l.q;if(x.l.sale){o.g+=x.l.sale.g;o.c=(o.c||0)+x.l.sale.cost;o.s++}else o.h++});
+    L.forEach(function(x){var k=secKey(x.l),o=SG[k]||(SG[k]={n:0,g:0,h:0,s:0});o.n++;o.k=(o.k||0)+bqCt(x.l);if(!x.l.sale)o.p=(o.p||0)+x.l.pru0*x.l.q;if(x.l.sale){o.g+=x.l.sale.g;o.c=(o.c||0)+x.l.sale.cost;o.s++}else o.h++});
     SECKEYS=SECKEYS_G=Object.keys(SG);var scc=AX().secc||{},sa1=$("ax_secall");if(sa1)sa1.textContent=SECKEYS.length&&SECKEYS.every(function(k){return scc[k]})?"Tout déplier":"Tout replier";
     L.sort(function(a,b){var ka=secKey(a.l),kb=secKey(b.l);if(ka!==kb){if(ka==="Autres")return 1;if(kb==="Autres")return -1;return(FILT==="hold"?(SG[kb].p||0)-(SG[ka].p||0):SG[kb].g-SG[ka].g)||ka.localeCompare(kb,"fr")}
       return 0})}
   var rowA=L.map(function(x){
-    var l=x.l,s=l.sale,k=s&&(SECUM?SECUM[l.id]:cum[l.id]),st,cls,du=durj(s?dys(l):dTo(l.d,td),1),tt="",sp=!s&&l.srd&&l.srd.liq>td;
+    var l=x.l,s=l.sale,k=s&&(SECUM?SECUM[l.id]:cum[l.id]),st,cls,du=durj(s?dys(l):dTo(l.d,td),1),tt="",sp=!s&&bqReg(l)>td,spr=sp&&l.srd.liq>=td;
     if(s){var part=l.qo&&l.qo>l.q;st=part?"Vendu en partie":"Vendu";if(part)tt="Vendu en partie · "+l.q+" / "+l.qo;cls="c1"}
-    else if(sp){st="SRD · liq. "+fd(l.srd.liq).slice(0,5);tt="SRD · liquidation "+fd(l.srd.liq).slice(0,5);cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille";cls="c3"}
+    else if(sp){st="Différé · "+fd(bqReg(l)).slice(0,5);tt="Règlement différé (SRD) : à payer le "+fd(bqReg(l))+(spr?", revente ou report possible jusqu’au "+fd(l.srd.liq):"");cls="c4"}else if(l.solde){st="Solde restant";cls="c3"}else{st="En portefeuille";cls="c3"}
     var left='<td class="axdt"><div class="axd">'+(l.solde?'<span class="axtr">└</span> ':'')+fd(l.d)+'</div></td><td class="axnc"><div class="axnm"><span title="'+esc(l.nm+(listLabels(l.nm).length?' ('+listLabels(l.nm).join(', ')+')':''))+'"><span class="axn1">'+esc(l.nm)+'</span>'+(listLabel(l.nm)?'<small class="axlt">('+esc(listLabel(l.nm))+')</small>':'')+'</span></div></td><td class="axbs"><i class="axbd '+cls+'" title="'+(tt||st)+'">'+st+'</i></td><td class="r axduj" title="'+(s?"Durée entre l’achat et la vente":"Durée depuis l’achat")+'">'+du+'</td>'
       +'<td class="r">'+(s&&l.qo&&l.qo>l.q?nq(l.q)+' <span class="axsb">sur '+nq(l.qo)+'</span>':nq(l.q))+'</td>'
-      +'<td class="r">'+eurP(l.pa)+'</td><td class="r">'+eurP(l.pru)+'</td><td class="r">'+eur(l.pru0*(l.qo&&l.qo>l.q&&s?l.q:l.q))+'</td>';
-    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td class="r axl2 axdash"></td><td class="r axdash"></td><td class="r axdash"></td><td colspan="2" class="r axl3x">'+(sp?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+''+(SIM===l.id?'<span class="axsmd" data-ax-sim="'+l.id+'">Simulation en cours</span>':'<button type="button" class="btn sm" data-ax-sim="'+l.id+'">Simuler la revente</button>')+'</td><td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-ed="'+l.id+'" aria-label="Modifier l’opération" title="Modifier l’opération">'+IC.ed+'</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
+      +'<td class="r">'+eurP(l.pa)+'</td><td class="r">'+eurP(s&&s.crd?bqCt(l)/l.q:l.pru)+'</td><td class="r">'+eur(bqCt(l))+'</td>';
+    if(!s)return'<tr class="axrh'+(l.solde?' axso':'')+(sp?' axrs':'')+(SIM===l.id?' axsel':'')+'">'+left+'<td class="r axl2 axdash"></td><td class="r axdash"></td><td class="r axdash"></td><td colspan="2" class="r axl3x">'+(spr?'<button type="button" class="btn sm" data-ax-rep="'+l.id+'" title="Reporter à la liquidation suivante">Reporter</button> ':"")+''+(SIM===l.id?'<span class="axsmd" data-ax-sim="'+l.id+'">Simulation en cours</span>':'<button type="button" class="btn sm" data-ax-sim="'+l.id+'">Simuler la revente</button>')+'</td><td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-ed="'+l.id+'" aria-label="Modifier l’opération" title="Modifier l’opération">'+IC.ed+'</button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>';
     var c=cl(s.g);
     return'<tr class="'+(s.g>0?"axrg":s.g<0?"axrp":"axrh")+'">'+left+'<td class="r axl2">'+nq(l.q)+'</td><td class="r">'+eurP(s.pv)+'</td><td class="r">'+eur(s.net)+'</td>'
       +'<td class="r axl3"><b class="'+c+'">'+sg(s.g)+'</b><div class="axsb">'+pct(s.taux)+'</div></td>'
@@ -7896,13 +7919,14 @@ function hist(){
   if(window.axColGrips)window.axColGrips();
 }
 function applySale(l,v){
-  var r=sim1(l,v.q,v.pv,v.nt),net=r.net,cost=r.cost,g=r.g;
+  var r=sim1(l,v.q,v.pv,v.nt,v.d),crd=crdS(l,v.d)*v.q/l.q,net=r.net,cost=r.cost,g=r.g;
   var A=AX().lots,i=A.indexOf(l);
   if(v.q<l.q){
     l.gid=l.gid||uid();l.qo=l.qo&&l.qo>l.q?l.qo:l.q;
     A.splice(i+1,0,{id:"l"+uid(),acc:l.acc,nb:l.nb,gid:l.gid,d:l.d,nm:l.nm,q:l.q-v.q,pa:l.pa,pru:l.pru,pru0:l.pru0,solde:true,sale:null});
+    if(l.srd){var k9=v.q/l.q,s9=l.srd;A[i+1].srd=Object.assign({},s9,{com:s9.com*(1-k9),fees:(s9.fees||0)*(1-k9)});l.srd=Object.assign({},s9,{com:s9.com*k9,fees:(s9.fees||0)*k9})}
   }
-  l.q=v.q;l.sale={d:v.d,pv:v.pv,net:net,g:g,taux:cost?g/cost*100:0,cost:cost,ttf:r.tf};
+  l.q=v.q;l.sale={d:v.d,pv:v.pv,net:net,g:g,taux:cost?g/cost*100:0,cost:cost,ttf:r.tf};if(crd>0)l.sale.crd=crd;
 }
 function tierRows(){
   var rows=cfg().tiers.map(function(t,i){
@@ -7928,16 +7952,17 @@ function fillSet(){
   $("ax_mode").value=c.mode;$("ax_ttf").value=ns(c.ttf*100);
   $("ax_pc").value=ns(c.pct);$("ax_pmin").value=ns(c.min);$("ax_pmax").value=ns(c.max);
   $("ax_tiersw").hidden=c.mode==="pct";$("ax_pctw").hidden=c.mode!=="pct";
-  $("ax_srdset").hidden=!isCTO(a);if(isCTO(a)){var s=srdCfg();$("ax_sp").value=ns(s.pct);$("ax_sm").value=ns(s.min);$("ax_sr").value=ns(s.rep);$("ax_sl").value=ns(s.lq)}
+  $("ax_srdset").hidden=!isCTO(a);if(isCTO(a)){var s=srdCfg();$("ax_sp").value=ns(s.pct);$("ax_sm").value=ns(s.min);$("ax_sr").value=ns(s.rep);$("ax_srm").value=ns(s.rm);$("ax_sl").value=ns(s.lq)}
   tierRows();recRows();
 }
 function solde(a){var t=isoOf(Date.now());return Math.round((a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=t}).reduce(function(s,x){return s+x.v},0))*100)/100}
 /* Modifier un achat encore en portefeuille : frais et prix de revient recalculés seulement si le prix, le nombre ou la date SRD change */
-function edCalc(l,d,q,pa,fo){
-  if(!fo&&q===l.q&&pa===l.pa&&(!l.srd||d===l.d))return{pru0:l.pru0,pru:l.pru,srd:l.srd};
-  var r=res({q:q,pa:pa,pv:pa,j:false}),x=0,sd=l.srd;
-  if(sd){var l0=liqFor(d),com=srdCom(r.tot,d,l0),fe=(sd.fees||0)*(l.q*l.pa>0?r.tot/(l.q*l.pa):1);x=com+fe;sd=Object.assign({},sd,{liq:d===l.d||sd.rep>0&&sd.liq>l0?sd.liq:l0,com:com,fees:fe})}
-  var pr=(r.tot+r.fa+x)/q;return{pru0:pr,pru:pr,srd:sd}}
+function edCalc(l,d,q,pa,fo,sx){
+  var ch=sx!==undefined&&sx!==!!l.srd,sm=q===l.q&&pa===l.pa;
+  if(!fo&&!ch&&q===l.q&&pa===l.pa&&(!l.srd||d===l.d))return{pru0:l.pru0,pru:l.pru,srd:l.srd};
+  var r=res({q:q,pa:pa,pv:pa,j:false}),x=0,sd=ch?(sx?{com:0,fees:0,rep:0}:null):l.srd,b=!fo&&sm?l.pru0*l.q-(l.srd?(l.srd.com||0)+(l.srd.fees||0):0):r.tot+r.fa;
+  if(sd){var l0=liqFor(d),lq=!ch&&d===l.d||sd.rep>0&&sd.liq>l0?sd.liq:l0,com=srdCom(r.tot,d,lq),fe=(sd.fees||0)*(l.q*l.pa>0?r.tot/(l.q*l.pa):1);x=com+fe;sd=Object.assign({},sd,{liq:lq,reg:regFor(lq),com:com,pct:srdCfg().pct,fees:fe})}
+  var pr=(b+x)/q;return{pru0:pr,pru:pr,srd:sd}}
 async function edLot(id){
   var l=AX().lots.filter(function(x){return x.id===id})[0],ac=curAcc();if(!l||l.sale||!ac)return;
   if(l.gid&&AX().lots.some(function(x){return x.gid===l.gid&&x.sale})){toast("Une partie de cet achat est déjà vendue : annulez d’abord la vente (↺), puis modifiez l’achat.");return}
@@ -7947,30 +7972,31 @@ async function edLot(id){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return{err:"Indiquez la date d’achat.",f:"#ax_md"};
     if(!(pa>0))return{err:"Indiquez un prix unitaire supérieur à 0.",f:"#ax_mp"};
     if(!(q>0))return{err:"Indiquez un nombre d’actions supérieur à 0.",f:"#ax_mq"};
-    var fo=!!(o.querySelector("#ax_mf")||{}).checked,c=edCalc(l,d,q,pa,fo),old=l.pru0*l.q,ct=c.pru0*q,dis=solde(ac)+(l.d<=isoOf(Date.now())?old:0);
+    var fo=!!(o.querySelector("#ax_mf")||{}).checked,sx=o.querySelector("#ax_mx")?o.querySelector("#ax_mx").checked:undefined,c=edCalc(l,d,q,pa,fo,sx),old=l.pru0*l.q,ct=c.pru0*q,dis=solde(ac)+(l.d<=isoOf(Date.now())?old:0);
     if(!isCTO(ac)&&!l.nb&&ct>old+0.004&&ct>dis+0.004)return{err:"Dans un "+KL[kindOf(ac)]+", l’achat ne peut pas dépasser le solde disponible ("+eur(dis)+" hors cette opération).",f:"#ax_mq"};
-    return{nm:nm,d:d,pa:pa,q:q,c:c,fo:fo}};
+    return{nm:nm,d:d,pa:pa,q:q,c:c,fo:fo,sx:sx}};
   var f0=edCalc(l,l.d,l.q,l.pa,true),dif=Math.abs(f0.pru0-l.pru0)*l.q>0.005;
   var P=dlg("Modifier l’opération",'<label>Nom de l’action<input id="ax_mn" list="ax_nml" maxlength="60" autocomplete="off" value="'+esc(l.nm)+'"></label>'
    +'<label>Date d’achat<input type="date" id="ax_md" value="'+l.d+'"></label>'
    +'<label>Prix unitaire (€)<input id="ax_mp" inputmode="decimal" autocomplete="off" value="'+String(l.pa).replace(".",",")+'"></label>'
    +'<label>Nombre<input id="ax_mq" inputmode="decimal" autocomplete="off" value="'+String(l.q).replace(".",",")+'"></label>'
    +(dif?'<label style="display:flex;flex-direction:row;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="ax_mf" style="width:auto;flex:none;margin:3px 0 0"><span>Recalculer les frais avec le barème actuel : '+eur(Math.max(0,(f0.pru0-l.pa)*l.q))+' au lieu de '+eur(Math.max(0,(l.pru0-l.pa)*l.q))+'. À ne pas cocher si le prix saisi comprend déjà les frais.</span></label>':"")
+   +(isCTO(ac)&&!l.nb?'<label style="display:flex;flex-direction:row;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="ax_mx" style="width:auto;flex:none;margin:0"'+(l.srd?" checked":"")+'><span>Règlement différé (SRD)</span></label>':"")
    +'<p class="hint" id="ax_mr" aria-live="polite" style="margin:0"></p>',
    {ok:"Enregistrer",get:function(o){var v=rd(o);if(v.err){show(o,v);o.querySelector(v.f).focus();return false}return v}});
-  var show=function(o,v){var e=o.querySelector("#ax_mr");e.className=v.err?"axn":"hint";e.textContent=v.err||"Frais d’achat : "+eur(Math.max(0,v.c.pru0*v.q-v.pa*v.q))+" · Prix de revient : "+eurP(v.c.pru0)+" · Coût total : "+eur(v.c.pru0*v.q)},
+  var show=function(o,v){var e=o.querySelector("#ax_mr");e.className=v.err?"axn":"hint";e.textContent=v.err||"Frais d’achat : "+eur(Math.max(0,v.c.pru0*v.q-v.pa*v.q))+" · Prix de revient : "+eurP(v.c.pru0)+" · Coût total : "+eur(v.c.pru0*v.q)+(v.c.srd?" · Débité le "+fd(bqReg({srd:v.c.srd})):"")},
   o=$("ax_mr").closest(".ov"),up=function(){show(o,rd(o))};
   o.addEventListener("input",up);up();
   var v=await P;if(!v)return;
-  if(!v.fo&&v.nm===l.nm&&v.d===l.d&&v.pa===l.pa&&v.q===l.q)return;
-  var sn=snap();l.nm=v.nm;l.d=v.d;l.pa=v.pa;l.q=v.q;l.pru0=v.c.pru0;l.pru=v.c.pru;if(v.c.srd)l.srd=v.c.srd;
+  if(!v.fo&&(v.sx===undefined||v.sx===!!l.srd)&&v.nm===l.nm&&v.d===l.d&&v.pa===l.pa&&v.q===l.q)return;
+  var sn=snap();l.nm=v.nm;l.d=v.d;l.pa=v.pa;l.q=v.q;l.pru0=v.c.pru0;l.pru=v.c.pru;if(v.c.srd)l.srd=v.c.srd;else delete l.srd;
   if(AX().hid)AX().hid=AX().hid.filter(function(k){return k!==v.nm.toLowerCase()});
   if(SIM===id)SIM=null;bqSave();calc();hist();toast("Opération modifiée",sn)
 }
 function detDlg(id){
   var l=AX().lots.filter(function(x){return x.id===id})[0];if(!l)return;
-  var s=l.sale,td=isoOf(Date.now()),fa=Math.max(0,Math.round((l.pru0-l.pa)*l.q*100)/100),row=function(a,b,c){return'<tr><td>'+a+'</td><td class="r'+(c?' '+c:'')+'"><b>'+b+'</b></td></tr>'};
-  var A=row("Date d’achat",fd(l.d))+row("Quantité",l.qo&&l.qo>l.q&&s?l.q+" sur "+l.qo:String(l.q))+row("Prix unitaire",eurP(l.pa))+row("Prix de revient unitaire",eurP(l.pru0))+row("Coût total",eur(l.pru0*l.q))+row("Frais d’achat",eur(fa));
+  var s=l.sale,td=isoOf(Date.now()),fa=Math.max(0,Math.round((bqCt(l)-l.pa*l.q)*100)/100),row=function(a,b,c){return'<tr><td>'+a+'</td><td class="r'+(c?' '+c:'')+'"><b>'+b+'</b></td></tr>'};
+  var A=row("Date d’achat",fd(l.d))+row("Quantité",l.qo&&l.qo>l.q&&s?l.q+" sur "+l.qo:String(l.q))+row("Prix unitaire",eurP(l.pa))+row("Prix de revient unitaire",eurP(bqCt(l)/l.q))+row("Coût total",eur(bqCt(l)))+row("Frais d’achat",eur(fa))+(l.srd?row("Règlement différé (SRD)","débité le "+fd(bqReg(l)))+row("Liquidation",fd(l.srd.liq)+(l.srd.rep?" · reporté "+l.srd.rep+" fois":""))+row("dont commission et report",eur(Math.max(0,(l.srd.com||0)+(l.srd.fees||0)-((s&&s.crd)||0)))):"");
   var V=s?row("Date de vente",fd(s.d))+row("Prix de vente unitaire",eurP(s.pv))+row("Net encaissé",eur(s.net))+row("Taxe sur les transactions (TTF)",eur(s.ttf||0))+row("Durée de détention",durj(dys(l)))+row("Gain / perte",sg(s.g)+" · "+pct(s.taux),cl(s.g)):row("Situation","Pas encore vendue")+row("Durée de détention",durj(dTo(l.d,td)));
   var el=document.createElement("div");el.className="ov show";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
   el.innerHTML='<div class="modal" style="max-width:560px;width:92vw"><div class="mh"><h3>'+esc(l.nm||"Opération")+'</h3><button class="x" type="button" aria-label="Fermer">✕</button></div><div style="padding:4px 20px 6px"><table class="axtp"><thead><tr><th colspan="2">Achat</th></tr></thead><tbody>'+A+'</tbody></table><table class="axtp" style="margin-top:12px"><thead><tr><th colspan="2">'+(s?"Vente":"Revente")+'</th></tr></thead><tbody>'+V+'</tbody></table><p class="hint" style="margin:8px 0 0">Montants calculés à partir des données saisies.</p></div><div class="mf" style="padding:10px 20px 16px;border:0"><button type="button" class="btn p" data-c>Fermer</button></div></div>';
@@ -8021,14 +8047,14 @@ function topDlg(kind){
 function kpi(){
   var a=curAcc();if(!a)return;
   var L=myLots(),hold=0,gain=0,cost=0,dj=0,ns2=0,nh=0,cour=0,ttf=0,bst=null,wst=null;
-  L.forEach(function(l){if(l.sale){if(!bst||l.sale.g>bst.sale.g)bst=l;if(!wst||l.sale.g<wst.sale.g)wst=l}cour+=Math.max(0,(l.pru0-l.pa)*l.q);if(!l.sale){hold+=l.pru0*l.q;nh++}else{var s=l.sale;gain+=s.g;cost+=s.cost;ns2++;dj+=dTo(l.d,s.d);var t=s.ttf||0;ttf+=t;cour+=Math.max(0,s.pv*l.q-s.net-t)}});
+  L.forEach(function(l){if(l.sale){if(!bst||l.sale.g>bst.sale.g)bst=l;if(!wst||l.sale.g<wst.sale.g)wst=l}cour+=Math.max(0,bqCt(l)-l.pa*l.q);if(!l.sale){hold+=l.pru0*l.q;nh++}else{var s=l.sale;gain+=s.g;cost+=s.cost;ns2++;dj+=dTo(l.d,s.d);var t=s.ttf||0;ttf+=t;cour+=Math.max(0,s.pv*l.q-s.net-t)}});
   var tf=S.tx.filter(function(x){return x.acc===a.id&&x.bq&&x.bq.charAt(0)==="f"}),fr=-tf.reduce(function(s,x){return s+x.v},0),so=solde(a),t0=isoOf(Date.now()),ft=cour+ttf+fr;
   var last=S.tx.filter(function(x){return x.acc===a.id&&x.date<=t0}).reduce(function(m,x){return x.date>m?x.date:m},"");
   var tile=function(lab,val,c,sub,z,cls,x){return'<div class="axb '+(c||"")+(z?" zr":"")+(cls?" "+cls:"")+'"><small>'+lab+'</small><strong>'+val+'</strong><em class="axsb2">'+sub+'</em>'+(x||"")+'</div>'};
-  var srdF=0,sl=L.filter(function(l){if(l.srd)srdF+=(l.srd.com||0)+(l.srd.fees||0);return l.srd&&l.srd.liq>t0}),engg=sl.reduce(function(s,l){return s+l.pru0*l.q},0),nlq=sl.reduce(function(m,l){return!m||l.srd.liq<m?l.srd.liq:m},"");cour=Math.max(0,cour-srdF);
+  var srdF=0,sl=L.filter(function(l){if(l.srd)srdF+=(l.srd.com||0)+(l.srd.fees||0)-((l.sale&&l.sale.crd)||0);return!l.sale&&bqReg(l)>t0}),engg=sl.reduce(function(s,l){return s+l.pru0*l.q},0),nlq=sl.reduce(function(m,l){var g=bqReg(l);return!m||g<m?g:m},""),du=L.reduce(function(s,l){return s+bqDu(l,t0)},0);cour=Math.max(0,cour-srdF);
   var det=[];if(cour>=.005)det.push("courtage "+eur(cour));if(srdF>=.005)det.push("SRD "+eur(srdF));if(ttf>=.005)det.push("TTF "+eur(ttf));if(fr>=.005)det.push("tenue "+eur(fr));
-  var K=$("ax_kpi");K.classList.add("axkg");K.classList.toggle("axk6",sl.length>0);
-  var tot=so+hold,dep=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.xf&&x.date<=t0}).reduce(function(m,x){return m+x.v},0),res=Math.round((tot-dep)*100)/100,
+  var K=$("ax_kpi");K.classList.add("axkg");
+  var tot=so+hold-du,dep=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.xf&&x.date<=t0}).reduce(function(m,x){return m+x.v},0),res=Math.round((tot-dep)*100)/100,
   arw=Math.abs(res)<.005?"":'<span class="axcar '+(res>0?"up":"dn")+'" role="img" title="Résultat global : '+sg(res)+' (capital moins versements)" aria-label="'+(res>0?"Compte en hausse":"Compte en baisse")+' : '+sg(res)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(res>0?'<path d="M3 18l5-6 4 3 7-9"/><path d="M14 6h5v5"/>':'<path d="M3 6l5 6 4-3 7 9"/><path d="M14 18h5v-5"/>')+'</svg></span>',
   pc=function(x){return tot>0?(Math.max(0,x)/tot*100):null},pcs=function(x){var v=pc(x);return v==null?"":v.toFixed(1).replace(".",",")+" % du capital"};
   var IC={
@@ -8050,7 +8076,7 @@ function kpi(){
   var spk="";(function(){
     var ds=[],seen={};S.tx.forEach(function(x){if(x.acc===a.id&&x.date<=t0&&!seen[x.date]){seen[x.date]=1;ds.push(x.date)}});L.forEach(function(l){[l.d,l.sale&&l.sale.d].forEach(function(d){if(d&&d<=t0&&!seen[d]){seen[d]=1;ds.push(d)}})});
     ds.sort();if(ds.length>14)ds=ds.slice(-14);if(ds.length<4)return;
-    var vs=ds.map(function(d){var s=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=d}).reduce(function(m,x){return m+x.v},0),hh=0;L.forEach(function(l){if(l.d<=d&&!(l.sale&&l.sale.d<=d))hh+=l.pru0*l.q});return s+hh});
+    var vs=ds.map(function(d){var s=a.open+S.tx.filter(function(x){return x.acc===a.id&&x.date<=d}).reduce(function(m,x){return m+x.v},0),hh=0;L.forEach(function(l){if(l.d<=d&&!(l.sale&&l.sale.d<=d))hh+=l.pru0*l.q;hh-=bqDu(l,d)});return s+hh});
     var mn=Math.min.apply(0,vs),mx=Math.max.apply(0,vs),rg=mx-mn||1,pts=vs.map(function(v,i){return[Math.round(i/(vs.length-1)*380),Math.round(66-(v-mn)/rg*50)]});
     var d="M"+pts.map(function(q){return q[0]+" "+q[1]}).join(" L");
     spk='<svg class="axcsp" viewBox="0 0 380 78" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="axcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fae8f" stop-opacity=".45"/><stop offset="1" stop-color="#2fae8f" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L380 78 L0 78Z" fill="url(#axcg)"/><path d="'+d+'" fill="none" stroke="#1f9a80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'})();
@@ -8066,13 +8092,13 @@ function kpi(){
     K.addEventListener("keydown",function(e){var tp=e.target.closest&&e.target.closest("[data-top]");if(tp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();topDlg(tp.getAttribute("data-top"));return}var i=e.target.closest&&e.target.closest(".axci");if(i&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openI(i)}else if(e.key==="Escape")closeI()});
     document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#ax_kpi"))closeI()})}
   var gj=gpj(t0.slice(0,4)+"-01-01",t0);
-  K.innerHTML=ck("axc1","stk","#d4efe6;color:#1d7a5f","Capital total","Solde disponible + actions en portefeuille (au prix de revient). La flèche indique si le compte est en hausse (verte) ou en baisse (rouge) par rapport à ce que vous y avez versé.",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+arw+'</div><div class="axcs">Disponible + portefeuille</div>'+spk)
-    +ck("axc2b axsd","bil","#d6e8f8;color:#2b6cb0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<div class="axcrow"><strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'</div><div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div>'+(engg>0?'<div class="axdsp"><span>Disponible pour acheter</span><b>'+eur(Math.max(0,so-engg))+'</b></div><div class="axdsq">dont '+eur(engg)+' engagés en SRD (règlement '+fd(nlq)+')</div>':'')+'<div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
-    +ck("axc3","cam","#e6dcf7;color:#6b46b0","Portefeuille","Actions détenues, valorisées au prix de revient (frais d’achat inclus).",'<div class="axcrow"><strong class="axcv">'+eur(hold)+'</strong>'+pill(pcs(hold),"vio")+'</div><div class="axcs">'+(nh?nh+" ligne"+(nh>1?"s":"")+", au prix de revient":"Aucune ligne")+'</div>')
+  K.innerHTML=ck("axc1","stk","#d4efe6;color:#1d7a5f","Capital total","Solde disponible + actions en portefeuille (au prix de revient). La flèche indique si le compte est en hausse (verte) ou en baisse (rouge) par rapport à ce que vous y avez versé.",'<div class="axcrow"><strong class="axcv">'+eur(tot)+'</strong>'+arw+'</div><div class="axcs">Disponible + portefeuille'+(du>=.005?" − à régler":"")+'</div>'+spk)
+    +ck("axc2b axsd","bil","#d6e8f8;color:#2b6cb0","Liquidités","Argent disponible sur le compte, après achats et ventes. Clic droit : liste des virements.",'<div class="axcrow"><strong class="axcv'+(so<0?" neg":"")+'">'+eur(so)+'</strong>'+pill(pcs(so),"blu")+'</div><div class="axcbar"><i style="width:'+Math.max(0,Math.min(100,pc(so)||0)).toFixed(1)+'%"></i></div>'+(engg>0?'<div class="axdsp"><span>Disponible pour acheter</span><b>'+eur(Math.max(0,so-du))+'</b></div><div class="axdsq">dont '+eur(engg)+' engagés en SRD (règlement '+fd(nlq)+')</div>':'')+'<div class="axcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+(last?"Dernière opération : "+fd(last):"Aucune opération")+'</div>')
+    +ck("axc3","cam","#e6dcf7;color:#6b46b0","Portefeuille","Actions détenues, valorisées au prix de revient (frais d’achat inclus).",'<div class="axcrow"><strong class="axcv">'+eur(hold)+'</strong>'+pill(pcs(hold),"vio")+'</div><div class="axcs">'+(nh?nh+" ligne"+(nh>1?"s":"")+(engg>0?" · "+eur(engg)+" à régler le "+fd(nlq):", au prix de revient"):"Aucune ligne")+'</div>')
     +ck("axc4","bal","#fbdcdc;color:#c0453f","Gains / Pertes réalisés","Somme des gains et pertes des ventes, nets de frais et de TTF. Pourcentage rapporté au coût d’achat.",'<div class="axcrow"><strong class="axcv '+cl(gain)+'">'+(ns2?sg(gain):"0,00 €")+'</strong>'+(ns2?pill(pct(cost?gain/cost*100:0),cl(gain)):"")+'</div><div class="axcs">'+(ns2?ns2+" vente"+(ns2>1?"s":"")+" · "+Math.round(dj/ns2)+" j de détention en moyenne":"Aucune vente")+(ns2?'<div class="axgj" data-top="jour" tabindex="0" role="button" title="Gain par jour depuis le 1er janvier. Cliquez pour voir les 6 derniers mois ou choisir une période."><b class="'+cl(gj.m)+'">'+sg(gj.m)+'</b> / jour cette année ›</div>':"")+'</div>')
     +ck("axc5","pct","#fdebc8;color:#a8681a","Frais de transaction","Courtage, TTF, frais SRD et frais de tenue de compte payés.",'<div class="axcrow"><strong class="axcv">'+eur(ft)+'</strong>'+pill(ft>=.005?pcs(ft):"","blu")+'</div><div class="axcs">'+(det.length?"Dont "+det.join(" · "):"Aucun frais enregistré")+'</div>')
     +ck("axc6","med","#d9f0d2;color:#3b8a2e","Meilleure / Pire opération","Vente la plus profitable et vente la plus déficitaire.",best)
-    +(sl.length?ck("axc7 axsrdt","stk","#dcdff5;color:#3d3d7a","Engagé en SRD","Achats au règlement différé, à régler à la date de liquidation.",'<div class="axcrow"><strong class="axcv">'+eur(engg)+'</strong><span class="axcs">à régler le '+fd(nlq)+'</span></div>'):"");
+    ;;
   /* largeur minimale de chaque carte : montant + pastille sur une ligne, avec le même écart au bord */
   K.querySelectorAll(".axck").forEach(function(c,i){
     if(i>4)return;var v=c.querySelector(".axcv"),p=c.querySelector(".axcp,.axcar"),w=(v?v.offsetWidth:0)+(p?p.offsetWidth+10:0)+34;
@@ -8156,7 +8182,7 @@ function saveOp(){
   note("ax_nh","");var sn=snap(),r=res({q:q,pa:pa,pv:pa,j:false});
   var sx=isCTO(ac)&&$("ax_srd").checked,lq=sx?liqFor(d):"",com=sx?srdCom(r.tot,d,lq):0;
   if(!sx&&!isCTO(ac)&&r.tot+r.fa>solde(ac)+0.004){note("ax_nh","Dans un "+KL[kindOf(ac)]+", l’achat ne peut pas dépasser le solde disponible ("+eur(solde(ac))+").");return}
-  var lot={id:"l"+uid(),acc:ac.id,d:d,nm:nm,q:q,pa:pa,pru:(r.tot+r.fa+com)/q,pru0:(r.tot+r.fa+com)/q,sale:null};if(sx)lot.srd={liq:lq,com:com,rep:0,fees:0};
+  var lot={id:"l"+uid(),acc:ac.id,d:d,nm:nm,q:q,pa:pa,pru:(r.tot+r.fa+com)/q,pru0:(r.tot+r.fa+com)/q,sale:null};if(sx)lot.srd={liq:lq,reg:regFor(lq),com:com,pct:srdCfg().pct,rep:0,fees:0};
   if(!$("ax_addlw").hidden&&$("ax_addl").checked)addToMine(nm,$("ax_adl").value);
   AX().lots.push(lot);if(AX().hid)AX().hid=AX().hid.filter(function(k){return k!==String(lot.nm).toLowerCase()});$("ax_srd").checked=false;
   $("ax_nm").value="";$("ax_q").value="";$("ax_qm").value="";$("ax_pa").value="";DRV="q";calcBuy();bqSave();hist();toast("Achat enregistré",sn);
@@ -8181,7 +8207,7 @@ document.addEventListener("change",function(e){
   else if(t.id==="ax_tt")calcSim();
   else if(t.id==="ax_tt2"){$("ax_tt").checked=t.checked;calcSim()}
   else if(t.id==="ax_srd")calcBuy();
-  else if(t.id==="ax_sp"||t.id==="ax_sm"||t.id==="ax_sr"||t.id==="ax_sl"){var v5=parse(t.value);if(!isFinite(v5)||v5<0||(t.id==="ax_sl"&&v5>15)||((t.id==="ax_sp"||t.id==="ax_sr")&&v5>100)){note("ax_ns","Valeur invalide pour ce réglage SRD.");return}var s5=srdCfg();if(t.id==="ax_sp")s5.pct=v5;else if(t.id==="ax_sm")s5.min=v5;else if(t.id==="ax_sr")s5.rep=v5;else s5.lq=Math.round(v5);bqSave();note("ax_ns","");calcBuy()}
+  else if(t.id==="ax_sp"||t.id==="ax_sm"||t.id==="ax_sr"||t.id==="ax_srm"||t.id==="ax_sl"){var v5=parse(t.value);if(!isFinite(v5)||v5<0||(t.id==="ax_sl"&&v5>15)||((t.id==="ax_sp"||t.id==="ax_sr")&&v5>100)){note("ax_ns","Valeur invalide pour ce réglage SRD.");return}var s5=srdCfg();if(t.id==="ax_sp")s5.pct=v5;else if(t.id==="ax_sm")s5.min=v5;else if(t.id==="ax_sr")s5.rep=v5;else if(t.id==="ax_srm")s5.rm=v5;else s5.lq=Math.round(v5);bqSave();note("ax_ns","");calcBuy()}
   else if(t.id==="ax_acc"){AX().cur=t.value;SIM=null;paint();bqSave()}
   else if(t.id==="ax_mode"){cfg().mode=t.value;bqSave();fillSet();calc()}
   else if(t.id==="ax_pc"||t.id==="ax_pmin"||t.id==="ax_pmax"){
@@ -8248,7 +8274,7 @@ document.addEventListener("click",function(e){
     var A=AX().lots,l2=A.filter(function(x){return x.id===t.getAttribute("data-ax-undo")})[0];if(!l2)return;
     var sn5=snap(),i2=A.indexOf(l2),nx=A[i2+1];
     if(l2.qo&&l2.qo>l2.q){
-      if(nx&&nx.gid===l2.gid&&nx.solde&&!nx.sale&&Math.abs(nx.q-(l2.qo-l2.q))<1e-9){l2.q=l2.qo;A.splice(i2+1,1)}
+      if(nx&&nx.gid===l2.gid&&nx.solde&&!nx.sale&&Math.abs(nx.q-(l2.qo-l2.q))<1e-9){if(l2.srd&&nx.srd)l2.srd=Object.assign({},l2.srd,{com:l2.srd.com+nx.srd.com,fees:(l2.srd.fees||0)+(nx.srd.fees||0)});l2.q=l2.qo;A.splice(i2+1,1)}
       else{toast("Annulation impossible : le solde restant a déjà été modifié ou vendu.");return}
     }
     var tmp=l2.sale;l2.sale=null;l2.qo=undefined;
@@ -9894,7 +9920,7 @@ var BQB={
     const first=[a.since||'',...tx.map(x=>x.date),...lots.map(l=>l.d)].filter(Boolean).sort()[0]||td;
     if(!n){const fy=+first.slice(0,4),fm=+first.slice(5,7)-1;n=Math.min(600,Math.max(2,(n0.getFullYear()-fy)*12+n0.getMonth()-fm+1))}
     const out=[];for(let i=n-1;i>=0;i--){const e=new Date(n0.getFullYear(),n0.getMonth()-i+1,0);let D=iso(e);if(D>td)D=td;if(D<first.slice(0,7)+'-01')continue;
-      let cash=+a.open||0;tx.forEach(x=>{if(x.date<=D)cash+=x.v});let hold=0;lots.forEach(l=>{if(l.d<=D&&(!l.sale||l.sale.d>D))hold+=(l.pru0||l.pru||l.pa||0)*l.q});
+      let cash=+a.open||0;tx.forEach(x=>{if(x.date<=D)cash+=x.v});let hold=0;lots.forEach(l=>{if(l.d<=D&&(!l.sale||l.sale.d>D))hold+=(l.pru0||l.pru||l.pa||0)*l.q;hold-=bqDu(l,D)});
       out.push({lab:(n>12&&e.getMonth()===0)?String(e.getFullYear()):MN[e.getMonth()],v:Math.round((cash+hold)*100)/100})}
     return out},
   curve(){const el=document.getElementById('bq-curve');if(!el)return;const b=BQB.d(),cm=b.cm===undefined||b.cm===null?0:+b.cm,n=[0,6,12,24].includes(cm)?cm:0;
