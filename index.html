@@ -4548,6 +4548,8 @@ html:root #acw .axmt thead .axth:hover span,html:root #acw .axmt thead .axth.on 
 html:root #acw .axmt thead .axth:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 @media (max-width:1700px){html:root #acw .axmt thead th.r .axth span{margin:0 0 0 -11px}}
 #acw .axbysl{margin:0 0 0 6px}
+/* v849 */
+@media (max-width:1700px){html:root #acw .axmt tbody tr.axsec>td.axsi>span:not(.axpds){font-size:11.5px!important;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
@@ -4856,7 +4858,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v848'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v849'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7876,7 +7878,7 @@ function hist(){
       +'<td class="r axcu" title="'+pct(k.t)+'"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
   });
-  var rows="",lg=null,zi=0,SC=(AX().secc||{}),HD=FILT==="hold"&&hl.clientWidth>=900; /* v845 : en portefeuille, le détail du secteur s'étale de « Nombre » à « Gain / perte » */
+  var rows="",lg=null,zi=0,SC=(AX().secc||{}),HD=FILT!=="sold"&&hl.clientWidth>=900; /* v845, v849 : en portefeuille et toutes, le détail du secteur s'étale de « Nombre » à « Gain / perte » */
   if(SEC){
     L.forEach(function(x,i){var k=secKey(x.l);
       if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(HD?'<td colspan="4">':cl0?'<td colspan="7">':'<td colspan="11">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b>'+(HD?'</td><td colspan="3" class="axsi">':'')+'<span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(HD?'</td><td class="r axsk">'+(cl0?eur(o.k):'')+'</td><td colspan="3" class="axsi">':'')+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b><em>du portefeuille</em></span>':'')+'</td>'+(cl0&&!HD?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
