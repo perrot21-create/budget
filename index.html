@@ -4660,6 +4660,15 @@ html:root:root:root .ot.ec-t .ec-rs.pos{color:var(--pos)!important}html:root:roo
 .cr-p .pq-mn summary{display:block}.cr-p .pq-mn{align-self:center;line-height:normal}.cr-p .pq-mm button{white-space:nowrap}
 .crw #cpv{position:sticky;bottom:0;z-index:3;box-shadow:0 -6px 12px color-mix(in srgb,var(--panel) 80%,transparent)}
 @media (max-width:760px){.cr-top h2{display:none}}
+/* v866 : formulaire compact entre proches */
+.cr-fo .pq-fh{margin-bottom:8px}.cr-fo .pq-f{display:flex;flex-direction:column;gap:10px}.cr-fo .pq-chips{margin:0}
+.pf-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pf-k button{min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.pf-k button:hover{border-color:var(--accent)}.pf-k button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pf-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}.pf-g .pf-n{grid-column:span 3}.pf-2.py .pf-n{grid-column:span 2}
+.pf-g input,.pf-g select{width:100%}
+.pf-b{display:flex;gap:14px;align-items:center;justify-content:space-between}#pqs{flex:1;min-width:0;color:var(--mute)}#pqs.neg{color:var(--neg);font-weight:600}
+@media (max-width:760px){.pf-k,.pf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-g .pf-n,.pf-2.py .pf-n{grid-column:1/-1}}
 /* v865 : la page Crédits et prêts ne défile pas, seuls les blocs défilent (ordinateur et tablette) */
 @media (min-width:761px){
 .view.cfit{overflow:hidden;display:flex;flex-direction:column;padding-top:16px;padding-bottom:16px}
@@ -4992,7 +5001,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v865'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v866'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7062,7 +7071,7 @@ let PQO=false,PQE=null,PQP=null,PQH=true,PQF={q:'',t:'',w:''};
 const PR=()=>S.prets&&Array.isArray(S.prets.ops)?S.prets:{ops:[]};
 const prAcc=id=>{if(!id)return'—';if(id==='esp')return'Espèces';if(id==='aut')return'Autre';const a=accOf(id);return a?a.name:'Compte supprimé'};
 const prKey=n=>String(n).trim().toLocaleLowerCase('fr');
-const pqK=(o,r)=>o?(r?'rendu':'pret'):(r?'recu':'emp'),pqRep=k=>k==='recu'||k==='rendu';
+const pqRep=k=>k==='recu'||k==='rendu';
 const pqSg=n=>(n>0?'+':n<0?'−':'')+eur(Math.abs(n));
 const pqDays=d=>{const[y,m,j]=d.split('-').map(Number),n=new Date();return Math.round((Date.UTC(y,m-1,j)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
 function pqAgo(d){const n=Math.floor((Date.now()-new Date(d))/864e5);return n<=0?'aujourd’hui':n===1?'hier':n<31?'il y a '+n+' jours':n<365?'il y a '+Math.round(n/30)+' mois':'il y a plus d’un an'}
@@ -7094,27 +7103,21 @@ function pqHist(){const el=$('#pqhl');if(!el)return;const{list,bal}=pqRows(),G=p
     const open=g&&g.bal&&((g.bal>0&&o.k==='pret')||(g.bal<0&&o.k==='emp'));
     const det=[o.note||'',o.ac?'via '+prAcc(o.ac):'',PQF.w?'solde : '+pqSg(bal[o.id]):''].filter(Boolean).join(' · ');
     return `<li class="pq-r ${out?'out':'in'}"><span class="pq-d">${fdate(o.date)}</span><div class="pq-m"><b>${esc(o.who)}</b><span class="pq-bd ${out?'o':'i'}">${out?'▲':'▼'} ${t.l}</span><span class="pq-nc">${det?`<small title="${esc(det)}">${esc(det)}</small>`:''}${open&&o.due?pqDue(o.due):''}</span></div><span class="pq-a ${out?'pq-neg':'pq-pos'}">${out?'−':'+'}${eur(o.v)}</span><span class="pq-x"><button type="button" data-pq-e="${esc(o.id)}" aria-label="Modifier" title="Modifier">${IC.ed}</button><button type="button" data-pq-del="${esc(o.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></li>`}).join('')}</ul>`:`<p class="hint">${PR().ops.length?'Aucune opération avec ces filtres.':'Rien à afficher pour l’instant.'}</p>`}
+/* v866 : formulaire compact, un seul choix parmi quatre et une phrase de contrôle */
 function pqForm(ed,G,ops){
-  const e=ed||PQP||{who:'',k:'pret',date:today(),v:'',note:'',ac:'',due:''},out=!!PRT[e.k].out,rep=pqRep(e.k),showF=PQO||ed||PQP;
+  const e=ed||PQP||{who:'',k:'pret',date:today(),v:'',note:'',ac:'',due:''},showF=PQO||ed||PQP;if(!showF)return'';
   const rec=[];[...ops].sort((a,b)=>b.date.localeCompare(a.date)).forEach(o=>{if(rec.length<6&&!rec.some(n=>prKey(n)===prKey(o.who)))rec.push(o.who)});
-  const seg=(a,v,l,on,cl)=>`<button type="button" data-pq-${a}="${v}" class="${cl||''}" aria-pressed="${on}">${l}</button>`;
-  return showF?`<form id="pqf" class="pq-f" autocomplete="off"><input type="hidden" name="k" value="${e.k}">
-   <div class="pq-sg">
-    <div class="pq-seg" role="group" aria-label="Sens de l’argent">${seg('out',1,'▲ Je donne',out,'out')}${seg('out',0,'▼ Je reçois',!out,'in')}</div>
-    <div class="pq-seg" role="group" aria-label="Nature de l’opération">${seg('rep',0,'Prêt / emprunt',!rep)}${seg('rep',1,'Remboursement',rep)}</div>
-   </div>
-   <p class="hint" id="pqk" role="status">Enregistré : ${PRT[e.k].l}</p>
-   <div class="pq-g">
-    <div class="pq-wr"><label>Proche<input name="w" list="pqn" maxlength="40" required value="${esc(e.who)}" placeholder="Nom" autocomplete="off"></label><datalist id="pqn">${G.map(g=>`<option value="${esc(g.name)}">`).join('')}</datalist>
-    ${rec.length?`<div class="pq-chips"><span class="hint">Récents :</span>${rec.map(n=>`<button type="button" class="pq-chip" data-pq-who="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}</div>
-    <label>Montant (€)<input name="a" inputmode="decimal" required value="${e.v===''?'':String(e.v).replace('.',',')}" placeholder="0,00"></label>
-    <label>Date<input type="date" name="d" required value="${esc(e.date)}"></label>
-    <label><span id="pqcl">${out?'Compte débité':'Compte crédité'}</span><select name="c" data-pq-c="1"><option value="">— Non précisé —</option>${S.acc.map(a=>`<option value="${esc(a.id)}"${a.id===e.ac?' selected':''}>${esc(a.name)}</option>`).join('')}<option value="esp"${e.ac==='esp'?' selected':''}>Espèces</option><option value="aut"${e.ac==='aut'?' selected':''}>Autre</option></select><small class="hint" id="pqac"></small></label>
+  return`<form id="pqf" class="pq-f" autocomplete="off" novalidate><input type="hidden" name="k" value="${e.k}">
+   <div class="pf-k" role="group" aria-label="Type d’opération">${Object.keys(PRT).map(k=>`<button type="button" data-pq-k="${k}" aria-pressed="${k===e.k}">${PRT[k].l}</button>`).join('')}</div>
+   ${rec.length?`<div class="pq-chips"><span class="hint">Récents :</span>${rec.map(n=>`<button type="button" class="pq-chip" data-pq-who="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+   <div class="pf-g"><label>Proche<input name="w" list="pqn" maxlength="40" value="${esc(e.who)}" placeholder="Nom" autocomplete="off"></label><datalist id="pqn">${G.map(g=>`<option value="${esc(g.name)}">`).join('')}</datalist>
+    <label>Montant (€)<input name="a" inputmode="decimal" value="${e.v===''?'':String(e.v).replace('.',',')}" placeholder="0,00"></label>
+    <label>Date<input type="date" name="d" value="${esc(e.date)}"></label>
+    <label class="pq-due">À rendre avant (facultatif)<input type="date" name="e" value="${esc(e.due||'')}"></label></div>
+   <div class="pf-g pf-2"><label><span id="pqcl"></span><select name="c" data-pq-c="1"><option value="">Aucun, suivi seul</option>${S.acc.map(a=>`<option value="${esc(a.id)}"${a.id===e.ac?' selected':''}>${esc(a.name)}</option>`).join('')}<option value="esp"${e.ac==='esp'?' selected':''}>Espèces</option><option value="aut"${e.ac==='aut'?' selected':''}>Autre</option></select></label>
     <label class="pq-pay">Moyen de paiement<select name="y">${PAYS.filter(p=>p!=='Espèces').map(p=>`<option value="${esc(p)}"${(e.pay||'Virement')===p?' selected':''}>${esc(p)}</option>`).join('')}</select></label>
-    <label class="pq-due"${rep?' hidden':''}>Échéance (facultatif)<input type="date" name="e" value="${esc(e.due||'')}"></label>
-    <label class="pq-n">Note (facultatif)<input name="n" maxlength="120" value="${esc(e.note||'')}" placeholder="Motif, mode de paiement…"></label>
-   </div>
-   <div class="pq-bt"><button class="btn p">${ed?'Enregistrer':'Ajouter'}</button><button type="button" class="btn" data-pq-cancel="1">${ed?'Annuler':'Fermer'}</button></div></form>`:'';}
+    <label class="pf-n">Note (facultatif)<input name="n" maxlength="120" value="${esc(e.note||'')}" placeholder="Motif"></label></div>
+   <div class="pf-b"><span id="pqs" role="status"></span><button class="btn p">${ed?'Enregistrer':'Ajouter'}</button></div></form>`}
 /* =====================================================================
    v864 : CRÉDITS (données : S.cred.list). Rien n’est écrit dans les comptes ;
    seule l’échéance reliée (S.ech) peut être créée ou tenue à jour.
@@ -7195,9 +7198,9 @@ function drawPrets(){
   const t=today(),ev=[...act.filter(x=>x.s.next).map(x=>({d:x.s.next.date,n:x.c.n,s:'mensualité',v:-x.s.next.tot})),...G.filter(g=>g.bal&&g.due).map(g=>({d:g.due,n:g.name,s:g.bal>0?'à recevoir':'à rendre',v:g.bal}))].sort((a,b)=>a.d.localeCompare(b.d));
   const sCr=CRF!=='pr',sPr=!CRF||CRF==='pr',hist=(CRH||!!PQF.w)&&!form;CRCH={};
   $('#view').innerHTML=`<div class="page pq-root cr-root">
-  <div class="cr-top"><h2>Crédits et prêts</h2><div class="cr-bt"><button type="button" class="btn" data-pq-new aria-expanded="${!!form}">${form&&!ed?'Fermer':'+ Prêt entre proches'}</button><button type="button" class="btn p" data-cr-new>+ Crédit</button></div></div>
+  <div class="cr-top"><h2>Crédits et prêts</h2><div class="cr-bt">${form?'':'<button type="button" class="btn" data-pq-new>+ Prêt entre proches</button>'}<button type="button" class="btn p" data-cr-new>+ Crédit</button></div></div>
   <div class="cr-k">${kp('Reste à rembourser',eur(T),act.length?act.length+' crédit'+(act.length>1?'s':'')+' en cours':'aucun crédit en cours')}${kp('Mensualités',eur(TM),'par mois'+(ins?', assurance comprise':''))}${kp('Intérêts à venir',eur(TI),end?'jusqu’à '+crMY(end):'—')}${kp('Entre proches',pqSg(net),'on me doit '+eur(due)+', je dois '+eur(owe),net>0?'pq-pos':net<0?'pq-neg':'')}</div>
-  ${form?`<section class="panel cr-fo"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération entre proches'}</h3></div>${form}</section>`:''}
+  ${form?`<section class="panel cr-fo"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération entre proches'}</h3><button type="button" class="x" data-pq-cancel="1" aria-label="Fermer" title="Fermer">✕</button></div>${form}</section>`:''}
   <div class="cr-chips" role="group" aria-label="Filtrer">${[['','Tout'],...Object.keys(CRT).map(k=>[k,CRT[k][0]]),['pr','Proches']].map(([k,l])=>`<button type="button" data-cr-f="${k}" aria-pressed="${CRF===k}">${l}</button>`).join('')}</div>
   ${sCr?`<section class="panel cr-sc${CRF?' gr':''}"><div class="pq-fh"><h3>Crédits</h3></div>${tab}</section>`:''}
   ${sPr?`<section class="panel cr-sc"><div class="pq-fh"><h3>Prêts entre proches</h3><div class="cr-bt">${G.some(g=>!g.bal)?`<label class="pq-chk"><input type="checkbox" id="pqhd"${PQH?' checked':''}>Masquer les soldés</label>`:''}${ops.length?`<button type="button" class="btn sm" data-cr-hist aria-expanded="${hist}">${hist?'Masquer l’historique':'Historique'}</button>`:''}</div></div><div class="cr-bd"><div id="pqc"></div>
@@ -7341,9 +7344,10 @@ function pqTx(op){const a=accOf(op.ac),want=a&&!a.bourse&&PRT[op.k];let t=op.tx&
   if(!want){if(t)S.tx=S.tx.filter(x=>x!==t);delete op.tx;return''}
   const cl=pqClass(op),rec={acc:op.ac,date:op.date,tier:cl.tier,cat:cl.cat,sub:cl.sub,pay:op.pay||'Virement',chq:'',note:PQN[op.k]+op.who+(op.note?' — '+op.note:''),v:PRT[op.k].out?-op.v:op.v};
   if(t){Object.assign(t,rec);return'maj'}t={id:uid(),...rec,p:false,pq:op.id};S.tx.push(t);op.tx=t.id;return'new'}
-function pqSync(fm){const o=fm.querySelector('[data-pq-out][aria-pressed=true]').dataset.pqOut==='1',r=fm.querySelector('[data-pq-rep][aria-pressed=true]').dataset.pqRep==='1',k=pqK(o,r);
-  fm.elements.k.value=k;fm.querySelector('#pqk').textContent='Enregistré : '+PRT[k].l;fm.querySelector('.pq-due').hidden=r;pqAcHint(fm)}
-function pqAcHint(fm){const h=fm.querySelector('#pqac');if(!h)return;const py=fm.querySelector('.pq-pay');if(py){const ac0=accOf(fm.elements.c.value);py.hidden=!(ac0&&!ac0.bourse)}const lb=fm.querySelector('#pqcl');if(lb)lb.textContent=PRT[fm.elements.k.value]&&PRT[fm.elements.k.value].out?'Compte débité':'Compte crédité';const c=fm.elements.c.value,a=accOf(c);h.textContent=fm.elements.k.value&&PRT[fm.elements.k.value]?(a&&!a.bourse?'✓ Cette opération sera inscrite automatiquement dans le compte « '+a.name+' ».':'Choisissez un compte pour l’inscrire automatiquement dans vos opérations.'):''}
+const PQS={pret:(w,m)=>`Vous prêtez ${m} à ${w}`,recu:(w,m)=>`${w} vous rembourse ${m}`,emp:(w,m)=>`Vous empruntez ${m} à ${w}`,rendu:(w,m)=>`Vous remboursez ${m} à ${w}`};
+function pqAcHint(fm){const E=fm.elements,k=E.k.value,a=accOf(E.c.value),inA=a&&!a.bourse,w=E.w.value.trim(),v=num(E.a.value),s=fm.querySelector('#pqs');
+  fm.querySelector('.pq-pay').hidden=!inA;fm.querySelector('.pf-2').classList.toggle('py',!!inA);fm.querySelector('.pq-due').hidden=pqRep(k);fm.querySelector('#pqcl').textContent=PRT[k].out?'Compte débité':'Compte crédité';
+  s.classList.remove('neg');s.textContent=w&&v>0?PQS[k](w,eur(v))+(inA?`, inscrit dans « ${a.name} ».`:'.'):'Indiquez un proche et un montant.'}
 function pqFilter(key){PQF.w=PQF.w===key?'':key;drawPrets();if(PQF.w){const h=$('#pqhl');h&&h.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 async function pqCopy(txt){try{await navigator.clipboard.writeText(txt);toast('Récapitulatif copié')}catch(_){toast('Copie impossible : autorisez le presse-papiers')}}
 function pqCsv(){const{list}=pqRows(),q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
@@ -7351,20 +7355,20 @@ function pqCsv(){const{list}=pqRows(),q=s=>'"'+String(s||'').replace(/"/g,'""')+
   try{const u=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='prets-entre-proches-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Export CSV téléchargé')}catch(e){toast('Export impossible ici')}}
 document.addEventListener('submit',e=>{const fm=e.target;if(fm.id!=='pqf')return;e.preventDefault();
   const who0=fm.elements.w.value.trim(),amt=num(fm.elements.a.value);
-  if(!who0||!(amt>0)){toast('Indiquez un proche et un montant supérieur à 0');return}
+  if(!who0||!(amt>0)){const m=fm.querySelector('#pqs');m.textContent=!who0?'Indiquez le nom du proche.':'Indiquez un montant supérieur à 0.';m.classList.add('neg');fm.elements[who0?'a':'w'].focus();return}
   const P=PR(),ex=P.ops.find(o=>prKey(o.who)===prKey(who0)),k=fm.elements.k.value,o={who:ex?ex.who:who0,k,ac:fm.elements.c.value,date:fm.elements.d.value||today(),v:Math.round(amt*100)/100,note:fm.elements.n.value.trim(),pay:fm.elements.y?fm.elements.y.value:'',due:pqRep(k)?'':(fm.elements.e.value||'')};
   const sn=snap();S.prets=P;
   if(PQE&&P.ops.some(x=>x.id===PQE)){const ex2=P.ops.find(x=>x.id===PQE);Object.assign(ex2,o);const r=pqTx(ex2);PQE=null;PQP=null;PQO=false;save();drawPrets();toast('Opération modifiée'+(r?' · compte mis à jour':''),sn)}
   else{const n={id:uid(),...o},r=pqTx(n);P.ops.push(n);PQP={who:o.who,k:o.k,ac:o.ac,date:o.date,v:'',note:'',due:''};PQO=true;save();drawPrets();toast('Opération ajoutée'+(r?' · inscrite aussi dans « '+(accOf(o.ac)||{}).name+' »':''),sn);const a=$('#pqf');a&&a.elements.a.focus()}});
-document.addEventListener('input',e=>{if(e.target.id==='pqq'){PQF.q=e.target.value;pqHist()}});
+document.addEventListener('input',e=>{if(e.target.form&&e.target.form.id==='pqf')pqAcHint(e.target.form);if(e.target.id==='pqq'){PQF.q=e.target.value;pqHist()}});
 document.addEventListener('change',e=>{const t=e.target;if(cur!=='prets')return;
   if(t.dataset&&t.dataset.pqC){pqAcHint(t.form);return}
   if(t.id==='pqt'){PQF.t=t.value;pqHist()}else if(t.id==='pqw'){PQF.w=t.value;pqMark();pqHist()}else if(t.id==='pqhd'){PQH=t.checked;pqCards()}});
 document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e.target.closest(s);let x;
   document.querySelectorAll('.pq-mn[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')});
   if(x=g('[data-pq-new]')){const op=!(PQO||PQE||PQP);PQO=op;PQE=null;PQP=null;drawPrets();if(op){const w=$('#pqf');w&&w.elements.w.focus()}}
-  else if(x=g('[data-pq-out],[data-pq-rep]')){x.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===x));pqSync(x.closest('form'))}
-  else if(x=g('[data-pq-who]')){const fm=x.closest('form');fm.elements.w.value=x.dataset.pqWho;fm.elements.a.focus()}
+  else if(x=g('[data-pq-k]')){const fm=x.closest('form');x.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===x));fm.elements.k.value=x.dataset.pqK;pqAcHint(fm)}
+  else if(x=g('[data-pq-who]')){const fm=x.closest('form');fm.elements.w.value=x.dataset.pqWho;pqAcHint(fm);fm.elements.a.focus()}
   else if(x=g('[data-pq-cancel]')){PQE=null;PQP=null;PQO=false;drawPrets()}
   else if(x=g('[data-pq-add]')){const v=x.dataset.pqAdd,key=v.split(':').slice(0,-1).join(':'),mode=v.split(':').pop(),gr=prGroups().find(z=>z.key===key);if(!gr)return;
     PQE=null;PQO=true;PQP={who:gr.name,k:mode==='pret'?'pret':(gr.bal<0?'rendu':'recu'),ac:'',date:today(),v:'',note:'',due:''};drawPrets();const fm=$('#pqf');fm&&(fm.scrollIntoView({block:'center'}),fm.elements.a.focus())}
