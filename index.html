@@ -4660,19 +4660,46 @@ html:root:root:root .ot.ec-t .ec-rs.pos{color:var(--pos)!important}html:root:roo
 .cr-p .pq-mn summary{display:block}.cr-p .pq-mn{align-self:center;line-height:normal}.cr-p .pq-mm button{white-space:nowrap}
 .crw #cpv{position:sticky;bottom:0;z-index:3;box-shadow:0 -6px 12px color-mix(in srgb,var(--panel) 80%,transparent)}
 @media (max-width:760px){.cr-top h2{display:none}}
-/* v869 : une carte par crédit et par proche, dans un seul bloc dont la hauteur suit leur nombre */
-.cr-gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px;align-content:start}
-.cr-cd{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}
+/* v871 : page Crédits et prêts à 4 blocs, déplaçables et redimensionnables */
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
+.cb-area{position:relative;display:flex;flex-direction:column;gap:14px}
+.cb-root .cb-b{margin:0;display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 16px;position:relative}
+.cb-h{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px}.cb-h h3{margin:0}
+.cb-bd{flex:1 1 0;min-height:0;min-width:0;overflow:auto;container-type:inline-size}
+.cb-emp{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);padding:16px}
+.cb-bd .cr-k{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}.cb-bd .cr-kc{padding:9px 14px;background:color-mix(in srgb,var(--mute) 8%,var(--panel));border:0}.cb-bd .cr-kc b{font-size:21px}
+.cr-gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;align-content:start}.cr-gd>.cr-cd{max-width:460px}
+.cr-cd{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}
 .cr-cd:hover,.cr-cd:focus-visible{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 6%,var(--panel))}
-.cr-cd .cr-n{width:100%}.cr-cd .cr-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr-cd .cr-n .hint{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cr-am1{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.cr-cd .cr-pg{width:100%}.cr-ln{display:flex;justify-content:space-between;gap:10px;width:100%}
-.cfit .cr-root>.cr-sc:has(.cr-gd){min-height:190px}
-/* v870 : détail d’un proche sous les cartes */
-.cr-cd[aria-pressed=true]{border-color:var(--cc);box-shadow:inset 0 0 0 1px var(--cc);background:color-mix(in srgb,var(--cc) 8%,var(--panel))}
-.cr-dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}.cr-dh .cr-n b{font-size:16px}
-.cr-su{display:flex;flex-wrap:wrap;gap:4px 26px;margin:12px 0 6px}.cr-dt .cr-fo{margin-top:12px}.cr-dt .cr-t td{padding-top:7px;padding-bottom:7px}.cr-dt .pq-x{white-space:nowrap}
-@media (min-width:761px){.cfit .cr-root:not(.fi)>.cr-2.cr-dt{flex:0 1 auto;min-height:150px;max-height:none}.cfit .cr-2.cr-dt>.panel>.cr-bd{flex:0 1 auto;min-height:0;overflow:auto}.cfit .cr-2.cr-dt>.panel>.cr-bd:not(.cr-fo){max-height:270px}
-.cfit .cr-root>.cr-cu{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden}.cr-cu>*{flex:none}.cr-cu>.cr-gr{flex:1 1 0;min-height:0}}
+.cr-cd[aria-pressed=true]{border-color:var(--cc);box-shadow:inset 0 0 0 1px var(--cc);background:color-mix(in srgb,var(--cc) 9%,var(--panel))}
+.cr-cd .cr-n{width:100%}.cr-cd .cr-n b,.cr-cd .cr-n .hint{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-am1{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.cr-cd .cr-pg{width:100%}.cr-ln{display:flex;justify-content:space-between;gap:10px;width:100%}
+.cb-ev{display:flex;gap:12px;align-items:baseline;width:100%;padding:8px 6px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}.cb-ev:first-child{border-top:0}.cb-ev:hover,.cb-ev:focus-visible{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.cb-ev>span:first-child{flex:none;width:80px;color:var(--mute);font-size:13px}.cb-ev>span:nth-child(2){flex:1;min-width:0}.cb-ev>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cb-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px 18px;margin:12px 0}.cb-f b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.cb-s{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.cb-s h4,.cb-g h4{margin:0 0 6px;font-size:14px}.cb-g{display:grid;gap:16px 28px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.cb-si{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}.cb-si label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}.cb-si input,.cb-si select{height:36px;width:150px;padding:0 10px;border:1px solid var(--fld-b,var(--line));border-radius:8px;background:var(--fld,var(--panel));color:var(--text);font:inherit;font-size:14px}
+#crsr{margin-top:8px;min-height:22px}#crsr b{margin-right:8px}
+.cb-bd .cr-t th{position:sticky;top:0;z-index:2}.cb-bd .cr-t td{padding-top:7px;padding-bottom:7px}.cb-bd .pq-x{white-space:nowrap}
+.cb-bd .pf-k,.cb-bd .pf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-bd .pf-g .pf-n,.cb-bd .pf-2.py .pf-n{grid-column:1/-1}.cb-bd .pq-f{display:flex;flex-direction:column;gap:10px}.cb-bd .pq-chips{margin:0}
+@container (min-width:760px){.cb-g{grid-template-columns:1fr 1fr}.cb-bd .pf-k,.cb-bd .pf-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:560px){.cb-bd .cr-t .o{display:none}}
+.cb-lg{flex:none;display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:6px}.cb-lg button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--text);font:inherit;font-size:12.5px;padding:3px 7px;border-radius:7px;cursor:pointer}.cb-lg button:hover{background:color-mix(in srgb,var(--mute) 14%,var(--panel))}
+.cb-lg i{width:16px;height:0;border-top:3px solid var(--cc)}.cb-lg .da i{border-top-style:dashed}.cb-lg button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}.cb-lg button[aria-pressed=false] i{opacity:.35}
+.cb-ch{flex:1 1 0;min-height:0;position:relative;overflow:hidden}.cb-ch svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.cb-ch text{font-size:12px;fill:var(--mute);stroke:none;font-family:inherit}
+.cb-tip{position:absolute;top:4px;z-index:3;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px 11px;font-size:12.5px;pointer-events:none;white-space:nowrap}.cb-tip div{display:flex;justify-content:space-between;gap:14px;align-items:center}.cb-tip i{display:inline-block;width:12px;border-top:3px solid var(--cc);margin-right:7px;vertical-align:middle}
+.cb-hint{color:var(--mute);font-size:13px}
+@media (min-width:761px){
+.view.cfit>.cb-root{gap:12px}.cfit .cb-root>.cb-area{flex:1 1 0;min-height:0;gap:0}
+.cb-sp{display:flex;flex:1 1 0;min-width:0;min-height:0}.cb-c{flex-direction:column}.cb-i{display:flex;min-width:0;min-height:0}.cb-i>*{flex:1 1 0;min-width:0}
+.cb-dv{flex:none;width:14px;position:relative}.cb-c>.cb-dv{width:auto;height:14px}
+.cb-ed .cb-dv{cursor:col-resize;touch-action:none}.cb-ed .cb-c>.cb-dv{cursor:row-resize}.cb-ed .cb-dv::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:min(70px,60%);border-radius:9px;background:var(--accent);transform:translate(-50%,-50%)}.cb-ed .cb-c>.cb-dv::after{width:min(70px,60%);height:6px}.cb-ed .cb-dv:hover::after,.cb-ed .cb-dv:focus-visible::after{background:var(--accent-2);outline:3px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.cb-ed .cb-b{cursor:grab;touch-action:none;user-select:none;border-style:dashed!important}.cb-ed .cb-b>*{pointer-events:none}.cb-ed .cb-b.mv{opacity:.45}
+.cb-dz{position:absolute;z-index:9;border-radius:12px;background:color-mix(in srgb,color-mix(in srgb,var(--accent) 22%,var(--panel)) 88%,transparent);border:2px solid var(--accent);pointer-events:none;display:grid;place-items:center;font-weight:700;color:var(--text)}.cb-dz[hidden]{display:none}
+}
+@media (max-width:760px){.cb-bd{overflow:visible;flex:none}.cb-bd .cr-t td,.cb-bd .cr-t th{padding-left:4px;padding-right:4px}.cb-ch{height:230px;flex:none}.cb-bd .cr-gd{grid-template-columns:minmax(0,1fr)}.cb-bd .cr-k{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-bd .cr-kc b{font-size:16px}.cb-only{display:none!important}}
 /* v867 : fiche d’un crédit */
 .cr-hh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.cr-hh h3{font-size:22px;line-height:1.25}.cr-hd .cr-ic{width:46px;height:46px;border-radius:12px}.cr-hd .cr-ic svg{width:26px;height:26px}.cr-pr1{white-space:nowrap}
 .cr-f6{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:12px 0 14px}.cr-f6 b{display:block;font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -5030,7 +5057,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v870'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v871'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7126,7 +7153,7 @@ function pqHist(){const el=$('#pqhl');if(!el)return;const{list,bal}=pqRows(),G=p
     return `<li class="pq-r ${out?'out':'in'}"><span class="pq-d">${fdate(o.date)}</span><div class="pq-m"><b>${esc(o.who)}</b><span class="pq-bd ${out?'o':'i'}">${out?'▲':'▼'} ${t.l}</span><span class="pq-nc">${det?`<small title="${esc(det)}">${esc(det)}</small>`:''}${open&&o.due?pqDue(o.due):''}</span></div><span class="pq-a ${out?'pq-neg':'pq-pos'}">${out?'−':'+'}${eur(o.v)}</span><span class="pq-x"><button type="button" data-pq-e="${esc(o.id)}" aria-label="Modifier" title="Modifier">${IC.ed}</button><button type="button" data-pq-del="${esc(o.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></li>`}).join('')}</ul>`:`<p class="hint">${PR().ops.length?'Aucune opération avec ces filtres.':'Rien à afficher pour l’instant.'}</p>`}
 /* v866 : formulaire compact, un seul choix parmi quatre et une phrase de contrôle */
 function pqForm(ed,G,ops){
-  const e=ed||PQP||{who:'',k:'pret',date:today(),v:'',note:'',ac:'',due:''},showF=PQO||ed||PQP;if(!showF)return'';
+  const e=ed||PQP||{who:'',k:'pret',date:today(),v:'',note:'',ac:'',due:''},showF=PQO||ed||PQP;if(!showF)return'';const g0=e.who&&G.find(g=>g.key===prKey(e.who)),e0=g0&&prSch(g0)&&pqPx(g0.key).sch;
   const rec=[];[...ops].sort((a,b)=>b.date.localeCompare(a.date)).forEach(o=>{if(rec.length<6&&!rec.some(n=>prKey(n)===prKey(o.who)))rec.push(o.who)});
   return`<form id="pqf" class="pq-f" autocomplete="off" novalidate><input type="hidden" name="k" value="${e.k}">
    <div class="pf-k" role="group" aria-label="Type d’opération">${Object.keys(PRT).map(k=>`<button type="button" data-pq-k="${k}" aria-pressed="${k===e.k}">${PRT[k].l}</button>`).join('')}</div>
@@ -7138,13 +7165,14 @@ function pqForm(ed,G,ops){
    <div class="pf-g pf-2"><label><span id="pqcl"></span><select name="c" data-pq-c="1"><option value="">Aucun, suivi seul</option>${S.acc.map(a=>`<option value="${esc(a.id)}"${a.id===e.ac?' selected':''}>${esc(a.name)}</option>`).join('')}<option value="esp"${e.ac==='esp'?' selected':''}>Espèces</option><option value="aut"${e.ac==='aut'?' selected':''}>Autre</option></select></label>
     <label class="pq-pay">Moyen de paiement<select name="y">${PAYS.filter(p=>p!=='Espèces').map(p=>`<option value="${esc(p)}"${(e.pay||'Virement')===p?' selected':''}>${esc(p)}</option>`).join('')}</select></label>
     <label class="pf-n">Note (facultatif)<input name="n" maxlength="120" value="${esc(e.note||'')}" placeholder="Motif"></label></div>
+   <div class="pf-g pq-sc"><label>Échéancier : montant par mois (€, facultatif)<input name="mv" inputmode="decimal" value="${e0?String(e0.v).replace('.',','):''}" placeholder="Ex. 50"></label><label>Premier versement<input type="date" name="md" value="${e0?esc(e0.d):''}"></label></div>
    <div class="pf-b"><span id="pqs" role="status"></span><button class="btn p">${ed?'Enregistrer':'Ajouter'}</button></div></form>`}
 /* =====================================================================
    v864 : CRÉDITS (données : S.cred.list). Rien n’est écrit dans les comptes ;
    seule l’échéance reliée (S.ech) peut être créée ou tenue à jour.
    ===================================================================== */
 const CRT={log:['Logement','<path d="m3 11 9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'],auto:['Auto','<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2M17 16v2"/>'],conso:['Consommation','<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>'],autre:['Autre','<path d="M4 8h16v11H4zM9 8V5h6v3"/>']};
-let CRV='',CRP='',CRH=false,CRALL=false,CRSIM={v:'',m:'duree'},CRCH={};
+let CBE=false,CBM=null,CBS={},CRV='',CRP='',CRH=false,CRALL=false,CRSIM={v:'',m:'duree'};
 const CR=()=>S.cred&&Array.isArray(S.cred.list)?S.cred.list:[];
 const crW=()=>{if(!S.cred||!Array.isArray(S.cred.list))S.cred={list:[]};return S.cred.list};
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
@@ -7184,101 +7212,139 @@ function crSync(c){const e=crEchOf(c);if(!e||!c.auto)return;const s=crStat(c);if
 const crMY=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{month:'short',year:'numeric'});
 const crPc=n=>String(Math.round(n*1000)/1000).replace('.',',')+' %';
 const crRate=c=>{if(c.tx!=='var')return c.r?crPc(c.r):'Sans intérêts';let r=c.r;(c.R||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)).forEach(x=>{if(x.d<=today())r=x.r});return crPc(r)+' var.'};
-const crIc=t=>`<span class="cr-ic cr-${t}" aria-hidden="true"><svg viewBox="0 0 24 24">${CRT[t][1]}</svg></span>`;
+const crIc=(t,c)=>`<span class="cr-ic cr-${t}"${c?` style="--cc:${c}"`:''} aria-hidden="true"><svg viewBox="0 0 24 24">${CRT[t][1]}</svg></span>`;
 const crPg=(p,t)=>`<div class="cr-pg cr-${t}" role="img" aria-label="${Math.round(p)} % remboursé"><i><i style="width:${p}%"></i></i><span>${Math.round(p)} %</span></div>`;
 const crDur=n=>{const a=Math.floor(n/12),m=n%12;return[a?a+' an'+(a>1?'s':''):'',m?m+' mois':''].filter(Boolean).join(' ')||'0 mois'};
-/* Courbe : points mensuels, avec lecture au survol */
 const crKe=(v,mx)=>v&&mx>=10000?(Math.round(v/100)/10).toLocaleString('fr-FR')+' k€':Math.round(v).toLocaleString('fr-FR')+' €';
-function crChart(id,pts,col,bw,bh){if(pts.length<2)return'<p class="hint">Pas assez de mois à afficher.</p>';
-  const sm=innerWidth<760,W=bw||(sm?360:760),H=bh||(sm?200:230),L=74,R=14,T=12,B=26,mx0=Math.max(...pts.map(p=>p[1]),1),e=Math.pow(10,Math.floor(Math.log10(mx0/4))),st=[1,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*e).find(k=>k*4>=mx0)||mx0/4,fi=id==='c',nk=fi?3:4,sp=fi?mx0/3:st,mx=sp*nk;
-  const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-v/mx);CRCH[id]={pts,X,Y,W,col};
-  let g='';for(let k=0;k<=nk;k++)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(sp*k)}" y2="${Y(sp*k)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(sp*k)+4}" text-anchor="end">${fi?crKe(sp*k,mx):Math.round(sp*k).toLocaleString('fr-FR')+' €'}</text>`;
-  const yr=[];pts.forEach((p,i)=>{const y=p[0].slice(0,4);if(i&&pts[i-1][0].slice(0,4)!==y)yr.push([i,y])});const ev=Math.max(1,Math.ceil(yr.length/Math.max(2,Math.floor((W-L)/64))));
-  const ya=yr.length?[[0,pts[0][0].slice(0,4)],...yr]:[],ys=[1,2,5,10,20].find(k=>ya.length/k*105<=W-L)||20,ye=ya.length-1;
-  const lx=fi&&ya.length>2?ya.filter((_,i)=>i===ye||i%ys===0&&X(ya[ye][0])-X(ya[i][0])>50&&(!i||X(ya[i][0])-L>50)).map(([i,y],q)=>`<text x="${q&&i===ya[ye][0]?W-R:X(i)}" y="${H-6}" text-anchor="${!q?'start':i===ya[ye][0]?'end':'middle'}">${y}</text>`).join(''):yr.length>1?yr.filter((_,i)=>i%ev===0).map(([i,y])=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${y}</text>`).join(''):`<text x="${L}" y="${H-6}">${crMY(pts[0][0])}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${crMY(pts[pts.length-1][0])}</text>`;
-  const d=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
-  return`<div class="cr-ch" data-cr-ch="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Capital restant dû, de ${eur(pts[0][1])} en ${crMY(pts[0][0])} à ${eur(pts[pts.length-1][1])} en ${crMY(pts[pts.length-1][0])}">${g}<polygon points="${L},${Y(0)} ${d} ${W-R},${Y(0)}" fill="${col}" fill-opacity=".13" style="stroke:none"/><polyline points="${d}" fill="none" stroke="${col}" stroke-width="2.4"/>${lx}<line class="hl" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/><circle class="hc" r="4" fill="${col}" visibility="hidden"/></svg><div class="cr-tip" hidden></div></div>`}
-document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('[data-cr-ch]');document.querySelectorAll('.cr-tip:not([hidden])').forEach(t=>{if(t.parentElement!==b){t.hidden=true;t.parentElement.querySelectorAll('.hl,.hc').forEach(x=>x.setAttribute('visibility','hidden'))}});
-  if(!b)return;const D=CRCH[b.dataset.crCh];if(!D)return;const q=b.getBoundingClientRect(),sv=b.querySelector('svg'),vb=sv.viewBox.baseVal,sr=sv.getBoundingClientRect(),k=Math.min(sr.width/vb.width,sr.height/vb.height),x0=sr.left+(sr.width-k*vb.width)/2,x=(e.clientX-x0)/k,i=Math.max(0,Math.min(D.pts.length-1,Math.round((x-D.X(0))/(D.X(D.pts.length-1)-D.X(0))*(D.pts.length-1)))),p=D.pts[i],l=b.querySelector('.hl'),c=b.querySelector('.hc'),t=b.querySelector('.cr-tip');
-  l.setAttribute('x1',D.X(i));l.setAttribute('x2',D.X(i));c.setAttribute('cx',D.X(i));c.setAttribute('cy',D.Y(p[1]));l.setAttribute('visibility','visible');c.setAttribute('visibility','visible');t.hidden=false;t.textContent=crMY(p[0])+' : '+eur(p[1]);t.style.left=Math.max(14,Math.min(86,(x0+D.X(i)*k-q.left)/q.width*100))+'%'});
-/* Dessine les courbes à la taille réelle de leur bloc */
-function crFit(){document.querySelectorAll('.cfit .cr-gr').forEach(b=>{const c=b.querySelector('[data-cr-ch]'),D=c&&CRCH[c.dataset.crCh];if(!D)return;c.hidden=true;const w=b.clientWidth,h=b.clientHeight;c.hidden=false;if(innerWidth>760&&w>120&&h>60)b.innerHTML=crChart(c.dataset.crCh,D.pts,D.col,w,h)})}
-addEventListener('resize',()=>{if(cur==='prets')requestAnimationFrame(crFit)});
-function crTotal(L){const t=today(),end=L.map(x=>x.s.end).sort().pop();if(!end)return[];const out=[[t,r2(L.reduce((a,x)=>a+x.s.crd,0))]];let d=crD(t.slice(0,8)+'01',1),g=0;
-  while(g++<720){const m=d.slice(0,7);out.push([d,r2(L.reduce((a,x)=>{let b=x.s.crd;for(const r of x.s.fut){if(r.date.slice(0,7)<=m)b=r.bal;else break}return a+b},0))]);if(m>=end.slice(0,7))break;d=crD(d,1)}return out}
+const crNone=()=>{CRV='';CRP='';CRH=false;PQF={q:'',t:'',w:''};PQO=false;PQE=null;PQP=null};
+const crShow=on=>{if(on&&innerWidth<=760){const d=$('[data-cb=det]');d&&d.scrollIntoView({block:'start'})}};
+/* v871 : échéancier facultatif d’un proche (S.prets.px[clé].sch : montant v, 1er versement d, sens o, remboursé au départ b) */
+function prSch(g){const q=pqPx(g.key).sch;if(!g.bal||!q||!(Number(q.v)>0)||!/^\d{4}-\d{2}-\d{2}$/.test(String(q.d||''))||q.o!==(g.bal>0?1:-1))return null;
+  const v=Number(q.v),back=Math.max(0,r2((g.bal>0?g.recu:g.rendu)-(Number(q.b)||0))),k=Math.floor(back/v+1e-6),rem=r2(back-k*v),rows=[];let rest=Math.abs(g.bal);
+  for(let i=0;rest>.004&&i<600;i++){const a=Math.min(rest,i?v:r2(v-rem));rest=r2(rest-a);rows.push({date:crD(q.d,k+i),v:a,bal:rest})}
+  return{v,rows,end:rows[rows.length-1].date}}
+function prSet(key,v,d){const P=PR(),g=prGroups().find(x=>x.key===key);if(!g||!g.bal)return;S.prets=P;P.px=P.px||{};const px=P.px[key]||{},q=px.sch,o=g.bal>0?1:-1;
+  if(!v){const{sch,...w}=px;P.px[key]=w;return}if(q&&q.v===v&&q.d===d&&q.o===o)return;P.px[key]={...px,sch:{v,d,o,b:g.bal>0?g.recu:g.rendu}}}
+async function prSchDlg(g){const q=prSch(g)&&pqPx(g.key).sch,B=Math.abs(g.bal);
+  const p=dlg('Échéancier : '+g.name,`<label>Montant par mois (€)<input id="sv" inputmode="decimal" autocomplete="off" value="${q?String(q.v).replace('.',','):''}" placeholder="Ex. 50"></label><label>Premier versement<input type="date" id="sd" value="${q?q.d:crD(today(),1)}"></label><p class="hint" id="sp" role="status" style="margin:0"></p>${q?'<label class="cr-ck"><input type="checkbox" id="sx"> Supprimer l’échéancier</label>':''}`,{ok:'Enregistrer',get:el=>{if((el.querySelector('#sx')||{}).checked)return{v:0};const v=r2(num(el.querySelector('#sv').value)),d=el.querySelector('#sd').value;if(!(v>0)){el.querySelector('#sv').focus();return false}if(!d){el.querySelector('#sd').focus();return false}if(B/v>600){el.querySelector('#sp').textContent='Montant trop faible : plus de 600 versements.';return false}return{v,d}}});
+  const el=document.body.lastElementChild,u=()=>{const v=r2(num(el.querySelector('#sv').value)),d=el.querySelector('#sd').value,n=v>0?Math.ceil(B/v-1e-9):0;el.querySelector('#sp').textContent=n&&d?`${n} versement${n>1?'s':''} pour ${eur(B)}, fin en ${crMY(crD(d,n-1))}.`:'Les versements apparaîtront dans « Prochaines échéances » et dans la courbe.'};el.addEventListener('input',u);u();
+  const r=await p;if(!r)return;const sn=snap();prSet(g.key,r.v,r.d);save();drawPrets();toast(r.v?'Échéancier enregistré':'Échéancier supprimé',sn)}
+/* Couleur fixe de chaque crédit et proche, dans l’ordre de création */
+function crCols(G){const m={};let i=0;const f=k=>{m[k]=i<8?`var(--s${++i})`:'var(--mute)'};CR().forEach(c=>f('k'+c.id));G.forEach(g=>f('p'+g.key));return m}
+
+/* Disposition : arbre de rangées (r) et de colonnes (c) dont les feuilles sont les 4 blocs */
+const CBK={enc:'Crédits et prêts en cours',det:'Détails',ech:'Prochaines échéances',crb:'Ma dette dans le temps'};
+const cbDef=()=>({d:'c',a:['enc',{d:'r',a:['det',{d:'c',a:['ech','crb'],s:[.4,.6]}],s:[.58,.42]}],s:[.3,.7]});
+function cbLeaves(n,o=[]){if(typeof n==='string')o.push(n);else if(n&&Array.isArray(n.a))n.a.forEach(x=>cbLeaves(x,o));return o}
+function cbOk(n){if(typeof n==='string')return!!CBK[n];return!!n&&(n.d==='r'||n.d==='c')&&Array.isArray(n.a)&&Array.isArray(n.s)&&n.a.length>1&&n.a.length===n.s.length&&n.s.every(x=>x>0&&isFinite(x))&&n.a.every(cbOk)}
+const cbTree=()=>{const t=cfg.crb;return cbOk(t)&&cbLeaves(t).sort().join()===Object.keys(CBK).sort().join()?JSON.parse(JSON.stringify(t)):cbDef()};
+function cbFix(n){if(typeof n==='string')return n;let a=[],s=[];n.a.forEach((x,i)=>{x=cbFix(x);if(x==null)return;if(typeof x==='object'&&x.d===n.d){const t=x.s.reduce((p,q)=>p+q,0);x.a.forEach((y,j)=>{a.push(y);s.push(n.s[i]*x.s[j]/t)})}else{a.push(x);s.push(n.s[i])}});
+  if(!a.length)return null;if(a.length===1)return a[0];const t=s.reduce((p,q)=>p+q,0);return{d:n.d,a,s:s.map(x=>x/t)}}
+const cbMap=(n,f)=>typeof n==='string'?f(n):{d:n.d,s:n.s,a:n.a.map(x=>cbMap(x,f))};
+function cbDrop(t,k,to,side){if(side==='m')return cbMap(t,x=>x===k?to:x===to?k:x);
+  const cut=x=>typeof x==='string'?(x===k?null:x):(a=>({d:x.d,a:a.map(y=>y[0]),s:a.map(y=>y[1])}))(x.a.map((y,i)=>[cut(y),x.s[i]]).filter(y=>y[0]!=null));
+  const d=side==='l'||side==='r'?'r':'c',f=side==='l'||side==='t',mk=(x,z)=>({d,a:f?[k,x]:[x,k],s:f?[z,1-z]:[1-z,z]});let b=cbFix(cut(t));
+  return cbFix(to==='*'?mk(b,.3):cbMap(b,x=>x===to?mk(x,.5):x))}
+function cbHtml(n,B,p=''){if(typeof n==='string')return B[n];
+  return`<div class="cb-sp cb-${n.d}">${n.a.map((x,i)=>(i?`<div class="cb-dv" data-cb-dv="${p}|${i-1}"${CBE?` role="separator" tabindex="0" aria-orientation="${n.d==='r'?'vertical':'horizontal'}" aria-label="Redimensionner les blocs voisins"`:''}></div>`:'')+`<div class="cb-i" style="flex:${n.s[i]} 1 0px">${cbHtml(x,B,p+i+'.')}</div>`).join('')}</div>`}
+const cbAt=(t,p)=>p.split('.').filter(Boolean).reduce((n,i)=>n.a[+i],t);
+const cbSave=t=>{cfg.crb=t;saveCfg()};
 
 function drawPrets(){
-  if(CRV){const c=CR().find(x=>x.id===CRV);if(c){drawCred(c);return}CRV=''}
-  if(CRP){if(prGroups().some(g=>g.key===CRP))PQF.w=CRP;else{CRP='';PQF.w=''}}
+  if(CRV&&!CR().some(x=>x.id===CRV))CRV='';
   const P=PR(),ops=P.ops,G=prGroups(),ed=PQE&&ops.find(o=>o.id===PQE);if(PQE&&!ed)PQE=null;
-  if(PQF.w&&!G.some(g=>g.key===PQF.w))PQF.w='';
-  const dueG=G.filter(g=>g.bal>0),oweG=G.filter(g=>g.bal<0),due=dueG.reduce((a,g)=>a+g.bal,0),owe=oweG.reduce((a,g)=>a-g.bal,0),net=r2(due-owe);
-  const form=pqForm(ed,G,ops);
+  if(CRP&&!G.some(g=>g.key===CRP)){CRP='';PQF.w=''}if(CRP)PQF.w=CRP;if(PQF.w&&!G.some(g=>g.key===PQF.w))PQF.w='';
+  const t=today(),C=crCols(G),SC={};G.forEach(g=>{SC[g.key]=prSch(g)});
+  const due=r2(G.reduce((a,g)=>a+Math.max(0,g.bal),0)),owe=r2(G.reduce((a,g)=>a+Math.max(0,-g.bal),0)),net=r2(due-owe);
   const ALL=CR().map(c=>({c,s:crStat(c)})),act=ALL.filter(x=>!x.s.done).sort((a,b)=>b.s.crd-a.s.crd),L=[...act,...(PQH?[]:ALL.filter(x=>x.s.done))],Z=ALL.some(x=>x.s.done)||G.some(g=>!g.bal),GS=[...G.filter(g=>g.bal).sort((a,b)=>Math.abs(b.bal)-Math.abs(a.bal)),...(PQH?[]:G.filter(g=>!g.bal).sort((a,b)=>a.name.localeCompare(b.name,'fr')))];
   const T=r2(act.reduce((a,x)=>a+x.s.crd,0)),TM=r2(act.reduce((a,x)=>a+(x.s.next?x.s.next.tot:0),0)),TI=r2(act.reduce((a,x)=>a+x.s.intL,0)),end=act.map(x=>x.s.end).sort().pop(),ins=act.some(x=>x.c.ins);
   const kp=(l,v,s,c)=>`<div class="cr-kc"><span class="hint">${l}</span><b class="${c||''}">${v}</b><span class="hint">${s}</span></div>`;
-  const cC=({c,s})=>`<button type="button" class="cr-cd cr-${c.t}" data-cr-open="${esc(c.id)}"><span class="cr-n">${crIc(c.t)}<span><b>${esc(c.n)}</b><span class="hint">${CRT[c.t][0]}${c.b?' · '+esc(c.b):''}</span></span></span><span class="cr-am1">${eur(s.crd)}</span>${crPg(s.pct,c.t)}<span class="hint cr-ln"><span>${s.done?'Terminé':s.next?eur(s.next.tot)+' / mois':'—'}</span><span>${s.done?crMY(s.end):'fin '+crMY(s.end)}</span></span></button>`;
-  const cP=g=>{const p=g.bal>0,z=!g.bal;return`<button type="button" class="cr-cd cr-pr" data-pq-card="${esc(g.key)}" aria-pressed="${CRP===g.key}"><span class="cr-n">${prAv(g)}<span><b>${esc(g.name)}</b><span class="hint">Prêt entre proches${pqPx(g.key).sub?' · '+esc(pqPx(g.key).sub):''}</span></span></span><span class="cr-am1 ${p?'pq-pos':z?'':'pq-neg'}">${z?eur(0):pqSg(g.bal)}</span>${crPg(z?100:g.pct||0,'pr')}<span class="hint cr-ln"><span>${z?'Soldé':p?'me doit':'je lui dois'}</span><span>${z?pqAgo(g.last):g.due?(g.due<today()?'en retard, ':'avant le ')+fdate(g.due):'sans échéance'}</span></span></button>`};
-  const tab=L.length||GS.length?`<div class="cr-bd cr-gd">${L.map(cC).join('')}${GS.map(cP).join('')}</div>`:`<div class="cr-emp"><p>${Z?'Tout est remboursé.':'Rien pour l’instant. Ajoutez un crédit (logement, auto, consommation ou autre) ou un prêt entre proches.'}</p>${Z?'':'<button type="button" class="btn p" data-cr-new>+ Ajouter un crédit</button>'}</div>`;
-  const t=today(),ev=[...act.filter(x=>x.s.next).map(x=>({d:x.s.next.date,n:x.c.n,s:'mensualité',v:-x.s.next.tot})),...G.filter(g=>g.bal&&g.due).map(g=>({d:g.due,n:g.name,s:g.bal>0?'à recevoir':'à rendre',v:g.bal}))].sort((a,b)=>a.d.localeCompare(b.d));
-  const hist=!CRP&&(CRH||!!PQF.w)&&!form,gp=CRP&&G.find(g=>g.key===CRP);CRCH={};
-  $('#view').innerHTML=`<div class="page pq-root cr-root">
-  <div class="cr-top"><h2>Crédits et prêts</h2><div class="cr-bt">${form?'':'<button type="button" class="btn" data-pq-new>+ Prêt entre proches</button>'}<button type="button" class="btn p" data-cr-new>+ Crédit</button></div></div>
-  <div class="cr-k">${kp('Reste à rembourser',eur(T),act.length?act.length+' crédit'+(act.length>1?'s':'')+' en cours':'aucun crédit en cours')}${kp('Mensualités',eur(TM),'par mois'+(ins?', assurance comprise':''))}${kp('Intérêts à venir',eur(TI),end?'jusqu’à '+crMY(end):'—')}${kp('Entre proches',pqSg(net),'on me doit '+eur(due)+', je dois '+eur(owe),net>0?'pq-pos':net<0?'pq-neg':'')}</div>
-  ${form&&!gp?`<section class="panel cr-fo"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération entre proches'}</h3><button type="button" class="x" data-pq-cancel="1" aria-label="Fermer" title="Fermer">✕</button></div>${form}</section>`:''}
-  <section class="panel cr-sc"><div class="pq-fh"><h3>Crédits et prêts en cours</h3><div class="cr-bt">${Z?`<label class="pq-chk"><input type="checkbox" id="pqhd"${PQH?' checked':''}>Masquer les soldés</label>`:''}${ops.length?`<button type="button" class="btn sm" data-cr-hist aria-expanded="${hist}">${hist?'Masquer l’historique':'Historique des proches'}</button>`:''}</div></div>${tab}</section>
-  ${hist?`<section class="panel cr-sc gr" id="crhist"><div class="pq-fh"><h3>Historique entre proches</h3><button type="button" class="btn sm" data-pq-csv>⬇ Export CSV</button></div>
-    <div class="pq-fb"><input id="pqq" type="search" placeholder="Rechercher (nom, note, montant…)" value="${esc(PQF.q)}" aria-label="Rechercher">
-    <select id="pqt" aria-label="Sens"><option value="">Entrées et sorties</option><option value="out"${PQF.t==='out'?' selected':''}>Sorties</option><option value="in"${PQF.t==='in'?' selected':''}>Entrées</option></select>
-    <select id="pqw" aria-label="Proche"><option value="">Tous les proches</option>${G.map(g=>`<option value="${esc(g.key)}"${g.key===PQF.w?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
-    <div id="pqhl" class="cr-bd"></div></section>`:''}
-${gp?`<div class="cr-2 cr-dt">${crProche(gp,form,ed)}<section class="panel"><div class="pq-fh"><h3>Prochaines échéances</h3></div><div class="cr-bd">${ev.length?ev.map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span><b>${esc(x.n)}</b> <span class="hint">${x.s}</span>${x.d<t?' '+pqDue(x.d):''}</span><b class="${x.v>0?'pq-pos':x.s==='à rendre'?'pq-neg':''}">${pqSg(x.v)}</b></div>`).join(''):'<p class="hint">Aucune échéance à venir.</p>'}</div></section></div>${act.length?`<section class="panel cr-cu"><div class="pq-fh"><h3>Ma dette dans le temps</h3></div><div class="cr-gr">${crChart('tot',crTotal(act),'var(--accent)')}</div></section>`:''}`:''}
-  ${!gp&&!form&&!hist&&(act.length||ev.length)?`<div class="cr-2"${act.length?'':' style="grid-template-columns:minmax(0,1fr)"'}>${act.length?`<section class="panel"><div class="pq-fh"><h3>Ma dette dans le temps</h3></div><div class="cr-gr">${crChart('tot',crTotal(act),'var(--accent)')}</div></section>`:''}<section class="panel"><div class="pq-fh"><h3>Prochaines échéances</h3></div><div class="cr-bd">${ev.length?ev.map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span><b>${esc(x.n)}</b> <span class="hint">${x.s}</span>${x.d<t?' '+pqDue(x.d):''}</span><b class="${x.v>0?'pq-pos':x.s==='à rendre'?'pq-neg':''}">${pqSg(x.v)}</b></div>`).join(''):'<p class="hint">Aucune échéance à venir.</p>'}</div></section></div>`:''}
-  </div>`;
-  const cu=$('.cr-cu');if(cu&&innerWidth>760&&cu.clientHeight<170)cu.remove();
-  pqHist();const f0=$('#pqf');if(f0)pqAcHint(f0);crFit();
+  const cC=({c,s})=>{const q=C['k'+c.id];return`<button type="button" class="cr-cd" style="--cc:${q}" data-cr-open="${esc(c.id)}" aria-pressed="${CRV===c.id}"><span class="cr-n">${crIc(c.t,q)}<span><b>${esc(c.n)}</b><span class="hint">${CRT[c.t][0]}${c.b?' · '+esc(c.b):''}</span></span></span><span class="cr-am1">${eur(s.crd)}</span>${crPg(s.pct,'x')}<span class="hint cr-ln"><span>${s.done?'Terminé':s.next?eur(s.next.tot)+' / mois':'—'}</span><span>${s.done?crMY(s.end):'fin '+crMY(s.end)}</span></span></button>`};
+  const cP=g=>{const p=g.bal>0,z=!g.bal,q=C['p'+g.key],h=SC[g.key],sub=(pqPx(g.key).sub||'').trim();return`<button type="button" class="cr-cd" style="--cc:${q}" data-pq-card="${esc(g.key)}" aria-pressed="${CRP===g.key}"><span class="cr-n">${prAv(g,q)}<span><b>${esc(g.name)}</b><span class="hint">Prêt entre proches${sub?' · '+esc(sub):''}</span></span></span><span class="cr-am1 ${p?'pq-pos':z?'':'pq-neg'}">${z?eur(0):pqSg(g.bal)}</span>${crPg(z?100:g.pct||0,'x')}<span class="hint cr-ln"><span>${z?'Soldé':h?eur(h.v)+' / mois':p?'me doit':'je lui dois'}</span><span>${z?pqAgo(g.last):h?(h.rows[0].date<t?'en retard':'fin '+crMY(h.end)):g.due?(g.due<t?'en retard, ':'avant le ')+fdate(g.due):'sans échéance'}</span></span></button>`};
+  const enc=`<div class="cr-k">${kp('Reste à rembourser',eur(T),act.length?act.length+' crédit'+(act.length>1?'s':'')+' en cours':'aucun crédit en cours')}${kp('Mensualités',eur(TM),'par mois'+(ins?', assurance comprise':''))}${kp('Intérêts à venir',eur(TI),end?'jusqu’à '+crMY(end):'—')}${kp('Entre proches',pqSg(net),'on me doit '+eur(due)+', je dois '+eur(owe),net>0?'pq-pos':net<0?'pq-neg':'')}</div>`+
+    (L.length||GS.length?`<div class="cr-gd">${L.map(cC).join('')}${GS.map(cP).join('')}</div>`:`<div class="cr-emp"><p>${Z?'Tout est remboursé.':'Ajoutez un crédit ou un prêt entre proches pour commencer.'}</p></div>`);
+  const ev=[...act.filter(x=>x.s.next).map(x=>({d:x.s.next.date,n:x.c.n,s:'mensualité',v:-x.s.next.tot,at:`data-cr-open="${esc(x.c.id)}"`})),...G.filter(g=>g.bal&&(SC[g.key]||g.due)).map(g=>{const h=SC[g.key],w=h?h.rows[0]:{date:g.due,v:Math.abs(g.bal)};return{d:w.date,n:g.name,s:g.bal>0?'à recevoir':'à rendre',v:g.bal>0?w.v:-w.v,at:`data-pq-card="${esc(g.key)}"`}})].sort((a,b)=>a.d.localeCompare(b.d));
+  const ech=ev.length?ev.map(x=>`<button type="button" class="cb-ev" ${x.at}><span>${fdate(x.d)}</span><span><b>${esc(x.n)}</b> <span class="hint">${x.s}</span>${x.d<t?' '+pqDue(x.d):''}</span><b class="${x.v>0?'pq-pos':x.s==='à rendre'?'pq-neg':''}">${pqSg(x.v)}</b></button>`).join(''):'<div class="cb-emp">Aucune échéance à venir.</div>';
+  /* Séries mensuelles de la courbe */
+  {const I=[...act.map(({c,s})=>({id:'k'+c.id,n:c.n,own:1,v0:s.crd,rows:s.fut,end:s.end})),...G.filter(g=>SC[g.key]).map(g=>({id:'p'+g.key,n:g.name+(g.bal>0?' (on me doit)':''),own:g.bal<0,v0:Math.abs(g.bal),rows:SC[g.key].rows,end:SC[g.key].end}))],last=I.map(x=>x.end).sort().pop(),D=[t];
+   if(last){let d=crD(t.slice(0,8)+'01',1),q=0;while(q++<720){D.push(d);if(d.slice(0,7)>=last.slice(0,7))break;d=crD(d,1)}}
+   const ser=I.map(x=>{let k=0,b=x.v0;return{id:x.id,n:x.n,own:x.own,col:C[x.id],v:D.map((d,i)=>{if(i)while(k<x.rows.length&&x.rows[k].date.slice(0,7)<=d.slice(0,7))b=x.rows[k++].bal;return b})}});
+   const own=ser.filter(x=>x.own);CBM=ser.length?{D,ser:[...(own.length?[{id:'tot',n:'Total de ma dette',tot:1,col:'var(--text)',v:D.map((_,i)=>r2(own.reduce((a,x)=>a+x.v[i],0)))}]:[]),...ser]}:null}
+  const gp=CRP&&G.find(g=>g.key===CRP),form=pqForm(ed,G,ops),cr=CRV&&ALL.find(x=>x.c.id===CRV),X='<button type="button" class="x" data-cr-back aria-label="Vider le bloc" title="Fermer">✕</button>';
+  const dt=form?{k:'f',h:'<button type="button" class="btn sm" data-pq-cancel="1">Annuler</button>',t:ed?'Modifier l’opération':'Nouvelle opération entre proches',b:form}:cr?{k:CRV,...crDet(cr.c,cr.s,C['k'+cr.c.id])}:gp?{k:CRP,...prDet(gp,SC[gp.key],C['p'+gp.key])}:CRH?{k:'h',t:'Historique entre proches',h:'<button type="button" class="btn sm" data-pq-csv>↓ Export CSV</button>',b:`<div class="pq-fb"><input id="pqq" type="search" placeholder="Rechercher (nom, note, montant…)" value="${esc(PQF.q)}" aria-label="Rechercher"><select id="pqt" aria-label="Sens"><option value="">Entrées et sorties</option><option value="out"${PQF.t==='out'?' selected':''}>Sorties</option><option value="in"${PQF.t==='in'?' selected':''}>Entrées</option></select><select id="pqw" aria-label="Proche"><option value="">Tous les proches</option>${G.map(g=>`<option value="${esc(g.key)}"${g.key===PQF.w?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div><div id="pqhl"></div>`}:{k:'',b:'<div class="cb-emp">Sélectionnez un crédit ou un prêt pour afficher ses informations.</div>'};
+  const bl=(k,h,b,t)=>`<section class="panel cb-b" data-cb="${k}"><div class="cb-h"><h3>${CBK[k]}${t?' : '+esc(t):''}</h3><div class="cr-bt">${h||''}</div></div>${k==='crb'?b:`<div class="cb-bd">${b}</div>`}</section>`;
+  const B={enc:bl('enc',`${Z?`<label class="pq-chk"><input type="checkbox" id="pqhd"${PQH?' checked':''}>Masquer les soldés</label>`:''}${ops.length?`<button type="button" class="btn sm" data-cr-hist aria-pressed="${CRH}">Historique des proches</button>`:''}`,enc),det:bl('det',(dt.h||'')+(dt.k&&!form?X:''),dt.b,dt.t),ech:bl('ech','',ech),crb:bl('crb','',CBM?'<div class="cb-lg" role="group" aria-label="Courbes affichées"></div><div class="cb-ch"></div>':'<div class="cb-bd"><div class="cb-emp">La courbe apparaîtra avec votre premier crédit ou échéancier.</div></div>')};
+  const V=$('#view'),keep={};V.querySelectorAll('.cb-b').forEach(b=>{const q=b.querySelector('.cb-bd');if(q)keep[b.dataset.cb]=q.scrollTop});if(CBS.k!==dt.k)keep.det=0;CBS={k:dt.k};
+  const mob=innerWidth<=760;CBS.mob=mob;if(mob)CBE=false;
+  V.innerHTML=`<div class="page pq-root cr-root cb-root${CBE?' cb-ed':''}"><div class="cr-top"><h2>Crédits et prêts</h2>${CBE?'<span class="cb-hint">Glissez un bloc pour le déplacer, tirez une poignée bleue pour changer sa taille.</span>':''}<div class="cr-bt">${CBE?'<button type="button" class="btn" data-cb-def>Disposition d’origine</button><button type="button" class="btn p" data-cb-edit>Terminé</button>':'<button type="button" class="btn cb-only" data-cb-edit>Personnaliser</button><button type="button" class="btn" data-pq-new>+ Prêt entre proches</button><button type="button" class="btn p" data-cr-new>+ Crédit</button>'}</div></div><div class="cb-area">${mob?B.enc+B.det+B.ech+B.crb:cbHtml(cbTree(),B)+'<div class="cb-dz" hidden></div>'}</div></div>`;
+  /* Sans disposition personnelle, le premier bloc prend la hauteur de son contenu */
+  if(!mob&&!cfg.crb){const b=$('[data-cb=enc]'),q=b.querySelector('.cb-bd'),H=$('.cb-area').clientHeight,n=b.offsetHeight-q.clientHeight+q.scrollHeight;q.style.flex='none';const n2=b.querySelector('.cb-h').offsetHeight+q.offsetHeight+46;q.style.flex='';const f=Math.max(.16,Math.min(.46,Math.min(n+8,n2)/H)),I=document.querySelectorAll('.cb-area>.cb-sp>.cb-i');I[0].style.flex=f+' 1 0px';I[1].style.flex=1-f+' 1 0px';CBS.f=f}
+  for(const k in keep){const q=V.querySelector(`[data-cb=${k}] .cb-bd`);if(q)q.scrollTop=keep[k]}
+  if(CRH&&!form&&!cr&&!gp)pqHist();const f0=$('#pqf');if(f0)pqAcHint(f0);crSimU();crLine();
 }
-/* v870 : détail d’un proche, ouvert sous les cartes */
-const prAv=g=>`<span class="cr-ic rd cr-pr" aria-hidden="true">${esc([...g.name][0]||'?').toLocaleUpperCase('fr')}</span>`;
-function crProche(g,form,ed){
-  const p=g.bal>0,z=!g.bal,k=esc(g.key),{list,bal}=pqRows(),f=(l,v,c)=>`<span><span class="hint">${l}</span> <b class="${c||''}">${v}</b></span>`;
-  return`<section class="panel"><div class="cr-dh"><div class="cr-n">${prAv(g)}<span><b>${esc(g.name)}</b><span class="hint">${z?'Compte soldé':(p?'me doit ':'je lui dois ')+eur(Math.abs(g.bal))}</span></span></div><div class="cr-bt"><button type="button" class="btn sm" data-pq-add="${k}:pret">+ Prêt</button>${z?'':`<button type="button" class="btn sm" data-pq-add="${k}:rep">+ Remboursement</button><button type="button" class="btn sm" data-pq-solde="${k}">Solder</button>`}<details class="pq-mn cr-mn"><summary class="btn sm" aria-label="Plus d’actions">⋯</summary><div class="pq-mm"><button type="button" data-pq-cl="${k}">Modifier le proche</button><button type="button" data-pq-recap="${k}">Copier un récapitulatif</button><button type="button" data-pq-csv>Exporter l’historique</button></div></details><button type="button" class="x" data-cr-back aria-label="Fermer le détail" title="Fermer">✕</button></div></div>
-   ${form?`<div class="cr-fo cr-bd"><div class="pq-fh"><h3>${ed?'Modifier l’opération':'Nouvelle opération'}</h3><button type="button" class="btn sm" data-pq-cancel="1">Annuler</button></div>${form}</div>`:`<div class="cr-su">${g.pret||g.recu?f('Prêté',eur(g.pret))+f('On m’a remboursé',eur(g.recu)):''}${g.emp||g.rendu?f('Emprunté',eur(g.emp))+f('J’ai remboursé',eur(g.rendu)):''}${g.due?f('À rendre avant le',fdate(g.due),g.due<today()?'pq-neg':''):''}</div>
-   <div class="cr-bd"><table class="cr-t"><thead><tr><th scope="col">Date</th><th scope="col">Opération</th><th scope="col" class="o">Détail</th><th scope="col" class="r">Montant</th><th scope="col" class="r o">Solde</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody>${list.map(o=>{const t=PRT[o.k];return`<tr><td>${fdate(o.date)}</td><td>${t.l}</td><td class="o"><span class="hint">${esc([o.note,o.ac?prAcc(o.ac):''].filter(Boolean).join(' · '))||'—'}</span></td><td class="r"><b class="${t.out?'pq-neg':'pq-pos'}">${t.out?'−':'+'}${eur(o.v)}</b></td><td class="r o">${pqSg(bal[o.id])}</td><td class="r"><span class="pq-x"><button type="button" data-pq-e="${esc(o.id)}" aria-label="Modifier" title="Modifier">${IC.ed}</button><button type="button" data-pq-del="${esc(o.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></td></tr>`}).join('')}</tbody></table></div>`}</section>`}
-
-/* Fiche d’un crédit (v867 : en-tête, courbe, liens et détails, remboursement anticipé, tableau) */
-function drawCred(c){
-  const s=crStat(c),e=crEchOf(c),V=c.vid&&S.veh&&S.veh.list?S.veh.list.find(v=>v.id===c.vid):null,A=e&&accOf(e.acc),t=today(),n=s.rows.filter(r=>!r.fin).length;CRCH={};
-  const f=(l,v)=>`<div><span class="hint">${l}</span><b>${v}</b></div>`,e0=v=>eur(v).replace(/,00(?=\D*$)/,''),cap=x=>x.charAt(0).toLocaleUpperCase('fr')+x.slice(1),info=[CRT[c.t][0],c.b?esc(c.b):'',e0(c.P)+' sur '+crDur(c.N),'1re échéance le '+fdate(c.d)].filter(Boolean).join(' · ');
+const prAv=(g,c)=>`<span class="cr-ic rd cr-pr"${c?` style="--cc:${c}"`:''} aria-hidden="true">${esc([...g.name][0]||'?').toLocaleUpperCase('fr')}</span>`;
+const cbF=(l,v,c)=>`<div><span class="hint">${l}</span><b class="${c||''}">${v}</b></div>`,cbBar=(p,c)=>`<div class="cr-br" style="--cc:${c}" role="img" aria-label="${Math.round(p)} % remboursé"><i style="width:${p}%"></i></div>`;
+/* Bloc Détails : un proche */
+function prDet(g,h,col){const p=g.bal>0,z=!g.bal,k=esc(g.key),{list,bal}=pqRows(),pc=z?100:g.pct||0,t=today();
+  return{t:g.name,h:`<button type="button" class="btn sm" data-pq-add="${k}:pret">+ Prêt</button>${z?'':`<button type="button" class="btn sm" data-pq-add="${k}:rep">+ Remboursement</button><button type="button" class="btn sm" data-pq-solde="${k}">Solder</button>`}<details class="pq-mn cr-mn"><summary class="btn sm" aria-label="Plus d’actions">⋯</summary><div class="pq-mm">${z?'':`<button type="button" data-pq-sch="${k}">${h?'Modifier l’échéancier':'Ajouter un échéancier'}</button>`}<button type="button" data-pq-cl="${k}">Modifier le proche</button><button type="button" data-pq-recap="${k}">Copier un récapitulatif</button><button type="button" data-pq-csv>Exporter l’historique</button></div></details>`,
+  b:`<div class="cb-f" style="margin-top:0">${cbF(z?'Solde':p?'Me doit':'Je lui dois',eur(Math.abs(g.bal)),p?'pq-pos':z?'':'pq-neg')}${g.pret||g.recu?cbF('Prêté',eur(g.pret))+cbF('On m’a remboursé',eur(g.recu)):''}${g.emp||g.rendu?cbF('Emprunté',eur(g.emp))+cbF('J’ai remboursé',eur(g.rendu)):''}${g.due&&!h?cbF('À rendre avant le',fdate(g.due),g.due<t?'pq-neg':''):''}</div>${cbBar(pc,col)}<p class="hint" style="margin:6px 0 0">${Math.round(pc)} % remboursé · dernière opération ${pqAgo(g.last)}</p>
+   ${z?'':`<div class="cb-s"><h4>Échéancier</h4>${h?`<div class="cr-l" style="border:0;padding:0"><span>${eur(h.v)} par mois, prochain versement le <b>${fdate(h.rows[0].date)}</b>${h.rows[0].date<t?' '+pqDue(h.rows[0].date):''}<br><span class="hint">${h.rows.length} versement${h.rows.length>1?'s':''} à venir, fin en ${crMY(h.end)}</span></span><button type="button" class="btn sm" data-pq-sch="${k}">Modifier</button></div>`:`<div class="cr-l" style="border:0;padding:0"><span class="hint">Aucun. Ajoutez-en un pour voir les versements et la courbe de ce prêt.</span><button type="button" class="btn sm" data-pq-sch="${k}">Ajouter</button></div>`}</div>`}
+   <div class="cb-s"><h4>Historique</h4><table class="cr-t"><thead><tr><th scope="col">Date</th><th scope="col">Opération</th><th scope="col" class="o">Détail</th><th scope="col" class="r">Montant</th><th scope="col" class="r o">Solde</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody>${list.map(o=>{const q=PRT[o.k];return`<tr><td>${fdate(o.date)}</td><td>${q.l}</td><td class="o"><span class="hint">${esc([o.note,o.ac?prAcc(o.ac):''].filter(Boolean).join(' · '))||'—'}</span></td><td class="r"><b class="${q.out?'pq-neg':'pq-pos'}">${q.out?'−':'+'}${eur(o.v)}</b></td><td class="r o">${pqSg(bal[o.id])}</td><td class="r"><span class="pq-x"><button type="button" data-pq-e="${esc(o.id)}" aria-label="Modifier" title="Modifier">${IC.ed}</button><button type="button" data-pq-del="${esc(o.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></td></tr>`}).join('')}</tbody></table></div>`}}
+/* Bloc Détails : un crédit */
+function crDet(c,s,col){
+  const e=crEchOf(c),V=c.vid&&S.veh&&S.veh.list?S.veh.list.find(v=>v.id===c.vid):null,A=e&&accOf(e.acc),t=today(),n=s.rows.filter(r=>!r.fin).length,e0=v=>eur(v).replace(/,00(?=\D*$)/,''),ins=!!c.ins;
   const tags=[c.tx==='var'?'Taux variable':'',c.mo==='pal'?'Mensualités à paliers':'',c.df==='part'?'Différé partiel de '+c.dn+' mois':c.df==='tot'?'Différé total de '+c.dn+' mois':''].filter(Boolean).map(x=>`<span class="pq-bd">${x}</span>`).join(' ');
-  const R=CRALL?s.rows:s.rows.filter(r=>r.date>t).slice(0,24),ins=!!c.ins,pts=[[c.d,c.P],...s.rows.map(r=>[r.date,r.bal])];
-  const tr=r=>(r.ep?`<tr class="epr"><td class="o"></td><td colspan="${ins?5:4}">Remboursement anticipé</td><td>−${eur(r.ep)}</td></tr>`:'')+(r.fin?'':`<tr class="${r.date<=t?'old':''}"><td class="o">${r.j}</td><td>${fdate(r.date)}</td><td>${eur(r.tot)}</td><td>${eur(r.cap)}</td><td>${eur(r.int)}</td>${ins?`<td>${eur(r.ins)}</td>`:''}<td><b>${eur(r.bal)}</b></td></tr>`);
-  const er=e&&s.rows.find(r=>r.date.slice(0,7)===e.next.slice(0,7)&&!r.fin),dif=er&&er.tot>0&&Math.abs(Math.abs(vMo(e))-er.tot)>.005;
-  const EA=A?S.ech.filter(x=>x.acc===A.id):[],EM=r2(EA.reduce((q,x)=>q+vMo(x),0)),rt=crRate(c).replace(/^(\d+)(?:,(\d+))?/,(m,i,d)=>i+','+(d||'').padEnd(2,'0')),li=(l,v)=>`<div class="cr-l"><span class="hint">${l}</span>${v}</div>`;
-  $('#view').innerHTML=`<div class="page pq-root cr-root fi">
-  <div class="cr-top"><button type="button" class="btn" data-cr-back>‹ Crédits et prêts</button><div class="cr-bt"><button type="button" class="btn" data-cr-edit>Modifier</button><details class="pq-mn cr-mn"><summary class="btn" aria-label="Plus d’actions">⋯</summary><div class="pq-mm">${c.tx==='var'&&!s.done?'<button type="button" data-cr-rate>Nouveau taux</button>':''}<button type="button" data-cr-csv>Exporter le tableau</button><button type="button" class="neg" data-cr-del>Supprimer le crédit</button></div></details></div></div>
-  <section class="panel cr-hd"><div class="cr-hh"><div class="cr-n">${crIc(c.t)}<span><h3>${esc(c.n)}</h3><span class="hint">${info}</span></span></div><span class="hint cr-pr1">${Math.round(s.pct)} % remboursé</span></div>
-   <div class="cr-f6">${f('Capital restant dû',eur(s.crd))}${f('Prochaine mensualité',s.next?eur(s.next.tot):'—')}${f('Taux',rt)}${f('Intérêts à venir',eur(s.intL))}${f('Intérêts au total',eur(s.int))}${f(s.done?'Terminé en':'Fin prévue',cap(new Date(s.end+'T12:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'})))}</div>
-   <div class="cr-br cr-${c.t}" role="img" aria-label="${Math.round(s.pct)} % remboursé"><i style="width:${s.pct}%"></i></div>
-   <div class="hint cr-ft"><span>${s.done?'Ce crédit est entièrement remboursé':s.paid+' mensualité'+(s.paid>1?'s':'')+' passée'+(s.paid>1?'s':'')+' · '+s.fut.length+' à venir'}${ins&&!s.done?' · assurance : '+eur(c.ins)+' / mois':''}${c.tx==='var'&&!s.done?' · calcul au dernier taux connu':''}${c.note?' · '+esc(c.note):''}</span>${tags?`<span>${tags}</span>`:''}</div></section>
-  <div class="cr-2"><section class="panel"><div class="cr-tt"><h3>Évolution du capital restant dû</h3><span class="hint">Projection jusqu’à la dernière échéance</span></div><div class="cr-gr cr-${c.t}">${crChart('c',pts,'var(--cc)')}</div></section>
-   <section class="panel"><div class="cr-tt"><h3>Liens et détails</h3></div><div class="cr-bd">
-    ${e?li('Prochaine échéance',`<b>${e0(Math.abs(e.v))} · ${fdate(e.next)}</b>`)+li('Compte de prélèvement',`<b>${A?esc(A.name):'—'}</b>`)+(A?li('Dans Échéances',`<b class="cr-ac" title="Toutes les échéances du compte ${esc(A.name)}, ramenées au mois">${EA.length} échéance${EA.length>1?'s':''} · ${pqSg(EM)}/mois</b>`):''):li('Échéance',s.done?'<b>—</b>':'<b>Aucune</b>')}
-    ${c.t==='auto'?li('Véhicule',`<b>${V?esc((V.brand+' '+V.model).trim()):'—'}</b>`):''}
-    ${dif&&!c.auto?`<div class="cr-warn"><span>L’échéance est de ${eur(Math.abs(e.v))}, le crédit calcule ${eur(er.tot)}.</span><button type="button" class="btn sm" data-cr-fix>Aligner l’échéance</button></div>`:''}
-    ${e?`<div class="cr-bt cr-lb"><button type="button" class="btn" data-cr-see>Voir échéances ↗</button><button type="button" class="btn" data-cr-unlink>Détacher</button></div><p class="hint">${c.auto?'Le lien garde l’échéance et le crédit synchronisés.':'Échéance reliée : son montant se gère dans l’onglet Échéances.'}</p>`:s.done?'':'<div class="cr-bt cr-lb"><button type="button" class="btn" data-cr-link>Créer ou relier une échéance</button></div><p class="hint">Reliez une échéance pour retrouver la mensualité dans l’onglet Échéances.</p>'}
-    ${(c.ep||[]).length?`<h3 class="cr-h4">Versements anticipés</h3>${c.ep.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span class="hint">${x.m==='duree'&&!(c.mo==='pal'||c.df!=='non')?'Pour réduire la durée':x.m==='duree'?'Réduit la durée, ou les mensualités suivantes pendant un différé ou un palier':'Pour réduire la mensualité'}</span><b>${eur(x.v)}</b><span class="pq-x"><button type="button" data-cr-epd="${esc(x.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></div>`).join('')}`:''}</div></section></div>
-  ${s.done?'':`<section class="panel cr-sim"><div><h3>Remboursement anticipé</h3><span class="hint">Estimez l’effet d’un versement supplémentaire, hors indemnités de la banque</span></div>
-   <label>Montant du versement<input id="crsv" inputmode="decimal" autocomplete="off" placeholder="Ex. 2 000 €" value="${esc(CRSIM.v)}"></label><label>Réduire<select id="crsm"><option value="duree"${CRSIM.m==='duree'?' selected':''}>La durée</option><option value="mens"${CRSIM.m==='mens'?' selected':''}>La mensualité</option></select></label><div id="crsr" role="status"></div><button type="button" class="btn" data-cr-ep>Enregistrer le versement</button></section>`}
-  <section class="panel cr-sc gr"><div class="pq-fh"><h3>Tableau d’amortissement</h3><div class="cr-bt"><button type="button" class="btn sm" data-cr-csv>↓ Export CSV</button><button type="button" class="btn sm" data-cr-all>${CRALL?'Voir les 24 prochaines':'Voir '+n+' lignes'}</button></div></div>
-   <div class="cr-tw cr-am cr-bd"><table class="cr-t"><thead><tr><th scope="col" class="o">N°</th><th scope="col">Date</th><th scope="col">Mensualité</th><th scope="col">Capital</th><th scope="col">Intérêts</th>${ins?'<th scope="col">Assurance</th>':''}<th scope="col">Reste dû</th></tr></thead><tbody>${R.map(tr).join('')||`<tr><td colspan="7" class="hint">Aucune mensualité à venir.</td></tr>`}</tbody></table></div></section></div>`;
-  crSimU();crFit();if(CRALL){const b=$('.cr-am'),n=b&&b.querySelector('tbody tr:not(.old):not(.epr)');if(n&&innerWidth>760){const h=b.querySelector('thead');b.scrollTop+=(n.getBoundingClientRect().top-b.getBoundingClientRect().top)*(b.clientHeight/b.getBoundingClientRect().height)-h.offsetHeight-60}}
-}
+  const R=CRALL?s.rows:s.rows.filter(r=>r.date>t).slice(0,12),er=e&&s.rows.find(r=>r.date.slice(0,7)===e.next.slice(0,7)&&!r.fin),dif=er&&er.tot>0&&Math.abs(Math.abs(vMo(e))-er.tot)>.005,li=(l,v)=>`<div class="cr-l"><span class="hint">${l}</span>${v}</div>`;
+  const tr=r=>(r.ep?`<tr class="epr"><td class="o"></td><td colspan="2">Versement anticipé</td><td class="o" colspan="${ins?3:2}"></td><td class="r">−${eur(r.ep)}</td></tr>`:'')+(r.fin?'':`<tr class="${r.date<=t?'old':'fu'}"><td class="o">${r.j}</td><td>${fdate(r.date)}</td><td class="r">${eur(r.tot)}</td><td class="r o">${eur(r.cap)}</td><td class="r o">${eur(r.int)}</td>${ins?`<td class="r o">${eur(r.ins)}</td>`:''}<td class="r"><b>${eur(r.bal)}</b></td></tr>`);
+  return{t:c.n,h:`<button type="button" class="btn sm" data-cr-edit>Modifier</button><details class="pq-mn cr-mn"><summary class="btn sm" aria-label="Plus d’actions">⋯</summary><div class="pq-mm">${c.tx==='var'&&!s.done?'<button type="button" data-cr-rate>Nouveau taux</button>':''}<button type="button" data-cr-csv>Exporter le tableau</button><button type="button" class="neg" data-cr-del>Supprimer le crédit</button></div></details>`,
+  b:`<p class="hint" style="margin:0">${[CRT[c.t][0],c.b?esc(c.b):'',e0(c.P)+' sur '+crDur(c.N),'1re échéance le '+fdate(c.d)].filter(Boolean).join(' · ')}</p>
+   <div class="cb-f">${cbF('Capital restant dû',eur(s.crd))}${cbF('Prochaine mensualité',s.next?eur(s.next.tot):'—')}${cbF('Taux',crRate(c))}${cbF('Intérêts à venir',eur(s.intL))}${cbF('Intérêts au total',eur(s.int))}${cbF(s.done?'Terminé en':'Fin prévue',crMY(s.end))}</div>${cbBar(s.pct,col)}
+   <p class="hint" style="margin:6px 0 0">${Math.round(s.pct)} % remboursé · ${s.done?'crédit terminé':s.paid+' mensualité'+(s.paid>1?'s':'')+' passée'+(s.paid>1?'s':'')+', '+s.fut.length+' à venir'}${ins&&!s.done?' · assurance : '+eur(c.ins)+' / mois':''}${c.tx==='var'&&!s.done?' · calcul au dernier taux connu':''}${c.note?' · '+esc(c.note):''}</p>${tags?`<div style="margin-top:8px">${tags}</div>`:''}
+   <div class="cb-g"><div><h4>Échéance reliée</h4>${e?li('Prochaine',`<b>${eur(Math.abs(e.v))} · ${fdate(e.next)}</b>`)+li('Compte',`<b>${A?esc(A.name):'—'}</b>`):''}${c.t==='auto'?li('Véhicule',`<b>${V?esc((V.brand+' '+V.model).trim()):'—'}</b>`):''}${dif&&!c.auto?`<div class="cr-warn"><span>L’échéance est de ${eur(Math.abs(e.v))}, le crédit calcule ${eur(er.tot)}.</span><button type="button" class="btn sm" data-cr-fix>Aligner l’échéance</button></div>`:''}
+     ${e?`<div class="cr-bt" style="margin:10px 0 8px"><button type="button" class="btn sm" data-cr-see>Voir échéances ↗</button><button type="button" class="btn sm" data-cr-unlink>Détacher</button></div><span class="hint">${c.auto?'Son montant suit le crédit.':'Son montant se gère dans l’onglet Échéances.'}</span>`:s.done?'<span class="hint">Aucune.</span>':'<div class="cr-bt" style="margin-top:6px"><button type="button" class="btn sm" data-cr-link>Créer ou relier une échéance</button></div>'}</div>
+    ${s.done?'':`<div><h4>Remboursement anticipé</h4><div class="cb-si"><label>Montant (€)<input id="crsv" inputmode="decimal" autocomplete="off" placeholder="Ex. 2 000" value="${esc(CRSIM.v)}"></label><label>Réduire<select id="crsm"><option value="duree"${CRSIM.m==='duree'?' selected':''}>La durée</option><option value="mens"${CRSIM.m==='mens'?' selected':''}>La mensualité</option></select></label><button type="button" class="btn sm" data-cr-ep>Enregistrer</button></div><div id="crsr" role="status"></div><span class="hint">Hors indemnités de la banque.</span></div>`}</div>
+   ${(c.ep||[]).length?`<div class="cb-s"><h4>Versements anticipés</h4>${c.ep.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="cr-ev"><span>${fdate(x.d)}</span><span class="hint">${x.m==='duree'?(c.mo==='pal'||c.df!=='non'?'Réduit la durée, ou les mensualités suivantes pendant un différé ou un palier':'Pour réduire la durée'):'Pour réduire la mensualité'}</span><b>${eur(x.v)}</b><span class="pq-x"><button type="button" data-cr-epd="${esc(x.id)}" aria-label="Supprimer" title="Supprimer">${IC.del}</button></span></div>`).join('')}</div>`:''}
+   <div class="cb-s"><div class="pq-fh" style="margin-bottom:4px"><h4>Tableau d’amortissement</h4><button type="button" class="btn sm" data-cr-all>${CRALL?'Voir les 12 prochaines':'Voir '+n+' lignes'}</button></div><table class="cr-t"><thead><tr><th scope="col" class="o">N°</th><th scope="col">Date</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r o">Capital</th><th scope="col" class="r o">Intérêts</th>${ins?'<th scope="col" class="r o">Assurance</th>':''}<th scope="col" class="r">Reste dû</th></tr></thead><tbody>${R.map(tr).join('')||'<tr><td colspan="7" class="hint">Aucune mensualité à venir.</td></tr>'}</tbody></table></div>`}}
+
+/* Courbes : total et une ligne par crédit ou prêt avec échéancier */
+function crLine(){const b=$('.cb-ch'),M=CBM;if(!b||!M)return;const hid=new Set(cfg.crh||[]),vis=M.ser.filter(x=>!hid.has(x.id)),lg=$('.cb-lg'),sel=CRV?'k'+CRV:CRP?'p'+CRP:'';
+  lg.innerHTML=M.ser.map(x=>`<button type="button" class="${x.tot||x.own?'':'da'}" style="--cc:${x.col}" data-cr-lg="${esc(x.id)}" aria-pressed="${!hid.has(x.id)}" title="Afficher ou masquer"><i aria-hidden="true"></i>${esc(x.n)}</button>`).join('');
+  const W=b.clientWidth,H=b.clientHeight;if(!vis.length){b.innerHTML='<div class="cb-emp">Toutes les courbes sont masquées.</div>';return}if(W<120||H<60){b.innerHTML='';return}
+  const N=Math.max(2,Math.min(M.D.length,Math.max(...vis.map(x=>{let i=x.v.length;while(i>1&&x.v[i-2]<.005)i--;return i})))),mx0=Math.max(1,...vis.map(x=>x.v[0]),...vis.map(x=>Math.max(...x.v))),nk=H<170?2:4,e=Math.pow(10,Math.floor(Math.log10(mx0/nk))),st=[1,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*e).find(k=>k*nk>=mx0)||mx0/nk,mx=st*nk,L=62,R=12,T=10,B=24;
+  const X=i=>L+(W-L-R)*i/(N-1),Y=v=>T+(H-T-B)*(1-v/mx);let g='';for(let k=0;k<=nk;k++)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(st*k)}" y2="${Y(st*k)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(st*k)+4}" text-anchor="end">${crKe(st*k,mx)}</text>`;
+  const yr=[];for(let i=1;i<N;i++)if(M.D[i-1].slice(0,4)!==M.D[i].slice(0,4))yr.push(i);const ev=Math.max(1,Math.ceil(yr.length/Math.max(2,Math.floor((W-L)/58))));
+  const lx=yr.length>1?yr.filter((_,i)=>i%ev===0).map(i=>`<text x="${Math.min(X(i),W-R-14)}" y="${H-5}" text-anchor="middle">${M.D[i].slice(0,4)}</text>`).join(''):`<text x="${L}" y="${H-5}">${crMY(M.D[0])}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${crMY(M.D[N-1])}</text>`;
+  const pl=x=>`<polyline fill="none" style="stroke:${x.col};stroke-width:${x.id===sel?3.5:2};${x.tot||x.own?'':'stroke-dasharray:6 4'}" points="${x.v.slice(0,Math.min(N,(x.v.findIndex(v=>v<.005)+1)||N)).map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
+  M.f={X,N,W,vis};b.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du capital restant dû jusqu’en ${crMY(M.D[N-1])}. ${esc(vis.map(x=>x.n+' : '+eur(x.v[0])).join(', '))}">${g}${lx}${vis.map(pl).join('')}<line class="hl" y1="${T}" y2="${H-B}" style="stroke:var(--mute);stroke-dasharray:3 3" visibility="hidden"/></svg><div class="cb-tip" hidden></div>`}
+document.addEventListener('pointermove',e=>{const b=$('.cb-ch');if(!b||!CBM||!CBM.f)return;const tip=b.querySelector('.cb-tip'),l=b.querySelector('.hl');if(!tip)return;
+  if(CBE||!b.contains(e.target)){if(!tip.hidden){tip.hidden=true;l.setAttribute('visibility','hidden')}return}
+  const F=CBM.f,q=b.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*F.W,i=Math.max(0,Math.min(F.N-1,Math.round((x-F.X(0))/(F.X(F.N-1)-F.X(0))*(F.N-1)))),px=F.X(i);l.setAttribute('x1',px);l.setAttribute('x2',px);l.setAttribute('visibility','visible');
+  tip.hidden=false;tip.innerHTML=`<b>${crMY(CBM.D[i])}</b>`+F.vis.filter(s=>s.tot||s.v[i]>.004).map(s=>`<div style="--cc:${s.col}"><span><i></i>${esc(s.n)}</span><b>${eur(s.v[i])}</b></div>`).join('');if(px<F.W/2){tip.style.left=px+12+'px';tip.style.right='auto'}else{tip.style.right=F.W-px+12+'px';tip.style.left='auto'}});
+addEventListener('resize',()=>{if(cur==='prets')requestAnimationFrame(()=>{if((innerWidth<=760)!==CBS.mob||!cfg.crb){if(!$('#pqf'))return drawPrets()}crLine()})});
+
+/* Déplacer et redimensionner les blocs (mode Personnaliser) */
+document.addEventListener('pointerdown',e=>{if(cur!=='prets'||!CBE||e.button)return;const ar=$('.cb-area'),dv=e.target.closest('[data-cb-dv]'),bk=e.target.closest('.cb-b');if(!ar||!ar.contains(e.target))return;
+  if(dv){e.preventDefault();dv.focus();const ho=dv.parentElement.classList.contains('cb-r'),A=dv.previousElementSibling,Z=dv.nextElementSibling,a=A.getBoundingClientRect(),z=Z.getBoundingClientRect(),p0=ho?a.left:a.top,full=ho?z.right-a.left-(z.left-a.right):z.bottom-a.top-(z.top-a.bottom),fa=parseFloat(A.style.flexGrow),sum=fa+parseFloat(Z.style.flexGrow),off=(ho?e.clientX-a.right:e.clientY-a.bottom);let v=fa;
+    const mv=m=>{const q=Math.max(.12,Math.min(.88,((ho?m.clientX:m.clientY)-off-p0)/full));v=sum*q;A.style.flexGrow=v;Z.style.flexGrow=sum-v;crLine()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);cbSize(dv,v,sum-v)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);return}
+  if(bk){e.preventDefault();const k=bk.dataset.cb,dz=ar.querySelector('.cb-dz'),x0=e.clientX,y0=e.clientY;let on=false,to=null,sd='';
+    const mv=m=>{if(!on&&Math.hypot(m.clientX-x0,m.clientY-y0)<6)return;on=true;bk.classList.add('mv');const Q=ar.getBoundingClientRect(),x=m.clientX,y=m.clientY;to=null;sd='';let r0=null;
+      if(x>=Q.left-30&&x<=Q.right+30&&y>=Q.top-30&&y<=Q.bottom+30){const ed=22;if(x<Q.left+ed)sd='l';else if(x>Q.right-ed)sd='r';else if(y<Q.top+ed)sd='t';else if(y>Q.bottom-ed)sd='b';
+        if(sd){to='*';r0=Q}else{const h=[...ar.querySelectorAll('.cb-b')].find(b=>{const q=b.getBoundingClientRect();return x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom});if(h&&h!==bk){r0=h.getBoundingClientRect();to=h.dataset.cb;const u=(x-r0.left)/r0.width,w=(y-r0.top)/r0.height,d=[['l',u],['r',1-u],['t',w],['b',1-w]].sort((a,b)=>a[1]-b[1])[0];sd=d[1]<.28?d[0]:'m'}}}
+      if(!to){dz.hidden=true;return}const z=to==='*'?.3:.5;let l=r0.left,t=r0.top,w=r0.width,h=r0.height;if(sd==='l')w*=z;if(sd==='r'){l+=w*(1-z);w*=z}if(sd==='t')h*=z;if(sd==='b'){t+=h*(1-z);h*=z}
+      dz.hidden=false;dz.style.left=(l-Q.left)/Q.width*100+'%';dz.style.top=(t-Q.top)/Q.height*100+'%';dz.style.width=w/Q.width*100+'%';dz.style.height=h/Q.height*100+'%';dz.textContent=sd==='m'?'Échanger':'Placer ici'},
+    up=m=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('keydown',kd,true);bk.classList.remove('mv');dz.hidden=true;if(m&&m.type==='pointerup'&&on&&to){cbSave(cbDrop(cbCur(),k,to,sd));drawPrets()}},kd=q=>{if(q.key==='Escape'){q.stopPropagation();up()}};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('keydown',kd,true)}});
+const cbCur=()=>{const t=cbTree();if(!cfg.crb&&CBS.f)t.s=[CBS.f,1-CBS.f];return t};
+function cbSize(dv,a,b){const[p,i]=dv.dataset.cbDv.split('|'),t=cbCur(),n=cbAt(t,p);n.s[+i]=a;n.s[+i+1]=b;cbSave(t)}
+document.addEventListener('keydown',e=>{const dv=e.target.closest&&e.target.closest('[data-cb-dv]');if(!dv||!CBE||!/^Arrow/.test(e.key))return;const ho=dv.parentElement.classList.contains('cb-r'),s=e.key===(ho?'ArrowRight':'ArrowDown')?1:e.key===(ho?'ArrowLeft':'ArrowUp')?-1:0;if(!s)return;e.preventDefault();const A=dv.previousElementSibling,Z=dv.nextElementSibling,fa=parseFloat(A.style.flexGrow),sum=fa+parseFloat(Z.style.flexGrow),v=sum*Math.max(.12,Math.min(.88,fa/sum+s*.03));A.style.flexGrow=v;Z.style.flexGrow=sum-v;cbSize(dv,v,sum-v);crLine()});
+
 function crSimU(){const el=$('#crsr'),c=CR().find(x=>x.id===CRV);if(!el||!c)return;const v=num(CRSIM.v),a=crStat(c);
   if(!(v>0)){el.innerHTML='<span class="hint">Saisissez un montant pour voir l’estimation.</span>';return}
   if(v>=a.crd){el.innerHTML=`<b>Crédit soldé</b><span class="hint">${eur(a.crd)} suffisent, ${eur(a.intL)} d’intérêts évités</span>`;return}
   const b=crStat(c,[{d:today(),v:r2(v),m:CRSIM.m}]),g=r2(a.intL-b.intL),n=a.fut.length-b.fut.length,M0=a.fut[1]||a.fut[0],M1=b.fut[1]||b.fut[0];
   el.innerHTML=`<b>${n>0?crDur(n)+' de moins':M0&&M1&&M0.tot-M1.tot>.005?eur(r2(M0.tot-M1.tot))+' de moins par mois':'Échéances suivantes réduites'}</b><span class="hint">${eur(g)} d’intérêts économisés</span>`}
+
 
 /* Fenêtre de création et de modification */
 const crCats=(sel)=>{const O=[opt('+','+ Créer « Crédits »',sel==='+')];S.cats.filter(c=>c.kind==='dep').forEach(c=>{O.push(opt(c.id,c.name,sel===c.id));c.subs.forEach(y=>O.push(opt(c.id+'|'+y.id,c.name+' › '+y.name,sel===c.id+'|'+y.id)))});return O.join('')};
@@ -7343,14 +7409,17 @@ async function crDlg(c0){
 
 document.addEventListener('input',e=>{if(e.target.id==='crsv'){CRSIM.v=e.target.value;crSimU()}});
 document.addEventListener('change',e=>{if(e.target.id==='crsm'){CRSIM.m=e.target.value;crSimU()}});
-document.addEventListener('click',async e=>{if(cur!=='prets'||!e.target.closest('#view'))return;const g=s=>e.target.closest(s);let x;const c=CRV?CR().find(y=>y.id===CRV):null,top=()=>{$('#view').scrollTop=0};if(g('.cr-mn .pq-mm button'))g('.cr-mn').removeAttribute('open');
-  if(x=g('[data-cr-open]')){CRV=x.dataset.crOpen;CRALL=false;CRSIM={v:'',m:'duree'};drawPrets();top()}
-  else if(g('[data-cr-back]')){CRV='';CRP='';PQF={q:'',t:'',w:''};PQO=false;PQE=null;PQP=null;drawPrets();top()}
-  else if(g('[data-cr-hist]')){if(PQO||PQE||PQP){PQO=false;PQE=null;PQP=null;CRH=true}else if(CRH||PQF.w){CRH=false;PQF.w=''}else CRH=true;drawPrets();const h=$('#crhist');h&&h.scrollIntoView({block:'nearest'})}
-  else if(g('[data-cr-new]')){const r=await crDlg();if(!r)return;const sn=snap(),n={id:'k'+uid(),...r.o,ep:[],ech:'',auto:false};crW().push(n);const m=crLinkDo(n,r.l);save();afterData();toast('Crédit ajouté'+m,sn)}
+document.addEventListener('click',async e=>{if(cur!=='prets'||!e.target.closest('#view'))return;const g=s=>e.target.closest(s);let x;const c=CRV?CR().find(y=>y.id===CRV):null;if(g('.cr-mn .pq-mm button'))g('.cr-mn').removeAttribute('open');
+  if(x=g('[data-cr-open]')){const id=x.dataset.crOpen,on=CRV!==id||PQO||PQE||PQP;crNone();if(on)CRV=id;CRALL=false;CRSIM={v:'',m:'duree'};drawPrets();crShow(on)}
+  else if(g('[data-cr-back]')){crNone();drawPrets()}
+  else if(x=g('[data-cr-lg]')){const h=new Set(cfg.crh||[]),id=x.dataset.crLg;h.has(id)?h.delete(id):h.add(id);cfg.crh=[...h];saveCfg();crLine()}
+  else if(g('[data-cb-edit]')){CBE=!CBE;drawPrets()}
+  else if(g('[data-cb-def]')){const o=cfg.crb;delete cfg.crb;saveCfg();drawPrets();toast('Disposition d’origine rétablie',()=>{cfg.crb=o;saveCfg();drawPrets()})}
+  else if(g('[data-cr-hist]')){const on=!CRH;crNone();CRH=on;drawPrets();crShow(on)}
+  else if(g('[data-cr-new]')){const r=await crDlg();if(!r)return;const sn=snap(),n={id:'k'+uid(),...r.o,ep:[],ech:'',auto:false};crW().push(n);const m=crLinkDo(n,r.l);crNone();CRV=n.id;save();afterData();toast('Crédit ajouté'+m,sn)}
   else if(!c)return;
   else if(g('[data-cr-see]')){const ee=crEchOf(c),a=ee&&accOf(ee.acc);if(!a)return;EQ=['compte',...ecNorm(a.name).split(/\s+/).filter(w=>w&&!ECK[w])].join(' ');if(EQ==='compte')EQ='';ECF=0;go('echeances')}
-  else if(g('[data-cr-all]')){CRALL=!CRALL;drawPrets()}
+  else if(g('[data-cr-all]')){CRALL=!CRALL;drawPrets();const q=$('[data-cb=det] tr.fu');if(CRALL&&q)q.scrollIntoView({block:'center'})}
   else if(g('[data-cr-edit]')){const r=await crDlg(c);if(!r)return;const sn=snap();Object.assign(CR().find(y=>y.id===c.id),r.o);const k=CR().find(y=>y.id===c.id),had=!!crEchOf(k)&&k.auto;crSync(k);crVeh(k);save();afterData();toast('Crédit modifié'+(had?' · échéance mise à jour':''),sn)}
   else if(g('[data-cr-del]')){const ee=crEchOf(c),r=await dlg('Supprimer le crédit',`<p style="margin:0;color:var(--text)">Supprimer « ${esc(c.n)} » du suivi ? Les opérations déjà inscrites dans vos comptes sont conservées.</p>${ee?`<label class="cr-ck"><input type="checkbox" id="kd" ${c.auto?'checked':''}> Supprimer aussi son échéance mensuelle</label>`:''}`,{ok:'Supprimer',danger:true,get:el=>({d:!!(el.querySelector('#kd')||{}).checked})});if(!r)return;
     const sn=snap();S.cred.list=CR().filter(y=>y.id!==c.id);if(r.d&&ee){S.ech=S.ech.filter(y=>y.id!==ee.id)}CRV='';save();afterData();toast('Crédit supprimé',sn)}
@@ -7380,9 +7449,9 @@ function pqTx(op){const a=accOf(op.ac),want=a&&!a.bourse&&PRT[op.k];let t=op.tx&
   if(t){Object.assign(t,rec);return'maj'}t={id:uid(),...rec,p:false,pq:op.id};S.tx.push(t);op.tx=t.id;return'new'}
 const PQS={pret:(w,m)=>`Vous prêtez ${m} à ${w}`,recu:(w,m)=>`${w} vous rembourse ${m}`,emp:(w,m)=>`Vous empruntez ${m} à ${w}`,rendu:(w,m)=>`Vous remboursez ${m} à ${w}`};
 function pqAcHint(fm){const E=fm.elements,k=E.k.value,a=accOf(E.c.value),inA=a&&!a.bourse,w=E.w.value.trim(),v=num(E.a.value),s=fm.querySelector('#pqs');
-  fm.querySelector('.pq-pay').hidden=!inA;fm.querySelector('.pf-2').classList.toggle('py',!!inA);fm.querySelector('.pq-due').hidden=pqRep(k);fm.querySelector('#pqcl').textContent=PRT[k].out?'Compte débité':'Compte crédité';
+  fm.querySelector('.pq-pay').hidden=!inA;fm.querySelector('.pf-2').classList.toggle('py',!!inA);fm.querySelector('.pq-due').hidden=pqRep(k);fm.querySelector('.pq-sc').hidden=pqRep(k);fm.querySelector('#pqcl').textContent=PRT[k].out?'Compte débité':'Compte crédité';
   s.classList.remove('neg');s.textContent=w&&v>0?PQS[k](w,eur(v))+(inA?`, inscrit dans « ${a.name} ».`:'.'):'Indiquez un proche et un montant.'}
-function pqOpen(key){const to=CRP===key?'':key;CRP=to;CRH=false;PQF={q:'',t:'',w:to};PQO=false;PQE=null;PQP=null;drawPrets();if(to&&innerWidth<=760){const d=$('.cr-dt');d&&d.scrollIntoView({block:'start'})}}
+function pqOpen(key){const on=CRP!==key||PQO||PQE||PQP;crNone();if(on){CRP=key;PQF.w=key}drawPrets();crShow(on)}
 async function pqCopy(txt){try{await navigator.clipboard.writeText(txt);toast('Récapitulatif copié')}catch(_){toast('Copie impossible : autorisez le presse-papiers')}}
 function pqCsv(){const{list}=pqRows(),q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
   const t='﻿Date;Proche;Type;Compte;Note;Montant\n'+list.map(o=>[fdate(o.date),q(o.who),q(PRT[o.k].l),q(prAcc(o.ac)),q(o.note),(PRT[o.k].out?'-':'')+String(o.v).replace('.',',')].join(';')).join('\n');
@@ -7392,22 +7461,24 @@ document.addEventListener('submit',e=>{const fm=e.target;if(fm.id!=='pqf')return
   if(!who0||!(amt>0)){const m=fm.querySelector('#pqs');m.textContent=!who0?'Indiquez le nom du proche.':'Indiquez un montant supérieur à 0.';m.classList.add('neg');fm.elements[who0?'a':'w'].focus();return}
   const P=PR(),ex=P.ops.find(o=>prKey(o.who)===prKey(who0)),k=fm.elements.k.value,o={who:ex?ex.who:who0,k,ac:fm.elements.c.value,date:fm.elements.d.value||today(),v:Math.round(amt*100)/100,note:fm.elements.n.value.trim(),pay:fm.elements.y?fm.elements.y.value:'',due:pqRep(k)?'':(fm.elements.e.value||'')};
   const sn=snap();S.prets=P;
-  if(PQE&&P.ops.some(x=>x.id===PQE)){const ex2=P.ops.find(x=>x.id===PQE);Object.assign(ex2,o);const r=pqTx(ex2);PQE=null;PQP=null;PQO=false;save();drawPrets();toast('Opération modifiée'+(r?' · compte mis à jour':''),sn)}
-  else{const n={id:uid(),...o},r=pqTx(n);P.ops.push(n);PQP={who:o.who,k:o.k,ac:o.ac,date:o.date,v:'',note:'',due:''};PQO=true;save();drawPrets();toast('Opération ajoutée'+(r?' · inscrite aussi dans « '+(accOf(o.ac)||{}).name+' »':''),sn);const a=$('#pqf');a&&a.elements.a.focus()}});
+  const mv=pqRep(k)?0:r2(num(fm.elements.mv.value)),md=fm.elements.md.value||crD(o.date,1),sch=()=>{if(mv>0)prSet(prKey(o.who),mv,md)};
+  if(PQE&&P.ops.some(x=>x.id===PQE)){const ex2=P.ops.find(x=>x.id===PQE);Object.assign(ex2,o);const r=pqTx(ex2);sch();PQE=null;PQP=null;PQO=false;save();drawPrets();toast('Opération modifiée'+(r?' · compte mis à jour':''),sn)}
+  else{const n={id:uid(),...o},r=pqTx(n);P.ops.push(n);sch();crNone();CRP=prKey(o.who);PQF.w=CRP;save();drawPrets();toast('Opération ajoutée'+(r?' · inscrite aussi dans « '+(accOf(o.ac)||{}).name+' »':''),sn)}});
 document.addEventListener('input',e=>{if(e.target.form&&e.target.form.id==='pqf')pqAcHint(e.target.form);if(e.target.id==='pqq'){PQF.q=e.target.value;pqHist()}});
 document.addEventListener('change',e=>{const t=e.target;if(cur!=='prets')return;
   if(t.dataset&&t.dataset.pqC){pqAcHint(t.form);return}
   if(t.id==='pqt'){PQF.t=t.value;pqHist()}else if(t.id==='pqw'){PQF.w=t.value;pqMark();pqHist()}else if(t.id==='pqhd'){PQH=t.checked;drawPrets()}});
 document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e.target.closest(s);let x;
   document.querySelectorAll('.pq-mn[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')});
-  if(x=g('[data-pq-new]')){CRP='';PQF.w='';const op=!(PQO||PQE||PQP);PQO=op;PQE=null;PQP=null;drawPrets();if(op){const w=$('#pqf');w&&w.elements.w.focus()}}
+  if(x=g('[data-pq-new]')){const op=!(PQO||PQE||PQP);crNone();PQO=op;drawPrets();crShow(op);if(op){const w=$('#pqf');w&&w.elements.w.focus()}}
   else if(x=g('[data-pq-k]')){const fm=x.closest('form');x.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===x));fm.elements.k.value=x.dataset.pqK;pqAcHint(fm)}
   else if(x=g('[data-pq-who]')){const fm=x.closest('form');fm.elements.w.value=x.dataset.pqWho;pqAcHint(fm);fm.elements.a.focus()}
   else if(x=g('[data-pq-cancel]')){PQE=null;PQP=null;PQO=false;drawPrets()}
   else if(x=g('[data-pq-add]')){const v=x.dataset.pqAdd,key=v.split(':').slice(0,-1).join(':'),mode=v.split(':').pop(),gr=prGroups().find(z=>z.key===key);if(!gr)return;
-    PQE=null;PQO=true;PQP={who:gr.name,k:mode==='pret'?'pret':(gr.bal<0?'rendu':'recu'),ac:'',date:today(),v:'',note:'',due:''};drawPrets();const fm=$('#pqf');fm&&(fm.scrollIntoView({block:'center'}),fm.elements.a.focus())}
+    PQE=null;PQO=true;PQP={who:gr.name,k:mode==='pret'?'pret':(gr.bal<0?'rendu':'recu'),ac:'',date:today(),v:mode==='rep'&&prSch(gr)?prSch(gr).rows[0].v:'',note:'',due:''};CRH=false;CRV='';CRP=key;PQF.w=key;drawPrets();const fm=$('#pqf');fm&&(fm.scrollIntoView({block:'center'}),fm.elements.a.focus())}
   else if(x=g('[data-pq-e]')){PQE=x.dataset.pqE;PQP=null;drawPrets();const fm=$('#pqf');fm&&fm.scrollIntoView({block:'center'})}
   else if(x=g('[data-pq-del]')){const did=x.dataset.pqDel;confirmD('Supprimer l’opération','Supprimer cette opération du suivi des prêts ?','Supprimer').then(ok=>{if(!ok)return;const sn=snap(),P=PR();S.prets=P;const gone=P.ops.find(o=>o.id===did);if(gone&&gone.tx)S.tx=S.tx.filter(t=>t.id!==gone.tx);P.ops=P.ops.filter(o=>o.id!==did);if(PQE===did)PQE=null;save();drawPrets();toast('Opération supprimée'+(gone&&gone.tx?' (et l’écriture du compte)':''),sn)})}
+  else if(x=g('[data-pq-sch]')){const gr=prGroups().find(z=>z.key===x.dataset.pqSch);if(gr)prSchDlg(gr)}
   else if(x=g('[data-pq-csv]')){pqCsv()}
   else if(x=g('[data-pq-recap]')){const gr=prGroups().find(z=>z.key===x.dataset.pqRecap);if(!gr)return;
     const L=gr.ops.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(o=>`- ${fdate(o.date)} : ${PRT[o.k].w} de ${eur(o.v)}${o.note?' ('+o.note+')':''}`).join('\n');
@@ -7420,7 +7491,7 @@ document.addEventListener('click',async e=>{if(cur!=='prets')return;const g=s=>e
     if(r){const sn0=snap(),P=PR();S.prets=P;P.px=P.px||{};const nk=prKey(r.n);
       if(nk!==gr.key){const o2=P.ops.find(o=>prKey(o.who)===nk);const nm=o2?o2.who:r.n;P.ops.forEach(o=>{if(prKey(o.who)===gr.key)o.who=nm});delete P.px[gr.key];PQF.w=''}
       else if(r.n!==gr.name)P.ops.forEach(o=>{if(prKey(o.who)===gr.key)o.who=r.n});
-      if(CRP)CRP=nk;P.px[nk]={cat:r.c,sub:r.y};P.ops.forEach(o=>{if(prKey(o.who)===nk&&o.tx)pqTx(o)});save();drawPrets();toast('Proche modifié · écritures du compte mises à jour',sn0)}}
+      if(CRP)CRP=nk;P.px[nk]={...px,cat:r.c,sub:r.y};P.ops.forEach(o=>{if(prKey(o.who)===nk&&o.tx)pqTx(o)});save();drawPrets();toast('Proche modifié · écritures du compte mises à jour',sn0)}}
   else if(x=g('[data-pq-ren]')){const gr=prGroups().find(z=>z.key===x.dataset.pqRen);if(!gr)return;
     const n=await dlg('Renommer le proche',`<label>Nouveau nom<input id="dn" maxlength="40" autocomplete="off" value="${esc(gr.name)}"></label>`,{ok:'Renommer',get:o=>{const i=o.querySelector('#dn'),v=i.value.trim();if(!v){i.focus();return false}return v}});
     if(n){const sn=snap(),P=PR();S.prets=P;if(P.px&&P.px[gr.key]){P.px[prKey(n)]=P.px[gr.key];delete P.px[gr.key]}P.ops.forEach(o=>{if(prKey(o.who)===gr.key){o.who=n;if(o.tx)pqTx(o)}});PQF.w='';save();drawPrets();toast('Proche renommé',sn)}}
@@ -9299,7 +9370,7 @@ document.addEventListener('change',e=>{if(cur!=='vehicules')return;const t=e.tar
   else if(t.id==='vhc'){VQ.c=t.value;vhT()}else if(t.id==='vhs'){VQ.s=t.value;vhT()}
   else if(t.id==='vhm'){VQ.m=+t.value;drawVeh()}else if(t.id==='vhy'){VQ.y=+t.value;drawVeh()}});
 
-const VIEWS={dashboard:()=>DB.draw(),abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>{CRV='';CRP='';PQF={q:'',t:'',w:''};drawPrets()},vehicules:()=>drawVeh(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
+const VIEWS={dashboard:()=>DB.draw(),abonnements:()=>drawAbo(),bourse:()=>BQ.draw(),stats:()=>SV.draw(),prets:()=>{crNone();CBE=false;drawPrets()},vehicules:()=>drawVeh(),budget:()=>drawBudget(),tiers:()=>drawTiers(),echeances:()=>drawEch(),comptes:()=>drawAcc(),sauvegarde:()=>drawSav(),recherche:()=>drawRes()};
 
 /* Le bandeau de titre prend la hauteur exacte de l’en-tête de la barre latérale */
 {const br=document.querySelector('.brand'),sync=()=>document.documentElement.style.setProperty('--bh',Math.max(52,br.offsetHeight)+'px');
