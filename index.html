@@ -4531,6 +4531,10 @@ html:root[data-theme="dark"] #acw #ax_hl .axmt.axmt.axmt tr.axsec.axsec td>.axtr
 @media (prefers-color-scheme:dark){html:root:not([data-theme]) #acw #ax_hl .axmt.axmt.axmt tr.axsec.axsec td>.axtri+b{color:color-mix(in srgb,#2f7fd0 35%,var(--text))!important}}
 @media (max-width:760px){#acw .axbysl{flex:1 0 100%}}
 #acw .axbysl input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* v845 : détail du secteur aligné sous les colonnes (vue En portefeuille) */
+html:root #acw .axmt tbody tr.axsec>td.axsi{white-space:nowrap!important}
+html:root #acw .axmt tbody tr.axsec>td.axsi .axpds{margin-left:0!important;display:flex!important}
+html:root #acw .axmt tbody tr.axsec>td.axsi .axpds i{display:block!important;flex:1 1 0;min-width:40px}
 </style>
 </head>
 <body>
@@ -4839,7 +4843,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v844'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v845'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7856,10 +7860,10 @@ function hist(){
       +'<td class="r axcu" title="'+pct(k.t)+'"><b class="'+cl(k.g)+'">'+sg(k.g)+'</b><div class="axsb">'+pct(k.t)+'</div></td>'
       +'<td class="act"><button type="button" data-ax-det="'+l.id+'" aria-label="Voir le détail de l’opération" title="Voir le détail de l’opération"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg></button><button type="button" data-ax-undo="'+l.id+'" aria-label="Annuler la vente" title="Annuler la vente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button type="button" data-ax-del="'+l.id+'" aria-label="Supprimer" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>'
   });
-  var rows="",lg=null,zi=0,SC=(AX().secc||{});
+  var rows="",lg=null,zi=0,SC=(AX().secc||{}),HD=FILT==="hold"&&hl.clientWidth>=900; /* v845 : en portefeuille, le détail du secteur s'étale de « Nombre » à « Gain / perte » */
   if(SEC){
     L.forEach(function(x,i){var k=secKey(x.l);
-      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b><span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b><em>du portefeuille</em></span>':'')+'</td>'+(cl0?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
+      if(k!==lg){lg=k;zi=0;var o=SG[k],cl0=!!SC[k],hl2=o.h===o.n?"en portefeuille":o.h?o.h+" en portefeuille":"";rows+='<tr class="axgs axsec'+(cl0?' axcol':'')+'" data-ax-sec="'+esc(k)+'" tabindex="0" role="button" aria-expanded="'+(!cl0)+'">'+(HD?'<td colspan="3">':cl0?'<td colspan="6">':'<td colspan="10">')+'<i class="axtri" aria-hidden="true">▼</i><b>'+esc(k)+'</b>'+(HD?'</td><td colspan="3" class="axsi">':'')+'<span>'+o.n+' opération'+(o.n>1?'s':'')+(o.s?' · '+o.s+' vendue'+(o.s>1?'s':''):'')+(hl2?' · '+hl2:'')+'</span>'+(HD?'</td><td class="r axsk">'+(cl0?eur(o.k):'')+'</td><td colspan="3" class="axsi">':'')+(o.h&&hold>0?'<span class="axpds" title="'+eur(o.p)+' sur '+eur(hold)+' en portefeuille (prix de revient)"><i style="--w:'+(o.p/hold*100).toFixed(1)+'%"></i><b>'+(o.p/hold*100).toFixed(1).replace('.',',')+' %</b><em>du portefeuille</em></span>':'')+'</td>'+(cl0&&!HD?'<td class="r axsk">'+eur(o.k)+'</td><td colspan="3"></td>':'')+'<td class="r axsg2" colspan="2">'+(o.s?'<em class="'+cl(o.g)+'">'+sg(o.g)+'</em><small class="'+cl(o.g)+'">'+pct(o.c?o.g/o.c*100:0)+'</small>':'<em style="color:var(--mute)">–</em>')+'</td><td></td></tr>'}
       var r=rowA[i];r=r.replace(/<td class="r axcu"[^>]*>[\s\S]*?<\/td>/,'<td class="r axcu"></td>');r=r.replace('<tr class="','<tr class="'+(zi++%2?'axz ':'')+(SC[k]?'axhid ':''));rows+=r});
   }else
   L.forEach(function(x,i){
