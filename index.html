@@ -5144,6 +5144,8 @@ html:root .cb-root .ch .cx-k>.ch-c.tx{align-content:center;row-gap:calc(5px + 2p
 .cx-a.cx-n>.en-nv{grid-row:1/3;grid-column:2;align-self:end}.cx-a.cx-n.cx-w>.en-nv{grid-row:3;grid-column:1/-1;margin-top:8px}.cx-a.cx-n .hint b.m{line-height:1}
 }
 @container (min-width:621px) and (max-width:960px){.cx-v .cx-mi>div.w>*,.cx-v .cx-mi>div.w::before{display:none}.cx-v .cx-mi>div>*{padding:0 12px}}
+/* v919 : les deux lignes des quatre cases un peu plus aérées */
+html:root .cb-root .ch .cx-k>.ch-c{row-gap:4px}html:root .cb-root .ch .cx-k>.ch-c.tx{row-gap:calc(8px + 2px*var(--h,0))}html:root .cb-root .ch .ch-k.cx-k>div.ch-c{padding-top:calc(6px + 3px*var(--h,0));padding-bottom:calc(9px + 3px*var(--h,0))}
 </style>
 </head>
 <body>
@@ -5454,7 +5456,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v918'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v919'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
