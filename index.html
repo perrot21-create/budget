@@ -4947,6 +4947,14 @@ html:root:root .cb-air .cb-bd .cr-t th{padding-top:calc(8px + 5px*var(--k));padd
 .cb-air .fr-r:not(.fr-k):not(.fr-m){height:calc(28px + 22px*var(--k))}.cb-air .fr-r>div>i{height:calc(10px + 6px*var(--k));margin-top:calc(-5px - 3px*var(--k));border-radius:8px}
 .cb-air .fr-m{height:calc(46px + 30px*var(--k));margin-top:calc(4px + 8px*var(--k))}
 }
+/* v895 : haut du détail en deux groupes (identité du prêt, puis remboursement), séparés par un trait discret */
+@media (min-width:761px){
+[data-cb=det] .cb-sg{margin-top:16px}
+.cd-l>.cd-m:not(.cd-m~.cd-m){padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cb-air .cd-g{min-height:calc(180px + 84px*var(--h))}.cb-air .cd-l{gap:calc(14px + 15px*var(--h))}
+.cb-air .cd-l>.cd-m:not(.cd-m~.cd-m){padding-bottom:calc(10px + 9px*var(--h))}
+.cb-air .cd-l>.cd-c{margin:auto 0 0}.cb-air .cd-l>.pd-f{margin-top:calc(-4px - 11px*var(--h))}
+}
 </style>
 </head>
 <body>
@@ -5257,7 +5265,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v894'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v895'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
