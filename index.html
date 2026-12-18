@@ -4968,6 +4968,24 @@ html:root:root .cb-air .cb-bd .cr-t th{padding-top:calc(8px + 5px*var(--k));padd
 .cd-m:has(.en-pa){flex-wrap:nowrap;white-space:nowrap;gap:2px 8px}.cd-m .en-pa{overflow:hidden;text-overflow:ellipsis;min-width:0}}
 @container (max-width:880px){.cd-z{display:none}.cd-m:has(.en-pa) .cd-y{display:inline}}
 @container (max-width:1000px){.cd-l .en-rs,.cd-l .cd-m:has(.en-pa){min-height:42px;align-content:center}}
+/* v898 : onglets et contenu dans un même cadre, évolution des mensualités dans le sien (blocs assez hauts seulement) */
+@media (min-width:761px){
+html:root .cb-cad .cb-sg{border:1px solid var(--line);border-radius:12px 12px 0 0}
+.cb-cad .cb-bd{margin-right:0;padding-right:0}
+.cb-cad .cb-bd:not(:has(.pr-f)){border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:0 14px 6px}
+.cb-cad .pr-f{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:.1px 14px 8px}
+html:root:root .cb-cad .cb-bd .cb-s.fr-c{border:1px solid var(--line);border-radius:12px;padding:14px 14px calc(10px + 6px*var(--k));margin-top:16px}
+html:root:root .cb-cad .cb-bd .en-t tfoot td{background:color-mix(in srgb,var(--accent) 6%,var(--panel));border-top:0}.cb-cad .en-t tbody tr:last-child td{border-bottom:0}
+.cb-cad .en-t tfoot td:first-child{border-radius:8px 0 0 8px}.cb-cad .en-t tfoot td:last-child{border-radius:0 8px 8px 0}
+.fr-k .n{background:var(--text);color:var(--panel)!important;border-radius:6px;padding:1px 8px;bottom:0!important}
+.cd-m>.cd-k.cd-k{flex:none;overflow:visible}
+.fr-2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px;align-items:center}
+.fr-s{display:flex;align-items:center;gap:10px;text-align:center}.fr-s>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fr-s span{flex:1;border-radius:10px;padding:calc(9px + 8px*var(--k,0)) 6px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));line-height:1.35}.fr-s span.dn{background:color-mix(in srgb,var(--pos) 13%,var(--panel))}.fr-s span.up{background:color-mix(in srgb,#b8791a 14%,var(--panel))}
+.fr-s b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.fr-s small{font-size:12.5px;color:var(--mute)}
+}
+@container (max-width:700px){.fr-2{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}}
+@container (max-width:560px){.fr-2{display:none!important}}
 </style>
 </head>
 <body>
@@ -5278,7 +5296,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v897'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v898'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7441,10 +7459,10 @@ const crDur=n=>{const a=Math.floor(n/12),m=n%12;return[a?a+' an'+(a>1?'s':''):''
 const crKe=(v,mx)=>v&&mx>=10000?(Math.round(v/100)/10).toLocaleString('fr-FR')+' k€':Math.round(v).toLocaleString('fr-FR')+' €';
 const crNone=()=>{CRV='';CRP='';CRH=false;PQF={q:'',t:'',w:''};PQO=false;PQE=null;PQP=null};
 /* v894 : répartit la hauteur libre du détail entre les lignes */
-const crAir=()=>{const b=document.querySelector('[data-cb=det]'),q=b&&b.querySelector('.cb-bd');if(!q)return;if(innerWidth<=760||CBE||!b.querySelector('.cd-g')){b.classList.remove('cb-air');return}
-  b.classList.add('cb-air');b.style.setProperty('--h',Math.max(0,Math.min(1,(b.offsetHeight-950)/200)).toFixed(3));
+const crAir=()=>{const b=document.querySelector('[data-cb=det]'),q=b&&b.querySelector('.cb-bd');if(!q)return;if(innerWidth<=760||CBE||!b.querySelector('.cd-g')){b.classList.remove('cb-air','cb-cad');return}
+  b.classList.add('cb-air');b.classList.toggle('cb-cad',b.offsetHeight>=980);b.style.setProperty('--h',Math.max(0,Math.min(1,(b.offsetHeight-950)/200)).toFixed(3));
   const set=k=>b.style.setProperty('--k',k.toFixed(3)),ok=k=>{set(k);return q.scrollHeight<=q.clientHeight};
-  if(!ok(0)){set(b.offsetHeight>1000?.14:0);return}if(ok(1.35))return;let a=0,z=1.35;for(let i=0;i<8;i++){const m=(a+z)/2;ok(m)?a=m:z=m}set(a)};
+  if(!ok(0)){set(b.offsetHeight>1000?.14:0);return}if(ok(1.7))return;let a=0,z=1.7;for(let i=0;i<8;i++){const m=(a+z)/2;ok(m)?a=m:z=m}set(a)};
 addEventListener('resize',()=>requestAnimationFrame(crAir));
 const crShow=on=>{if(on&&innerWidth<=760){const d=$('[data-cb=det]');d&&d.scrollIntoView({block:'start'})}};
 /* v871 : échéancier facultatif d’un proche (S.prets.px[clé].sch : montant v, 1er versement d, sens o, remboursé au départ b) */
@@ -7681,8 +7699,8 @@ const enPt=(M,s,C)=>{const A=M.filter(x=>!x.s.done);if(A.length<2||!(s.crd>0))re
 function enDet({c,s,M},C){const t=today(),id=c.id.slice(2),col=C['k'+c.id],mob=innerWidth<=760,ins=s.rows.some(r=>r.ins),tb=['tab','ech','ant','not'].includes(CRB)?CRB:'pre',wr=s.crd?M.reduce((a,x)=>a+x.s.crd*crRt(x.c),0)/s.crd:0,e0=v=>eur(v).replace(/,00(?=\D*$)/,'');let b;
   const dot=x=>`<i class="en-d" style="--cc:${C['k'+x.id]}" aria-hidden="true"></i>`;
   if(tb==='pre'){const Q=enRun(s.rows.filter(r=>r.date>t&&!r.fin),r=>r.tot);
-    b=`<div class="cb-th"><span class="hint">Prêts de l’ensemble</span><span class="hint">Cliquez sur un prêt pour l’ouvrir</span></div><table class="cr-t en-t"><thead><tr><th scope="col">Prêt</th><th scope="col" class="r">Taux</th><th scope="col" class="r">Reste dû</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r o">Remboursé</th><th scope="col" class="r o">Fin</th><th scope="col" class="en-go"><span class="vh">Ouvrir</span></th></tr></thead><tbody>${M.map(({c:k,s:z})=>`<tr data-cr-sub="${esc(k.id)}"><td>${dot(k)}<button type="button" class="en-l">${esc(k.n)}</button></td><td class="r">${k.r||k.tx==='var'?crPc(crRt(k))+(k.tx==='var'?' var.':''):'0 %'}</td><td class="r"><b>${eur(z.crd)}</b></td><td class="r">${z.done?'Terminé':z.next?eur(z.next.tot):'—'}</td><td class="r o"><span class="en-mb"><span style="--cc:${C['k'+k.id]}" aria-hidden="true"><i style="width:${z.pct}%"></i></span><em>${Math.round(z.pct)} %</em></span></td><td class="r o">${crMY(z.end)}</td><td class="en-go" aria-hidden="true">›</td></tr>`).join('')}</tbody>${M.length>1?`<tfoot><tr><td>Total</td><td class="r"></td><td class="r"><b>${eur(s.crd)}</b></td><td class="r"><b>${s.next?eur(s.next.tot):'—'}</b></td><td class="r o"><span class="en-mb"><span style="--cc:var(--accent)" aria-hidden="true"><i style="width:${s.pct}%"></i></span><em>${Math.round(s.pct)} %</em></span></td><td class="r o">${crMY(s.end)}</td><td class="en-go"></td></tr></tfoot>`:''}</table>
-     ${s.done?'':`<div class="cb-s${Q.length<=6?' fr-ok':''}"><div class="sp-h fr-h"><h4>Évolution des mensualités</h4>${Q.length>1?'<button type="button" class="btn sm" data-en-lis>Rendre la mensualité constante</button>':''}</div>${enFrTx(M,Q)}${Q.length<=6?enFr(M,s,Q,C):''}<div class="fr-l">${Q.slice(0,8).map((q,i)=>`<div class="cr-l"><span>${i?'De '+crMY(q.d0)+' à ':'Jusqu’à '}${crMY(q.d1)} <span class="hint">· ${q.n} mois</span></span><b>${eur(q.v)}</b></div>`).join('')}${Q.length>8?`<p class="hint">Puis ${Q.length-8} autres montants, visibles dans le tableau.</p>`:''}</div></div>`}`}
+    b=`<div class="pr-f"><div class="cb-th"><span class="hint">Prêts de l’ensemble</span><span class="hint">Cliquez sur un prêt pour l’ouvrir</span></div><table class="cr-t en-t"><thead><tr><th scope="col">Prêt</th><th scope="col" class="r">Taux</th><th scope="col" class="r">Reste dû</th><th scope="col" class="r">Mensualité</th><th scope="col" class="r o">Remboursé</th><th scope="col" class="r o">Fin</th><th scope="col" class="en-go"><span class="vh">Ouvrir</span></th></tr></thead><tbody>${M.map(({c:k,s:z})=>`<tr data-cr-sub="${esc(k.id)}"><td>${dot(k)}<button type="button" class="en-l">${esc(k.n)}</button></td><td class="r">${k.r||k.tx==='var'?crPc(crRt(k))+(k.tx==='var'?' var.':''):'0 %'}</td><td class="r"><b>${eur(z.crd)}</b></td><td class="r">${z.done?'Terminé':z.next?eur(z.next.tot):'—'}</td><td class="r o"><span class="en-mb"><span style="--cc:${C['k'+k.id]}" aria-hidden="true"><i style="width:${z.pct}%"></i></span><em>${Math.round(z.pct)} %</em></span></td><td class="r o">${crMY(z.end)}</td><td class="en-go" aria-hidden="true">›</td></tr>`).join('')}</tbody>${M.length>1?`<tfoot><tr><td>Total</td><td class="r"></td><td class="r"><b>${eur(s.crd)}</b></td><td class="r"><b>${s.next?eur(s.next.tot):'—'}</b></td><td class="r o"><span class="en-mb"><span style="--cc:var(--accent)" aria-hidden="true"><i style="width:${s.pct}%"></i></span><em>${Math.round(s.pct)} %</em></span></td><td class="r o">${crMY(s.end)}</td><td class="en-go"></td></tr></tfoot>`:''}</table></div>
+     ${s.done?'':`<div class="cb-s fr-c${Q.length<=6?' fr-ok':''}"><div class="sp-h fr-h"><h4>Évolution des mensualités</h4>${Q.length>1?'<button type="button" class="btn sm" data-en-lis>Rendre la mensualité constante</button>':''}</div>${enFrTx(M,Q)}${Q.length===2?`<div class="fr-2">${enFr(M,s,Q,C).replace(/<div class="fr-r fr-m">.*<\/div><\/div>(?=<\/div>$)/s,'')}<div class="fr-s"><span><b>${eur(Q[0].v)}</b><small>pendant ${Q[0].n} mois</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="${Q[1].v<Q[0].v?'dn':'up'}"><b>${eur(Q[1].v)}</b><small>puis ${Q[1].n} mois</small></span></div></div>`:Q.length<=6?enFr(M,s,Q,C):''}<div class="fr-l">${Q.slice(0,8).map((q,i)=>`<div class="cr-l"><span>${i?'De '+crMY(q.d0)+' à ':'Jusqu’à '}${crMY(q.d1)} <span class="hint">· ${q.n} mois</span></span><b>${eur(q.v)}</b></div>`).join('')}${Q.length>8?`<p class="hint">Puis ${Q.length-8} autres montants, visibles dans le tableau.</p>`:''}</div></div>`}`}
   else if(tb==='ech'){const U=[...new Set(M.map(x=>x.c.ech).filter(q=>q&&S.ech.some(e=>e.id===q)))],no=M.filter(x=>!x.s.done&&!U.includes(x.c.ech));
     b=`<div class="cb-w">${U.map(q=>{const e=S.ech.find(y=>y.id===q),A=accOf(e.acc),L=M.filter(x=>x.c.ech===q),d=crDue(e),au=L.every(x=>x.c.auto);return`<div class="cr-l"><span><b>${L.map(x=>esc(x.c.n)).join(' + ')}</b><br><span class="hint">${fdate(e.next)}${A?' · '+esc(A.name):''} · ${au?'le montant suit les prêts':'montant géré dans Échéances'}</span></span><b>${eur(Math.abs(e.v))}</b></div>${!au&&d>0&&Math.abs(d-Math.abs(vMo(e)))>.005?`<div class="cr-warn"><span>L’échéance est de ${eur(Math.abs(e.v))}, les prêts calculent ${eur(d)}.</span><button type="button" class="btn sm" data-en-fix="${esc(q)}">Aligner l’échéance</button></div>`:''}`}).join('')}
      ${no.length?`<div class="cr-l"><span><b>${no.map(x=>esc(x.c.n)).join(', ')}</b><br><span class="hint">Aucun prélèvement relié</span></span></div>`:''}${s.done?'':`<div class="cr-bt" style="margin-top:12px"><button type="button" class="btn sm" data-en-pre>Régler les prélèvements</button>${U.length?`<button type="button" class="btn sm" data-en-see="${esc(U[0])}">Voir échéances ↗</button>`:''}</div>`}</div>${(q=>q.map(u=>spHtml(u,spIx(),q.length>1?u.map(x=>x.n).join(' + '):'')).join(''))(spUnits(M.map(x=>x.c)))}`}
