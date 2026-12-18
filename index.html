@@ -5000,6 +5000,14 @@ html:root:root .cb-cad .cb-bd .en-t tfoot td{background:color-mix(in srgb,var(--
 @container (max-width:960px){.ch-y{display:none}.ch-n{display:inline}.ch-k>div{padding:0 12px}.ch-k .hint{font-size:12.5px}.ch-f{font-size:13px;gap:4px 10px}.ch-f .en-d{margin-left:8px}}
 @container (max-width:620px){.ch-f{flex-wrap:wrap}.ch-f>span:nth-child(n){white-space:normal;flex:0 1 auto}.ch-k{grid-template-columns:minmax(0,1fr);gap:8px}.ch-k>div.ch-c{padding:0;border-left:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline}.ch-k>div.ch-c>b{grid-area:1/2/3/3;align-self:center}}
 @media (max-width:760px){.cd-id{display:block;margin:6px 0 0;white-space:normal}}
+/* v900 : barre d’avancement au milieu, entre les montants et la fin prévue */
+.ch-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 28px;align-items:center;padding:calc(8.4px + 18px*var(--h,0)) 0 calc(1.6px + 6px*var(--h,0))}.en-nv+.ch-h{padding:calc(8.4px + 15px*var(--h,0)) 0 calc(1.6px + 9px*var(--h,0))}
+.ch-h>div{min-width:0}.ch-h .hint{display:block;font-size:13.5px;line-height:1.35}.ch-h>div>b{display:block;font-size:calc(26px + 5px*var(--h,0));line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-h>.ch-e{text-align:right}.ch-h>.ch-e>b{font-size:calc(20px + 2px*var(--h,0));line-height:calc(32.5px + 6.25px*var(--h,0))}
+.ch-t{display:block;font-size:13.5px;line-height:1.35;margin-top:calc(2px + 2px*var(--h,0));color:var(--mute);white-space:nowrap}.ch-t b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.ch-m{position:relative}.ch-l{position:absolute;left:0;right:0;top:100%;margin-top:9px;text-align:center;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-l b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}.ch-l .en-d{margin:0 6px 0 12px}.ch-l .pq-bd{margin:0 4px}.ch-l:has(.pq-bd){margin-top:6px;padding:3px 0}
+@container (max-width:960px){.ch-h{gap:0 20px}.ch-l{font-size:12.5px}.ch-l .en-d{margin:0 5px 0 8px}.ch-l .en-d:first-child,.ch-l .ch-y+.en-d{margin-left:0}}
+@container (max-width:620px){.ch-h{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}.ch-m{grid-row:2;grid-column:1/-1}.ch-l{position:static;white-space:normal;text-align:left}}
 </style>
 </head>
 <body>
@@ -5310,7 +5318,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v899'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v900'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7583,9 +7591,9 @@ const cdK=(c,q)=>`<span class="cd-k" style="--cc:${q}">${CRT[c.t][0]}</span>`,cd
 const cdFi=s=>{const n=s.fut.filter(x=>!x.fin).length,N=s.rows.filter(x=>!x.fin).length,a=N-n;return s.done?['Terminé en',crMY(s.end),'']:['Fin prévue',crMY(s.end),'dans '+crDur(n),[ctB(N?a/N*100:0),ctL([['Passé',a?crDur(a):'—','k'],['Restant',crDur(n),'r'],['Total',crDur(N),'']])],n+' échéance'+(n>1?'s':'')+' restante'+(n>1?'s':'')+' sur '+N]};
 const cdTm=(M,C,d)=>{const A=M.filter(x=>!x.s.done).sort((a,b)=>b.s.crd-a.s.crd),R=A.slice(0,A.length>3?2:3).map(x=>[esc(x.c.n),crRt(x.c)?crPc(crRt(x.c)):'0 %',C['k'+x.c.id]]);if(A.length>3)R.push(['et '+(A.length-2)+' autres','','']);return A.length>1?['',ctL(R)]:null};
 const chTop=(s,col,seg,mid,rate,nav,d0)=>{const n=s.fut.filter(x=>!x.fin).length,p=Math.max(0,Math.min(100,s.pct)),x=s.next,E=v=>eur(v).replace(/\s?€/,''),a=x?r2(x.ins||0):0,k=x?Math.max(0,Math.min(r2(x.tot-a),r2(x.cap||0))):0,it=x?Math.max(0,r2(x.tot-a-k)):0,pi=r2(s.int-s.intL);
-  return`<div class="cd-g ch">${nav||''}<div class="ch-a"><div><span class="hint" title="Capital restant dû, hors intérêts à venir">${s.done?'Crédit terminé':'Reste à rembourser'}</span><b>${eur(s.crd)}</b></div><div><span class="hint">${s.done?'Terminé en':'Fin prévue'}</span><b>${crMY(s.end)}</b></div></div>
-  <div class="ch-b" role="img" aria-label="${Math.round(p)} % remboursé" title="${d0?'Première échéance le '+fdate(d0):''}">${p?`<i style="--cc:${col};flex:${p} 0 0"></i>`:''}${s.done?'':seg}</div>
-  <div class="ch-f"><span><b>${Math.round(p)} %</b> remboursé · <b>${eur(s.rb)}</b>${s.paid?'<span class="ch-y"> en <b>'+s.paid+'</b> mensualité'+(s.paid>1?'s':'')+'</span>':d0>today()?' · débute le <b>'+fdate(d0)+'</b>':''}</span>${mid||''}<span>${s.done?'':`encore <span class="ch-y"><b>${n}</b> mensualité${n>1?'s':''} · </span><b>${crDur(n)}</b>`}</span></div>
+  return`<div class="cd-g ch">${nav||''}<div class="ch-h"><div><span class="hint" title="Capital restant dû, hors intérêts à venir">${s.done?'Crédit terminé':'Reste à rembourser'}</span><b>${eur(s.crd)}</b><span class="ch-t"><b>${Math.round(p)} %</b> remboursé · <b>${eur(s.rb)}</b></span></div>
+  <div class="ch-m"><div class="ch-b" role="img" aria-label="${Math.round(p)} % remboursé" title="${[d0?'Première échéance le '+fdate(d0):'',s.paid?s.paid+' mensualité'+(s.paid>1?'s passées':' passée'):'',!s.done&&n?n+' à venir':''].filter(Boolean).join(' · ')}">${p?`<i style="--cc:${col};flex:${p} 0 0"></i>`:''}${s.done?'':seg}</div>${mid?`<div class="ch-l">${mid}</div>`:''}</div>
+  <div class="ch-e"><span class="hint">${s.done?'Terminé en':'Fin prévue'}</span><b>${crMY(s.end)}</b><span class="ch-t">${s.done?'&nbsp;':!s.paid&&d0>today()?`débute le <b>${fdate(d0)}</b>`:`encore <b>${crDur(n)}</b>`}</span></div></div>
   <div class="ch-k"><div class="ch-c"><span class="hint">Mensualité</span><b>${x?eur(x.tot):'—'}</b><span class="hint">${x?(W=>{const f=w=>w.map(y=>`<em>${E(y[0])}</em> ${y[1]}`).join(' + '),b=W.slice(1);return W.length<3?f(W):`<span class="ch-y">${f(W)}</span><span class="ch-n">dont ${f(b)}</span>`})([[k,'capital'],[it,'intérêts'],[a,'assurance']].filter(y=>y[0]>.004)):'Aucune à venir'}</span></div>
   <div class="ch-c"><span class="hint">Intérêts à venir</span><b>${s.int>.004?eur(s.intL):'Aucun'}</b><span class="hint">${s.int>.004?`<em>${e0r(pi)}</em> déjà payés sur <em>${e0r(s.int)}</em>`:'Prêt sans intérêts'}</span></div>
   <div class="ch-c"><span class="hint">${rate[0]}</span><b>${rate[1]}</b><span class="hint">${rate[2]}</span></div></div></div>`};
