@@ -5256,6 +5256,22 @@ html:root #view .cb-root section.cb-b.dt-s{padding:0;overflow:hidden}html:root .
 /* v941 : « Évolution des mensualités » est un bloc à part entière */
 .ls-b{display:flex;flex-direction:column}html:root:root .cb-root .ls-b>.cb-s.fr-c{flex:1 1 0;min-height:0;display:flex;flex-direction:column;border:0;margin:0!important;padding:0}.ls-b .fr-h h4{font-size:16px}.ls-b .fr-x{min-height:90px}.ls-b .fr-t{margin:4px 0 6px;font-size:13.5px}.cb-i:has(>.dt-n){max-height:62%}.cb-c>.cb-i>.dt-n>.cb-bd{flex:0 1 auto}.dt-n.cb-air>.cb-bd{--k:.25!important}.cb-root .lbk>.dt-n>.cb-bd{flex:1 1 0}.cb-root .lbk>.dt-n.cb-air>.cb-bd{--k:inherit!important}
 .ia-f{display:grid;gap:12px}.ia-f .im-b{margin:0}.ia-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:560px){.ia-g{grid-template-columns:1fr}}.ia-s{border:0;padding:0;margin:0;display:grid;gap:6px}.ia-s legend{padding:0 0 4px;font-weight:600}
+/* v942 : tableau de bord à blocs libres */
+.dbg.dbf{display:block;position:relative;margin:-8px;min-height:600px}.dbf>.dbx.lbk{position:absolute;padding:8px;box-sizing:border-box}.dbf>.dbx[hidden]{display:none}.dbx.db-nat>.panel{height:auto}.db-vid{padding:40px 8px;text-align:center}
+.dbf.dbe .lbk{cursor:grab;touch-action:none}.dbf.dbe .lbk.mv{opacity:.45}html:root:root:root .dbf.dbe .lbk.sw>.panel{outline:3px solid var(--accent)!important}html:root:root:root .dbf.dbe .dbx.dbx>.panel{padding-top:14px}html:root:root:root .dbf.dbe .dbx[data-bk=solde]>.panel,html:root:root:root .dbf.dbe .dbx[data-bk=reste]>.panel{padding-top:16px}
+.dbf .ev-x{position:absolute;z-index:6;right:20px;top:-2px;width:26px;height:22px;border:0;border-radius:99px;background:var(--accent);color:var(--on-accent,#fff);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+.dbf .lbk-h{max-width:calc(100% - 62px)}
+.dbf .db-h{flex-wrap:nowrap}.dbf .db-h h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dbf .db-h .btn{flex:none}
+.dbf .db-grid{grid-auto-rows:minmax(46px,auto)}
+.dbf [data-bk=stats]:not(.db-nat)>.panel,.dbf [data-bk=cumul]>.panel{container:dbz/size}.dbf [data-bk=cats]>.panel,.dbf [data-bk=accs]>.panel{container:dbw/inline-size}
+.dbf .dbw-s{display:none}
+@container dbw (max-width:360px){.dbf .db-h h3 .dbw-l{display:none}.dbf .db-h h3 .dbw-s{display:inline}.dbf .db-h h3 .hint{display:none}}
+@container dbhc (max-width:240px){html:root:root .dbf .db-hc.db-hc .db-big{font-size:25px}}
+@container dbz (max-width:520px){html:root:root:root .dbf .sv-k .sv-c{padding:8px 10px}html:root:root:root .dbf .sv-k .sv-c .v{font-size:17px}.dbf .sv-k .sv-c small{display:none}}
+@container dbz (max-height:126px){.dbf .sv-k .sv-c small{display:none}html:root:root:root .dbf .sv-k .sv-c{padding:6px 14px}html:root:root:root .dbf .sv-k .sv-c .v{font-size:21px}}
+@container dbz (max-height:300px){.dbf .db-cyb{display:none}.dbf .db-cyt{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:4px}.dbf .db-cyt b{font-size:15px;white-space:nowrap}.dbf .db-cyt .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-height:860px){.dbf :is([data-bk=cats],[data-bk=accs]) .db-h{margin-bottom:6px}.dbf.dbf .db-t,.dbf.dbf .db-a{gap:5px}.dbf .db-sc.db-sc{padding:3px 12px}.dbf .db-sc.db-sc .db-pb{margin:0}.dbf .db-sc .hint{line-height:1.3}html:root:root:root .dbf .sv-k .sv-c{padding:8px 14px}}
+.dbb .ev-m{left:auto;right:0;min-width:262px;max-height:70vh;overflow:auto}.dbb .ev-m [aria-checked]{flex:none}
 </style>
 </head>
 <body>
@@ -5566,7 +5582,7 @@ let AIRQ=0;function airSoon(){if(AIRQ)return;AIRQ=requestAnimationFrame(()=>{AIR
   /* Où part l’argent : une catégorie qui ne tient pas en entier est masquée (jamais de ligne coupée) */
   document.querySelectorAll('#chips .bk-stat .st5').forEach(st=>{const g=st.querySelector('.mk-g');if(!g)return;const k=[...g.children];k.forEach(c=>c.style.display='');const lim=st.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(st).paddingBottom)||0)+1;k.forEach(c=>{if(c.getBoundingClientRect().bottom>lim)c.style.display='none'})})})}
 function bldEn(){return true}
-const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v941'};
+const BRAND={n1:'Escarcelle',n2:'',sub:'Budget familial · v942'};
 $('#bn1').textContent=BRAND.n1;$('#bn2').textContent=BRAND.n2;$('#bsub').textContent=BRAND.sub;
 $('#logo').innerHTML=P.wallet;$('#adv').innerHTML=P.filter;$('#set').innerHTML=P.gear;$('#menu').innerHTML=P.menu;
 
@@ -7825,7 +7841,7 @@ function cbDrop(t,k,to,side){if(side==='m')return cbMap(t,x=>x===k?to:x===to?k:x
 function cbHtml(n,B,p=''){if(typeof n==='string')return B[n];
   return`<div class="cb-sp cb-${n.d}">${n.a.map((x,i)=>(i?`<div class="cb-dv" data-cb-dv="${p}|${i-1}"${CBE?` role="separator" tabindex="0" aria-orientation="${n.d==='r'?'vertical':'horizontal'}" aria-label="Redimensionner les blocs voisins"`:''}></div>`:'')+`<div class="cb-i" style="flex:${x==='res'||x==='det'&&B.det.includes(' dt-n"')?'0 1 auto':n.s[i]+' 1 0px'}">${cbHtml(x,B,p+i+'.')}</div>`).join('')}</div>`}
 /* v927 : blocs libres. Grille de 192 colonnes × 200 rangées qui remplit toujours la page, cfg.crf = {page:{bloc:[c,r,w,h]}} */
-const LBC=192,LBR=200,lbMin=k=>k==='res'?[120,22]:k==='lis'?(a=>a&&a.clientHeight?[60,Math.max(24,Math.min(70,Math.ceil(210/a.clientHeight*LBR)))]:[60,34])($('.cb-area')):k==='vue'?[140,24]:k==='add'?[84,9]:k==='det'?[84,50]:k[0]==='v'?(a=>a&&a.clientHeight?[44,Math.max(20,Math.min(60,Math.ceil(170/a.clientHeight*LBR)))]:[44,28])($('.cb-area')):[44,20];
+const LBC=192,LBR=200,lbMin=k=>cur==='dashboard'?DB.lb.min(k):k==='res'?[120,22]:k==='lis'?(a=>a&&a.clientHeight?[60,Math.max(24,Math.min(70,Math.ceil(210/a.clientHeight*LBR)))]:[60,34])($('.cb-area')):k==='vue'?[140,24]:k==='add'?[84,9]:k==='det'?[84,50]:k[0]==='v'?(a=>a&&a.clientHeight?[44,Math.max(20,Math.min(60,Math.ceil(170/a.clientHeight*LBR)))]:[44,28])($('.cb-area')):[44,20];
 let LBT=null;
 const lbOk=f=>!!f&&typeof f==='object'&&!Array.isArray(f)&&Object.keys(f).length>0&&Object.keys(f).every(k=>CBK[k]&&Array.isArray(f[k])&&f[k].length===4&&f[k].every(Number.isInteger)&&f[k][0]>=1&&f[k][1]>=1&&f[k][2]>0&&f[k][3]>0&&f[k][0]+f[k][2]<=LBC+1&&f[k][1]+f[k][3]<=LBR+1);
 const lbHit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
@@ -7879,7 +7895,9 @@ function lbEdge(F,k,d,dc,dr){const b=F[k].slice(),m=lbMin(k).map((v,i)=>Math.min
   if(d.includes('s')){const mx=Math.min(LBR+1,...O.filter(q=>cv(q)&&q[1]>=b[1]+b[3]).map(q=>q[1]));b[3]=Math.max(m[1],Math.min(mx-b[1],b[3]+dr))}
   if(d.includes('n')){const e=b[1]+b[3],mn=Math.max(1,...O.filter(q=>cv(q)&&q[1]+q[3]<=b[1]).map(q=>q[1]+q[3]));b[1]=Math.min(e-m[1],Math.max(mn,b[1]+dr));b[3]=e-b[1]}
   return b}
-function lbGest(e,el,d){const ar=$('.cb-area'),k=el.dataset.lb,F=lbNow();if(!F||!F[k])return;const R=ar.getBoundingClientRect(),ux=R.width/LBC,uy=R.height/LBR,gh=ar.querySelector('.lbk-g'),b0=F[k].slice(),O=Object.keys(F).filter(x=>x!==k),x0=e.clientX,y0=e.clientY;let on=false,out=null,sw='';
+/* v942 : le tableau de bord utilise les mêmes gestes */
+const lbC=()=>cur==='dashboard'?DB.lb:{ed:()=>CBE,now:lbNow,save:F=>{lbSave(F);drawPrets()}};
+function lbGest(e,el,d){const C=lbC(),ar=el.closest('.cb-area,.dbf'),k=el.dataset.lb,F=C.now();if(!F||!F[k])return;const R=ar.getBoundingClientRect(),ux=R.width/LBC,uy=R.height/LBR,gh=ar.querySelector('.lbk-g'),b0=F[k].slice(),O=Object.keys(F).filter(x=>x!==k),x0=e.clientX,y0=e.clientY;let on=false,out=null,sw='';
   const sn=(v,L,alt)=>{if(alt)return v;let s=v,d=4;L.forEach(q=>{const z=Math.abs(v-q);if(z<d){d=z;s=q}});return s},clr=()=>ar.querySelectorAll('.lbk.sw').forEach(x=>x.classList.remove('sw'));
   const mv=m=>{if(!on){if(Math.hypot(m.clientX-x0,m.clientY-y0)<5)return;on=true;if(!d)el.classList.add('mv')}let dc=Math.round((m.clientX-x0)/ux),dr=Math.round((m.clientY-y0)/uy);out=null;sw='';clr();const tx=gh.firstElementChild;
     if(d){const ec=O.flatMap(x=>[F[x][0],F[x][0]+F[x][2]]).concat(1,LBC+1),er=O.flatMap(x=>[F[x][1],F[x][1]+F[x][3]]).concat(1,LBR+1),al=m.altKey;if(d.includes('e'))dc=sn(b0[0]+b0[2]+dc,ec,al)-b0[0]-b0[2];if(d.includes('w'))dc=sn(b0[0]+dc,ec,al)-b0[0];if(d.includes('s'))dr=sn(b0[1]+b0[3]+dr,er,al)-b0[1]-b0[3];if(d.includes('n'))dr=sn(b0[1]+dr,er,al)-b0[1];out=lbEdge(F,k,d,dc,dr);tx.textContent=''}
@@ -7887,9 +7905,9 @@ function lbGest(e,el,d){const ar=$('.cb-area'),k=el.dataset.lb,F=lbNow();if(!F||
       if(!O.some(x=>lbHit(t,F[x]))){out=t;tx.textContent='Placer ici'}
       else{const pc=(m.clientX-R.left)/ux+1,pr=(m.clientY-R.top)/uy+1;sw=O.find(x=>pc>=F[x][0]&&pc<F[x][0]+F[x][2]&&pr>=F[x][1]&&pr<F[x][1]+F[x][3])||'';if(sw){out=F[sw].slice();tx.textContent='Échanger les places'}else{const H=lbRoom(O.filter(x=>1).map(x=>F[x]));if(H&&pc>=H[0]&&pc<H[0]+H[2]&&pr>=H[1]&&pr<H[1]+H[3]){out=H;tx.textContent='Placer ici, à la taille libre'}}}}
     if(!out){gh.hidden=true;return}if(sw)ar.querySelector(`[data-lb="${sw}"]`).classList.add('sw');gh.hidden=false;gh.style.cssText=lbSt(out)};
-  const up=q=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('keydown',kd,true);el.classList.remove('mv');clr();gh.hidden=true;if(!on||!out||!q||q.type!=='pointerup')return;if(sw)F[sw]=b0;F[k]=out;lbSave(F);drawPrets()},kd=q=>{if(q.key==='Escape'){q.stopPropagation();up()}};
+  const up=q=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('keydown',kd,true);el.classList.remove('mv');clr();gh.hidden=true;if(!on||!out||!q||q.type!=='pointerup')return;if(sw)F[sw]=b0;F[k]=out;C.save(F)},kd=q=>{if(q.key==='Escape'){q.stopPropagation();up()}};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('keydown',kd,true)}
-document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.lbk-h'),D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!h||!CBE||!D)return;e.preventDefault();const k=h.parentElement.dataset.lb,F=lbNow(),m=e.shiftKey?10:1,b=F[k],O=Object.keys(F).filter(x=>x!==k);let n;if(e.altKey)n=lbEdge(F,k,D[0]?'e':'s',D[0]*m,D[1]*m);else{n=b.slice();for(let i=m;i>0;i--){const t=[b[0]+D[0]*i,b[1]+D[1]*i,b[2],b[3]];if(t[0]>=1&&t[1]>=1&&t[0]+t[2]<=LBC+1&&t[1]+t[3]<=LBR+1&&!O.some(x=>lbHit(t,F[x]))){n=t;break}}}F[k]=n;lbSave(F);drawPrets();const f=document.querySelector(`[data-lb="${k}"] .lbk-h`);f&&f.focus()});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.lbk-h'),D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!h||!lbC().ed()||!D)return;e.preventDefault();const k=h.parentElement.dataset.lb,F=lbC().now(),m=e.shiftKey?10:1,b=F[k],O=Object.keys(F).filter(x=>x!==k);let n;if(e.altKey)n=lbEdge(F,k,D[0]?'e':'s',D[0]*m,D[1]*m);else{n=b.slice();for(let i=m;i>0;i--){const t=[b[0]+D[0]*i,b[1]+D[1]*i,b[2],b[3]];if(t[0]>=1&&t[1]>=1&&t[0]+t[2]<=LBC+1&&t[1]+t[3]<=LBR+1&&!O.some(x=>lbHit(t,F[x]))){n=t;break}}}F[k]=n;lbC().save(F);const f=document.querySelector(`[data-lb="${k}"] .lbk-h`);f&&f.focus()});
 const cbAt=(t,p)=>p.split('.').filter(Boolean).reduce((n,i)=>n.a[+i],t);
 const cbSave=t=>{cfg[cbKey()]=t;saveCfg()};
 
@@ -10102,9 +10120,11 @@ function build(){
       :`<span class="hint">aucun budget défini</span>`)+`</div>`};
   const tops=top.length?top.map(topRow).join(''):`<p class="hint">Aucune dépense ce mois-ci.</p>`;
   const tot=Object.values(acc).reduce((s,v)=>s+Math.max(0,v),0)||1;
-  const accs=LA.map(x=>{const v=Math.max(0,acc[x.id]||0);
+  const accs=(FR?[...LA].sort((x,y)=>(acc[y.id]||0)-(acc[x.id]||0)):LA).map(x=>{const v=Math.max(0,acc[x.id]||0);
     return `<div class="db-sc" style="--ac:${esc(accCol(x))}"><div class="db-r"><span class="hint">${esc(x.name)}</span><b>${eur(v)}</b></div><div class="db-pb"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><span class="hint">${Math.round(v/tot*100)} % des dépenses</span></div>`}).join('');
   const stats=`<section class="panel"><div class="db-h"><h3>Statistiques du mois <span class="hint" style="font-weight:400">· hors transferts · ${cur.length} opération(s)</span></h3><button type="button" class="btn sm" data-go="stats">Détail ›</button></div>${kpi}<div class="db-sx"><div><h4 class="db-h4">Top 7 des catégories de dépenses</h4><div class="db-t">${tops}</div></div><div><h4 class="db-h4">Dépenses par compte</h4><div class="db-a">${accs}</div></div></div></section>`;
+  const hd=(t,h)=>`<div class="db-h"><h3>${t} <span class="hint" style="font-weight:400">· ${h}</span></h3><button type="button" class="btn sm" data-go="stats">Détail ›</button></div>`;
+  const stA=FR?[['stats',`<section class="panel">${hd('Statistiques du mois',`hors transferts · ${cur.length} opération(s)`)}${kpi}</section>`],['cats',`<section class="panel">${hd('<span class="dbw-l">Statistiques par catégorie</span><span class="dbw-s">Par catégorie</span>','dépenses du mois')}<div class="db-t">${tops}</div></section>`],['accs',`<section class="panel">${hd('<span class="dbw-l">Statistiques par compte</span><span class="dbw-s">Par compte</span>','dépenses du mois')}<div class="db-a">${accs}</div></section>`]]:[['stats',stats]];
   let py=yr;
   const last=[...S.tx].filter(t=>!isEx(t)&&L.has(t.acc)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(t=>{
     const k=catOf(t.cat),s2=k&&k.subs.find(x=>x.id===t.sub),ti=tierOf(t.tier),ac=accOf(t.acc);
@@ -10117,7 +10137,7 @@ function build(){
   const plist=openG.length?openG.map(g=>`<div class="db-pl"><span><b>${esc(g.name)}</b> <span class="hint">${g.bal>0?'me doit':'je dois'}</span></span><span>${g.due?pqDue(g.due)+' ':''}<b class="${g.bal>0?'pos':'neg'}">${eur(Math.abs(g.bal))}</b></span></div>`).join(''):`<p class="hint">${G.length?'Tous les comptes sont soldés.':'Aucun prêt enregistré.'}</p>`;
   const crA=CR().map(c=>crStat(c)).filter(s=>!s.done),crLn=crA.length?`<div class="db-pl"><span><b>Crédits</b> <span class="hint">${eur(crA.reduce((a,s)=>a+(s.next?s.next.tot:0),0))} / mois</span></span><b>${eur(crA.reduce((a,s)=>a+s.crd,0))}</b></div>`:'';
   const pret=`<section class="panel"><div class="db-h"><h3>Crédits et prêts</h3><button type="button" class="btn sm" data-go="prets">Détail ›</button></div><div class="db-pk"><div class="db-pc${due?' p':''}"><span class="hint">On me doit</span><b class="${due?'pos':''}">${eur(due)}</b></div><div class="db-pc${owe?' n':''}"><span class="hint">Je dois</span><b class="${owe?'neg':''}">${eur(owe)}</b></div><div class="db-pc"><span class="hint">Solde net</span><b class="${cc(pnet)}">${sg(pnet)+eur(Math.abs(pnet))}</b></div></div>${crLn}${plist}</section>`;
-  return `<div class="page db-root"><div id="dbb" class="dbb"></div><div id="dbpool" class="dbpool" hidden></div><div id="dbg" class="dbg">${[['solde',heroA],['reste',heroB],['comptes',comptes],['stats',stats],['ops',ops],['cumul',cum],['abo',abo],['prets',pret],['flux',fluxHTML()]].map(([k,h])=>`<div class="dbx" data-bk="${k}">${h}</div>`).join('')}</div></div>`;
+  return `<div class="page db-root"><div id="dbb" class="dbb"></div><div id="dbpool" class="dbpool" hidden></div><div id="dbg" class="dbg">${[['solde',heroA],['reste',heroB],['comptes',comptes],...stA,['ops',ops],['cumul',cum],['abo',abo],['prets',pret],['flux',fluxHTML()]].map(([k,h])=>`<div class="dbx${FR?' lbk':''}" data-bk="${k}"${FR?` data-lb="${k}"`:''}>${h}</div>`).join('')}${FR?'<p class="hint db-vid" hidden>Aucun bloc affiché. Ouvrez « ⚙ Personnaliser », « Modifier la disposition », puis « Choisir les blocs ».</p><div class="lbk-g" hidden><i></i></div>':''}</div></div>`;
 }
 /* Suivi des flux financiers et capacité d’épargne (bloc du tableau de bord) : revenus, dépenses et épargne nette des 6 derniers mois, hors transferts */
 let FXC=null;
@@ -10229,7 +10249,7 @@ const reperes=one=>{
   ess:{n:'Essentiel',l:[['solde',4,4],['reste',4,4],['prets',4,4],['comptes',12,4],['ops',12,8]]},
   mois:{n:'Suivi du mois',l:[['reste',4,5],['solde',4,5],['abo',4,5],['stats',8,9],['prets',4,9]]}};
  const SNW=[3,4,5,6,8,12],GAP=innerWidth>760?16:10;
- let EDIT=false;
+ let EDIT=false,FR=false;
  const mk=l=>{const o=l.map(a=>({id:a[0],w:a[1],h:a[2],v:1}));Object.keys(BT).forEach(k=>{if(!o.find(b=>b.id===k))o.push({id:k,w:6,h:k==='flux'?7:6,v:0})});return o};
  const cp=l=>l.map(b=>({id:b.id,w:b.w,h:b.h,v:b.v?1:0}));
  function D(){if(!S.dbl||!Array.isArray(S.dbl.lay))S.dbl={cur:'full',lay:mk(PRE.full.l),saved:{}};if(!S.dbl.saved)S.dbl.saved={};Object.keys(BT).forEach(k=>{if(!S.dbl.lay.find(b=>b.id===k))S.dbl.lay.push({id:k,w:6,h:k==='flux'?7:6,v:0})});return S.dbl}
@@ -10250,8 +10270,38 @@ const reperes=one=>{
    let best=null,bb=-1;
    gr.forEach(a=>{const vis=a.filter(i=>!i.hidden);if(vis.length>(a[0].matches('tr')?2:1)){const b=vis[vis.length-1].getBoundingClientRect().bottom;if(b>bb){bb=b;best=vis[vis.length-1]}}});
    if(!best)break;best.hidden=true;best.setAttribute('data-dbh','1')}}
+ /* v942 : sur ordinateur, chaque bloc a sa place et sa taille, sans bouger les autres (S.dbl.fr, grille LBC × LBR). Le téléphone garde S.dbl.lay. */
+ const BTF={solde:BT.solde,reste:BT.reste,comptes:BT.comptes,stats:'Statistiques du mois',cats:'Statistiques par catégorie',accs:'Statistiques par compte',ops:BT.ops,cumul:BT.cumul,abo:BT.abo,prets:BT.prets,flux:BT.flux};
+ const MPX={solde:[230,125],reste:[230,150],comptes:[270,130],stats:[400,150],cats:[230,160],accs:[230,160],ops:[380,200],cumul:[380,230],abo:[240,160],prets:[250,200],flux:[440,260]};
+ const area=()=>{const g=document.getElementById('dbg');return[g&&g.clientWidth||1280,g&&g.clientHeight||1000]};
+ const fMin=k=>{const[w,h]=area(),m=MPX[k]||[240,150];return[Math.min(96,Math.ceil(m[0]/w*LBC)),Math.min(100,Math.ceil(m[1]/h*LBR))]};
+ const fOk=(k,q)=>!!BTF[k]&&Array.isArray(q)&&q.length===4&&q.every(Number.isInteger)&&q[0]>=1&&q[1]>=1&&q[2]>0&&q[3]>0&&q[0]+q[2]<=LBC+1&&q[1]+q[3]<=LBR+1;
+ const fCp=o=>{const F={};if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(fOk(k,o[k])&&!Object.values(F).some(q=>lbHit(q,o[k])))F[k]=o[k].slice()});return F};
+ const fHas=()=>{const f=D().fr;return !!f&&typeof f==='object'&&!Array.isArray(f)};
+ /* Sans réglage libre : la disposition choisie, avec les statistiques réparties en trois blocs au même endroit */
+ function fOrg(){const{pos,N}=pack(D().lay),F={},R=v=>Math.round(v/N*LBR);Object.keys(pos).forEach(k=>{const p=pos[k];F[k]=[p.c*16+1,R(p.r)+1,p.w*16,R(p.r+p.h)-R(p.r)]});
+  const q=F.stats;if(q){const[x,y,w,h]=q,g=document.getElementById('dbg'),[W,H]=area(),e=g&&g.querySelector('[data-bk=stats]');let n=170;if(e){const o=e.style.cssText,u=e.hidden;e.hidden=false;e.style.cssText='visibility:hidden;width:'+w/LBC*100+'%';e.classList.add('db-nat');n=e.offsetHeight||n;e.classList.remove('db-nat');e.style.cssText=o;e.hidden=u}
+   const a=Math.max(1,Math.min(Math.floor(h*(w>=80?.5:.4)),Math.ceil(n/H*LBR)));F.stats=[x,y,w,a];
+   if(w>=80){const c=Math.floor(w/2);F.cats=[x,y+a,c,h-a];F.accs=[x+c,y+a,w-c,h-a]}else{const c=Math.floor((h-a)/2);F.cats=[x,y+a,w,c];F.accs=[x,y+a+c,w,h-a-c]}}
+  return F}
+ const fAll=()=>fHas()?fCp(D().fr):fOrg();
+ const fNow=()=>{const F=fAll();if(!aboOn())delete F.abo;return F};
+ const fSave=F=>{const d=D(),o=fAll(),N=fCp(F);if(!aboOn()&&o.abo&&!Object.values(N).some(q=>lbHit(q,o.abo)))N.abo=o.abo;d.fr=N;save();place()};
+ /* Place d’un bloc ajouté : son ancienne place, la plus grande place libre, sinon une moitié du plus grand bloc */
+ function fPut(F,k){const m=fMin(k),V=Object.values(F),o=(D().fo||{})[k];if(fOk(k,o)&&!V.some(q=>lbHit(o,q))){F[k]=o.slice();return true}
+  const h=lbRoom(V);if(h&&h[2]>=m[0]&&h[3]>=m[1]){const w=Math.max(m[0],Math.min(h[2],96));F[k]=[h[0],h[1],w,Math.max(m[1],Math.min(h[3],80))];return true}
+  const[W,H]=area(),K=Object.keys(F).sort((a,b)=>F[b][2]*F[b][3]-F[a][2]*F[a][3]);
+  for(const x of K){const q=F[x],n=fMin(x),c=q[2]>=m[0]+n[0],l=q[3]>=m[1]+n[1];if(!c&&!l)continue;
+   if(c&&(!l||q[2]/LBC*W>q[3]/LBR*H*1.15)){const t=Math.max(m[0],Math.min(q[2]-n[0],Math.floor(q[2]/2)));F[k]=[q[0]+q[2]-t,q[1],t,q[3]];q[2]-=t}
+   else{const t=Math.max(m[1],Math.min(q[3]-n[1],Math.floor(q[3]/2)));F[k]=[q[0],q[1]+q[3]-t,q[2],t];q[3]-=t}return true}return false}
+ function fTog(k){const F=fNow(),d=D();if(F[k]){const u=snap();d.fo={...(d.fo||{}),[k]:F[k].slice()};delete F[k];fSave(F);toast('Bloc « '+BTF[k]+' » retiré',u)}else if(fPut(F,k))fSave(F);else toast('Plus assez de place : réduisez ou retirez un bloc d’abord')}
+ function placeF(g){const F=fNow();g.classList.add('dbf');g.classList.toggle('dbe',EDIT);const vd=g.querySelector('.db-vid');if(vd)vd.hidden=Object.keys(F).length>0;
+  g.querySelectorAll('.dbx').forEach(el=>{const k=el.dataset.bk,q=F[k];el.querySelectorAll(':scope>.lbk-h,:scope>.ev-x,:scope>.lbk-z').forEach(x=>x.remove());el.hidden=!q;if(!q)return;el.style.cssText=lbSt(q);
+   if(EDIT)el.insertAdjacentHTML('beforeend','<button type="button" class="lbk-h" title="Glisser pour déplacer. Clavier : flèches pour déplacer, Alt et flèches pour la taille (Maj = ×10)">⠿ '+esc(BTF[k])+'</button><button type="button" class="ev-x" data-dbrm="'+k+'" aria-label="Retirer le bloc '+esc(BTF[k])+'" title="Retirer ce bloc">✕</button>'+['n','e','s','w','ne','nw','sw','se'].map(z=>'<span class="lbk-z '+z+'" data-lz="'+z+'" aria-hidden="true"></span>').join(''))});
+  g.querySelectorAll('.dbx').forEach(el=>{if(!el.hidden)trim(el)});requestAnimationFrame(()=>{try{REDRAW&&REDRAW()}catch(e){}g.querySelectorAll('.dbx').forEach(el=>{if(!el.hidden)trim(el)})})}
+ document.addEventListener('click',e=>{if(cur!=='dashboard'||!FR||!e.target.isConnected)return;document.querySelectorAll('#dbb .bb-m,#dbb .bb-tw').forEach(w=>{if(w.contains(e.target))return;const m=w.querySelector('.bb-menu,.bb-pop');if(m&&!m.hidden){m.hidden=true;w.querySelector('button').setAttribute('aria-expanded','false')}})});
  function place(){
-  const g=document.getElementById('dbg');if(!g)return;const d=D(),{pos,N}=pack(d.lay);
+  const g=document.getElementById('dbg');if(!g)return;if(FR!==innerWidth>760){DB.draw();return}if(FR){placeF(g);return}const d=D(),{pos,N}=pack(d.lay);
   g.style.gridTemplateRows='repeat('+Math.max(N,1)+',minmax(0,1fr))';g.style.minHeight=(N*30+(N-1)*GAP)+'px';
   g.classList.toggle('dbe',EDIT);
   d.lay.forEach(b=>{const el=g.querySelector('[data-bk="'+b.id+'"]');if(!el)return;g.appendChild(el);const p=pos[b.id];
@@ -10264,21 +10314,25 @@ const reperes=one=>{
  /* Même principe que la page Comptes : « ⚙ Personnaliser » (disposition, modifier), puis barre « Modification de la disposition » avec « + Ajouter un bloc » */
  function bar(){const b=document.getElementById('dbb');if(!b)return;const d=D();
   const opts=Object.keys(PRE).map(k=>[k,PRE[k].n]).concat(Object.keys(d.saved).map(k=>['s:'+k,k]));
-  const menu=Object.keys(BT).filter(k=>!(k==='abo'&&!aboOn())).map(k=>{const bl=d.lay.find(x=>x.id===k);return '<button type="button" data-dadd="'+k+'"'+(bl&&bl.v?' disabled':'')+'>'+esc(BT[k])+'</button>'}).join('');
+  const fN=FR?fNow():{},menu=FR?Object.keys(BTF).filter(k=>!(k==='abo'&&!aboOn())).map(k=>'<button type="button" role="menuitemcheckbox" data-dbk="'+k+'" aria-checked="'+!!fN[k]+'"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg></i>'+esc(BTF[k])+'</button>').join(''):Object.keys(BT).filter(k=>!(k==='abo'&&!aboOn())).map(k=>{const bl=d.lay.find(x=>x.id===k);return '<button type="button" data-dadd="'+k+'"'+(bl&&bl.v?' disabled':'')+'>'+esc(BT[k])+'</button>'}).join('');
   b.className='dbb bbar';
-  b.innerHTML=(EDIT?'<div class="bb-ed"><b>Modification de la disposition</b><span class="bb-g"></span><span class="bb-m"><button type="button" data-dbb="add" aria-haspopup="true" aria-expanded="false">+ Ajouter un bloc</button><span class="bb-menu" hidden>'+menu+'</span></span><button type="button" class="pri" data-dbb="edit">✓ Terminer</button></div>':'<span class="dbb-sp"></span>')
+  b.innerHTML=(EDIT?'<div class="bb-ed"><b>Modification de la disposition</b>'+(FR?'<span class="hint">Glissez un bloc pour le déplacer, tirez ses bords pour sa taille.</span>':'')+'<span class="bb-g"></span><span class="bb-m"><button type="button" data-dbb="add" aria-haspopup="true" aria-expanded="false">'+(FR?'Choisir les blocs ▾':'+ Ajouter un bloc')+'</button><span class="bb-menu'+(FR?' ev-m':'')+'" hidden>'+menu+'</span></span><button type="button" class="pri" data-dbb="edit">✓ Terminer</button></div>':'<span class="dbb-sp"></span>')
    +'<div class="bb-tw"><button type="button" class="bb-ti" data-dbb="pop" aria-haspopup="true" aria-expanded="false" aria-label="Personnaliser la disposition">⚙ Personnaliser</button><div class="bb-pop" hidden><div class="bb-pl">Disposition</div><select id="dbd" aria-label="Disposition">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(d.cur===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select><div class="bb-pb"><button type="button" data-dbb="edit" class="'+(EDIT?'pri':'')+'">'+(EDIT?'✓ Terminer':'✎ Modifier la disposition')+'</button><button type="button" data-dbb="reset">Rétablir cette disposition</button><input id="dbn" maxlength="30" placeholder="Nom de la disposition" aria-label="Nom de la disposition"><button type="button" data-dbb="save">Enregistrer sous ce nom</button></div></div></div>';
-  const load=v=>{const d=D();d.cur=v;d.lay=v.startsWith('s:')?cp(d.saved[v.slice(2)]||mk(PRE.full.l)):mk((PRE[v]||PRE.full).l);save();bar();place()};
+  const load=v=>{const d=D(),u=snap(),c=fHas(),n=v.slice(2);d.cur=v;d.lay=v.startsWith('s:')?cp(d.saved[n]||mk(PRE.full.l)):mk((PRE[v]||PRE.full).l);
+   if(FR){const f=v.startsWith('s:')&&d.fs&&d.fs[n];if(f)d.fr=fCp(f);else delete d.fr;delete d.fo}save();bar();place();if(FR&&c)toast('Disposition appliquée',u)};
   b.onchange=e=>{if(e.target.id==='dbd')load(e.target.value)};
   b.onclick=e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.dbb;
+   if(t.dataset.dbk){const m=b.querySelector('.bb-menu').scrollTop,x=t.dataset.dbk;fTog(x);bar();const n=b.querySelector('.bb-menu');n.hidden=false;n.scrollTop=m;b.querySelector('[data-dbb=add]').setAttribute('aria-expanded','true');const y=n.querySelector('[data-dbk='+x+']');y&&y.focus({preventScroll:true});return}
    if(t.dataset.dadd){const x=D().lay.find(y=>y.id===t.dataset.dadd);if(x&&!x.v){x.v=1;x.w=Math.max(x.w,4);x.h=Math.max(x.h,4);save();bar();place()}return}
    if(k==='pop'){const p=b.querySelector('.bb-pop');p.hidden=!p.hidden;t.setAttribute('aria-expanded',String(!p.hidden));return}
    if(k==='add'){const m=b.querySelector('.bb-menu');m.hidden=!m.hidden;t.setAttribute('aria-expanded',String(!m.hidden));return}
    if(k==='edit'){EDIT=!EDIT;bar();place();return}
    if(k==='reset'){load(b.querySelector('#dbd').value);return}
-   if(k==='save'){const n=b.querySelector('#dbn').value.trim();if(!n)return;const d=D();d.saved[n]=cp(d.lay);d.cur='s:'+n;save();bar();place()}}}
+   if(k==='save'){const n=b.querySelector('#dbn').value.trim();if(!n)return;const d=D();d.saved[n]=cp(d.lay);if(FR)d.fs={...(d.fs||{}),[n]:fAll()};d.cur='s:'+n;save();bar();place()}}}
  function bind(){const g=document.getElementById('dbg');if(!g)return;
-  g.addEventListener('pointerdown',e=>{if(!EDIT)return;const ae=e.target.closest&&e.target.closest('[data-a]'),a=ae&&ae.dataset.a;if(!a)return;const el=e.target.closest('.dbx');if(!el)return;
+  if(FR){g.addEventListener('click',e=>{const x=e.target.closest('[data-dbrm]');if(x&&EDIT){fTog(x.dataset.dbrm);bar()}});
+   g.addEventListener('pointerdown',e=>{if(!EDIT||e.button||e.target.closest('.ev-x'))return;const el=e.target.closest('.dbx');if(!el)return;e.preventDefault();const z=e.target.closest('.lbk-z'),h=el.querySelector('.lbk-h');h&&h.focus({preventScroll:true});lbGest(e,el,z?z.dataset.lz:'')})}
+  else g.addEventListener('pointerdown',e=>{if(!EDIT)return;const ae=e.target.closest&&e.target.closest('[data-a]'),a=ae&&ae.dataset.a;if(!a)return;const el=e.target.closest('.dbx');if(!el)return;
    const d=D(),b=d.lay.find(x=>x.id===el.dataset.bk);if(!b)return;
    if(a==='rm'){b.v=0;save();place();return}
    e.preventDefault();
@@ -10291,7 +10345,7 @@ const reperes=one=>{
   if(window.ResizeObserver){if(DRO)DRO.disconnect();let t=0;DRO=new ResizeObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>place())});DRO.observe(g)}}
  let DRO=null;
  function mount(){D();bar();bind();place()}
-return{draw(){$('#view').innerHTML=build();fillCum();mount()},flux:()=>fluxHTML(),trim,cum:()=>cumulBudgetAnnees(),reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
+return{lb:{ed:()=>EDIT&&FR,now:fNow,save:fSave,min:fMin},draw(){FR=innerWidth>760;$('#view').innerHTML=build();fillCum();mount()},flux:()=>fluxHTML(),trim,cum:()=>cumulBudgetAnnees(),reperes,monthFlow:()=>{const n0=new Date(),yr=n0.getFullYear(),mo=n0.getMonth();return agg(sel(iso(new Date(yr,mo,1)),iso(new Date(yr,mo+1,0))))}}
 })();
 function drawDash(){DB.draw()}
 
